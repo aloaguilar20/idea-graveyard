@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate Evidence Requirements",
+      "trigger": "Stop",
+      "description": "Runs property-based tests to ensure all claims have evidence",
+      "action": {
+        "type": "command",
+        "command": "npm run test:pbt",
+        "timeout": 120
+      }
+    }
+  ]
+}

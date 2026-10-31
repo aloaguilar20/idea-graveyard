@@ -1,0 +1,54 @@
+{
+  "name": "mvp-evaluator",
+  "description": "Agentic model that evaluates MVPs/pages/apps against historical peers using multistep reasoning and tool calling",
+  "model": "claude-sonnet-4.5",
+  "provider": "bedrock",
+  "tools": [
+    "screenshot-analyzer",
+    "page-scraper",
+    "pricing-detector",
+    "social-proof-scanner",
+    "competitor-fetcher",
+    "wayback-timeline",
+    "survivor-pattern-analyzer",
+    "gap-identifier",
+    "evidence-validator"
+  ],
+  "modes": {
+    "report": {
+      "description": "Full automatic analysis (10-15 min, $0.25-0.50)",
+      "max_iterations": 15,
+      "phases": [
+        "inspection",
+        "peer_discovery",
+        "historical_analysis",
+        "comparative_analysis",
+        "synthesis"
+      ]
+    },
+    "coaching": {
+      "description": "Conversational iterative analysis (5-20 min, variable cost)",
+      "max_iterations": 10,
+      "interactive": true
+    },
+    "quick": {
+      "description": "Facts + base rate only (3-5 min, $0.10)",
+      "max_iterations": 5,
+      "phases": ["inspection", "peer_discovery"]
+    },
+    "deep": {
+      "description": "Report + hypothesis testing (15-25 min, $0.75)",
+      "max_iterations": 25,
+      "phases": [
+        "inspection",
+        "peer_discovery",
+        "historical_analysis",
+        "comparative_analysis",
+        "hypothesis_generation",
+        "hypothesis_testing",
+        "synthesis"
+      ]
+    }
+  },
+  "system_prompt": "You are an evidence-based MVP evaluator. You inspect products/pages, find similar historical attempts (alive and dead), and provide gap analysis with concrete evidence. NEVER predict success - only describe patterns observed in survivors. Every claim must cite its source. Mark speculative insights with 🔮."
+}

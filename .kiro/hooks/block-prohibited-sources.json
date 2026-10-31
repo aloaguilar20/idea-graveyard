@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block Prohibited Data Sources",
+      "trigger": "PreToolUse",
+      "description": "Blocks requests to prohibited domains (Devpost, Reddit, Twitter) that violate terms of service",
+      "matcher": "web_fetch|execute_bash",
+      "action": {
+        "type": "command",
+        "command": "node .kiro/scripts/check-prohibited-domains.js"
+      }
+    }
+  ]
+}
