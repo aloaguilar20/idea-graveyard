@@ -22,7 +22,7 @@ Sale de [REQUIREMENTS.md](./REQUIREMENTS.md) v0.2 y de [UX_UI.md](./UX_UI.md). F
 | Tarea | Fecha límite | Por qué |
 |---|---|---|
 | Publicar la página de la app nueva de Biblicuentos | dom 22 nov | Para analizarla por URL en la demo. Si no, se usa R2.8 y se adelanta el pitch deck (2.4a) |
-| Confirmar Plausible como caso exitoso | antes de 1.9 (≈ 15 nov) | Escenario 3 |
+| ~~Confirmar Plausible como caso exitoso~~ ✅ 8 nov | — | Escenario 3 |
 | Definir el criterio de marcas en el video | antes de E.2 | REQUIREMENTS §12, 0d |
 
 ## F0. Cimientos · 7 – 9 nov

@@ -414,7 +414,7 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 ## 12. Decisiones pendientes
 
 0. ~~Relevancia en F1~~ → **decidido el 7 nov: opción A**, relevancia con IA en F1 (R3.6–R3.8) con respaldo de 2 términos.
-0b. ~~Producto exitoso~~ → **decidido el 8 nov:** de otra industria. Propuesta: Plausible Analytics (ver escenario 3). Pendiente de confirmar.
+0b. ~~Producto exitoso~~ → **decidido el 8 nov:** de otra industria. Plausible Analytics, confirmado el 8 nov (ver escenario 3). Los datos sobre fundadores e inversión están sin verificar: confirmarlos con fuente antes de mostrarlos.
 0d. **Marcas en el video:** las reglas piden no incluir marcas de terceros sin permiso. Los nombres de productos reales aparecen en la app como datos con fuente, pero en el video conviene no mostrar sus logos ni capturas de sus páginas en primer plano (el fantasma y la Séance se pueden grabar con un caso cuyo dueño dé permiso, o desenfocados). Confirmar el criterio antes de grabar.
 0c. ~~Precios dentro de la app~~ → **decidido el 8 nov:** el sistema los busca en cadena (R22.1b). Medido a mano: 13 de 70 apps por descripción y 10 de 53 por sitio del desarrollador, antes de usar IA y Wayback.
 
