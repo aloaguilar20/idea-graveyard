@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { EvidenceStrengthBadge } from './EvidenceStrengthBadge';
 
 interface Message {
   role: 'agent' | 'user';
@@ -23,7 +22,7 @@ interface CoachingInterfaceProps {
 
 export const CoachingInterface: React.FC<CoachingInterfaceProps> = ({
   productUrl,
-  onComplete
+  onComplete: _onComplete
 }) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');

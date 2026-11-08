@@ -1,0 +1,381 @@
+# Idea Graveyard: UX y UI
+
+Versión 1.0 · 7 de noviembre de 2026 · Referencia de diseño ("el norte")
+
+Este documento manda sobre cualquier decisión de interfaz. Si una pantalla, un componente o un texto lo contradice, se cambia la pantalla o se cambia este documento a propósito, nunca en silencio. Reemplaza a `UI_UX_DESIGN.md`, `UI_2026_IMPROVEMENTS.md` y `AUTOCRITIQUE_2026.md` (recuperables en el commit `ccbcbb05`).
+
+Requerimientos relacionados: [REQUIREMENTS.md](./REQUIREMENTS.md). Las fases ([F1], [F2], [F3]) son las mismas.
+
+---
+
+## 1. Idea central
+
+**"A forensic séance."** Un cementerio de noche donde cada lápida es un producto real y cada epitafio es una evidencia con fecha y enlace. La estética de Halloween no decora: explica. Lo que está en pie es lo que sigue vivo; lo que es piedra es lo que cerró; lo que es niebla es lo que no sabemos.
+
+Tres reglas que ordenan todo:
+
+1. **La evidencia es la protagonista.** El tema crea el ambiente, pero la fecha, la fuente y el enlace siempre son lo más legible de la pantalla.
+2. **El tema codifica significado.** Cada elemento espeluznante corresponde a un dato: vela = activo, lápida = cerrado, niebla = desconocido, fantasma = última captura viva. Nada aparece solo por adorno.
+3. **Primero la respuesta, después el detalle.** En la primera pantalla de resultados se lee una frase ("Of 23 attempts, 4 are still active") antes que cualquier gráfico.
+
+**Tono:** gótico pero serio, como un archivo de un forense. Nada de calaveras caricaturescas, sangre ni sustos con sonido. Un juez tiene que poder confiar en lo que ve.
+
+---
+
+## 2. Vocabulario
+
+| Concepto | En la interfaz (estado, datos) | En títulos, estética y video |
+|---|---|---|
+| Producto parecido | "similar idea", "peer" | "attempt" |
+| Estado `active` | "Active" | "Still standing" |
+| Estado `inactive` | "Inactive" | "Fading" |
+| Estado `closed` | "Closed" | "Tombstone", "laid to rest" |
+| Estado `acquired` | "Acquired" | "Passed on" |
+| Estado `unknown` | "Unknown" | "In the fog" |
+| Última captura viva | "Last live capture" | "Ghost" |
+| Evolución de sobrevivientes | "Changes over time" | "Séance" |
+| Panel de cobertura | "Coverage" | "Coroner's notes" |
+| Benchmark de los activos | "Market benchmark" | "The survivors' ledger" |
+| Recomendaciones | "Playbook" | "What the survivors did" |
+| Rango de cierre | "Closed between X and Y" | — |
+
+Prohibido en toda la interfaz: "copy", "copied", "will succeed", "will fail", "chance of success", "probability". Lo revisa un hook (REQUIREMENTS §9).
+
+---
+
+## 3. Recorrido del usuario [F1]
+
+```
+1. Landing ──► 2. Ritual (editar términos) ──► 3. Graveyard (resultados)
+                                                   │
+        ┌────────────────────┬─────────────────────┼──────────────────────┐
+        ▼                    ▼                     ▼                      ▼
+ 4. Peer detail       5. Séance (cambios)   7. Survivors' ledger   6. Coroner's notes
+ (lápida abierta,     (antes / después      y Playbook (precio,    (cobertura, siempre
+  fantasma, evidencia) de sobrevivientes)    canales, brechas)      visible abajo)
+```
+
+| Paso | El usuario quiere | La pantalla responde | Requerimientos |
+|---|---|---|---|
+| 1. Landing | Saber qué es y probarlo ya | Una pregunta grande, un campo y 3 demos de un clic | R1, R2, R12 |
+| 2. Ritual | Controlar qué se busca | Los términos como chips editables, con un contador de coincidencias por término | R1.1, R1.3 |
+| 3. Graveyard | La respuesta | Frase de tasa base, cementerio de pares y cobertura | R3, R4, R5, R9 |
+| 4. Peer detail | Creer o descartar un par | Estado, regla aplicada, evidencia, rango de cierre y fantasma | R3.4, R3.5, R4, R7 |
+| 5. Séance | Ver qué cambiaron los vivos | Línea de tiempo y antes/después del titular y el precio | R6 |
+| 6. Coroner's notes | Saber qué no se revisó | Fuentes revisadas y fallidas, conteos y costo | R9 |
+| 7. Survivors' ledger y Playbook | Saber cómo fortalecer la idea | Benchmark de precio, mensaje, canales y visibilidad; activos contra cerrados; tus brechas; hasta 5 recomendaciones con respaldo | R2.4, R8, R14, R20, R22 |
+
+**Camino de la demo (video):** landing → clic en una demo → cementerio aparece lápida por lápida → abrir un par cerrado y ver su fantasma → abrir la Séance de un sobreviviente y arrastrar el antes/después → abrir el Playbook y mostrar una brecha con sus pares de respaldo → bajar a Coroner's notes. Debe caber en unos 90 segundos del video.
+
+---
+
+## 4. Pantallas
+
+Los números, textos y estados de los bocetos son ilustrativos. Los únicos datos reales son los de `bedtime-ai.nokk.io` en 4.4, tomados de la prueba manual del 7 de noviembre de 2026 (REQUIREMENTS R4.3). En la app solo aparecen datos con evidencia.
+
+### 4.1 Landing [F1]
+
+```
+┌───────────────────────────────────────────────────────────────────┐
+│  🪦 Idea Graveyard                                  How it works   │
+│                                                                   │
+│            Who tried this before?                                 │
+│            Describe an idea or paste a product URL.               │
+│   ┌───────────────────────────────────────────────┐ ┌──────────┐  │
+│   │ e.g. AI bedtime stories for kids              │ │ Dig up ▸ │  │
+│   └───────────────────────────────────────────────┘ └──────────┘  │
+│                                                                   │
+│   Or open a finished case:                                        │
+│   [ AI bedtime stories ]  [ Bible study apps ]  [ Dev tools ]     │
+│                                                                   │
+│   Every status is backed by a dated source. No predictions.       │
+│          ·  niebla animada lenta al pie, siluetas de lápidas  ·   │
+└───────────────────────────────────────────────────────────────────┘
+```
+
+- Un solo campo para idea o URL; el sistema detecta cuál es.
+- Las demos son la entrada principal para los jueces: cargan en menos de 1 segundo.
+- Sin "Sign In", sin estadísticas inventadas y sin "Settings" en F1.
+
+### 4.2 Ritual: editar términos [F1]
+
+```
+   Searching for:  ( bedtime stories × ) ( kids × ) ( AI stories × ) ( + add )
+                     39 on Show HN        137          49
+   Sources: Show HN · GitHub                       [ Begin the dig ▸ ]
+```
+
+- Cada chip muestra cuántas coincidencias tiene, para que el usuario vea si un término es demasiado amplio (R1.3).
+- Si un término pasa de 200 coincidencias, el chip se marca y aparece una sugerencia para acotarlo.
+- En F2, los términos sugeridos por IA llevan 🔮 hasta que el usuario los acepta.
+
+### 4.3 Graveyard: resultados [F1]
+
+```
+┌───────────────────────────────────────────────────────────────────┐
+│  "AI bedtime stories for kids"                                    │
+│  Of 18 attempts with a known status, 7 are still active.          │
+│  Median lifespan of closed attempts: 1.4 years.   3 in the fog.   │
+│                                                                   │
+│  [ All 21 ] [ Still standing 7 ] [ Fading 4 ] [ Closed 7 ] [ ? 3 ]│
+│                                                                   │
+│   🕯️ storybooks.app     🪦 bedtime-ai.nokk.io   🪦 ...    ░ ... ░  │
+│   Active                 Closed                  ...       Unknown │
+│   Launched Jun 2023      Nov 2025 – Nov 2026                       │
+│   💎💎💎                  💎💎                                       │
+│                                                                   │
+│  ── Coroner's notes ───────────────────────────────────────────── │
+│  Checked: Show HN ✓  GitHub ✓  Wayback ✓  HTTP ✓  DNS ✓  RDAP ✗   │
+│  21 attempts · 18 with proven status · 3 unknown · AI cost $0.00  │
+└───────────────────────────────────────────────────────────────────┘
+```
+
+- **La frase de tasa base va primero**, en tipografía grande. Con menos de 8 casos conocidos dice "Too few cases to conclude" y no hay porcentajes (R5.2).
+- **Disposición:** una cuadrícula de lápidas, no un 3D. En escritorio, 4 columnas; en móvil, 1. El orden es por fecha de lanzamiento, para que se lea como una historia.
+- **Aparición:** las tarjetas aparecen a medida que llegan sus estados (R9), con un contador real: "Checking 12 of 21…". Nunca un spinner sin número.
+- **Filtros** por estado, con el conteo en cada uno.
+- **Tu producto** (si entraste por URL) aparece fijo al inicio con un borde distinto y la etiqueta "Your product", fuera de la tasa base.
+- **Descartar un par:** botón "Not a peer" en la tarjeta y en el detalle. Todo se recalcula y aparece "Undo" durante 5 segundos (R3.5).
+
+### 4.4 Peer detail [F1]
+
+Panel lateral en escritorio, pantalla completa en móvil.
+
+```
+┌──────────────────────────────────────────────┐
+│ 🪦 bedtime-ai.nokk.io            Not a peer ✕ │
+│ Closed · between 10 Nov 2025 and 7 Nov 2026   │
+│ Rule: domain does not resolve today and the   │
+│ last live capture is older than 90 days.      │
+│                                               │
+│ Why it's a peer                               │
+│ Matches "bedtime stories": "Tonight's Bedtime │
+│ Story – AI generated stories…" (Show HN)      │
+│                                               │
+│ Evidence                              💎💎     │
+│ 2024-01-04  First live capture   web.archive… │
+│ 2023-12-30  Show HN post         news.yc…     │
+│ 2025-11-10  Last live capture    web.archive… │
+│ 2026-11-07  DNS check: SERVFAIL  Idea Graveyd │
+│                                               │
+│ Ghost ───────────────────────────────────────│
+│ ┌──────────────────────────────────────────┐ │
+│ │  (última captura viva, en iframe, con    │ │
+│ │   filtro sepia y opacidad 85 %)          │ │
+│ └──────────────────────────────────────────┘ │
+│ Open in Wayback ↗                            │
+│                                               │
+│ Similar ideas, later                          │
+│ 🕯️ hushwillow.com · launched Jul 2026 · Active│
+└──────────────────────────────────────────────┘
+```
+
+- **La regla aplicada se muestra en una frase.** Es lo que vuelve creíble el estado.
+- **Evidencia en lista cronológica**, con fecha en monoespaciada, tipo y enlace. Cada fila abre la fuente en una pestaña nueva.
+- **Fantasma** (R7): iframe de `web.archive.org/web/<timestamp>if_/<url>` con tratamiento visual de fantasma. Si el iframe no carga, se muestra solo el enlace.
+- **Unknown:** sin lápida ni fantasma. Se dice qué se revisó y por qué no alcanzó.
+
+### 4.5 Séance: cambios de los sobrevivientes [F1]
+
+```
+┌───────────────────────────────────────────────────────────────────┐
+│ Séance · storybooks.app · 9 captures, 4 changes                   │
+│                                                                   │
+│ 2023 ●────────●──────────────●──────────●───── 2026               │
+│      Jun 2023 Feb 2024       Nov 2024   Apr 2026                  │
+│                                                                   │
+│ Headline changed · Feb 2024 → Nov 2024                            │
+│ − "AI-generated bedtime stories for kids"                          │
+│ + "Personalized stories that grow with your child"                 │
+│ Before ↗ web.archive.org/web/2024…   After ↗ web.archive.org/…    │
+│                                                                   │
+│ ┌────────────── before ──────────┃────────── after ─────────────┐ │
+│ │                                ┃                              │ │
+│ └────────────────────────────────┃──────────────────────────────┘ │
+│                         (arrastrable, teclado ← →)                │
+└───────────────────────────────────────────────────────────────────┘
+```
+
+(Los textos del ejemplo son ilustrativos; en la app solo aparecen textos extraídos de capturas reales.)
+
+- **El diff literal manda.** Texto anterior y nuevo, con los dos enlaces (R6.4). En F2 se agrega debajo un resumen de una línea con 🔮.
+- **Antes/después visual:** dos iframes de Wayback, o capturas de pantalla en F2, con el `BeforeAfterSlider` existente. El slider se mueve con el teclado.
+- Hitos de la línea de tiempo: un punto por captura muestreada y un punto resaltado por cambio. En F2 se agregan los posts de HN y las estrellas de GitHub, sin flechas de causalidad.
+
+### 4.6 Coroner's notes [F1]
+
+Siempre al pie de los resultados y del informe; no se puede ocultar.
+
+- Fuentes revisadas con ✓, fallidas con ✗ y el motivo ("Wayback: rate limited, 4 peers not checked").
+- Conteos: pares encontrados, con estado probado, desconocidos, descartados por el usuario.
+- Costo de IA (USD 0,00 en F1) y fecha del análisis. En las demos, "Precomputed on 2026-11-…" con "Re-run live".
+
+### 4.7 Survivors' ledger y Playbook [F1]
+
+Pestaña junto a "Graveyard" en los resultados. Tres bloques, de arriba abajo.
+
+```
+┌───────────────────────────────────────────────────────────────────┐
+│ Graveyard │ Séance │ ▸ Survivors' ledger │                        │
+│                                                                   │
+│ PLAYBOOK · What the survivors did                                 │
+│ 1  Free tier                                                      │
+│    5 of 6 active peers have a free tier. 1 of 7 closed peers had  │
+│    one. Your page: no free tier.                                  │
+│    Consider testing a free tier.   storybooks.app ↗ fantasaur ↗ … │
+│ 2  Launch channel                                                 │
+│    4 of 6 active peers launched on Show HN. …                     │
+│                                                                   │
+│ YOUR GAPS                                                         │
+│ Pricing on home page    You: no   ·  Active: 5 of 6               │
+│ Social proof            You: none ·  Active: 4 of 6 (testimonials)│
+│                                                                   │
+│ LEDGER                     Price        Model      Launch   HN pts│
+│ 🕯️ storybooks.app          $7.99/mo     freemium   Show HN   112  │
+│ 🕯️ …                                                              │
+│ 🪦 bedtime-ai.nokk.io      —            free       Show HN    14  │
+│ Median entry price (active): $7.99/mo · range $4.99–$14.99        │
+└───────────────────────────────────────────────────────────────────┘
+```
+
+- **El playbook va primero**, porque responde la pregunta del usuario. Cada recomendación tiene la observación contada, el contraste con los cerrados, tu brecha y los pares que la respaldan como enlaces.
+- **La acción se redacta como prueba** ("Consider testing…"), nunca como promesa. Las recomendaciones sin evidencia directa llevan 🔮 en color `spectral` y se ocultan si el usuario desactiva lo especulativo.
+- **Tus brechas** solo aparecen si entraste con URL. Si entraste con una idea, el bloque se llama "Launch playbook" y no tiene brechas (R22.6).
+- **Ledger:** tabla de activos arriba y cerrados abajo, separados por una línea. Cada celda abre su fuente (la página de precios, la captura o el post). "—" significa sin dato, con tooltip que dice qué se buscó.
+- **Hechos de página:** al abrir una fila se ven los hechos con el fragmento de origen a la izquierda y las opiniones 🔮 en una columna aparte (R2.4, R2.5).
+- **Pocos casos:** con menos de 8 casos, solo conteos ("3 of 5"), sin porcentajes ni medianas destacadas.
+- En móvil, el ledger se muestra como tarjetas, una por par.
+
+### 4.8 Pantallas de fases siguientes
+
+| Pantalla | Fase | Nota |
+|---|---|---|
+| Informe Séance de un par cerrado | F2 | Una página para compartir, con el fantasma, la línea de tiempo y los intentos posteriores |
+| Watchlist (guardar idea) | F2 | Lleva a la app de Crew; en la web solo se ve la lista y el último aviso |
+| Coaching (chat + evidencia) | F3 | Reutiliza `CoachingInterface` con evidencia real |
+| Cementerio 3D | F3 | Vista alternativa activada con un botón; nunca la vista por defecto |
+| Selector de vertical | F3 | Reutiliza `VerticalSelector` |
+| Modo claro "Lights on" | F3 | Para imprimir informes |
+
+---
+
+## 5. Sistema visual
+
+### 5.1 Color
+
+Fondo nocturno, texto color hueso y un único acento cálido (la vela) reservado para lo que sigue vivo. Contrastes calculados con la fórmula de WCAG 2.x sobre el fondo `night`.
+
+| Token | Hex | Uso | Contraste sobre `night` |
+|---|---|---|---|
+| `night` | `#0E1013` | Fondo | — |
+| `crypt` | `#171A1F` | Superficies, tarjetas | — |
+| `bone` | `#ECE6D6` | Texto principal | 15,3:1 |
+| `mist` | `#A8B0BA` | Texto secundario | 8,7:1 |
+| `stone` | `#8D96A1` | Estado `inactive` y `closed` | 6,4:1 |
+| `candle` | `#F2B04A` | Estado `active`, acento, botón principal | 10,1:1 |
+| `moss` | `#7FB38A` | Estado `acquired` | 7,9:1 |
+| `ember` | `#E0715A` | Rangos de cierre, errores | 6,1:1 |
+| `spectral` | `#B9A7F0` | Opiniones de IA (🔮) | 8,9:1 |
+| `link` | `#9CC3F5` | Enlaces a evidencia | 10,5:1 |
+| `dim` | `#6E7781` | Solo bordes y decoración | 4,2:1: **no usar para texto** |
+
+- El botón principal es `candle` con texto `night` (10,1:1).
+- El estado nunca se comunica solo con color: siempre ícono más etiqueta.
+
+### 5.2 Tipografía
+
+| Rol | Fuente | Uso |
+|---|---|---|
+| Títulos y epitafios | Cormorant Garamond 600 (Google Fonts, licencia OFL) | Pregunta de la landing, nombre del par en la lápida, frase de tasa base |
+| Texto e interfaz | Inter 400/500/600 | Todo lo demás |
+| Evidencia | JetBrains Mono 400 | Fechas, URLs, dominios, reglas, conteos |
+
+Escala fluida con `clamp()` (se conserva de la versión anterior). Texto mínimo de 16 px en cuerpo y 14 px en monoespaciada.
+
+### 5.3 Íconos de estado
+
+| Estado | Ícono | Forma de la tarjeta |
+|---|---|---|
+| `active` | 🕯️ vela encendida (SVG con brillo suave) | Tarjeta erguida con borde superior `candle` |
+| `inactive` | Lápida con musgo | Tarjeta con textura de piedra y opacidad 90 % |
+| `closed` | Lápida | Tarjeta en forma de lápida (arco superior), rango de cierre grabado |
+| `acquired` | Lápida con flecha de traspaso | Borde `moss` |
+| `unknown` | Contorno punteado entre niebla | Sin lápida (R4.4), borde `dim` punteado |
+
+Fuerza de la evidencia, junto a cada estado: 💎💎💎 (3 o más fuentes), 💎💎 (2), 💎 (1), siempre con texto accesible ("Strong evidence: 3 sources").
+
+### 5.4 Movimiento
+
+- Niebla: un gradiente que se desplaza lentamente en la landing y al pie de los resultados. Nada de partículas en el contenido.
+- Aparición de lápidas: subida de 8 px y fundido en 200 ms, escalonado 40 ms, solo cuando llega el dato.
+- Vela: parpadeo de brillo muy leve, 3 s por ciclo.
+- Con `prefers-reduced-motion`, todo queda estático salvo los cambios de estado.
+- Sin sonido.
+
+### 5.5 Rendimiento
+
+- JavaScript inicial por debajo de 200 KB comprimido. Three.js solo se carga en la vista 3D (F3).
+- Texturas como CSS o SVG, sin imágenes pesadas.
+- Lighthouse en móvil: Performance ≥ 85 y Accessibility ≥ 95 antes de grabar el video.
+
+---
+
+## 6. Estados de la interfaz
+
+| Situación | Qué se ve |
+|---|---|
+| Cargando pares | "Digging through Show HN and GitHub…" con conteo real de resultados |
+| Cargando benchmark | "Reading 4 of 9 pricing pages…" con conteo real; el playbook aparece cuando termina |
+| Cargando estados | Lápidas de contorno que se llenan al llegar su estado; contador "Checking 12 of 21" |
+| Sin resultados | "No attempts found for these terms." más los términos usados y el botón para editarlos |
+| Idea muy amplia | El chip afectado se marca y aparece una sugerencia para acotar |
+| Fuente caída | Aviso en Coroner's notes; el resto sigue (R9.2) |
+| Menos de 8 casos | "Too few cases to conclude", sin porcentajes |
+| Página del usuario ilegible | "We couldn't read that page. Describe it in a sentence instead." |
+| Tope de IA alcanzado | Ledger con lo extraído por patrones; Coroner's notes dice qué quedó sin leer |
+| Límite de uso alcanzado | "Live digs are paused for now. Try a finished case." con las demos |
+
+---
+
+## 7. Accesibilidad
+
+- Todo se usa con teclado: cuadrícula con flechas, `Enter` abre el detalle, `Esc` lo cierra y el foco vuelve a la tarjeta.
+- Foco visible con anillo `candle` de 2 px.
+- Contraste AA en todo el texto (tabla 5.1).
+- Iframes de Wayback con `title` descriptivo y enlace alternativo.
+- Cada lápida es un botón con nombre accesible: "bedtime-ai.nokk.io, Closed between November 2025 and November 2026, 2 sources".
+- Objetivos táctiles de al menos 44 × 44 px.
+
+---
+
+## 8. Componentes
+
+| Componente | Estado actual | Plan |
+|---|---|---|
+| `BeforeAfterSlider.tsx` | Existe (164 líneas, con mocks) | Reutilizar con iframes reales y control por teclado [F1] |
+| `GraveyardView3D.tsx` | Existe, no compila (`skyColor`) | Se conserva para F3, fuera del bundle inicial |
+| `CoachingInterface.tsx` | Existe, con mocks y una imagen de Reddit | Se conserva para F3; quitar la referencia a Reddit |
+| `VerticalSelector.tsx` | Existe | F3 |
+| `AppStoreComparison.tsx` | Existe | Reutilizar dentro del ledger para pares de App Store [F1] |
+| `AnalysisReport.tsx` | Existe, con mocks | Se reemplaza por `GraveyardGrid` y `CoronersNotes` [F1] |
+| `SearchRitual` | Nuevo | Chips de términos con conteos [F1] |
+| `Tombstone` | Nuevo | Tarjeta por par, una variante por estado [F1] |
+| `GraveyardGrid` | Nuevo | Cuadrícula, filtros, frase de tasa base [F1] |
+| `PeerDetail` | Nuevo | Panel con regla, evidencia, fantasma e intentos posteriores [F1] |
+| `EvidenceList` | Nuevo | Lista cronológica con fecha, tipo, fuente y enlace [F1] |
+| `EvidenceStrengthBadge` | Importado pero inexistente | Crear [F1] |
+| `SeanceTimeline` | Nuevo | Línea de tiempo y diff de cambios [F1] |
+| `CoronersNotes` | Nuevo | Cobertura [F1] |
+| `GhostFrame` | Nuevo | Iframe de Wayback con tratamiento de fantasma [F1] |
+| `Playbook` | Nuevo | Recomendaciones con observación, contraste, brecha y respaldo [F1] |
+| `GapList` | Nuevo | Brechas del usuario contra los activos [F1] |
+| `SurvivorsLedger` | Nuevo | Tabla o tarjetas del benchmark, con cada celda enlazada a su fuente [F1] |
+
+---
+
+## 9. Cómo se verifica
+
+- **Revisión visual:** capturas con el MCP de Chrome DevTools o Puppeteer a 1440×900 y 390×844 en cada pantalla de la sección 4, comparadas con este documento por el agente `ux-critic`.
+- **Accesibilidad:** axe-core sin violaciones serias ni críticas, y Lighthouse Accessibility ≥ 95.
+- **Tono:** hook que busca las palabras prohibidas de la sección 2 en `src/ui/**`.
+- **Evidencia:** ningún componente recibe una `StatusClaim` sin `Evidence` (los tipos lo impiden y PBT lo comprueba en el núcleo).

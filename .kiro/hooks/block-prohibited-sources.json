@@ -1,15 +1,16 @@
-'''{
+{
   "version": "v1",
   "hooks": [
     {
-      "name": "Block Prohibited Data Sources",
+      "name": "Block prohibited data sources",
       "trigger": "PreToolUse",
-      "description": "Blocks requests to prohibited domains (Devpost, Reddit, Twitter) that violate terms of service",
-      "matcher": "web_fetch|execute_bash",
+      "description": "Blocks any tool call whose input contains a URL on devpost.com, producthunt.com (except api.producthunt.com), reddit.com, twitter.com or x.com, including URLs nested inside Wayback links. See docs/REQUIREMENTS.md section 8.",
+      "matcher": "web_fetch|execute_bash|tool_call|navigate|new_page|archived|fetch",
       "action": {
         "type": "command",
-        "command": "node .kiro/scripts/check-prohibited-domains.js"
+        "command": "node .kiro/scripts/check-prohibited-domains.js",
+        "timeout": 10
       }
     }
   ]
-}''''
+}

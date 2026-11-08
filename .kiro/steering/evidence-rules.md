@@ -4,51 +4,45 @@ inclusion: always
 
 # Evidence Rules - Enforced by Code
 
-## PBT Properties (Property-Based Testing)
+Source of truth: `docs/REQUIREMENTS.md` sections 5 (R4, R5, R22) and 9. This file only describes rules and automation that actually exist; if you add or remove a hook, update this file in the same change.
 
-These properties MUST hold for every analysis generated:
+## Status rules (R4.3)
 
-1. **Evidence Requirement:**
-   - For all `StatusClaim` where status ≠ "unknown", there exists at least one `Evidence` with a date
+Status is decided by deterministic code in `src/core/status.ts`, never by an LLM.
 
-2. **Sample Size:**
-   - If known peers < 8, no percentages shown, only "too few cases to conclude"
+| Status | Rule |
+|---|---|
+| `closed` | Linked shutdown announcement, OR domain does not resolve / refuses connections today AND last 200 capture in Wayback is older than 90 days |
+| `inactive` | Site responds today BUT repo archived, OR last commit > 24 months, OR no Wayback content change in > 24 months, OR parked domain |
+| `active` | Site responds today (same-domain redirects followed) AND a commit or Wayback content change in the last 12 months |
+| `acquired` | Linked acquisition announcement (phase 2) |
+| `unknown` | Anything else, including cross-domain redirects |
 
-3. **Idempotency:**
-   - Removing a peer and re-adding it leaves the analysis unchanged
+A 403 or bot challenge counts as "responds". Our own HTTP/DNS checks are evidence, dated, with source "Idea Graveyard check".
 
-4. **Temporal Consistency:**
-   - For all `Change`, capture_before.date < capture_after.date
-   - Estimated death date never < last_sign_of_life date
+## Properties that MUST hold (PBT over the real `src/core/`)
 
-5. **Terminology:**
-   - No output text contains "copy" or "copied" when referring to a peer
+1. Every `StatusClaim` with status ≠ `unknown` has at least one dated `Evidence`.
+2. Fewer than 8 peers with known status → no percentage anywhere in the output; show "Too few cases to conclude" or plain counts.
+3. Removing a peer and re-adding it leaves the analysis unchanged.
+4. For every `Change`, `before.date < after.date`.
+5. A closure range never starts before the last sign of life.
+6. No generated text uses "copy" or "copied" for a peer; use "similar idea".
+7. Status does not depend on the order in which evidence arrives.
+8. `show_speculative_insights = false` → no 🔮 output; `true` → every AI insight without direct evidence carries 🔮.
+9. Every `Recommendation` and `Gap` links to at least one peer with evidence, and its count matches the benchmark it comes from.
+10. No playbook text uses predictive language ("will succeed", "will fail", "guarantee", "chance of").
+11. Recorded AI cost of an analysis never exceeds the configured cap.
 
-6. **Speculative Marking:**
-   - If `show_speculative_insights` = false, no 🔮 insights appear
-   - If true, all AI-generated insights without direct evidence MUST have 🔮
+Tests must import production code from `src/core/`. A test that only exercises helpers defined inside the test file does not count.
 
-## PreToolUse Hook: Blocked Domains
+## Active hooks (`.kiro/hooks/`)
 
-The system MUST NOT make requests to:
-- devpost.com (violates ToS)
-- producthunt.com web scraping (API only, with permission)
-- reddit.com (API restricted)
-- twitter.com / x.com (expensive API)
+- **Block prohibited data sources** (`PreToolUse`): `.kiro/scripts/check-prohibited-domains.js` exits 2 for any URL on devpost.com, producthunt.com (except `api.producthunt.com`), reddit.com, redd.it, twitter.com or x.com, including URLs nested in Wayback links. If it blocks a call, do not retry it.
+- **Test evidence core on save** (`PostFileSave` on `src/core/**` and `src/sources/**`): runs `vitest` on `src/core` and `tests/pbt`.
 
-Hook will block with exit code 2 if attempted.
+Planned (see `docs/ROADMAP.md`): a `Stop` hook running the PBT suite once it is green (task 1.11), and a tone check on `src/ui/**` (task 1.20).
 
-## PostToolUse Hook: Evidence Validation
+## AI output
 
-After any tool that generates `StatusClaim`, `Change`, or `Channel`:
-- Run `devils-advocate` agent to attempt refutation
-- If refuted, downgrade to "unknown"
-- Log coverage: what was checked, what wasn't
-
-## Stop Hook: Full Validation
-
-On analysis completion:
-1. Run all PBT properties
-2. Check cost < max_cost_per_analysis
-3. Validate coverage report completeness
-4. Generate evidence audit trail
+The LLM may extract (message, audience) and phrase text. It never decides status, dates, counts, gaps or playbook order. Its output goes through the same evidence types; anything without direct evidence is an `Opinion` marked 🔮.

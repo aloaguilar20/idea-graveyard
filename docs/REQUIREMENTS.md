@@ -1,37 +1,45 @@
-# Idea Graveyard: requerimientos y base
+# Idea Graveyard: requerimientos
 
-Versión 0.1 · 30 de octubre de 2026 · Kiroween 2026 (entregas hasta el 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
+Versión 0.3 · 7 de noviembre de 2026 (0.3: benchmark de mercado y playbook en fase 1) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
 
-**En una frase:** escribes una idea, o pegas la dirección de un producto que ya existe, y la herramienta reúne a sus pares, vivos y muertos. Muestra, con evidencia, cómo les fue, qué cambiaron los que sobrevivieron y por dónde llegaron a su público. Solo analiza: no hace predicciones absolutas.
+Reemplaza a la versión 0.1 del 30 de octubre (recuperable en el commit `ccbcbb05`). La evaluación que motivó el cambio está en [ASSESSMENT_2026-11-07.md](./ASSESSMENT_2026-11-07.md). El diseño está en [UX_UI.md](./UX_UI.md) y el plan de trabajo en [ROADMAP.md](./ROADMAP.md).
 
-Este documento es la base para empezar a trabajar con Kiro. Las specs de Kiro se escribirán a partir de la sección 5, cuyos requerimientos ya usan el formato EARS que Kiro procesa. Los materiales de la entrega van en inglés, como exigen las reglas.
+**En una frase:** escribes una idea o pegas la dirección de un producto, y la herramienta encuentra a quienes ya lo intentaron, vivos y muertos. Muestra con evidencia fechada cómo les fue y qué cambiaron los que sobrevivieron. Solo describe el pasado; no predice.
+
+**Categoría recomendada:** Resurrection (decisión pendiente de confirmar, ver §12). El ángulo es literal: devolver a la vista los productos muertos ("fantasmas" reconstruidos desde Wayback) y mostrar qué pasó después con los intentos parecidos.
+
+Los textos internos van en español. Todo lo que ve el jurado (interfaz, video, descripción, write-up) va en inglés.
 
 ---
 
 ## 1. Principios
 
-1. **Sin evidencia no se muestra.** Cada estado (vivo o muerto), cada fecha, cada cambio y cada canal llevan su fuente. Una afirmación sin fuente no se dibuja. Es la regla que Sofer aplica a sus citas, llevada a las ideas.
-2. **Analizar, no predecir.** Se habla en tasas base y observaciones ("de 23 intentos, 4 siguen vivos"), nunca en promesas ("vas a tener éxito"). Las correlaciones se presentan como "en común tenían", no como "por eso vivieron".
-3. **Hechos separados de opiniones.** Lo que se extrae (un precio, una fecha) va aparte de lo que la IA interpreta (un mensaje que parece confuso), y esto último va marcado como opinión.
+1. **Sin evidencia no se muestra.** Cada estado, fecha, cambio y canal lleva su fuente. Una afirmación sin fuente no se dibuja.
+2. **Analizar, no predecir.** Se habla en tasas base y observaciones ("de 23 intentos, 4 siguen activos"), nunca en promesas. Las correlaciones se presentan como "tenían en común", no como "por eso sobrevivieron".
+3. **Hechos separados de opiniones.** Lo extraído (un precio, una fecha) va aparte de lo interpretado por la IA, que se marca como opinión (🔮).
 4. **Cobertura a la vista.** Cada resultado dice qué fuentes se revisaron y qué no se pudo saber.
-5. **Para uso propio primero.** El primer usuario es el autor, con sus proyectos (Sofer, Biblicuentos). Si no le sirve a él, no se presenta.
-6. **Liviana y barata.** Se consulta cuando se pide, con caché limitado; nada de procesos en segundo plano sin límite. El costo de cada análisis se mide y tiene tope.
-7. **Solo fuentes autorizadas.** Se usan solo fuentes cuyos términos lo permiten (sección 8). Devpost y la web de Product Hunt quedan fuera.
+5. **Lo que se puede decidir con código se decide con código.** Estados, fechas, diferencias y conteos son deterministas. La IA solo sugiere, resume y clasifica, y su salida pasa por la regla de evidencia.
+6. **Liviana y barata.** Se consulta cuando se pide, con caché limitado. El costo de cada análisis se mide y tiene tope.
+7. **Solo fuentes autorizadas** (§8). Devpost, la web de Product Hunt, Reddit y X quedan fuera.
+8. **Por fases.** Cada fase termina en algo desplegado y demostrable. La siguiente empieza solo cuando la anterior cumple su criterio de "listo".
 
 ---
 
-## 2. Usuarios y casos de uso
+## 2. Usuarios y escenarios
 
 | Usuario | Situación | Qué se lleva |
 |---|---|---|
-| **El autor, como founder** (usuario principal) | Tiene ideas y productos en marcha (soferbible.app, Biblicuentos) | Comparación con sus pares y cómo llegaron a su público los que sobrevivieron |
-| Builders independientes y founders en etapa temprana | "¿Esto ya existe? ¿Por qué no funcionó? ¿Cómo lo lanzo?" | Grupo de pares, tasa base y manual de lanzamiento |
-| Quien ya tiene un producto con poca tracción | "¿Qué hacen distinto los que sí crecieron?" | Comparación lado a lado y evolución de los sobrevivientes |
+| El autor, como founder (usuario principal) | Tiene productos en marcha (soferbible.app, Biblicuentos) | Sus pares vivos y muertos y qué cambiaron los que siguen activos |
+| Builders independientes y founders en etapa temprana | "¿Esto ya existe? ¿A quién le fue mal y cuándo?" | Grupo de pares, tasa base y evolución de los sobrevivientes |
+| Quien tiene un producto con poca tracción | "¿Qué hacen distinto los que crecieron?" | Benchmark de precio, mensaje, canales y visibilidad, sus brechas y un playbook (R22) |
+| Un desarrollador dentro de Kiro | Va a escribir una spec para una idea nueva | Revisión rápida de pares desde el MCP o el Power (fase 2) |
 
-**Escenarios:**
-1. **Idea → pares.** "Cuentos bíblicos ilustrados con IA para niños" → 23 intentos encontrados, cada uno vivo o muerto con evidencia, la tasa base, qué tenían en común los que sobrevivieron y por dónde llegaron a su público.
-2. **Página → comparación.** `soferbible.app` → los hechos de la página, sus pares (apps de estudio bíblico, vivas y muertas), la tabla comparativa y la evolución de los sobrevivientes en Wayback.
-3. **Vigilancia.** Guardas una idea, y un agente de Kiro Crew avisa cada semana si murió alguien, si entró un competidor o si cambió el interés.
+**Escenarios de la demo:**
+1. **Idea → pares.** "AI illustrated Bible stories for kids" → pares encontrados, cada uno con estado y evidencia, tasa base y cobertura.
+2. **Página → pares.** `soferbible.app` → título y descripción de la página, sus pares y la evolución de 2 o 3 sobrevivientes en Wayback. Ojo: `soferbible.app` no tenía capturas en Wayback el 7 de noviembre de 2026, así que su propia evolución no se puede mostrar. La de sus pares, sí.
+3. **Playbook.** Desde cualquiera de los dos escenarios anteriores: cuánto cobran los activos, cómo se lanzaron, qué tan visibles son, en qué se diferenciaban de los que cerraron y hasta 5 recomendaciones con sus pares de respaldo.
+4. **Fantasma.** Abrir un par cerrado y ver su última página viva en Wayback, el rango de fecha de cierre y qué intentos parecidos llegaron después.
+5. **Vigilancia** (fase 2). Guardas una idea y un agente de Kiro Crew avisa cada semana si algo cambió.
 
 ---
 
@@ -39,152 +47,280 @@ Este documento es la base para empezar a trabajar con Kiro. Las specs de Kiro se
 
 | Producto | Qué hace | Qué le falta frente a esta propuesta |
 |---|---|---|
-| [Startups.RIP](https://hunted.space/product/startups-rip) (abril de 2026) | Más de 1 700 startups de YC muertas, con un post-mortem y un plan de reconstrucción escritos por IA | Parte de un muerto, no de tu idea. Las causas las **genera** la IA. No hay vivos que comparar |
-| [Loot Drop](https://korben.info/en/loot-drop-startup-graveyard.html) | Más de 1 200 startups muertas, con un puntaje de oportunidad | Puntaje opaco, sin comparación con los vivos |
-| [IdeaProof](https://ideaproof.io/startup-failure-database/methodology) | Más de 1 000 casos con niveles de evidencia | Es una base de fracasos, no un análisis de tu producto frente a sus pares |
-| StartupDeath (Product Hunt) | Agentes de IA que "matan tu idea en 30 segundos", más un cementerio público | Opinión de la IA, no evidencia contada |
-| [VCBacked Startup Graveyard](https://www.vcbacked.co/blog/startup-graveyard-report), Failory, CB Insights | Listas de startups cerradas | Solo startups con inversión, sin análisis por idea |
-| Visualping, Ahrefs Page Inspect, [Apify Wayback tracker](https://apify.com/ryanclinton/wayback-machine-search), Crayon, Klue | Vigilar cambios en las páginas de competidores | Necesitas saber de antemano a quién vigilar. No arman el grupo de pares ni distinguen vivos de muertos |
+| [Startups.RIP](https://hunted.space/product/startups-rip) (abril de 2026) | Más de 1 700 startups de YC muertas, con post-mortem y plan de reconstrucción escritos por IA | Parte de un muerto, no de tu idea. Las causas las genera la IA. No hay vivos que comparar |
+| [Loot Drop](https://korben.info/en/loot-drop-startup-graveyard.html) | Más de 1 200 startups muertas con un puntaje de oportunidad | Puntaje opaco, sin vivos |
+| [IdeaProof](https://ideaproof.io/startup-failure-database/methodology) | Más de 1 000 casos con niveles de evidencia | Base de fracasos, no análisis de tu idea frente a sus pares |
+| StartupDeath | Agentes de IA que "matan tu idea en 30 segundos" | Opinión de la IA, no evidencia contada |
+| [VCBacked](https://www.vcbacked.co/blog/startup-graveyard-report), Failory, CB Insights | Listas de startups cerradas | Solo startups con inversión |
+| Visualping, [Apify Wayback tracker](https://apify.com/ryanclinton/wayback-machine-search), Crayon, Klue | Vigilar cambios en páginas de competidores | Hay que saber de antemano a quién vigilar |
 
-**La diferencia, en cuatro puntos:**
-1. **Se parte de tu idea o tu producto**, no de un archivo de muertos.
-2. **Vivos y muertos comparados en pares:** la misma idea con destinos distintos, al estilo de un estudio de casos y controles. Corrige el sesgo de supervivencia.
-3. **La evolución de los que sobrevivieron:** qué cambiaron en su página (mensaje, precio, público) y cuándo, con capturas de Wayback como prueba.
-4. **Evidencia contada, no generada:** cada vínculo tiene fecha y fuente, y la cobertura queda a la vista.
+**La diferencia:**
+1. Se parte de tu idea o tu producto, no de un archivo de muertos.
+2. Vivos y muertos de la misma idea, comparados. Corrige el sesgo de supervivencia.
+3. La evolución de los sobrevivientes: qué cambiaron en su página y cuándo, con capturas de Wayback como prueba.
+4. Evidencia contada, no generada, con la cobertura a la vista.
 
-> Pendiente: confirmar que ninguna de estas herramientas parte de una idea o una página para armar pares vivos y muertos. Startups.RIP anunció un chat que todavía no funcionaba.
-
----
-
-## 4. Alcance
-
-### Versión del hackathon (MVP)
-- **Dos entradas:** una idea en texto o la dirección de un producto.
-- **Grupo de pares:** de 10 a 40 intentos, con estado y evidencia.
-- **Tasa base**, solo con un mínimo de casos.
-- **Comparación lado a lado** del producto frente a vivos y muertos.
-- **Evolución de 2 o 3 sobrevivientes** en Wayback: cambios con fecha.
-- **Canales de lanzamiento** de los sobrevivientes, con fuente.
-- **Panel de cobertura.**
-- **Agente de vigilancia en Kiro Crew**, en un repo aparte, para el premio a la mejor app de Crew.
-
-### Después del hackathon
-- Curvas de demanda, oferta y habilitador completas (en el MVP, como mucho una curva).
-- Paquetes por área: open source, ensayos clínicos, ministerios.
-- Cuentas, equipos y análisis guardados.
-- Una versión en español.
-
-### Fuera de alcance
-- Puntajes de "probabilidad de éxito".
-- Extraer datos de Devpost, de la web de Product Hunt, de Reddit o de X.
-- Datos privados o de pago (Crunchbase, SimilarWeb).
+> Pendiente (semana del 23 de noviembre): volver a revisar esta tabla por si aparece competencia nueva.
 
 ---
 
-## 5. Requerimientos funcionales (formato EARS)
+## 4. Fases y alcance
 
-### R1. Entrada por idea
+Nada del alcance original se descarta: lo que no entra en las fases 1 y 2 pasa a la fase 3. Las fechas están en [ROADMAP.md](./ROADMAP.md).
+
+| Fase | Objetivo | Contenido | Requerimientos |
+|---|---|---|---|
+| **0. Cimientos** | Repo entregable y desplegable | Licencia, build en verde, Worker vacío en Cloudflare, limpieza, steering alineado | NF-Licencia, NF-Despliegue |
+| **1. MVP "Who tried this before, and what worked?"** | Producto completo y demostrable: quién lo intentó, cómo le fue y qué hicieron los que siguen activos | Entrada por idea o URL, pares desde Show HN, GitHub y App Store, estado con evidencia, rango de cierre, tasa base, evolución de sobrevivientes, fantasma, hechos de página, canales, **benchmark de mercado y playbook completos**, IA con tope de costo, cobertura, UI de cementerio y demos precargadas | R1–R9, R11–R14, R20, R22 |
+| **2. Alcance de Kiro y extras** | Lo que suma en el criterio de Kiro y en el video | Informe "Séance", MCP de Idea Graveyard, Kiro Power, app de Kiro Crew, sugerencias de IA para términos, relevancia y resumen de cambios | R1.2 (IA), R3.6, R6.6, R10, R15, R16 |
+| **3. Expansión** | Solo si las fases 1 y 2 están listas; si no, después del hackathon | Modos (quick, report, deep, coaching), verticales (open source primero), cementerio 3D, curvas de interés, Tauri y versión en español | R17–R19, R21 |
+
+**Fuera de alcance en todas las fases:** puntajes de "probabilidad de éxito", extraer datos de Devpost, de la web de Product Hunt, de Reddit o de X, y datos privados o de pago (Crunchbase, SimilarWeb).
+
+---
+
+## 5. Requerimientos funcionales (EARS)
+
+La etiqueta **[F1]**, **[F2]** o **[F3]** indica la fase.
+
+### R1. Entrada por idea [F1]
 - R1.1 WHEN el usuario envía una idea en texto, THE System SHALL proponer de 3 a 6 términos de búsqueda y mostrarlos para que el usuario los edite antes de buscar.
-- R1.2 IF la idea es demasiado amplia (más de 200 coincidencias en la primera fuente), THEN THE System SHALL sugerir cómo acotarla en vez de buscar.
+- R1.2 [F1] THE System SHALL derivar los términos de forma determinista (palabras clave sin stopwords y frases de 2 palabras). [F2] WHERE la IA esté habilitada, THE System SHALL proponerlos con el modelo y marcarlos como sugerencia.
+- R1.3 IF la búsqueda en Show HN devuelve más de 200 coincidencias, THEN THE System SHALL sugerir cómo acotar la idea en lugar de seguir.
+- R1.4 IF ninguna fuente devuelve coincidencias, THEN THE System SHALL decirlo, mostrar los términos usados y ofrecer editarlos.
 
 ### R2. Entrada por página
-- R2.1 WHEN el usuario envía una dirección, THE System SHALL leer la página pública respetando su `robots.txt` y extraer estos **hechos**: promesa principal, público al que se dirige, precio, idioma, acción principal que pide y prueba social.
-- R2.2 THE System SHALL marcar como **opinión** cualquier lectura interpretativa de la página y mostrarla separada de los hechos.
-- R2.3 IF la página no se puede leer, THEN THE System SHALL decirlo y seguir con la entrada por idea, a partir del título de la página.
+- R2.1 [F1] WHEN el usuario envía una dirección, THE System SHALL leer la página pública respetando su `robots.txt` y extraer el título, la meta descripción y el primer `h1` para derivar los términos (R1).
+- R2.2 [F1] THE System SHALL incluir el dominio del usuario en el análisis como "tu producto" y excluirlo de la tasa base.
+- R2.3 [F1] IF la página no se puede leer, THEN THE System SHALL decirlo y pedir una descripción en texto.
+- R2.4 [F1] THE System SHALL extraer de la página del usuario **y de la home de cada par activo** estos **hechos**: promesa principal, público, precio, acción principal y prueba social, cada uno con el fragmento de la página del que sale.
+- R2.5 [F1] THE System SHALL marcar como **opinión** (🔮) cualquier lectura interpretativa y mostrarla separada de los hechos.
+- R2.6 [F1] THE System SHALL guardar la captura de la página analizada (HTML en R2) para que los hechos sean verificables.
 
-### R3. Grupo de pares
-- R3.1 THE System SHALL buscar intentos parecidos en las fuentes autorizadas (sección 8) y guardar, por cada uno, la fuente donde se encontró.
-- R3.2 THE System SHALL mostrar por qué cada intento se considera un par: los términos y el texto que coinciden.
-- R3.3 WHEN el usuario descarta un par, THE System SHALL quitarlo y recalcular todo lo que depende de él.
+### R3. Grupo de pares [F1]
+- R3.1 THE System SHALL buscar intentos parecidos en Show HN (API de Algolia) y en la búsqueda de repositorios de GitHub, y guardar por cada uno la fuente donde se encontró.
+- R3.1a THE System SHALL buscar cada término por separado y unir los resultados, porque la búsqueda de Algolia exige todas las palabras (la frase "bible stories kids" devolvió 0 resultados en Show HN y "bedtime stories" devolvió 39, el 7 de noviembre de 2026).
+- R3.1b THE System SHALL descartar como par cualquier URL de un dominio prohibido (§8) o de una red social, como `twitter.com`. Un repo de GitHub sin `homepage` sí cuenta como par, y su estado sale de los commits.
+- R3.2 THE System SHALL agrupar los resultados por dominio registrable, de modo que un producto aparezca una sola vez aunque esté en varias fuentes.
+- R3.3 THE System SHALL limitar el grupo a 40 pares, ordenados por cantidad de términos que coinciden, y mostrar el límite si se alcanzó.
+- R3.4 THE System SHALL mostrar por qué cada intento se considera un par: los términos y el texto que coinciden.
+- R3.5 WHEN el usuario descarta un par, THE System SHALL quitarlo y recalcular todo lo que depende de él.
+- R3.6 [F2] WHERE la IA esté habilitada, THE System SHALL clasificar la relevancia de cada par como opinión (🔮), sin quitar ninguno automáticamente.
 
-### R4. Estado: vivo o muerto
-- R4.1 THE System SHALL asignar a cada intento uno de estos estados: `activo`, `inactivo`, `cerrado`, `adquirido` o `desconocido`.
-- R4.2 THE System SHALL respaldar cada estado distinto de `desconocido` con al menos una evidencia fechada: la última captura en Wayback, el último commit, una página de cierre o un anuncio.
-- R4.3 IF no hay evidencia, THEN THE System SHALL asignar `desconocido` y no mostrar lápida.
-- R4.4 THE System SHALL estimar la fecha de muerte como un rango (la última señal de vida y la primera señal de muerte), no como un día exacto.
+### R4. Estado con evidencia [F1]
+- R4.1 THE System SHALL asignar a cada par uno de estos estados: `active`, `inactive`, `closed`, `acquired` o `unknown`.
+- R4.2 THE System SHALL respaldar cada estado distinto de `unknown` con al menos una evidencia fechada.
+- R4.3 THE System SHALL decidir el estado con reglas deterministas, documentadas en el código y en la interfaz:
 
-### R5. Tasa base
-- R5.1 WHEN el grupo tiene al menos 8 intentos con estado conocido, THE System SHALL mostrar la tasa base: cuántos siguen activos, la vida mediana y la distribución de causas conocidas.
-- R5.2 IF hay menos de 8, THEN THE System SHALL mostrar "muy pocos casos para concluir" en lugar de porcentajes.
-- R5.3 THE System SHALL redactar la tasa base como descripción del pasado ("de N intentos, M siguen vivos"), nunca como probabilidad para el usuario.
+| Estado | Regla (todas las condiciones de la fila) |
+|---|---|
+| `closed` | Hay un anuncio de cierre enlazable, **o** el dominio no resuelve o no acepta conexiones hoy **y** la última captura con estado 200 en Wayback tiene más de 90 días |
+| `inactive` | El sitio responde hoy, **pero** el repo está archivado, **o** el último commit tiene más de 24 meses, **o** el contenido no cambia en Wayback hace más de 24 meses, **o** la página es de dominio estacionado |
+| `active` | El sitio responde hoy (siguiendo redirecciones dentro del mismo dominio) **y** hay un commit **o** un cambio de contenido en Wayback en los últimos 12 meses |
+| `acquired` | Hay un anuncio de adquisición enlazable ([F2]; en F1 no se asigna) |
+| `unknown` | Ninguna regla se cumple con la evidencia disponible. Incluye redirecciones a otro dominio, que se guardan como evidencia para revisar en F2 |
 
-### R6. Comparación lado a lado
-- R6.1 WHEN hay una página del usuario (R2), THE System SHALL mostrar una tabla de su producto contra los vivos y los muertos: promesa, público, precio, canales y tiempo en el mercado.
-- R6.2 THE System SHALL redactar las diferencias como observaciones contadas ("8 de 10 vivos ofrecen prueba gratis; tu página no").
+Prueba manual del 7 de noviembre de 2026, con la búsqueda "bedtime stories" en Show HN (36 de los 50 primeros resultados tenían URL): `bedtime-ai.nokk.io` no resuelve DNS, no acepta conexiones y su última captura 200 es del 10 de noviembre de 2025, así que con esta regla queda `closed` con rango de cierre "10 nov 2025 – 7 nov 2026". `storybooks.app` responde y tiene captura del 16 de abril de 2026, así que queda `active`.
 
-### R7. Evolución de los que sobrevivieron
-- R7.1 THE System SHALL elegir hasta 3 sobrevivientes con capturas suficientes en Wayback y mostrar sus cambios en el tiempo: titular, precio, público y acción principal.
-- R7.2 THE System SHALL fechar cada cambio con dos capturas, la de antes y la de después, y enlazar ambas.
-- R7.3 WHERE haya señales de crecimiento (menciones en Hacker News, estrellas en GitHub), THE System SHALL mostrarlas en la misma línea de tiempo sin afirmar causalidad.
+- R4.4 IF no hay evidencia suficiente, THEN THE System SHALL asignar `unknown` y mostrar al par sin lápida (ver UX_UI.md).
+- R4.5 THE System SHALL estimar la fecha de cierre como un rango: de la última señal de vida a la primera señal de cierre, nunca como un día exacto.
+- R4.6 THE System SHALL registrar las revisiones propias (HTTP y DNS de hoy) como evidencia con la fecha y la hora de la revisión y la fuente "Idea Graveyard check".
 
-### R8. Canales de lanzamiento
-- R8.1 THE System SHALL identificar el primer canal visible de cada sobreviviente: Show HN, Product Hunt (vía su API), una comunidad, contenido o una alianza, cada uno con su fuente.
-- R8.2 THE System SHALL resumir los canales del grupo ("5 de 7 vivos se lanzaron en comunidades de nicho") y enlazar los relatos de los founders sin copiarlos.
+### R5. Tasa base [F1]
+- R5.1 WHEN el grupo tiene al menos 8 pares con estado conocido, THE System SHALL mostrar cuántos siguen activos y la vida mediana.
+- R5.2 IF hay menos de 8, THEN THE System SHALL mostrar "Too few cases to conclude" en lugar de porcentajes.
+- R5.3 THE System SHALL redactar la tasa base como descripción del pasado ("Of 23 attempts, 4 are still active"), nunca como probabilidad para el usuario.
+- R5.4 THE System SHALL excluir los pares `unknown` y el producto del usuario del cálculo, y decir cuántos se excluyeron.
 
-### R9. Cobertura
-- R9.1 THE System SHALL mostrar debajo de cada resultado: fuentes revisadas, intentos encontrados, intentos con estado probado, causas conocidas y desconocidas, y costo del análisis.
+### R6. Evolución de los sobrevivientes [F1]
+- R6.1 THE System SHALL elegir hasta 3 pares `active` con al menos 6 capturas distintas en Wayback (CDX con `collapse=digest`).
+- R6.2 THE System SHALL muestrear como máximo 8 capturas por sobreviviente y extraer de cada una: título, meta descripción, primer `h1` y textos con forma de precio.
+- R6.3 THE System SHALL detectar cambios entre capturas consecutivas con código (diff de texto), sin IA.
+- R6.4 THE System SHALL fechar cada cambio con dos capturas, la de antes y la de después, y enlazar ambas.
+- R6.5 [F1] WHERE haya señales de crecimiento (posts en HN, estrellas en GitHub), THE System SHALL mostrarlas en la misma línea de tiempo sin afirmar causalidad.
+- R6.6 [F2] WHERE la IA esté habilitada, THE System SHALL resumir cada cambio en una línea marcada como opinión (🔮), junto al diff literal.
 
-### R10. Vigilancia (Kiro Crew, repo aparte)
-- R10.1 WHEN el usuario guarda una idea, THE Crew agent SHALL revisarla cada semana y avisar solo si cambió algo: un par nuevo, un cambio de estado o un salto de interés.
-- R10.2 THE Crew agent SHALL aplicar la misma regla de evidencia que la app.
+### R7. Fantasma de un par cerrado [F1]
+- R7.1 WHEN el usuario abre un par `closed` o `inactive`, THE System SHALL mostrar su última captura con estado 200 en Wayback, con fecha y enlace.
+- R7.2 THE System SHALL mostrar el rango de cierre (R4.5) y la evidencia que lo sostiene.
+- R7.3 THE System SHALL listar los pares del mismo grupo que se lanzaron después del cierre y su estado actual, descritos como "similar idea, later".
 
-### R11. Tono
-- R11.1 THE System SHALL usar `inactivo` y `cerrado` dentro de la app; "cementerio" y "lápida" quedan para la estética y el video.
-- R11.2 THE System SHALL describir los vínculos entre intentos como "idea similar anterior", nunca como "copia".
+### R8. Canales de lanzamiento [F1]
+- R8.1 THE System SHALL identificar el primer canal visible de cada sobreviviente (Show HN y App Store en F1; Product Hunt vía API si hay permiso, comunidades, contenido o alianzas en F2), cada uno con su fuente.
+- R8.2 THE System SHALL resumir los canales del grupo ("5 of 7 active peers launched on Show HN") y enlazar los relatos de los founders sin copiarlos.
+
+### R9. Cobertura [F1]
+- R9.1 THE System SHALL mostrar debajo de cada resultado: fuentes revisadas, fuentes que fallaron o se omitieron, pares encontrados, pares con estado probado, pares `unknown` y costo del análisis (también cuando es 0).
+- R9.2 IF una fuente falla (error, 429 o tiempo de espera), THEN THE System SHALL continuar con las demás y registrarlo en la cobertura.
+
+### R10. Vigilancia (Kiro Crew, repo aparte) [F2]
+- R10.1 WHEN el usuario guarda una idea, THE Crew app SHALL revisarla cada semana y avisar solo si cambió algo: un par nuevo, un cambio de estado o un cambio en un sobreviviente.
+- R10.2 THE Crew app SHALL usar el mismo núcleo y la misma regla de evidencia que la app.
+
+### R11. Tono [F1]
+- R11.1 THE System SHALL usar `inactive` y `closed` en los textos de estado. Las palabras "graveyard", "tombstone", "ghost" y "séance" son para la estética, los títulos y el video.
+- R11.2 THE System SHALL describir los vínculos entre intentos como "similar idea", nunca como "copy" o "copied".
+
+### R12. Demos precargadas [F1]
+- R12.1 THE System SHALL incluir al menos 3 análisis completos precalculados (por ejemplo, soferbible.app, una idea de cuentos infantiles con IA y una idea de herramientas para desarrolladores), servidos como archivos estáticos.
+- R12.2 THE System SHALL generar esas demos con el mismo núcleo, desde un script de CLI, y guardar la fecha de generación.
+- R12.3 WHERE una demo esté disponible, THE System SHALL mostrarla al instante y ofrecer "Re-run live".
+
+### R13. IA con tope de costo [F1]
+- R13.1 THE System SHALL usar Claude vía Amazon Bedrock para extraer hechos de página (R2.4) y redactar el benchmark y el playbook (R22). En F2 también para sugerir términos, clasificar relevancia y resumir cambios.
+- R13.1a IF la IA no está disponible o se alcanzó el tope, THEN THE System SHALL seguir con la extracción determinista (precios, CTA y conteos por patrones) y decir en la cobertura qué quedó sin extraer.
+- R13.2 THE System SHALL medir el costo de cada análisis con los tokens reportados y cortar las llamadas de IA al llegar al tope (USD 0,25 por defecto).
+- R13.3 THE System SHALL aplicar un tope diario global de IA y, al alcanzarlo, seguir sin IA y decirlo en la cobertura.
+
+### R14. Comparación lado a lado [F1]
+
+Es la vista de tabla del benchmark (R22) cuando hay página del usuario.
+
+- R14.1 WHEN hay una página del usuario, THE System SHALL mostrar una tabla de su producto contra los pares activos y cerrados: promesa, público, precio, canal y tiempo en el mercado.
+- R14.2 THE System SHALL redactar las diferencias como observaciones contadas ("8 of 10 active peers offer a free trial; your page doesn't").
+
+### R15. Informe "Séance" [F2]
+- R15.1 WHEN el usuario pide el informe de un par cerrado, THE System SHALL reunir en una página: su fantasma (R7), su línea de tiempo, los intentos posteriores y su estado, y las diferencias observables entre el par cerrado y los activos posteriores.
+- R15.2 THE System SHALL incluir solo observaciones con evidencia y marcar con 🔮 cualquier interpretación.
+
+### R16. MCP y Kiro Power de Idea Graveyard [F2]
+- R16.1 THE System SHALL exponer el núcleo como servidor MCP remoto en el mismo Worker (`/mcp`), con las herramientas `find_peers`, `check_status`, `survivor_changes` y `coverage`.
+- R16.2 THE System SHALL publicar un Kiro Power (`graveyard-check`) que empaquete ese MCP y un steering con la regla de evidencia, para revisar pares antes de escribir una spec.
+
+### R17. Modos de análisis [F3]
+- R17.1 THE System SHALL ofrecer los modos quick, report, deep y coaching, y mostrar el costo y la duración estimados antes de empezar.
+- R17.2 WHEN el modo es coaching, THE System SHALL conversar con un máximo configurable de turnos y mostrar la evidencia junto al chat.
+
+### R18. Verticales [F3]
+- R18.1 THE System SHALL permitir paquetes por industria que definan fuentes, estados y terminología sin cambiar el núcleo.
+- R18.2 THE System SHALL agregar primero el vertical de open source (GitHub, npm, PyPI) y después el de consolas.
+
+### R19. Vistas adicionales [F3]
+- R19.1 THE System SHALL ofrecer un cementerio 3D navegable como vista alternativa, nunca como la única.
+- R19.2 THE System SHALL mostrar curvas de interés (vistas de Wikipedia) normalizadas.
+
+### R20. App Store como fuente [F1]
+
+No se publica ninguna app en la App Store. Se usa la iTunes Search API como fuente de datos sobre apps parecidas.
+- R20.1 WHEN la idea o el producto es una app móvil (la URL es de `apps.apple.com` o el usuario lo indica), THE System SHALL buscar apps parecidas con la iTunes Search API y agregarlas como pares.
+- R20.2 THE System SHALL usar de cada app: precio, compras dentro de la app, rating, número de reseñas, fecha de lanzamiento y fecha de la última versión, como evidencia fechada.
+- R20.3 THE System SHALL tratar una app que ya no aparece en `lookup` como señal de cierre, y una app sin versión nueva en más de 24 meses como `inactive`.
+- R20.4 THE System SHALL revisar los términos de uso de la API antes de la fase 1b y reescribir los textos del código actual que suenan a predicción (por ejemplo, "suggesting quality freemium is viable").
+
+### R21. Escritorio y español [F3]
+- R21.1 THE System SHALL ofrecer una app de escritorio con Tauri y caché local.
+- R21.2 THE System SHALL ofrecer la interfaz en español.
+
+### R22. Benchmark de mercado y playbook [F1]
+
+Responde "¿qué hacen los que siguen activos y cómo fortalezco mi idea?": cómo se venden, cuánto cobran, cómo se publicaron y qué tan visibles son, comparado con los que cerraron y con tu producto.
+
+- R22.1 WHEN el grupo tiene pares `active`, THE System SHALL armar un benchmark de hasta 12 activos (los de más evidencia) con estas dimensiones, cada valor con su fuente y fecha:
+
+| Dimensión | Qué se extrae | De dónde |
+|---|---|---|
+| Precio y modelo | Modelo (free, freemium, free trial, paid, subscription), precio de entrada, moneda y periodo | Página de precios en vivo (`/pricing` o el enlace "Pricing" de la home), su última captura en Wayback y la App Store |
+| Evolución del precio | Cambios de precio o de modelo con fecha | Capturas de Wayback (R6) |
+| Mensaje | Titular y promesa principal | Home en vivo y en Wayback (R2.4) |
+| Público | A quién se dirige | Home (R2.4) |
+| Conversión | Acción principal (CTA) y prueba social (testimonios, logos, conteos de usuarios) | Home (R2.4) |
+| Lanzamiento | Primer canal visible y fecha (R8) | Show HN, App Store, Product Hunt API (F2) |
+| Visibilidad | Posts y puntos en HN, estrellas de GitHub, rating y número de reseñas en App Store | APIs |
+| Tiempo en el mercado | Del lanzamiento o primera captura a hoy | HN, Wayback, App Store |
+
+- R22.2 THE System SHALL calcular agregados contados por dimensión: mediana y rango del precio de entrada, cuántos tienen plan gratis o prueba, canal de lanzamiento más común, mediana de visibilidad. Con menos de 8 casos se muestran conteos ("3 of 5") y nunca porcentajes (R5.2).
+- R22.3 THE System SHALL aplicar el mismo benchmark a los pares `closed` e `inactive` cuando haya capturas, y mostrar la diferencia como "tenían en común" ("5 of 6 active peers have a free tier; 1 of 7 closed peers had one"), nunca como causa.
+- R22.4 WHEN hay producto del usuario (R2), THE System SHALL listar sus brechas frente al benchmark como observaciones contadas ("8 of 10 active peers show pricing on the home page; your page doesn't").
+- R22.5 THE System SHALL generar un **playbook** de hasta 5 recomendaciones, ordenadas por la diferencia entre activos y cerrados en esa dimensión. Cada recomendación SHALL tener: la observación contada, los pares que la respaldan con enlace, la brecha del usuario si existe y una acción redactada como prueba ("Survivors did X; consider testing X"), nunca como promesa.
+- R22.6 IF el usuario entró solo con una idea, THEN THE System SHALL generar un playbook de lanzamiento (precio de entrada habitual, canal habitual, mensajes de los activos) sin brechas.
+- R22.7 THE System SHALL decidir conteos, brechas y orden del playbook con código. La IA solo extrae mensaje y público y redacta el texto final. Toda recomendación sin evidencia directa lleva 🔮 y se oculta si `show_speculative_insights = false`.
+- R22.8 THE System SHALL registrar en la cobertura cuántos pares tenían página de precios legible, cuántos se extrajeron con IA o con patrones y cuántos quedaron sin dato.
 
 ---
 
 ## 6. Requerimientos no funcionales
 
-| Área | Requerimiento |
-|---|---|
-| Evidencia | 0 afirmaciones sin fuente en la interfaz. Lo verifican las propiedades de PBT y un hook (sección 9) |
-| Costo | Tope por análisis, por ejemplo USD 0,25 en llamadas al modelo de IA, medido y mostrado en la cobertura |
-| Tiempo | Los primeros resultados en menos de 20 s; el análisis completo en menos de 2 min, mostrándose a medida que avanza |
-| Caché | Respuestas de las fuentes guardadas hasta 7 días, con un tamaño máximo. Los análisis de la demo, precargados |
-| Fuentes | Respetar los términos y límites de cada una: `User-Agent` identificable y menos de 1 solicitud por segundo a Wayback |
-| Disponibilidad | La app gratis y accesible para los jueces hasta el 29 de enero de 2027 |
-| Idioma | Interfaz y entrega en inglés. El español, después |
-| Accesibilidad | Teclado completo, contraste AA, uso táctil |
-| Privacidad | No guardar las ideas del usuario sin que lo pida. Sin rastreo de terceros |
-| Licencia | Repo público en GitHub, licencia MIT o Apache-2.0 visible y `/.kiro` incluido en el repo |
+| Área | Requerimiento | Fase |
+|---|---|---|
+| Evidencia | 0 afirmaciones sin fuente en la interfaz. Lo verifican las propiedades de PBT sobre el núcleo real (§9) | F1 |
+| Tiempo | Demo precargada: menos de 1 s. Análisis en vivo: primeros pares en menos de 20 s y análisis completo en menos de 2 min, mostrado a medida que avanza | F1 |
+| Caché | Respuestas de fuentes en KV hasta 7 días | F1 |
+| Fuentes | `User-Agent` identificable con correo de contacto. Menos de 1 solicitud por segundo a Wayback | F1 |
+| Abuso | Límite por IP en `/api/*` (binding de rate limiting de Workers) | F1 |
+| Costo | Tope por análisis y tope diario de IA (R13) | F1 |
+| Disponibilidad | App gratis y accesible para los jueces durante todo el periodo de juicio, sin login | F1 |
+| Idioma | Interfaz y entrega en inglés | F1 |
+| Accesibilidad | Teclado completo, contraste AA, estados con texto además de color, `prefers-reduced-motion` respetado | F1 |
+| Privacidad | No guardar ideas sin que el usuario lo pida. Sin rastreo de terceros | F1 |
+| Licencia | Repo público en GitHub con licencia MIT visible y `/.kiro` incluido | F0 |
+| Despliegue | Un solo Worker de Cloudflare con assets estáticos y API, desplegado con `wrangler deploy` | F0 |
+| Secretos | Solo en `wrangler secret` o variables de entorno. Nunca en `.kiro/` (el directorio es público) | F0 |
 
 ---
 
-## 7. Modelo de datos (borrador)
+## 7. Arquitectura
 
-- **Query:** una idea o una dirección, con sus términos de búsqueda editados por el usuario y la fecha.
-- **Attempt:** un par encontrado: nombre, dirección, fuentes donde apareció y por qué coincide.
-- **Evidence:** fuente (dirección), fecha de captura, tipo (`snapshot`, `commit`, `post`, `announcement`) y extracto breve.
-- **StatusClaim:** un intento, su estado, su rango de fechas y su evidencia (al menos una salvo en `desconocido`).
-- **PageFacts:** los hechos extraídos de una página, con la captura de la que salen.
-- **Opinion:** el texto interpretativo, marcado como tal, con la evidencia que lo sostiene.
-- **Change:** un intento, el campo que cambió, la captura de antes, la de después y el texto anterior y nuevo.
-- **Channel:** un intento, el tipo de canal, la fecha y la evidencia.
-- **SignalSeries:** una fuente, un término y la serie de puntos en el tiempo.
-- **Coverage:** fuentes revisadas, conteos, desconocidos y costo.
+### Fase 1
 
-**Invariante central:** ninguna `StatusClaim`, `Change` ni `Channel` existe sin `Evidence`.
+La IA (Claude en Amazon Bedrock, firmado con `aws4fetch` desde el Worker) entra en la fase 1 porque el benchmark y el playbook (R22) la necesitan para leer mensaje y público. Bedrock es de AWS, el patrocinador.
+
+```
+Navegador (Vite + React + TypeScript, SPA)
+   │  /api/*                          /demo/*.json (estáticos)
+   ▼
+Cloudflare Worker (Hono) ─── assets estáticos (dist/)
+   │
+   ├─ src/core/      núcleo puro, sin I/O: reglas de estado, rango de cierre,
+   │                 tasa base, diff de capturas, benchmark, brechas,
+   │                 playbook, cobertura, tono
+   ├─ src/sources/   adaptadores con fetch inyectado: HN Algolia, GitHub,
+   │                 Wayback CDX, HTTP check, DNS (DoH), RDAP, páginas
+   │                 (home y precios, con robots.txt), iTunes Search
+   ├─ src/ai/        Bedrock vía aws4fetch: extracción de hechos y redacción,
+   │                 con medidor de costo y topes (R13)
+   ├─ R2             HTML de las páginas analizadas (R2.6)
+   └─ KV             caché de respuestas (TTL 7 días) y contador diario de IA
+```
+
+- **El núcleo es la pieza central.** Lo usan el Worker, el script de demos, el MCP (F2) y la app de Crew (F2). Las propiedades de PBT se prueban sobre él.
+- **Fuentes con fetch inyectado:** se prueban con respuestas grabadas, sin red.
+- **Progreso visible:** el cliente pide los pares primero y después el estado de cada uno, en tandas, para mostrar resultados a medida que llegan.
+
+### Fase 2
+
+| Pieza | Elección | Por qué |
+|---|---|---|
+| Datos guardados | D1 (ideas vigiladas, análisis guardados) | SQLite indexado, barato |
+| Capturas de pantalla | Cloudflare Browser Rendering, solo si la vista de Wayback en iframe no alcanza | Antes y después visual |
+| MCP | Endpoint `/mcp` en el mismo Worker | Un solo despliegue |
+
+### Regla de diseño
+
+Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. La app desplegada no depende de ellos: tiene sus propios adaptadores en `src/sources/`.
 
 ---
 
 ## 8. Fuentes de datos
 
-| Fuente | Para qué | Acceso | Términos y límites | Estado |
-|---|---|---|---|---|
-| **Wayback Machine** (CDX y Availability) | Capturas, fecha de muerte, evolución de páginas | Público, sin clave | No hay una política numérica publicada. Bloquea con error 429 el tráfico masivo (aviso del 15 de septiembre de 2026, citado por terceros). Ir despacio y con caché | ✅ |
-| **Hacker News** (API de Algolia) | Show HN, lanzamientos, reacciones, avisos de cierre | Público | Unas 10 000 solicitudes por hora por IP (de memoria; verificar) | ✅ |
-| **GitHub REST** | Repos, último commit, estrellas, archivados | Token gratis | 5 000 solicitudes por hora con token | ✅ |
-| **Vistas de Wikipedia** (Wikimedia REST) | Interés por un concepto desde 2015 | Público, con `User-Agent` | Normalizar por la caída de tráfico humano de 2025 | ✅ |
-| **Product Hunt API v2** | Lanzamientos y votos | Token | **No se permite uso comercial por defecto.** Hay que escribir a hello@producthunt.com. Para un proyecto abierto sin cobro probablemente sirve, pero hay que confirmarlo | ⚠️ |
-| **Bluesky** (AT Protocol) | Menciones desde 2023 | Público | Abierto | ✅ |
-| **OpenAlex** | Publicaciones por año | Público | Gratis, se pide incluir un correo en las solicitudes | ✅ (para después) |
-| **Common Crawl** | Descubrir dominios y páginas | Público | Términos de uso abiertos | ⚠️ pesado para el MVP |
-| **Tranco** | Ranking de popularidad de dominios | Público | Pensado para investigación; verificar sus términos | ⚠️ |
-| **iTunes Search API** | Apps: reseñas, fecha de lanzamiento | Público | Revisar sus términos antes de usarla | ⚠️ |
-| Devpost | Proyectos de hackathon | — | **Sus términos prohíben extraer datos** y es el administrador del hackathon | ❌ |
-| Web de Product Hunt, Reddit, X, TikTok | — | — | Prohíben extraer datos, o la API es cara o cerrada | ❌ |
-| Google Trends | Búsquedas | API en alfa, con solicitud | La alternativa no oficial está prohibida por las reglas | ⚠️ pedir acceso, sin depender de ella |
+| Fuente | Para qué | Acceso | Términos y límites | Fase | Estado |
+|---|---|---|---|---|---|
+| **Hacker News, API de Algolia** | Descubrir pares (Show HN con URL), fechas de lanzamiento, avisos de cierre | Público | 10 000 solicitudes por hora por IP, según [hn.algolia.com/api](https://hn.algolia.com/api) | F1 | ✅ |
+| **GitHub REST** | Descubrir pares (repos con `homepage`), último commit, archivado, estrellas | Token gratis | Búsqueda: 30 solicitudes por minuto con token. REST: 5 000 por hora | F1 | ✅ |
+| **Wayback Machine** (CDX y Availability) | Primera y última captura, cambios de contenido, fantasma | Público, sin clave | Sin política numérica publicada. Ir a menos de 1 solicitud por segundo y con caché | F1 | ✅ |
+| **Revisión HTTP propia** | Si el sitio responde hoy | Propio | `User-Agent` identificable, una solicitud `HEAD`/`GET` por dominio | F1 | ✅ |
+| **DNS sobre HTTPS** (`cloudflare-dns.com`) | Si el dominio resuelve hoy | Público | Verificar términos de uso | F1 | ⚠️ |
+| **RDAP** (`rdap.org`) | Fecha de registro y expiración del dominio | Público | Verificar términos y límites | F1 | ⚠️ |
+| **Product Hunt API v2** | Lanzamientos y votos | Token | No permite uso comercial por defecto; pedir permiso a hello@producthunt.com | F2 | ⚠️ |
+| **Wikidata** | Fecha de disolución (P576) y de fundación | Público | Licencia CC0 | F2 | ✅ |
+| **crt.sh** | Certificados TLS como señal de vida fechada | Público | Inestable y con límites; verificar términos | F2 | ⚠️ |
+| **Vistas de Wikipedia** (Wikimedia REST) | Interés por un concepto desde 2015 | Público, con `User-Agent` | Normalizar por la caída de tráfico humano de 2025 | F3 | ✅ |
+| **npm, PyPI** | Última publicación de paquetes | Público | Verificar límites | F3 | ✅ |
+| **iTunes Search API** | Pares de apps móviles: precio, compras dentro de la app, rating, reseñas, lanzamiento y última versión (R20) | Público, sin clave | Revisar términos antes de F1b | F1 | ⚠️ |
+| **Páginas de los pares** (home y precios) | Hechos, precio y modelo (R2.4, R22) | Público, respetando `robots.txt` | Una solicitud por página, `User-Agent` identificable, caché de 7 días | F1 | ✅ |
+| **Bluesky** (AT Protocol) | Menciones desde 2023 | Público | Abierto | F3 | ✅ |
+| Devpost | — | — | Sus términos prohíben extraer datos y administra el hackathon | — | ❌ |
+| Web de Product Hunt, Reddit, X, TikTok | — | — | Prohíben extraer datos, o la API es cara o cerrada | — | ❌ |
+| Google Trends | — | API en alfa con solicitud | La alternativa no oficial queda prohibida | — | ❌ |
 
 ---
 
@@ -192,366 +328,100 @@ Este documento es la base para empezar a trabajar con Kiro. Las specs de Kiro se
 
 **La historia para la entrega:** *la regla del producto es la regla del proceso.* Lo que la app exige (sin evidencia no se muestra), Kiro lo hace cumplir mientras se construye.
 
-| Herramienta | Uso concreto |
-|---|---|
-| **Steering** (`.kiro/steering/`) | `product.md` (principios de la sección 1), `tech.md` (stack y límites de costo), `structure.md`, `evidence-rules.md` (modo `always`) y `tone.md` (modo `fileMatch` para los textos de la interfaz) |
-| **Specs** | Una por bloque: `peer-discovery`, `status-evidence`, `page-facts`, `survivor-evolution`, `launch-channels`, `coverage`. Requerimientos de la sección 5 en EARS → diseño → tareas |
-| **Property-based testing** (solo en el IDE) | Ver las propiedades al final de esta sección |
-| **Hooks** (`.kiro/hooks/*.json`) | `PostFileSave`: tests del módulo tocado. `PreToolUse`: **bloquea solicitudes a dominios prohibidos** (devpost.com, la web de producthunt.com, reddit.com), así la regla de fuentes también se impone por código. `Stop`: PBT de evidencia más el control de costo |
-| **Agentes personalizados** (`.kiro/agents/`) | `forensic` (busca evidencia de estado), `gravedigger` (confirma rangos de muerte en Wayback), `devils-advocate` (intenta refutar cada estado y cada canal; si lo logra, el dato baja a `desconocido`), `channel-cartographer` (canales de lanzamiento) |
-| **MCP** | Servidores para Wayback (existe `mcp-wayback-machine` en npm; evaluarlo o escribir uno propio), Hacker News, GitHub y Wikipedia. Usarlos durante el desarrollo y también dentro de la app |
-| **Power propio** | `evidence-ledger`: un *power* compartible (`plugin.json` + `skills/` + `mcp.json`) que empaqueta las reglas de evidencia y los MCP de fuentes, para que otros proyectos lo reutilicen |
-| **Kiro Crew** | El agente de vigilancia semanal (R10), en un repo aparte, para el premio a la mejor app de Crew |
-| **IDE, CLI y Web** | IDE para specs y PBT; CLI para los scripts de fuentes y los análisis de la demo; Web para revisar las specs en la nube. Documentar las diferencias, que las reglas piden |
+| Herramienta | Uso | Fase |
+|---|---|---|
+| **Steering** | `product.md` y `evidence-rules.md` (siempre); `tech.md` y `structure.md` (siempre); `ux.md` con `fileMatch` en `src/ui/**` que referencia `#[[file:docs/UX_UI.md]]`; `tone.md` con `fileMatch` para los textos de la interfaz | F0 |
+| **Specs** (`.kiro/specs/`) | `evidence-core` (R4, R5, R9), `peer-discovery` (R1–R3), `survivor-evolution` (R6, R7), `page-facts` (R2, R13), `market-benchmark` (R8, R14, R20, R22), `graveyard-ui` (UX_UI.md), `demo-data` (R12). En F2: `graveyard-mcp`, `crew-watch`, `seance-report` | F1–F2 |
+| **PBT** | Propiedades sobre `src/core/` real (lista abajo) | F1 |
+| **Hooks** | `PostFileSave` en `src/core/**`: tests del núcleo. `PreToolUse`: bloqueo de dominios prohibidos. `PostFileSave` en `src/ui/**`: revisión de tono ("copy"/"copied"). `Stop`: PBT del núcleo, solo cuando está en verde | F0–F1 |
+| **Agentes personalizados** | `forensic` (busca evidencia de estado con los MCP de Wayback y HN), `devils-advocate` (intenta refutar estados; si lo logra, se baja a `unknown` en el dataset de demo), `ux-critic` (revisa capturas contra UX_UI.md) | F1 |
+| **MCP en desarrollo** | Ver [MCP_SETUP.md](./MCP_SETUP.md) | F0 |
+| **MCP propio** | Endpoint `/mcp` del Worker (R16.1), usado desde Kiro para revisar ideas antes de escribir specs | F2 |
+| **Kiro Power** | `graveyard-check` (R16.2) | F2 |
+| **Kiro CLI** | Script de demos (R12.2) y ejecución de agentes en lote | F1 |
+| **Kiro Crew** | App de vigilancia semanal (R10), en repo aparte | F2 |
 
-**Propiedades para PBT:**
-- Para todo análisis generado, toda `StatusClaim` distinta de `desconocido` tiene al menos una `Evidence` con fecha.
-- Si hay menos de 8 casos conocidos, nunca se muestra un porcentaje.
-- Quitar un par y volver a agregarlo deja el análisis igual.
-- Para todo `Change`, la fecha de la captura anterior es menor que la de la posterior.
-- La fecha de muerte estimada nunca es anterior a la última señal de vida.
-- Ningún texto de la interfaz contiene "copia" ni "copied" aplicado a un intento.
-
-> Pendiente de verificar en la documentación de Kiro: qué es exactamente una "Kiro Crew app" para el premio (la página de Crew no lo define) y en qué lenguajes funciona el PBT.
-
----
-
-## 10. Arquitectura y servicios sugeridos
-
-| Pieza | Opción recomendada | Alternativa | Por qué |
-|---|---|---|---|
-| Frontend | Vite + React + TypeScript | Next.js | Mismo stack que Sofer, ya conocido |
-| Backend | **Cloudflare Workers** | AWS Lambda | El dominio de Sofer ya corre en Workers; barato y con caché integrado |
-| Base de datos | **Cloudflare D1** (SQLite) | DynamoDB | Consultas indexadas con poca memoria, como en Sofer |
-| Archivos (capturas) | Cloudflare R2 | S3 | Sin costo por salida de datos |
-| Capturas de pantalla | Cloudflare Browser Rendering | Playwright en Lambda | Para mostrar el antes y el después de cada cambio |
-| Modelo de IA | **Claude vía Amazon Bedrock** | API de Anthropic | Bedrock es de AWS, el patrocinador. Con tope de costo por análisis |
-| Diferencias de texto | `diff-match-patch` o similar | — | Determinista: los cambios se detectan por código y la IA solo los resume |
-| Gráficos | Visx o D3 | Chart.js | La línea de tiempo con lápidas necesita control fino |
-
-**Regla de diseño:** todo lo que se puede decidir con código (estados, fechas, diferencias, conteos) se decide con código. La IA solo resume y clasifica, y su salida pasa por la regla de evidencia.
+**Propiedades de PBT (sobre el núcleo real):**
+1. Toda `StatusClaim` distinta de `unknown` tiene al menos una `Evidence` con fecha.
+2. Si hay menos de 8 pares con estado conocido, la salida no contiene ningún porcentaje.
+3. Quitar un par y volver a agregarlo deja el análisis igual.
+4. Para todo `Change`, la fecha de la captura anterior es menor que la de la posterior.
+5. El rango de cierre nunca empieza antes de la última señal de vida.
+6. Ningún texto generado contiene "copy" ni "copied" aplicado a un par.
+7. El estado no depende del orden en que llegan las evidencias.
+8. Con `show_speculative_insights = false` no aparece ningún 🔮; con `true`, toda opinión sin evidencia directa lleva 🔮.
+9. Toda `Recommendation` y toda `Gap` enlaza al menos a un par con evidencia, y su conteo coincide con el benchmark del que sale.
+10. Ningún texto del playbook contiene lenguaje de predicción ("will succeed", "will fail", "guarantee", "chance of").
+11. El costo registrado de un análisis nunca supera el tope configurado.
 
 ---
 
-## 11. Plan de cinco semanas
+## 10. Modelo de datos
 
-| Semana | Fechas | Meta | Listo cuando |
-|---|---|---|---|
-| 0 | 30 oct – 1 nov | **Validación a mano** con soferbible.app y Biblicuentos. Pedir los créditos de Kiro | Unos 8 pares por caso, cambios claros en Wayback en 2 sobrevivientes y la tabla armada. Si no sale, replantear |
-| 1 | 2 – 8 nov | Repo, steering, specs, hooks, MCP de Wayback y Hacker News | R3 y R4 funcionando en la CLI |
-| 2 | 9 – 15 nov | Grupo de pares, estados, tasa base y PBT | R3 a R5 con propiedades en verde |
-| 3 | 16 – 22 nov | Entrada por página, comparación y evolución de sobrevivientes | R2, R6 y R7 en la interfaz |
-| 4 | 23 – 29 nov | Canales, cobertura, diseño, agente de Crew y despliegue | R8 a R10, app pública |
-| 5 | 30 nov – 4 dic | Video, texto de la entrega (una sección por criterio), blog y post en redes | Entregado antes del 4 de diciembre a las 2:00 p. m., hora del Pacífico |
+- **Query:** idea o dirección, términos editados por el usuario y fecha.
+- **Attempt:** par encontrado: nombre, dominio, fuentes donde apareció, términos que coinciden y fecha de lanzamiento si se conoce.
+- **Evidence:** fuente (URL), fecha, tipo (`snapshot`, `commit`, `post`, `announcement`, `http_check`, `dns_check`, `rdap`) y extracto breve.
+- **StatusClaim:** par, estado, regla aplicada, rango de cierre (si aplica) y evidencias (al menos una salvo en `unknown`).
+- **Capture:** captura de Wayback: timestamp, URL, digest y campos extraídos (título, descripción, `h1`, precios).
+- **Change:** par, campo, captura anterior, captura posterior, texto anterior y texto nuevo.
+- **Channel** (F2): par, tipo de canal, fecha y evidencia.
+- **PageFacts** (F2): hechos de una página, cada uno con su fragmento de origen.
+- **Opinion** (F2): texto interpretativo marcado 🔮 y la evidencia que lo sostiene.
+- **PriceObservation:** par, modelo, precio de entrada, moneda, periodo, fuente (página en vivo, captura o App Store) y fecha.
+- **Benchmark:** dimensión, valores por par, agregado contado y grupo (activos o cerrados).
+- **Gap:** dimensión, valor del usuario, agregado de los activos y evidencia.
+- **Recommendation:** observación contada, pares que la respaldan, brecha (si existe), acción sugerida y marca 🔮 si no tiene evidencia directa.
+- **Coverage:** fuentes revisadas, fallidas y omitidas, conteos, desconocidos, extracciones con IA o con patrones y costo.
 
-**Fechas fijas de las reglas:** pedir los créditos de Kiro antes del 1 de diciembre (mejor en la semana 0) y canjearlos antes del 4 de diciembre.
+**Invariante central:** ninguna `StatusClaim`, `Change` ni `Channel` existe sin `Evidence`.
 
 ---
 
-## 12. Riesgos
+## 11. Riesgos
 
 | Riesgo | Mitigación |
 |---|---|
-| No hay suficientes pares con evidencia | Se mide en la semana 0. Si falla, se reduce a la entrada por página con menos pares |
-| Wayback limita o bloquea | Caché, menos de 1 solicitud por segundo y análisis de la demo precargados |
-| La IA inventa estados o canales | Hooks y PBT de evidencia, más el agente abogado del diablo |
-| Muestras chicas o correlaciones engañosas | R5.2 y lenguaje de observación |
-| Product Hunt no autoriza su API | Prescindir de ella: Hacker News y GitHub cubren a builders |
-| Costo de la IA durante el juicio, hasta enero | Tope por análisis, caché y límite diario |
-| Competencia que salga en noviembre | Revisar la sección 3 en la semana 4 |
+| Los pares de Show HN y GitHub no son relevantes | Medirlo en F0 con las 3 demos. Si falla, se acotan los términos o se agrega Wikidata antes de F2 |
+| Wayback limita o bloquea (429) | Caché, menos de 1 solicitud por segundo, demos precargadas y cobertura que lo reporta |
+| La revisión HTTP da falsos negativos (bloqueo de bots, Cloudflare challenge) | Una respuesta 403 o un challenge cuenta como "responde"; solo DNS fallido o error de conexión cuentan como señal de cierre |
+| Dominios estacionados que responden 200 | Detectar textos típicos de parking ("domain for sale") como señal de cierre, con el extracto como evidencia |
+| La IA inventa estados o canales | La IA nunca decide estados (principio 5). PBT y `devils-advocate` sobre las demos |
+| Costo de IA durante el juicio | Tope por análisis, tope diario y demos sin IA |
+| Alcance que vuelve a crecer | Puertas de fase: F2 no empieza sin F1 desplegada y con propiedades en verde |
+| La fase 1 es más grande desde que incluye R22 | F1b se extiende al 24 de noviembre y F2 se reduce a MCP, Power, Crew y Séance. Si el 18 de noviembre el benchmark no funciona con las 3 demos, se publica primero el benchmark de precios y canales, y mensaje y público quedan para el 24 |
+| Páginas de precios con JavaScript o sin precio visible | Se busca en la captura de Wayback y en la App Store; si no hay dato, "no public pricing" cuenta como valor y se dice en la cobertura |
+
+---
+
+## 12. Decisiones pendientes
+
+1. **Categoría:** Resurrection (recomendada), Costume Contest o Frankenstein.
+2. ¿Participas solo o en equipo?
+3. ¿Te inscribiste en Kiroween 2025? Habilita el premio Ghost of Kiroween Past (USD 2 000).
+4. ¿Escribir a Product Hunt para pedir permiso de usar su API?
+5. ¿Nombre definitivo? (Idea Graveyard, Prior Life, Necropsy)
+6. ¿Best Startup Project con Sofer? Pide LinkedIn y sitio de la startup, y el proyecto debe ser de esa startup.
 
 ---
 
 ## 13. Lista de las reglas
 
-- [ ] Todo el código, nuevo desde el 30 de octubre. Declarar cualquier trabajo previo (ideas de Sofer, sin su código)
+- [ ] Todo el código, nuevo desde el 30 de octubre. Declarar cualquier trabajo previo
 - [ ] Repo público en GitHub con licencia visible y `/.kiro` fuera de `.gitignore`
-- [ ] App funcionando y gratis para los jueces hasta el 29 de enero de 2027
-- [ ] Video de menos de 3 minutos en YouTube, sin marcas ni música de terceros; nombres de startups solo como texto
+- [ ] App funcionando y gratis para los jueces durante el periodo de juicio
+- [ ] Video de menos de 3 minutos en YouTube, sin marcas ni música de terceros
 - [ ] Todo en inglés
-- [ ] Una categoría: **Frankenstein** (casos y controles + Wayback + GitHub + Hacker News + IA)
-- [ ] Premios extra: Best Startup (Sofer, con LinkedIn y soferbible.app), Kiro Crew, Best Demo, blog y redes (con `#KiroweenHackathon26` al inicio)
-- [ ] Explicación del uso de Kiro: IDE, CLI, Web y Crew; agentes; hooks; specs; steering; MCP; PBT; powers
-- [ ] Solo fuentes de datos autorizadas (sección 8)
-
----
-
-## 14. Sistema Agéntico Avanzado
-
-### Arquitectura de Agentes
-
-El sistema utiliza un **modelo agéntico multistep** como orquestador central, con agentes especializados para cada fase:
-
-#### **Agente Central: `mvp-evaluator`**
-
-Modelo agéntico completo (Claude via Bedrock) con capacidades:
-- **Tool calling**: 8+ herramientas especializadas
-- **Razonamiento multistep**: Puede iterar su análisis basándose en hallazgos
-- **Modos de operación**: report (automático), coaching (conversacional), quick, deep
-
-**Tools disponibles:**
-
-```typescript
-// Inspection Tools
-screenshot-analyzer: Captura y analiza diseño visual de páginas
-page-scraper: Extrae hechos estructurados (headline, CTA, precio, social proof)
-pricing-detector: Analiza estrategia de pricing vs peers
-social-proof-scanner: Detecta y valida elementos de credibilidad
-
-// Discovery Tools
-competitor-fetcher: Recupera análisis de pares (con caché)
-wayback-timeline: Obtiene evolución histórica desde Wayback Machine
-
-// Analysis Tools
-survivor-pattern-analyzer: Identifica patrones en peers exitosos
-gap-identifier: Detecta brechas entre tu producto y survivors
-
-// Evidence Tools
-evidence-validator: Valida calidad de evidencia (fuentes, fechas)
-```
-
-#### **Agentes Especializados (vía MCP)**
-
-```
-Phase 1: Discovery
-├─ forensic: Busca evidencia de estado (vivo/muerto)
-├─ gravedigger: Confirma rangos de muerte en Wayback
-└─ peer-discovery: Encuentra intentos similares
-
-Phase 2: Analysis
-├─ market-context: Investiga ecosistema y eventos externos
-├─ deep-autopsy: Extrae lecciones de post-mortems y commits
-├─ survivor-pattern: Analiza qué tenían en común los exitosos
-└─ devils-advocate: Intenta refutar cada claim (QA de evidencia)
-
-Phase 3: Synthesis
-├─ idea-amplifier: Genera sugerencias basadas en patrones
-├─ playbook-generator: Crea manual de ejecución personalizado
-├─ timing-oracle: Analiza si idea está temprana/a tiempo/tarde
-└─ channel-cartographer: Mapea canales de lanzamiento efectivos
-```
-
-### Modos de Operación
-
-```typescript
-type AnalysisMode = 
-  | "report"    // Análisis completo automático (10-15 min, $0.25-0.50)
-  | "coaching"  // Conversacional e iterativo (5-20 min, variable)
-  | "quick"     // Solo facts + base rate (3-5 min, $0.10)
-  | "deep"      // Report + hypothesis testing (15-25 min, $0.75)
-```
-
-#### **Report Mode Flow:**
-1. Inspection → 2. Peer Discovery → 3. Historical Analysis → 4. Comparative Analysis → 5. Synthesis
-
-#### **Coaching Mode Flow:**
-```
-1. Quick page inspection
-2. Ask user main concern
-3. Execute specific tools based on response
-4. Present findings with evidence
-5. Iterate based on user questions (max 5-10 turns)
-6. Generate summary
-```
-
----
-
-## 15. Sistema de Vertical Packs (Framework Expandible)
-
-### Concepto: "Graveyard-as-a-Service"
-
-El sistema puede analizar **cualquier producto/concepto con lifecycle documentado**, no solo software. Cada "vertical" es un paquete que define:
-
-```typescript
-interface VerticalPack {
-  id: string;
-  name: string;
-  attemptDefinition: {
-    what: string;           // "A gaming console", "An EV model"
-    lifespan: { min, max }; // años típicos
-    successMetrics: string[];
-  };
-  dataSources: DataSource[];     // Fuentes específicas de la industria
-  statusStates: StatusStates;     // Estados específicos
-  agents: AgentConfigs;           // Agentes especializados
-  ui: UICustomization;            // Terminología y visualizaciones
-}
-```
-
-### Verticals Implementados
-
-#### **1. Software/Startups** (Default)
-- **Fuentes:** Wayback, Hacker News, GitHub, Product Hunt
-- **Métricas:** users, revenue, github_stars, funding
-- **Estados:** active, shut_down, acquired, pivoted, open_sourced
-
-#### **2. Gaming Consoles**
-- **Fuentes:** Wikipedia, VGChartz, IGN, retail APIs
-- **Métricas:** units_sold, exclusive_titles, market_share
-- **Estados:** in_production, discontinued, limited_edition, revision
-- **Agentes custom:** Analiza launch lineup, price drops timeline, exclusive strategy
-
-#### **3. Mobile Phones**
-- **Fuentes:** GSMArena, StatCounter, manufacturer sites
-- **Métricas:** units_shipped, os_update_support, secondary_market_value
-- **Estados:** in_production, discontinued, carrier_exclusive
-
-#### **4. Electric Vehicles**
-- **Fuentes:** EV Database, NHTSA (recalls), EPA (range)
-- **Métricas:** units_sold, range, charging_network, recalls
-- **Estados:** in_production, discontinued, recall_status, vaporware
-
-#### **5. Open Source Projects**
-- **Fuentes:** GitHub, npm, PyPI, Libraries.io
-- **Métricas:** stars, forks, downloads, contributors
-- **Estados:** actively_maintained, archived, looking_for_maintainer
-
-### Extensibilidad
-
-Cada vertical se implementa como un módulo independiente:
-
-```
-/src/verticals/
-  ├─ software/
-  │   ├─ config.ts
-  │   ├─ agents/
-  │   └─ sources/
-  ├─ gaming-consoles/
-  ├─ mobile-phones/
-  ├─ electric-vehicles/
-  └─ open-source/
-```
-
-**Pitch para el hackathon:** "No es solo una herramienta, es un **framework** para analizar el lifecycle de cualquier producto en cualquier industria basándose en evidencia histórica."
-
----
-
-## 16. MCP Servers para UI/UX
-
-### Servidores MCP Necesarios
-
-```json
-{
-  "mcpServers": {
-    "puppeteer-screenshots": {
-      "command": "npx",
-      "args": ["-y", "@executeautomation/mcp-server-puppeteer"]
-    },
-    "figma": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-figma"],
-      "env": {
-        "FIGMA_API_KEY": "${FIGMA_API_KEY}"
-      }
-    },
-    "wayback": {
-      "command": "npx",
-      "args": ["-y", "mcp-wayback-machine"]
-    },
-    "hackernews": {
-      "command": "npx",
-      "args": ["-y", "@amithraravi/mcp-server-hackernews"]
-    },
-    "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
-      }
-    }
-  }
-}
-```
-
-### Uso de Puppeteer MCP para Screenshots
-
-El agente `mvp-evaluator` puede ejecutar:
-```typescript
-// Via MCP tool calling
-await mcp.puppeteer.screenshot({
-  url: "https://soferbible.app",
-  viewport: { width: 1920, height: 1080 },
-  fullPage: true
-});
-
-// Comparar con snapshot de Wayback
-await mcp.wayback.getSnapshot({
-  url: "https://soferbible.app",
-  timestamp: "20230615"
-});
-```
-
-### Uso de Figma MCP para Mocks
-
-Durante el desarrollo, el agente puede:
-1. Leer diseños de Figma como referencia
-2. Generar componentes React basados en los diseños
-3. Validar que implementación coincida con diseño
-
----
-
-## 17. Requerimientos Funcionales Adicionales
-
-### R12. Evaluación de MVP
-- R12.1 WHEN el usuario envía una URL, THE mvp-evaluator agent SHALL inspect la página usando screenshot-analyzer, page-scraper, pricing-detector y social-proof-scanner
-- R12.2 THE mvp-evaluator SHALL operate en modo multistep, pudiendo ejecutar tools secuencialmente basándose en hallazgos previos
-- R12.3 THE System SHALL extract y mostrar facts separados de opinions, con cada opinion respaldada por facts
-- R12.4 THE mvp-evaluator SHALL compare los facts del usuario contra survivor facts usando gap-identifier tool
-
-### R13. Modos de Análisis
-- R13.1 THE System SHALL ofrecer 4 modos: quick, report, deep y coaching
-- R13.2 WHEN modo = coaching, THE System SHALL engage conversacionalmente, haciendo máximo max_coaching_turns preguntas iterativas
-- R13.3 WHEN modo = report, THE System SHALL ejecutar análisis completo automáticamente
-- R13.4 THE System SHALL mostrar el costo estimado y duración antes de iniciar cada análisis
-
-### R14. Settings Personalizables
-- R14.1 THE System SHALL permitir al usuario configurar: preferred_mode, report_depth, focus_on areas, min_evidence_quality, max_cost_per_analysis
-- R14.2 WHEN show_speculative_insights = true, THE System SHALL marcar claramente insights especulativos con indicador 🔮
-- R14.3 THE System SHALL validar que max_cost_per_analysis >= costo mínimo del modo seleccionado
-
-### R15. Visualizaciones Innovadoras
-- R15.1 THE System SHALL ofrecer una vista "3D Graveyard" navegable usando Three.js/React-Three-Fiber
-- R15.2 THE System SHALL mostrar cambios de survivors usando before/after slider interactivo con screenshots de Wayback
-- R15.3 THE System SHALL implementar evidence strength indicator (💎💎💎 strong, 💎💎 moderate, 💎 weak, 🔮 speculative)
-- R15.4 THE System SHALL usar Puppeteer MCP para capturar screenshots en tiempo real
-
-### R16. Coaching Conversacional
-- R16.1 WHEN modo = coaching, THE mvp-evaluator SHALL iniciar con quick inspection y preguntar por la mayor preocupación del usuario
-- R16.2 THE mvp-evaluator SHALL ejecutar tools específicos basándose en la respuesta del usuario
-- R16.3 THE System SHALL mostrar evidencia en un "Evidence Canvas" simultáneamente con el chat
-- R16.4 THE mvp-evaluator SHALL poder iterar hasta max_coaching_turns veces o hasta que usuario finalice
-
-### R17. Aplicación Multiplataforma
-- R17.1 THE System SHALL implementar web app como plataforma primaria (Vite + React + Three.js)
-- R17.2 THE System SHALL ofrecer desktop app usando Tauri con caché local de snapshots
-- R17.3 THE desktop app SHALL incluir "Surveillance Dashboard" que muestra alerts de ideas vigiladas
-- R17.4 THE desktop app SHALL permitir análisis paralelos de múltiples ideas
-
-### R18. Vertical Packs
-- R18.1 THE System SHALL implementar arquitectura de vertical packs donde cada industria es un módulo independiente
-- R18.2 THE System SHALL lanzar con 2 verticals: Software (completo) y Gaming Consoles (demo)
-- R18.3 WHEN se selecciona un vertical, THE System SHALL adaptar terminología, fuentes de datos y agentes especializados
-- R18.4 THE System SHALL permitir crear nuevos verticals mediante configuración JSON sin cambiar código core
-
----
-
-## 18. Preguntas Abiertas
-
-1. ¿Participas solo o en equipo (máximo 3 personas)?
-2. ¿Te inscribiste en Kiroween 2025? Eso habilita el premio Ghost of Kiroween Past, de USD 2 000.
-3. ¿Despliegue en Cloudflare, que ya conoces, o en AWS, que es el patrocinador?
-4. ¿Escribir a Product Hunt para pedir permiso de usar su API?
-5. ¿Nombre definitivo? (Idea Graveyard, Prior Life, Necropsy)
-6. **NUEVO:** ¿Qué vertical demostrar además de Software? (Gaming Consoles tiene datos ricos y es visual)
+- [ ] Una categoría y los premios extra elegidos
+- [ ] Write-up del uso de Kiro: IDE, CLI, Web y Crew; agentes; hooks; specs; steering; MCP; PBT; powers
+- [ ] Repo aparte para la app de Crew, con la misma cuenta de GitHub
+- [ ] Pedir créditos de Kiro antes del martes 1 de diciembre a las 12:00 p. m. (PT) y canjearlos antes del viernes 4
+- [ ] Solo fuentes autorizadas (§8)
 
 ---
 
 ## Fuentes
 
-- [Reglas oficiales de Kiroween 2026](https://kiroween.devpost.com/rules), leídas el 30 de octubre de 2026
-- Documentación de Kiro: [agentes personalizados](https://kiro.dev/docs/custom-agents/), [powers](https://kiro.dev/docs/powers/), [PBT y corrección](https://kiro.dev/docs/specs/correctness/), [hooks](https://kiro.dev/docs/hooks/), [Crew](https://kiro.dev/docs/crew/)
-- [Kiro: specs, PBT y Crew (developertoolkit.ai)](https://developertoolkit.ai/en/comparison/kiro/)
-- [Startups.RIP (Feedbagel)](https://feedbagel.com/post/startupsrip-ai-generated-post-mortems-and-rebuild-playbooks-for-1700-failed-yc-s) · [Startups.RIP en Product Hunt (hunted.space)](https://hunted.space/product/startups-rip)
-- [Loot Drop (Korben)](https://korben.info/en/loot-drop-startup-graveyard.html) · [IdeaProof, metodología](https://ideaproof.io/startup-failure-database/methodology) · [VCBacked Startup Graveyard](https://www.vcbacked.co/blog/startup-graveyard-report)
-- [Seguimiento de historia de sitios con Wayback (Apify)](https://apify.com/ryanclinton/wayback-machine-search) · [Alternativas a Wayback (Visualping)](https://visualping.io/blog/best-wayback-machine-alternatives)
-- [Product Hunt API v2](https://www.producthunt.com/v2/docs) · [Wayback APIs (Internet Archive)](https://archive.org/help/wayback_api.php) · [mcp-wayback-machine (npm)](https://npmjs.com/package/mcp-wayback-machine) · [Límites de Wayback en 2026 (blog)](https://www.kunalganglani.com/blog/wayback-machine-rate-limiting-mini-wayback.md)
+- Reglas oficiales de Kiroween 2026 (texto completo, 7 de noviembre de 2026)
+- Documentación de Kiro: [Crew](https://kiro.dev/docs/crew/), [MCP](https://kiro.dev/docs/mcp/configuration/), [agentes personalizados](https://kiro.dev/docs/custom-agents/), [powers](https://kiro.dev/docs/powers/), [hooks](https://kiro.dev/docs/hooks/), [PBT](https://kiro.dev/docs/specs/correctness/)
+- [Hacker News Search API (Algolia)](https://hn.algolia.com/api) · [Wayback APIs (Internet Archive)](https://archive.org/help/wayback_api.php) · [Product Hunt API v2](https://www.producthunt.com/v2/docs)
+- Competencia: [Startups.RIP](https://hunted.space/product/startups-rip) · [Loot Drop](https://korben.info/en/loot-drop-startup-graveyard.html) · [IdeaProof](https://ideaproof.io/startup-failure-database/methodology) · [VCBacked](https://www.vcbacked.co/blog/startup-graveyard-report) · [Apify Wayback tracker](https://apify.com/ryanclinton/wayback-machine-search)

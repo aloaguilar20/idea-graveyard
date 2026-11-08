@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test evidence core on save",
+      "trigger": "PostFileSave",
+      "description": "Runs the evidence core unit tests and property-based tests whenever a file in src/core or src/sources is saved.",
+      "matcher": "src/(core|sources)/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run src/core tests/pbt --passWithNoTests --reporter=dot",
+        "timeout": 60
+      }
+    }
+  ]
+}

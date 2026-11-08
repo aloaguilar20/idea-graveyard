@@ -2,7 +2,7 @@
 
 **Evidence-based product lifecycle analyzer with vertical packs framework**
 
-> Kiroween Hackathon 2026 • Category: Frankenstein  
+> Kiroween Hackathon 2026 • Category: to be confirmed (Resurrection recommended)  
 > Built with Kiro IDE • Powered by Claude via AWS Bedrock
 
 ---
@@ -227,11 +227,14 @@ Each vertical = data sources + agents + UI customization
 
 ## 📚 Documentation
 
-- [Requirements (Full Spec)](./docs/REQUIREMENTS.md)
-- [MCP Setup Guide](./docs/MCP_SETUP.md)
-- [App Store Analysis Setup](./docs/APP_STORE_SETUP.md)
-- [Vertical Pack Development](#) (coming soon)
-- [Agent Architecture](#) (coming soon)
+- [Requirements v0.2](./docs/REQUIREMENTS.md) (Spanish; phased scope)
+- [UX/UI north star](./docs/UX_UI.md)
+- [Roadmap](./docs/ROADMAP.md)
+- [Assessment, Nov 7 2026](./docs/ASSESSMENT_2026-11-07.md)
+- [MCP setup](./docs/MCP_SETUP.md)
+- [App Store analysis setup](./docs/APP_STORE_SETUP.md) (phase 3)
+
+> This README still describes the v0.1 concept. It will be rewritten for submission once phase 1 ships.
 
 ---
 
@@ -257,32 +260,3 @@ Powered by:
 **Questions?** Open an issue or check the docs.
 
 🪦 *May your ideas rest in peace... or rise from the grave stronger.*
-
-
----
-
-## 🎨 2026 UI/UX Enhancements
-
-**✨ Modern Design Patterns Implemented**:
-
-- **Fluid Typography**: Responsive text scaling using `clamp()` — no breakpoints needed
-- **Glassmorphism**: Frosted glass cards with backdrop blur for premium depth and layering
-- **Scroll-Driven Animations**: Pure CSS animations triggered by scroll position (no JavaScript)
-- **Micro-interactions**: Delightful hover effects, floating emojis, scale transforms, gradient shifts
-- **Bento Grid Layout**: Flexible, magazine-style adaptive grids that work at any size
-- **Gradient System**: Animated multi-color gradients with shimmer effects on CTAs
-- **Accessibility-First**: Reduced motion support, high contrast mode, WCAG AA compliant
-- **Loading States**: Elegant shimmer skeletons for better perceived performance
-
-**Technical Implementation**:
-- CSS-only animations (GPU-accelerated)
-- Performance-optimized transforms
-- Mobile-first responsive design
-- Container query architecture (prepared)
-- Variable fonts ready (future)
-
-📖 See [UI 2026 Improvements](docs/UI_2026_IMPROVEMENTS.md) for full technical details  
-📖 See [Autocritique 2026](docs/AUTOCRITIQUE_2026.md) for before/after analysis
-
-**View live at**: http://localhost:3000 (after running `npm run dev`)
-

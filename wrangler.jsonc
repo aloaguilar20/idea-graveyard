@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "idea-graveyard",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  // SPA built by Vite into dist/. The Worker only runs first for /api/*.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Per-IP limit for /api/* (REQUIREMENTS §6).
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 30, "period": 60 }
+    }
+  ]
+
+  // Source-response cache (7-day TTL). Create it with:
+  //   npx wrangler kv namespace create CACHE
+  // and paste the returned id here, then uncomment.
+  // "kv_namespaces": [{ "binding": "CACHE", "id": "<id>" }]
+
+  // Secrets and private values (not in this public file):
+  //   npx wrangler secret put GITHUB_TOKEN
+  //   npx wrangler secret put CONTACT_EMAIL   (used in the User-Agent of outbound requests)
+}

@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { HomePage } from './pages/HomePage';
 import { AnalysisPage } from './pages/AnalysisPage';
 import { CoachingPage } from './pages/CoachingPage';
-import { GraveyardPage } from './pages/GraveyardPage';
+
+// Three.js is heavy: keep it out of the initial bundle (steering/tech.md).
+const GraveyardPage = lazy(() =>
+  import('./pages/GraveyardPage').then((m) => ({ default: m.GraveyardPage })),
+);
 
 type Page = 'home' | 'analysis' | 'coaching' | 'graveyard';
 
@@ -48,7 +52,9 @@ function App() {
         />
       )}
       {currentPage === 'graveyard' && (
-        <GraveyardPage onBack={handleBackToHome} />
+        <Suspense fallback={<p role="status">Loading 3D graveyard…</p>}>
+          <GraveyardPage onBack={handleBackToHome} />
+        </Suspense>
       )}
     </div>
   );

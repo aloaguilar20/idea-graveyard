@@ -28,11 +28,9 @@ inclusion: always
 
 ## Cost Controls
 
-- Default max cost per analysis: $0.50 USD
-- Quick mode: ~$0.10
-- Standard report: ~$0.25
-- Deep analysis: ~$0.75
-- Coaching: variable, user-controlled iterations
+- Default AI cap per analysis: $0.25 USD (R13), plus a global daily cap stored in KV
+- When a cap is hit, the analysis continues without AI and Coverage says what was skipped
+- Analysis modes (quick, report, deep, coaching) are phase 3; don't build them before phases 1 and 2 ship
 
 ## Tone & Language
 

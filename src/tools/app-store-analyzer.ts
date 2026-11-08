@@ -163,7 +163,6 @@ export async function analyzeIOSApp(appId: string): Promise<AppStoreAnalysisResu
   let apiCalls = 0;
   const sourcesChecked: string[] = [];
   const dataObtained: string[] = [];
-  const dataUnavailable: string[] = [];
   
   try {
     // Lookup app details

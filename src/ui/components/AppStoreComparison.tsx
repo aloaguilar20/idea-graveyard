@@ -29,7 +29,7 @@ export const AppStoreComparison: React.FC<AppStoreComparisonProps> = ({ analysis
   }
 
   const { facts, comparison } = analysis;
-  const { targetApp, peerAnalysis, gaps, successPatterns } = comparison;
+  const { peerAnalysis, gaps, successPatterns } = comparison;
 
   return (
     <div className="space-y-6">

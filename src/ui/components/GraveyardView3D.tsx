@@ -101,7 +101,7 @@ export const GraveyardView3D: React.FC<GraveyardView3DProps> = ({ peers, onPeerC
           <ambientLight intensity={0.3} />
           <pointLight position={[10, 10, 10]} intensity={0.8} />
           <pointLight position={[-10, 10, -10]} intensity={0.5} />
-          <hemisphereLight groundColor="#1f2937" skyColor="#374151" intensity={0.5} />
+          <hemisphereLight args={["#374151", "#1f2937", 0.5]} />
           
           {/* Ground */}
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
