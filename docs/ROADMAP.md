@@ -63,7 +63,7 @@ Specs de Kiro: `evidence-core`, `peer-discovery`, `survivor-evolution`, `page-fa
 | 1.8 | PBT de las 11 propiedades (REQUIREMENTS §9) sobre `src/core/` | §9 | Propiedades en verde; borrar `tests/pbt/evidence-business-rules.test.ts` |
 | 1.9 | Script de CLI `npm run dig -- "<idea>"` que genera `public/demo/<slug>.json` | R12.2 | Las 4 demos generadas con datos reales |
 | 1.10 | Agentes `forensic` y `devils-advocate` funcionando con los MCP reales (Wayback, HN) sobre las demos | §9 | Informe de refutación por demo; los estados refutados bajan a `unknown` |
-| 1.11 | Hook `Stop` con el PBT del núcleo | §9 | Corre en menos de 10 s y está en verde |
+| 1.11 | ~~Hook `Stop` con el PBT del núcleo~~ Descartado el 8 nov: basta el hook al guardar `src/core` y `src/sources` | §9 | — |
 
 **Control del miércoles 18 de noviembre:** si el benchmark completo no funciona con las 3 demos, F1b arranca con precio y canales, y mensaje y público se terminan antes del 24 (REQUIREMENTS §11).
 
