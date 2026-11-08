@@ -38,7 +38,7 @@ Tests must import production code from `src/core/`. A test that only exercises h
 
 ## Active hooks (`.kiro/hooks/`)
 
-- **Block prohibited data sources** (`PreToolUse`): `.kiro/scripts/check-prohibited-domains.js` exits 2 for any URL on devpost.com, producthunt.com (except `api.producthunt.com`), reddit.com, redd.it, twitter.com or x.com, including URLs nested in Wayback links. If it blocks a call, do not retry it.
+- **Block prohibited data sources** (`PreToolUse`): `.kiro/scripts/check-prohibited-domains.js` exits 2 for any URL on devpost.com, producthunt.com (except `api.producthunt.com`), reddit.com, redd.it, twitter.com, x.com, apps.apple.com or play.google.com, including URLs nested in Wayback links. If it blocks a call, do not retry it.
 - **Test evidence core on save** (`PostFileSave` on `src/core/**` and `src/sources/**`): runs `vitest` on `src/core` and `tests/pbt`.
 
 Planned (see `docs/ROADMAP.md`): a `Stop` hook running the PBT suite once it is green (task 1.11), and a tone check on `src/ui/**` (task 1.20).

@@ -1,6 +1,6 @@
 # Idea Graveyard: requerimientos
 
-Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas · 0.6: prompt para el agente de código, pitch deck y Plausible como caso exitoso) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
+Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas · 0.6: prompt para el agente de código, pitch deck y Plausible como caso exitoso · 0.7: búsqueda de precios en cadena para apps) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
 
 Reemplaza a la versión 0.1 del 30 de octubre (recuperable en el commit `ccbcbb05`). La evaluación que motivó el cambio está en [ASSESSMENT_2026-11-07.md](./ASSESSMENT_2026-11-07.md). El diseño está en [UX_UI.md](./UX_UI.md) y el plan de trabajo en [ROADMAP.md](./ROADMAP.md).
 
@@ -244,6 +244,13 @@ Responde "¿qué hacen los que siguen activos y cómo fortalezco mi idea?": cóm
 - R22.6 IF el usuario entró solo con una idea, THEN THE System SHALL generar un playbook de lanzamiento (precio de entrada habitual, canal habitual, mensajes de los activos) sin brechas.
 - R22.7 THE System SHALL decidir conteos, brechas y orden del playbook con código. La IA solo extrae mensaje y público y redacta el texto final. Toda recomendación sin evidencia directa lleva 🔮 y se oculta si `show_speculative_insights = false`.
 - R22.1a THE System SHALL contar un precio solo si tiene moneda y monto; si no tiene periodo, se muestra como "one-time or unspecified".
+- R22.1b WHEN un par es una app con precio de descarga 0 (el caso común: suscripción o compras dentro de la app), THE System SHALL buscar su precio en este orden y parar en la primera fuente que dé un plan con monto:
+  1. La descripción de la app que devuelve la iTunes Search API (en la validación, 13 de 70 apps traían precios ahí, por ejemplo "$59.99").
+  2. El sitio del desarrollador (`sellerUrl` de la API): la home y el primer enlace que contenga "pricing", "plans", "premium" o "subscribe", respetando `robots.txt` (10 de 53 sitios dieron precios solo con patrones).
+  3. La última captura de esas mismas páginas en Wayback, si la página en vivo no responde o carga los precios con JavaScript.
+  4. Con el texto reunido, el modelo (R13) extrae plan, monto, moneda y periodo, y SHALL devolver la frase exacta de donde sale cada precio. Un precio sin frase de origen se descarta.
+  5. IF ninguna fuente da un precio, THEN THE System SHALL mostrar "Free download + in-app purchases · price not public" y contarlo en la cobertura (R22.8).
+- R22.1c THE System SHALL NOT leer las páginas web de `apps.apple.com` ni de `play.google.com`. Los términos del sitio de Apple prohíben extraer páginas con programas automáticos ([Website Terms of Use](https://www.apple.com/legal/internet-services/terms/site.html)); Google Play queda fuera por prudencia hasta revisar sus términos. Sí se puede enlazar a ellas como evidencia.
 - R22.8 THE System SHALL registrar en la cobertura cuántos pares tenían página de precios legible, cuántos se extrajeron con IA o con patrones y cuántos quedaron sin dato.
 
 ---
@@ -325,7 +332,8 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 | **crt.sh** | Certificados TLS como señal de vida fechada | Público | Inestable y con límites; verificar términos | F2 | ⚠️ |
 | **Vistas de Wikipedia** (Wikimedia REST) | Interés por un concepto desde 2015 | Público, con `User-Agent` | Normalizar por la caída de tráfico humano de 2025 | F3 | ✅ |
 | **npm, PyPI** | Última publicación de paquetes | Público | Verificar límites | F3 | ✅ |
-| **iTunes Search API** | Pares de apps móviles: precio, compras dentro de la app, rating, reseñas, lanzamiento y última versión (R20) | Público, sin clave | Revisar términos antes de F1b | F1 | ⚠️ |
+| **iTunes Search API** | Pares de apps móviles: precio de descarga, descripción, `sellerUrl`, rating, reseñas, lanzamiento y última versión (R20, R22.1b) | Público, sin clave | Revisar términos antes de F1b | F1 | ⚠️ |
+| Páginas web de `apps.apple.com` y `play.google.com` | — | — | Apple prohíbe extraer páginas de su sitio; Google Play, sin revisar | — | ❌ |
 | **Páginas de los pares** (home y precios) | Hechos, precio y modelo (R2.4, R22) | Público, respetando `robots.txt` | Una solicitud por página, `User-Agent` identificable, caché de 7 días | F1 | ✅ |
 | **Bluesky** (AT Protocol) | Menciones desde 2023 | Público | Abierto | F3 | ✅ |
 | Devpost | — | — | Sus términos prohíben extraer datos y administra el hackathon | — | ❌ |
@@ -408,7 +416,7 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 0. ~~Relevancia en F1~~ → **decidido el 7 nov: opción A**, relevancia con IA en F1 (R3.6–R3.8) con respaldo de 2 términos.
 0b. ~~Producto exitoso~~ → **decidido el 8 nov:** de otra industria. Propuesta: Plausible Analytics (ver escenario 3). Pendiente de confirmar.
 0d. **Marcas en el video:** las reglas piden no incluir marcas de terceros sin permiso. Los nombres de productos reales aparecen en la app como datos con fuente, pero en el video conviene no mostrar sus logos ni capturas de sus páginas en primer plano (el fantasma y la Séance se pueden grabar con un caso cuyo dueño dé permiso, o desenfocados). Confirmar el criterio antes de grabar.
-0c. **Precios dentro de la app:** la iTunes Search API no da los precios de las compras dentro de la app. Todas las apps del nicho son gratis con compras internas. ¿Se acepta mostrar solo "free + in-app purchases" o se busca otra fuente autorizada?
+0c. ~~Precios dentro de la app~~ → **decidido el 8 nov:** el sistema los busca en cadena (R22.1b). Medido a mano: 13 de 70 apps por descripción y 10 de 53 por sitio del desarrollador, antes de usar IA y Wayback.
 
 1. **Categoría:** Resurrection (recomendada), Costume Contest o Frankenstein.
 2. ¿Participas solo o en equipo?

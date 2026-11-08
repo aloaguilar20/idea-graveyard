@@ -52,7 +52,7 @@ Specs de Kiro: `evidence-core`, `peer-discovery`, `survivor-evolution`, `page-fa
 | 1.4 | Diff de capturas en `src/core/changes.ts` | R6.2–R6.4 | Cambios con dos capturas fechadas y enlazadas |
 | 1.5 | Términos deterministas en `src/core/terms.ts` | R1.2 | 3 a 6 términos por idea |
 | 1.6 | Adaptadores en `src/sources/` con `fetch` inyectado: HN Algolia, GitHub, Wayback CDX y capturas `id_`, HTTP, DNS (DoH), RDAP | R3, R4.6 | Cada adaptador probado con respuestas grabadas, sin red |
-| 1.6a | Adaptador de páginas (home y precios, con `robots.txt`) y de iTunes Search, migrando `app-store-analyzer.ts` al núcleo; arreglar sus 4 tests y los textos que suenan a predicción | R2.1, R20 | Precios de los pares activos de las 3 demos extraídos o marcados "no public pricing" |
+| 1.6a | Adaptador de páginas (home y precios, con `robots.txt`), de iTunes Search y la cadena de precios para apps (R22.1b), migrando `app-store-analyzer.ts` al núcleo; arreglar sus 4 tests y los textos que suenan a predicción | R2.1, R20 | Precios de los pares activos de las 3 demos extraídos o marcados "no public pricing" |
 | 1.6b | Capa de IA en `src/ai/`: Bedrock con `aws4fetch`, medidor de costo, tope por análisis y tope diario en KV, y respaldo por patrones | R13 | Costo real registrado; con la IA apagada el análisis termina igual |
 | 1.6c | Hechos de página con fragmento de origen, en el usuario y en cada par activo | R2.4–R2.6 | Cada hecho muestra el texto del que sale |
 | 1.6d | Canales de lanzamiento (Show HN, App Store) y señales de visibilidad | R6.5, R8 | Conteos por canal con fuente |
@@ -132,6 +132,7 @@ Solo si la puerta F2 se cumple antes del 29 de noviembre. Si no, pasa a después
 
 ## Registro de cambios
 
+- **8 nov 2026 (b):** cadena de precios para apps (R22.1b) y exclusión de las páginas de `apps.apple.com` y `play.google.com` (R22.1c, también en el hook).
 - **8 nov 2026:** R2.8 (prompt para el agente de código) en F1, R2.9 (pitch deck) en F2 con puerta el 22 nov, Plausible como caso exitoso de otra industria, tareas del autor.
 - **7 nov 2026 (d):** decisión A (relevancia con IA en F1, tareas 1.6f). Demos: uptime monitoring, AI bedtime stories, app de Biblicuentos en desarrollo (self-reported, tarea 1.6g) y un producto exitoso del nicho.
 - **7 nov 2026 (c):** validación con datos reales (0.8). Cambian R3.2, R4.3, R5.5, R20.3, R22.1a y NF-Fuentes. Demos para el video: uptime monitoring (cementerio), AI bedtime stories (playbook), soferbible.app ("your product").

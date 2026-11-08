@@ -64,7 +64,7 @@ Términos: "bible stories", "children bible", "kids bible", "bible stories kids 
 **Consecuencias:**
 - Esta demo sirve para el **benchmark y el playbook**, no para el cementerio.
 - La relevancia con IA (decisión A) es imprescindible: sin ella, el benchmark mezclaría apps de la Biblia para niños con herramientas para novelistas.
-- La iTunes Search API no da los precios de las compras dentro de la app. Queda como decisión pendiente (REQUIREMENTS §12, 0c).
+- La iTunes Search API no da los precios de las compras dentro de la app. Medición del 8 nov sobre 70 apps del nicho: la descripción trae precios en 13 (por ejemplo, Dwell: "$14.99", "$59.99"); el sitio del desarrollador (`sellerUrl`, presente en 56) dio precios en 10 de 53 solo con patrones (WindowSeat: "$9.99/mo", Faithful Kids: "$97 /year"). Hay ruido que necesita al modelo: subsplash.com es una plataforma, no la app. Decisión: búsqueda en cadena, R22.1b. Las páginas de `apps.apple.com` quedan fuera por los términos de Apple (R22.1c).
 
 ## 4. Recomendación para las demos y el video
 

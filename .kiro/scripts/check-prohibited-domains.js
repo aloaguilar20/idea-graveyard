@@ -19,6 +19,8 @@ const PROHIBITED = [
   { domain: 'redd.it', reason: 'Reddit API terms are restrictive' },
   { domain: 'twitter.com', reason: 'X/Twitter API is expensive and restricted' },
   { domain: 'x.com', reason: 'X/Twitter API is expensive and restricted' },
+  { domain: 'apps.apple.com', reason: 'Apple website terms forbid page-scraping; use the iTunes Search API (itunes.apple.com) instead' },
+  { domain: 'play.google.com', reason: 'Google Play pages excluded until their terms are reviewed' },
 ];
 
 const URL_PATTERN = /https?:\/\/[^\s'"`<>()\\]+/gi;
