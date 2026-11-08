@@ -11,7 +11,7 @@ Source of truth: `docs/REQUIREMENTS.md` section 7. Plan and order of work: `docs
 - **Frontend:** Vite + React 18 + TypeScript (strict) + Tailwind. Single-page app.
 - **Backend:** one Cloudflare Worker (Hono) that serves the built SPA as static assets and the API under `/api/*`. Config in `wrangler.jsonc`. Deploy with `npx wrangler deploy`.
 - **Storage:** KV for source-response cache (7-day TTL) and the daily AI counter. R2 for analyzed page HTML. D1 only in phase 2.
-- **AI:** Claude on Amazon Bedrock, signed with `aws4fetch` from the Worker. Every call goes through the cost meter in `src/ai/`.
+- **AI:** Cloudflare Workers AI (`@cf/google/gemma-4-26b-a4b-it` by default, free plan), through the `AI` binding in the Worker and the REST API from the CLI. Provider sits behind the `AiClient` interface in `src/ai/`. Every call goes through the cost meter. The model must quote its source text; code checks the quote exists before using anything it returns.
 - **Tests:** Vitest + fast-check. Run once with `npx vitest run`, never in watch mode.
 
 ## Testing policy (user decision, Nov 8)

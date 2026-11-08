@@ -9,7 +9,10 @@ import { checkDns, checkSite } from './site';
 import { createWaybackClient } from './wayback';
 import { searchApps, type AppRecord } from './itunes';
 import { createPageReader } from './page';
-import { findAppPrice, findSitePrice, type PriceFinding } from './pricing';
+import { findAppPrice, findSitePrice, type AiDeps, type PriceFinding } from './pricing';
+import { classifyRelevance } from '../ai/relevance';
+import { CostMeter } from '../ai/meter';
+import type { AiClient } from '../ai/client';
 
 export interface TermReport {
   term: string;
@@ -29,6 +32,7 @@ export interface DiscoveryResult {
   /** R22.1b: price findings for active peers, by peer id. */
   prices: Record<string, PriceFinding>;
   apps: Record<string, AppRecord>;
+  ai: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[] };
 }
 
 export interface DiscoverOptions {
@@ -36,6 +40,11 @@ export interface DiscoverOptions {
   apps?: boolean;
   /** How many active sites, and separately how many active apps, to price (R22.1: up to 12). 0 disables pricing. */
   priceActive?: number;
+  /** The idea in the user's words, for relevance (R3.6). */
+  idea?: string;
+  /** null = no AI: term fallback for relevance, patterns only for prices. */
+  ai?: AiClient | null;
+  aiCapUsd?: number;
 }
 
 export const MAX_APP_PEERS = 20;
@@ -169,30 +178,63 @@ export async function discover(
     });
   }
 
+  // R3.6–R3.8: relevance for every peer in one call (AI) or by matched terms (fallback).
+  const meter = new CostMeter(options.aiCapUsd ?? 0.25);
+  const aiErrors: string[] = [];
+  const usedFor: string[] = [];
+  const rel = await classifyRelevance(
+    options.idea ?? terms.join(', '),
+    peers.map((p) => ({ id: p.id, text: p.match?.text ?? p.name, matchedTerms: p.matchedTerms })),
+    options.ai ?? null,
+    meter,
+  );
+  if (rel.usedAi) usedFor.push('relevance');
+  if (rel.error) aiErrors.push(`relevance: ${rel.error}`);
+  for (const p of peers) {
+    const v = rel.verdicts.get(p.id);
+    if (v) Object.assign(p, { relevance: v.relevance, relevanceReason: v.reason, relevanceBy: v.by });
+  }
+  const aiDeps: AiDeps = options.ai ? { client: options.ai, meter } : null;
+
   // R22.1b: price chain for active peers (sites first, then apps), up to options.priceActive.
   const prices: Record<string, PriceFinding> = {};
   const limit = options.priceActive ?? 12;
   if (limit > 0) {
     const reader = createPageReader(ctx);
-    const active = peers.filter((p) => p.claim.status === 'active' && p.kind !== 'repo');
+    // Only peers judged the same idea feed the benchmark (R3.7).
+    const active = peers.filter((p) => p.claim.status === 'active' && p.kind !== 'repo' && p.relevance === 'same_idea');
     // Sites and apps each get their own quota; apps by review count (the visibility signal).
     const appsByReviews = active.filter((p) => p.kind === 'app').sort((a, b) => (apps[b.id]?.reviews ?? 0) - (apps[a.id]?.reviews ?? 0));
     const pick = [...active.filter((p) => p.kind === 'site').slice(0, limit), ...appsByReviews.slice(0, limit)];
     for (const [index, p] of pick.entries()) {
       onProgress({ stage: 'pricing', index, total: pick.length, id: p.id });
       try {
-        prices[p.id] = p.kind === 'app' ? await findAppPrice(apps[p.id], reader) : await findSitePrice(`https://${p.id}/`, reader);
+        prices[p.id] = p.kind === 'app' ? await findAppPrice(apps[p.id], reader, aiDeps) : await findSitePrice(`https://${p.id}/`, reader, {}, aiDeps);
       } catch (e) {
         fail(failures, 'pages', reasonOf(e), 1);
       }
     }
   }
 
-  const used: SourceReport['source'][] = ['show_hn', 'github', 'wayback', 'http', 'dns', ...(options.apps ? (['itunes'] as const) : []), ...(limit > 0 ? (['pages'] as const) : [])];
+  if (Object.values(prices).some((f) => f.source?.by === 'ai')) usedFor.push('prices');
+  if (meter.skipped) aiErrors.push(`${meter.skipped} AI calls skipped: budget reached`);
+  if (aiErrors.length) fail(failures, 'ai', aiErrors[0]);
+
+  const used: SourceReport['source'][] = ['show_hn', 'github', 'wayback', 'http', 'dns', ...(options.apps ? (['itunes'] as const) : []), ...(limit > 0 ? (['pages'] as const) : []), 'ai'];
   const sources: SourceReport[] = used.map((source) => {
     const f = failures.get(source);
     return f ? { source, state: 'failed', reason: f.reason, peersAffected: f.peers || undefined } : { source, state: 'checked' };
   });
 
-  return { peers, terms: termReports, sources, found: grouped.found + appsById.size, capped: grouped.capped, dropped: grouped.dropped, prices, apps };
+  return {
+    peers,
+    terms: termReports,
+    sources,
+    found: grouped.found + appsById.size,
+    capped: grouped.capped,
+    dropped: grouped.dropped,
+    prices,
+    apps,
+    ai: { usedFor, costUsd: meter.spentUsd, neurons: meter.spentNeurons, capUsd: meter.capUsd, skipped: meter.skipped, errors: aiErrors },
+  };
 }

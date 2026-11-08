@@ -13,7 +13,7 @@
       "term": "children bible",
       "tooBroad": false,
       "appStoreTotal": 25,
-      "showHnTotal": 2,
+      "showHnTotal": 1,
       "githubTotal": 103
     },
     {
@@ -45,6 +45,11 @@
           "step": "pricing_path",
           "url": "https://kiku-jw.github.io/pricing",
           "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://kiku-jw.github.io/",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
@@ -62,96 +67,11 @@
           "step": "pricing_path",
           "url": "https://biblestories.org/pricing",
           "outcome": "http_error 404"
-        }
-      ],
-      "status": "not_public"
-    },
-    "brandonjcampbell.github.io": {
-      "model": "unknown",
-      "mentions": [],
-      "tried": [
-        {
-          "step": "home",
-          "url": "https://brandonjcampbell.github.io/",
-          "outcome": "http_error 404"
         },
         {
-          "step": "pricing_path",
-          "url": "https://brandonjcampbell.github.io/pricing",
-          "outcome": "http_error 404"
-        }
-      ],
-      "status": "not_public"
-    },
-    "find-bible-scripture.netlify.app": {
-      "model": "unknown",
-      "mentions": [],
-      "tried": [
-        {
-          "step": "home",
-          "url": "https://find-bible-scripture.netlify.app/",
-          "outcome": "no price (wayback)"
-        },
-        {
-          "step": "pricing_path",
-          "url": "https://find-bible-scripture.netlify.app/pricing",
-          "outcome": "http_error 404"
-        }
-      ],
-      "status": "not_public"
-    },
-    "app:282935706": {
-      "model": "unknown",
-      "mentions": [],
-      "tried": [
-        {
-          "step": "app_description",
-          "url": "https://apps.apple.com/us/app/bible/id282935706?uo=4",
-          "outcome": "no price"
-        },
-        {
-          "step": "home",
-          "url": "https://www.bible.com/about",
-          "outcome": "no price (live)"
-        },
-        {
-          "step": "pricing_path",
-          "url": "https://www.bible.com/pricing",
-          "outcome": "http_error 404"
-        }
-      ],
-      "status": "not_public"
-    },
-    "app:6742866659": {
-      "model": "in_app_purchases",
-      "mentions": [],
-      "tried": [
-        {
-          "step": "app_description",
-          "url": "https://apps.apple.com/us/app/bible-study-manna/id6742866659?uo=4",
-          "outcome": "no price"
-        },
-        {
-          "step": "developer_site",
-          "url": "",
-          "outcome": "no developer site"
-        }
-      ],
-      "status": "not_public"
-    },
-    "app:1055647135": {
-      "model": "in_app_purchases",
-      "mentions": [],
-      "tried": [
-        {
-          "step": "app_description",
-          "url": "https://apps.apple.com/us/app/bible-coloring-book-for-kids/id1055647135?uo=4",
-          "outcome": "no price"
-        },
-        {
-          "step": "developer_site",
-          "url": "https://apps.apple.com/developer/irina-schens/id460727003",
-          "outcome": "no developer site"
+          "step": "ai",
+          "url": "https://biblestories.org/",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
@@ -174,61 +94,14 @@
           "step": "pricing_path",
           "url": "https://superbook.cbn.com/pricing",
           "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/superbook-kids-bible/id606378030?uo=4",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
-    },
-    "app:992237916": {
-      "model": "unknown",
-      "mentions": [],
-      "tried": [
-        {
-          "step": "app_description",
-          "url": "https://apps.apple.com/us/app/the-macarthur-study-bible/id992237916?uo=4",
-          "outcome": "no price"
-        },
-        {
-          "step": "home",
-          "url": "http://www.studybible.org",
-          "outcome": "no price (live)"
-        },
-        {
-          "step": "pricing_path",
-          "url": "http://www.studybible.org/pricing",
-          "outcome": "http_error 404"
-        }
-      ],
-      "status": "not_public"
-    },
-    "app:1477465492": {
-      "model": "free_trial",
-      "entry": {
-        "amount": 2.99,
-        "currency": "USD",
-        "period": "week",
-        "quote": "tains an auto-renewing subscription for $2.99 per week. You can try out the"
-      },
-      "mentions": [
-        {
-          "amount": 2.99,
-          "currency": "USD",
-          "period": "week",
-          "quote": "tains an auto-renewing subscription for $2.99 per week. You can try out the"
-        }
-      ],
-      "source": {
-        "url": "https://apps.apple.com/us/app/bible-quiz-scripture-trivia/id1477465492?uo=4",
-        "via": "app_store_description",
-        "step": "app_description"
-      },
-      "tried": [
-        {
-          "step": "app_description",
-          "url": "https://apps.apple.com/us/app/bible-quiz-scripture-trivia/id1477465492?uo=4",
-          "outcome": "price 2.99 USD"
-        }
-      ],
-      "status": "found"
     },
     "app:6745900126": {
       "model": "in_app_purchases",
@@ -248,28 +121,11 @@
           "step": "pricing_path",
           "url": "https://www.idea-garden.xyz/pricing",
           "outcome": "http_error 404"
-        }
-      ],
-      "status": "not_public"
-    },
-    "app:6761736440": {
-      "model": "unknown",
-      "mentions": [],
-      "tried": [
-        {
-          "step": "app_description",
-          "url": "https://apps.apple.com/us/app/biblewatch-watch-the-bible/id6761736440?uo=4",
-          "outcome": "no price"
         },
         {
-          "step": "home",
-          "url": "https://biblewatch.co",
-          "outcome": "no price (live)"
-        },
-        {
-          "step": "pricing_path",
-          "url": "https://biblewatch.co/pricing",
-          "outcome": "no price (live)"
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/bible-bff-modern-bible-stories/id6745900126?uo=4",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
@@ -292,6 +148,11 @@
           "step": "pricing_path",
           "url": "http://www.bible.com/pricing",
           "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/bible-app-for-kids/id668692393?uo=4",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
@@ -314,6 +175,11 @@
           "step": "pricing_path",
           "url": "http://www.readbrilliant.com/pricing",
           "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/brilliant-bible/id1583392646?uo=4",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
@@ -336,45 +202,198 @@
           "step": "pricing_path",
           "url": "https://storystas.com/pricing",
           "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/bible-for-kids-bedtime-stories/id1606903165?uo=4",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
     },
-    "app:705286113": {
-      "model": "free_trial",
-      "entry": {
-        "amount": 10.99,
-        "currency": "USD",
-        "period": "month",
-        "quote": "hone or iPad\n- Choose your plan: either $10.99/month or $69.99/year (USD)\n-"
-      },
-      "mentions": [
-        {
-          "amount": 10.99,
-          "currency": "USD",
-          "period": "month",
-          "quote": "hone or iPad\n- Choose your plan: either $10.99/month or $69.99/year (USD)\n-"
-        },
-        {
-          "amount": 69.99,
-          "currency": "USD",
-          "period": "year",
-          "quote": "hoose your plan: either $10.99/month or $69.99/year (USD)\n- Enter your billi"
-        }
-      ],
-      "source": {
-        "url": "https://apps.apple.com/us/app/minno-kids-bible-videos/id705286113?uo=4",
-        "via": "app_store_description",
-        "step": "app_description"
-      },
+    "app:1063358442": {
+      "model": "unknown",
+      "mentions": [],
       "tried": [
         {
           "step": "app_description",
-          "url": "https://apps.apple.com/us/app/minno-kids-bible-videos/id705286113?uo=4",
-          "outcome": "price 10.99 USD"
+          "url": "https://apps.apple.com/us/app/god-for-kids-family-bible-app/id1063358442?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://content.scriptureunion.org.uk/quarterly-subscription",
+          "outcome": "no price (wayback)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://content.scriptureunion.org.uk/pricing",
+          "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/god-for-kids-family-bible-app/id1063358442?uo=4",
+          "outcome": "no plans (0 rejected)"
         }
       ],
-      "status": "found"
+      "status": "not_public"
+    },
+    "app:1139430785": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/bible-stories-in-english-new/id1139430785?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://offline-bibles.web.app",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://offline-bibles.web.app/pricing",
+          "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/bible-stories-in-english-new/id1139430785?uo=4",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "app:959883048": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/sunscool-bible-for-kids/id959883048?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "developer_site",
+          "url": "",
+          "outcome": "no developer site"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/sunscool-bible-for-kids/id959883048?uo=4",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "app:1508607899": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/bible-stories-for-the-young/id1508607899?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://biblestoriesonline.com/mobile-app",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://biblestoriesonline.com/pricing",
+          "outcome": "not_html"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/bible-stories-for-the-young/id1508607899?uo=4",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "app:1632203665": {
+      "model": "in_app_purchases",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/i-read-the-bible-app-for-kids/id1632203665?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://www.sierrachica.com",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://www.sierrachica.com/pricing",
+          "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/i-read-the-bible-app-for-kids/id1632203665?uo=4",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "app:6599496010": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/kids-bible-stories-grace/id6599496010?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://brightlabapps.com",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://brightlabapps.com/pricing",
+          "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/kids-bible-stories-grace/id6599496010?uo=4",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "app:6790445150": {
+      "model": "in_app_purchases",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://sites.google.com/view/bible-for-kids-pp/home",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://sites.google.com/pricing",
+          "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
     }
   },
   "apps": {
@@ -677,8 +696,8 @@
       "genre": "Reference"
     }
   },
-  "generatedAt": "2026-11-08T23:27:08.980Z",
-  "found": 166,
+  "generatedAt": "2026-11-08T23:53:38.750Z",
+  "found": 165,
   "capped": true,
   "dropped": {
     "prohibited": 0,
@@ -715,7 +734,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible coloring book for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1063358442",
@@ -746,7 +768,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Family Bible app for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1139430785",
@@ -777,7 +802,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible stories in English.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1477465492",
@@ -808,7 +836,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible quiz and trivia app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1508607899",
@@ -840,7 +871,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible stories for the young.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1583392646",
@@ -871,7 +905,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Brilliant Illustrations Bible app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1606903165",
@@ -903,7 +940,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible bedtime stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1632203665",
@@ -934,7 +974,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible app for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:282935706",
@@ -966,7 +1009,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "General Bible app by Life.Church.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:606378030",
@@ -999,7 +1045,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Superbook Kids Bible app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:6599496010",
@@ -1030,7 +1079,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Kids Bible Stories app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:668692393",
@@ -1063,7 +1115,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible App for Kids by Life.Church.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:6742866659",
@@ -1094,7 +1149,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible study app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:6745900126",
@@ -1125,7 +1183,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Modern Bible stories app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:6761736440",
@@ -1156,7 +1217,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "App to watch the Bible.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:6772596883",
@@ -1188,7 +1252,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible App for Kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:6790445150",
@@ -1220,7 +1287,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible stories and games for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:705286113",
@@ -1251,7 +1321,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Kids Bible videos.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:959883048",
@@ -1282,7 +1355,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "SunScool - Bible for Kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:992237916",
@@ -1313,7 +1389,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Study Bible for adults.",
+      "relevanceBy": "ai"
     },
     {
       "id": "autostockfootage.com",
@@ -1363,7 +1442,10 @@
             "note": "Responds with HTTP 200 (https://autostockfootage.com/)"
           }
         ]
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "AI tool for turning scripts into stock footage.",
+      "relevanceBy": "ai"
     },
     {
       "id": "biblestories.org",
@@ -1413,7 +1495,10 @@
             "note": "Responds with HTTP 200 (https://biblestories.org/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Presents the bible as short stories to read and share.",
+      "relevanceBy": "ai"
     },
     {
       "id": "books-by-ai.vercel.app",
@@ -1468,7 +1553,10 @@
           "start": "2023-08-08",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "General AI tool for creating books on any topic.",
+      "relevanceBy": "ai"
     },
     {
       "id": "brandonjcampbell.github.io",
@@ -1511,7 +1599,10 @@
             "note": "Responds with HTTP 200 (https://brandonjcampbell.github.io/Silky/)"
           }
         ]
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Narrative development assistant for fiction writers.",
+      "relevanceBy": "ai"
     },
     {
       "id": "door43.org",
@@ -1566,7 +1657,10 @@
           "start": "2026-03-10",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Part of Open Bible Stories project featuring Bible stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "dorcas-amoo.github.io",
@@ -1614,7 +1708,10 @@
           "start": "2020-07-18",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible memory game for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "find-bible-scripture.netlify.app",
@@ -1664,7 +1761,10 @@
             "note": "Responds with HTTP 404 (https://find-bible-scripture.netlify.app/)"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Tool to find Bible references from story descriptions.",
+      "relevanceBy": "ai"
     },
     {
       "id": "kiku-jw.github.io",
@@ -1709,7 +1809,10 @@
             "note": "Responds with HTTP 200 (https://kiku-jw.github.io/bible-quiz-kids/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Interactive Bible quiz with multilingual story screens and illustrations for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "kuralgpt.app",
@@ -1764,7 +1867,10 @@
           "start": "2025-04-09",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Search tool for ancient Tamil scripture.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:akshayyohannan/effective-winner",
@@ -1799,7 +1905,10 @@
           "start": "2022-03-23",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Discusses practical purpose of Scripture, not an illustrated app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:alexpaulk/crfkidsbibleclass",
@@ -1833,7 +1942,10 @@
           "start": "2020-03-14",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible class resource for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:asystole-2/testblog",
@@ -1862,7 +1974,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Blog website based around the bible for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:authenticpaulmeyers/bible-ai-chat",
@@ -1891,7 +2006,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI Chatbot to narrate Bible stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:bermufine/dcmp",
@@ -1926,7 +2044,10 @@
           "start": "2022-03-10",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Relates to Congolese national television history.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:bibleworld/bibleworld",
@@ -1960,7 +2081,10 @@
           "start": "2017-02-09",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible stories telling website for 5-10 year old kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:canuk/bible_for_children",
@@ -1994,7 +2118,10 @@
           "start": "2017-06-30",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Lightweight Bible for children using HTML5.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:devpetruskeller/bfc",
@@ -2028,7 +2155,42 @@
           "start": "2022-03-07",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible for Children.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "repo:gdafneevr15-cell/children-bible-stories",
+      "name": "gdafneevr15-cell/Children-Bible-Stories",
+      "kind": "repo",
+      "url": "https://github.com/gdafneevr15-cell/Children-Bible-Stories",
+      "launchedAt": "2025-09-28",
+      "matchedTerms": [
+        "children bible"
+      ],
+      "match": {
+        "text": "gdafneevr15-cell/Children-Bible-Stories: ",
+        "url": "https://github.com/gdafneevr15-cell/Children-Bible-Stories",
+        "source": "GitHub"
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "repo_no_rule",
+        "explanation": "The last commit is between 12 and 24 months old.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2025-09-28",
+            "url": "https://github.com/gdafneevr15-cell/Children-Bible-Stories",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Children's Bible stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:guymicciche/gembiblebooks",
@@ -2062,7 +2224,10 @@
           "start": "2019-05-22",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Children's game to help learn Bible books.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:gwaihirf22/lion-tails",
@@ -2091,7 +2256,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI platform generating interactive children's Bible stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:jamesfoster12/effective-winner",
@@ -2126,7 +2294,10 @@
           "start": "2022-03-28",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Discusses practical purpose of Scripture, not an illustrated app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:jjmanndev/epic-collection",
@@ -2160,7 +2331,10 @@
           "start": "2020-07-07",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible lessons for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:justinstark2022/kingdomkidssecretplace",
@@ -2189,7 +2363,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "AI parental control Bible teaching app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:kudatech01/kidsbiblemobileapp",
@@ -2218,7 +2395,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Mobile app for kids' Bible.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:m2web/alexabiblequiz",
@@ -2252,7 +2432,10 @@
           "start": "2016-08-06",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible quiz for children via Amazon Alexa.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:mykemtende/biblestoriesforkidsapp",
@@ -2286,7 +2469,10 @@
           "start": "2024-03-19",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bible stories for kids app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:ngominhtrint/gloria",
@@ -2320,7 +2506,10 @@
           "start": "2018-01-26",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Flash card application for learning Bible for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:paulrod20/kingdom-kids-ios",
@@ -2350,7 +2539,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Faith-based interactive app for Christian kids with stories and games.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:quintorp/cbr",
@@ -2384,7 +2576,10 @@
           "start": "2014-09-17",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Children's Bible Reader.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:raboriel/bibletrip",
@@ -2413,7 +2608,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible app focused on trip stories on a map.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:reginajose23/kids_story_app",
@@ -2442,7 +2640,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "App for children containing Bible stories and videos.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:rom1212/rbwk",
@@ -2476,7 +2677,10 @@
           "start": "2018-02-27",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "App to read Bible with kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:samdaj6/children-bible",
@@ -2505,7 +2709,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Children's Bible content.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:samdaj6/children-s-bible",
@@ -2539,7 +2746,10 @@
           "start": "2024-10-15",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Children's Bible content.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:strongcoders/childrensbiblestories",
@@ -2573,7 +2783,10 @@
           "start": "2014-09-02",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Product name implies children's Bible stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:tassiannir/taril-s-",
@@ -2607,7 +2820,10 @@
           "start": "2023-01-25",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Bible inspired clothing for various ages.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:tosin-jd/children-bible-quiz",
@@ -2636,7 +2852,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible quiz for children.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:unfoldingword-dev/obs-translation-app",
@@ -2670,57 +2889,10 @@
           "start": "2016-08-31",
           "end": "2026-11-08"
         }
-      }
-    },
-    {
-      "id": "speicherleck.de",
-      "name": "speicherleck.de",
-      "kind": "site",
-      "url": "https://www.speicherleck.de/iblech/zufall-im-browser/index.en.html",
-      "launchedAt": "2016-07-10",
-      "matchedTerms": [
-        "children bible"
-      ],
-      "match": {
-        "text": "Show HN: Experiments with randomness using client-side Python for children",
-        "url": "https://news.ycombinator.com/item?id=12065581",
-        "source": "Hacker News"
       },
-      "claim": {
-        "status": "unknown",
-        "rule": "no_rule",
-        "explanation": "The site responds, but no dated change in the last 12 months was found.",
-        "evidence": [
-          {
-            "kind": "post",
-            "date": "2016-07-10",
-            "url": "https://news.ycombinator.com/item?id=12065581",
-            "source": "Hacker News",
-            "note": "Show HN: Experiments with randomness using client-side Python for children"
-          },
-          {
-            "kind": "snapshot",
-            "date": "2025-04-25",
-            "url": "https://web.archive.org/web/20250425065249/speicherleck.de",
-            "source": "Wayback Machine",
-            "note": "Last live capture"
-          },
-          {
-            "kind": "dns_check",
-            "date": "2026-11-08",
-            "url": "idea-graveyard:check",
-            "source": "Idea Graveyard check",
-            "note": "Domain resolves"
-          },
-          {
-            "kind": "http_check",
-            "date": "2026-11-08",
-            "url": "idea-graveyard:check",
-            "source": "Idea Graveyard check",
-            "note": "Responds with HTTP 200 (https://www.speicherleck.de/iblech/zufall-im-browser/index.en.html)"
-          }
-        ]
-      }
+      "relevance": "adjacent",
+      "relevanceReason": "Translation tool for the Open Bible Stories project.",
+      "relevanceBy": "ai"
     },
     {
       "id": "teachernneka-fwc.vercel.app",
@@ -2768,7 +2940,10 @@
           "start": "2024-04-30",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bible school for children and teenagers.",
+      "relevanceBy": "ai"
     },
     {
       "id": "ufw.io",
@@ -2811,30 +2986,37 @@
             "note": "Responds with HTTP 200 (https://unfoldingword.org/for-translators/tools/)"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Tool to translate Bible stories into different languages.",
+      "relevanceBy": "ai"
     }
   ],
   "baseRate": {
-    "known": 30,
-    "active": 7,
-    "inactive": 22,
-    "closed": 1,
+    "known": 14,
+    "active": 5,
+    "inactive": 9,
+    "closed": 0,
     "acquired": 0,
-    "medianLifespanYears": 0,
-    "lifespanSample": 5,
+    "medianLifespanYears": 14.9,
+    "lifespanSample": 1,
     "enough": true,
     "excluded": {
-      "unknown_status": 10,
+      "unknown_status": 4,
       "user_product": 0,
-      "not_same_idea": 0,
+      "not_same_idea": 22,
       "app_search_only": 20
     }
   },
-  "baseRateText": "Of 30 attempts with a known status, 7 are still active (23%). Median lifespan of closed or inactive attempts: 0 years (5 cases).",
-  "exclusionsText": "Not counted: 10 with unknown status, 20 found only through App Store search, which lists live apps only.",
+  "baseRateText": "Of 14 attempts with a known status, 5 are still active (36%). Median lifespan of closed or inactive attempts: 14.9 years (1 case).",
+  "exclusionsText": "Not counted: 4 with unknown status, 22 not the same idea, 20 found only through App Store search, which lists live apps only.",
   "coverage": {
     "analyzedAt": "2026-11-08",
     "sources": [
+      {
+        "source": "ai",
+        "state": "checked"
+      },
       {
         "source": "dns",
         "state": "checked"
@@ -2867,8 +3049,8 @@
     "peersFound": 60,
     "peersWithProvenStatus": 50,
     "peersUnknown": 10,
-    "excludedFromBaseRate": 30,
-    "aiCostUsd": 0,
+    "excludedFromBaseRate": 46,
+    "aiCostUsd": 0.002077299926877022,
     "aiCapUsd": 0.25
   }
 }

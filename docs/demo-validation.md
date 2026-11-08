@@ -90,3 +90,21 @@ Siguiente paso del roadmap: F1a (specs `evidence-core` y `peer-discovery`). Las 
 La corrida encontró 4 errores de lectura de precios que ahora tienen su test con la frase real: código de moneda antes del periodo ("$4.95 USD/month"), decimales con espacios ("£ 9 . 99"), créditos por unidad que se tomaban como plan ("$0.50 / story") y dinero dentro de un cuento que se tomaba como precio ("ended up with $16").
 
 En la Biblia infantil, las apps más grandes (Bible App for Kids, Superbook, YouVersion) son gratis de verdad, sin precio que encontrar. El resto necesita el paso con IA (R22.1b.4, tarea 1.6b). La tasa base de ese caso ("7 de 30 activos") está contaminada por repos de novelistas: depende de la relevancia con IA (tarea 1.6f).
+
+## 6. Con IA (Workers AI, 8 nov, tareas 1.6b y 1.6f)
+
+Caso Biblia infantil, mismos términos, con y sin IA:
+
+| | Sin IA (regla de 2 términos) | Con IA (`gemma-4-26b`) |
+|---|---|---|
+| Tasa base | "Too few cases to conclude: 5 attempts" | "Of 14 attempts with a known status, 5 are still active" |
+| Pares fuera de la misma idea | 35 (todo lo que coincide en 1 término) | 22 adjacent + 8 unrelated, cada uno con motivo |
+| Ejemplos de `unrelated` | — | "Narrative development assistant for fiction writers", "Bible inspired clothing", "Search tool for ancient Tamil scripture" |
+| Costo | 0 | 189 neurons (USD 0,0021); el plan gratuito da 10 000 por día |
+| Tiempo | 33 s | 106 s |
+
+**Hallazgo técnico:** Gemma 4 razona antes de responder. Con 60 pares gastó los 5 100 tokens de salida pensando, tardó 144 s y devolvió una respuesta vacía. Con `enable_thinking: false` (documentación de Workers AI) tarda 31 s, cuesta 71 neurons y devuelve JSON válido.
+
+**Precios:** de 14 apps y sitios activos de la misma idea, ninguno publica precio en su descripción ni en su web; el paso con IA tampoco encontró ninguno, y no rechazó ninguno inventado. Las dos apps con precio de la corrida anterior (Minno, videos; Bible Quiz, trivia) quedaron como `adjacent`. Es un dato para el benchmark de Biblicuentos: "0 of 14 active kids Bible apps publish a price; 4 mention in-app purchases".
+
+**Pendiente:** 106 s está dentro de los 2 minutos de R6, pero la relevancia tarda 30 s de una vez; en la UI conviene mostrar los pares antes de que llegue.

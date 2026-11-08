@@ -140,6 +140,9 @@ export interface Peer {
   match?: { text: string; url: string; source: string };
   /** AI opinion (R3.6). Missing when AI was unavailable and the fallback applied upstream. */
   relevance?: Relevance;
+  relevanceReason?: string;
+  /** 'ai' = model opinion (🔮); 'terms' = fallback rule R3.7. */
+  relevanceBy?: 'ai' | 'terms';
   isUserProduct?: boolean;
   /** Found only through App Store search, which lists live apps only (R5.5). */
   appSearchOnly?: boolean;

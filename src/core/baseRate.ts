@@ -3,6 +3,8 @@ import type { Peer } from './types';
 
 /** R5.1: minimum number of peers with a known status before showing rates. */
 export const MIN_KNOWN_FOR_RATE = 8;
+/** A median of 1 or 2 lifespans is an anecdote, not a pattern (live run: "14.9 years (1 case)"). */
+export const MIN_LIFESPAN_SAMPLE = 3;
 
 export type ExclusionReason = 'unknown_status' | 'user_product' | 'not_same_idea' | 'app_search_only';
 
@@ -77,7 +79,7 @@ export function describeBaseRate(r: BaseRate): string {
   const pct = Math.round((r.active / r.known) * 100);
   const head = `Of ${r.known} attempts with a known status, ${r.active} ${r.active === 1 ? 'is' : 'are'} still active (${pct}%).`;
   const life =
-    r.medianLifespanYears !== null
+    r.medianLifespanYears !== null && r.lifespanSample >= MIN_LIFESPAN_SAMPLE
       ? ` Median lifespan of closed or inactive attempts: ${r.medianLifespanYears >= 1 ? `${r.medianLifespanYears} years` : plural(Math.round(r.medianLifespanYears * 12), 'month', 'months')} (${plural(r.lifespanSample, 'case', 'cases')}).`
       : '';
   return head + life;

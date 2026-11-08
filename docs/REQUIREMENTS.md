@@ -1,6 +1,6 @@
 # Idea Graveyard: requerimientos
 
-Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas · 0.6: prompt para el agente de código, pitch deck y Plausible como caso exitoso · 0.7: búsqueda de precios en cadena para apps) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
+Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas · 0.6: prompt para el agente de código, pitch deck y Plausible como caso exitoso · 0.7: búsqueda de precios en cadena para apps · 0.8: IA con Cloudflare Workers AI en lugar de Bedrock) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
 
 Reemplaza a la versión 0.1 del 30 de octubre (recuperable en el commit `ccbcbb05`). La evaluación que motivó el cambio está en [ASSESSMENT_2026-11-07.md](./ASSESSMENT_2026-11-07.md). El diseño está en [UX_UI.md](./UX_UI.md) y el plan de trabajo en [ROADMAP.md](./ROADMAP.md).
 
@@ -176,9 +176,10 @@ Prueba manual del 7 de noviembre de 2026, con la búsqueda "bedtime stories" en 
 - R12.3 WHERE una demo esté disponible, THE System SHALL mostrarla al instante y ofrecer "Re-run live".
 
 ### R13. IA con tope de costo [F1]
-- R13.1 THE System SHALL usar Claude vía Amazon Bedrock para extraer hechos de página (R2.4) y redactar el benchmark y el playbook (R22). En F2 también para sugerir términos, clasificar relevancia y resumir cambios.
+- R13.1 THE System SHALL usar Cloudflare Workers AI (modelo por defecto `@cf/google/gemma-4-26b-a4b-it`, del plan gratuito) detrás de una interfaz común que permita cambiar a otro proveedor (Bedrock, Gemini) sin tocar el resto, para extraer hechos de página (R2.4) y redactar el benchmark y el playbook (R22). En F2 también para sugerir términos, clasificar relevancia y resumir cambios.
 - R13.1a IF la IA no está disponible o se alcanzó el tope, THEN THE System SHALL seguir con la extracción determinista (precios, CTA y conteos por patrones) y decir en la cobertura qué quedó sin extraer.
-- R13.2 THE System SHALL medir el costo de cada análisis con los tokens reportados y cortar las llamadas de IA al llegar al tope (USD 0,25 por defecto).
+- R13.2 THE System SHALL medir el costo de cada análisis con los tokens reportados, convertidos a neurons y a USD con la tarifa publicada del modelo (gemma-4-26b: 9 091 neurons por millón de tokens de entrada y 27 273 por millón de salida, el 8 nov 2026), y cortar las llamadas al llegar al tope (USD 0,25 por defecto).
+- R13.2a THE System SHALL respetar la asignación gratuita de 10 000 neurons por día de Workers AI como tope diario global por defecto. Estimación a verificar: ~450 neurons por análisis en vivo, unos 20 análisis por día.
 - R13.3 THE System SHALL aplicar un tope diario global de IA y, al alcanzarlo, seguir sin IA y decirlo en la cobertura.
 
 ### R14. Comparación lado a lado [F1]
@@ -279,7 +280,7 @@ Responde "¿qué hacen los que siguen activos y cómo fortalezco mi idea?": cóm
 
 ### Fase 1
 
-La IA (Claude en Amazon Bedrock, firmado con `aws4fetch` desde el Worker) entra en la fase 1 porque el benchmark y el playbook (R22) la necesitan para leer mensaje y público. Bedrock es de AWS, el patrocinador.
+La IA (Cloudflare Workers AI, por el binding `AI` del Worker y por la API REST desde la CLI) entra en la fase 1 porque la relevancia (R3.6), los precios (R22.1b) y el benchmark (R22) la necesitan. Se eligió el 8 nov por ser gratuita y estar en la misma plataforma; Bedrock queda como alternativa detrás de la misma interfaz.
 
 ```
 Navegador (Vite + React + TypeScript, SPA)
@@ -293,7 +294,7 @@ Cloudflare Worker (Hono) ─── assets estáticos (dist/)
    ├─ src/sources/   adaptadores con fetch inyectado: HN Algolia, GitHub,
    │                 Wayback CDX, HTTP check, DNS (DoH), RDAP, páginas
    │                 (home y precios, con robots.txt), iTunes Search
-   ├─ src/ai/        Bedrock vía aws4fetch: extracción de hechos y redacción,
+   ├─ src/ai/        Workers AI (binding o REST): relevancia, precios, hechos,
    │                 con medidor de costo y topes (R13)
    ├─ R2             HTML de las páginas analizadas (R2.6)
    └─ KV             caché de respuestas (TTL 7 días) y contador diario de IA
