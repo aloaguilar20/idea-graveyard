@@ -1,6 +1,6 @@
 # Idea Graveyard: requerimientos
 
-Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
+Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas · 0.6: prompt para el agente de código, pitch deck y Plausible como caso exitoso) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
 
 Reemplaza a la versión 0.1 del 30 de octubre (recuperable en el commit `ccbcbb05`). La evaluación que motivó el cambio está en [ASSESSMENT_2026-11-07.md](./ASSESSMENT_2026-11-07.md). El diseño está en [UX_UI.md](./UX_UI.md) y el plan de trabajo en [ROADMAP.md](./ROADMAP.md).
 
@@ -36,10 +36,11 @@ Los textos internos van en español. Todo lo que ve el jurado (interfaz, video, 
 
 **Escenarios de la demo:**
 1. **Idea → pares.** "AI illustrated Bible stories for kids" → pares encontrados, cada uno con estado y evidencia, tasa base y cobertura.
-2. **Producto en desarrollo → pares y playbook.** La nueva app móvil de Biblicuentos (todavía sin página pública): el autor describe la idea y carga sus datos (público, plataforma, precio y modelo previstos) como "self-reported" (R2.7). Sus pares vienen sobre todo de la App Store. Se compara después con un producto exitoso del mismo nicho analizado por URL (por ejemplo, Superbook Kids Bible o Bible App for Kids).
-3. **Playbook.** Desde cualquiera de los dos escenarios anteriores: cuánto cobran los activos, cómo se lanzaron, qué tan visibles son, en qué se diferenciaban de los que cerraron y hasta 5 recomendaciones con sus pares de respaldo.
-4. **Fantasma.** Abrir un par cerrado y ver su última página viva en Wayback, el rango de fecha de cierre y qué intentos parecidos llegaron después.
-5. **Vigilancia** (fase 2). Guardas una idea y un agente de Kiro Crew avisa cada semana si algo cambió.
+2. **Producto en desarrollo → pares y playbook.** La nueva app móvil de Biblicuentos. Plan: publicar su página antes de la entrega y analizarla por URL. Respaldo, en este orden: los datos que devuelve el agente de código desde su repo privado (R2.8), el formulario a mano (R2.7) o el pitch deck (R2.9). Sus pares vienen sobre todo de la App Store.
+3. **Un producto exitoso de otra industria, por URL.** Plausible Analytics (plausible.io): analítica web con privacidad. Muestra cómo se ve un sobreviviente con historia larga: 2 855 versiones distintas de su home en Wayback desde julio de 2019, repo con 29 796 estrellas y precios en la home ($9, $14, $19 el 8 nov 2026). Su nicho tiene muchos pares en Show HN ("privacy analytics": 397), así que también muestra el aviso de idea muy amplia (R1.3).
+4. **Playbook.** Desde cualquiera de los dos escenarios anteriores: cuánto cobran los activos, cómo se lanzaron, qué tan visibles son, en qué se diferenciaban de los que cerraron y hasta 5 recomendaciones con sus pares de respaldo.
+5. **Fantasma.** Abrir un par cerrado y ver su última página viva en Wayback, el rango de fecha de cierre y qué intentos parecidos llegaron después.
+6. **Vigilancia** (fase 2). Guardas una idea y un agente de Kiro Crew avisa cada semana si algo cambió.
 
 ---
 
@@ -96,6 +97,10 @@ La etiqueta **[F1]**, **[F2]** o **[F3]** indica la fase.
 - R2.4 [F1] THE System SHALL extraer de la página del usuario **y de la home de cada par activo** estos **hechos**: promesa principal, público, precio, acción principal y prueba social, cada uno con el fragmento de la página del que sale.
 - R2.5 [F1] THE System SHALL marcar como **opinión** (🔮) cualquier lectura interpretativa y mostrarla separada de los hechos.
 - R2.7 [F1] WHERE el producto del usuario no tiene página pública (por ejemplo, una app en desarrollo), THE System SHALL aceptar sus datos cargados a mano (promesa, público, plataforma, precio y modelo previstos, canal de lanzamiento previsto), marcarlos como "self-reported" en toda la interfaz y usarlos para las brechas (R22.4) en lugar de los hechos de página.
+- R2.8 [F1] WHERE el producto no es público pero el usuario lo construye con un agente de código, THE System SHALL ofrecer un prompt para copiar ("Ask your coding agent", texto en [coding-agent-prompt.md](./coding-agent-prompt.md)) que pide al agente devolver solo hechos del producto en JSON (`idea-graveyard/self-reported@1`), cada uno con el archivo de donde sale, sin código, secretos ni datos de usuarios.
+  - R2.8.1 WHEN el usuario pega la respuesta, THE System SHALL validarla contra el esquema, descartar lo que no corresponda, rechazarla si contiene patrones de secretos (`sk-`, `ghp_`, `github_pat_`, `AKIA`, llaves privadas, líneas `KEY=value`) y mostrar los hechos como "Self-reported · from your repo".
+  - R2.8.2 THE System SHALL procesar el JSON sin guardarlo, salvo que el usuario guarde el análisis.
+- R2.9 [F2] WHEN el usuario sube un pitch deck (PDF o PPTX, hasta 10 MB), THE System SHALL extraer su texto (PPTX: XML de las diapositivas; PDF: el modelo en Bedrock con entrada de documento), sacar los mismos hechos que R2.7 con la diapositiva de origen, marcarlos como "Self-reported · from pitch deck" y no guardar el archivo. Sube a F1b si la página de Biblicuentos no está publicada el 22 de noviembre.
 - R2.6 [F1] THE System SHALL guardar la captura de la página analizada (HTML en R2) para que los hechos sean verificables.
 
 ### R3. Grupo de pares [F1]
@@ -166,7 +171,7 @@ Prueba manual del 7 de noviembre de 2026, con la búsqueda "bedtime stories" en 
 - R11.2 THE System SHALL describir los vínculos entre intentos como "similar idea", nunca como "copy" o "copied".
 
 ### R12. Demos precargadas [F1]
-- R12.1 THE System SHALL incluir al menos 4 análisis completos precalculados, servidos como archivos estáticos: "Uptime monitoring for developers" (cementerio), "AI bedtime stories for kids" (playbook), la app de Biblicuentos en desarrollo con datos self-reported (R2.7) y un producto exitoso del mismo nicho analizado por URL. La lista y el porqué están en [demo-validation.md](./demo-validation.md) §4.
+- R12.1 THE System SHALL incluir al menos 4 análisis completos precalculados, servidos como archivos estáticos: "Uptime monitoring for developers" (cementerio), "AI bedtime stories for kids" (playbook), la app de Biblicuentos (por URL si su página está publicada; si no, self-reported con R2.8) y Plausible Analytics por URL (sobreviviente de otra industria). La lista y el porqué están en [demo-validation.md](./demo-validation.md) §4.
 - R12.2 THE System SHALL generar esas demos con el mismo núcleo, desde un script de CLI, y guardar la fecha de generación.
 - R12.3 WHERE una demo esté disponible, THE System SHALL mostrarla al instante y ofrecer "Re-run live".
 
@@ -401,7 +406,8 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 ## 12. Decisiones pendientes
 
 0. ~~Relevancia en F1~~ → **decidido el 7 nov: opción A**, relevancia con IA en F1 (R3.6–R3.8) con respaldo de 2 términos.
-0b. **Producto exitoso para comparar con Biblicuentos:** Superbook Kids Bible (18 350 reseñas, 4,8) o Bible App for Kids de Life.Church (9 527 reseñas, 4,7), según la App Store el 7 nov.
+0b. ~~Producto exitoso~~ → **decidido el 8 nov:** de otra industria. Propuesta: Plausible Analytics (ver escenario 3). Pendiente de confirmar.
+0d. **Marcas en el video:** las reglas piden no incluir marcas de terceros sin permiso. Los nombres de productos reales aparecen en la app como datos con fuente, pero en el video conviene no mostrar sus logos ni capturas de sus páginas en primer plano (el fantasma y la Séance se pueden grabar con un caso cuyo dueño dé permiso, o desenfocados). Confirmar el criterio antes de grabar.
 0c. **Precios dentro de la app:** la iTunes Search API no da los precios de las compras dentro de la app. Todas las apps del nicho son gratis con compras internas. ¿Se acepta mostrar solo "free + in-app purchases" o se busca otra fuente autorizada?
 
 1. **Categoría:** Resurrection (recomendada), Costume Contest o Frankenstein.

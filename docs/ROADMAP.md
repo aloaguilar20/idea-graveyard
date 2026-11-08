@@ -17,6 +17,14 @@ Sale de [REQUIREMENTS.md](./REQUIREMENTS.md) v0.2 y de [UX_UI.md](./UX_UI.md). F
 
 ---
 
+## Tareas del autor (fuera del código)
+
+| Tarea | Fecha límite | Por qué |
+|---|---|---|
+| Publicar la página de la app nueva de Biblicuentos | dom 22 nov | Para analizarla por URL en la demo. Si no, se usa R2.8 y se adelanta el pitch deck (2.4a) |
+| Confirmar Plausible como caso exitoso | antes de 1.9 (≈ 15 nov) | Escenario 3 |
+| Definir el criterio de marcas en el video | antes de E.2 | REQUIREMENTS §12, 0d |
+
 ## F0. Cimientos · 7 – 9 nov
 
 **Avance al 7 nov:** 0.1 ✅ · 0.2 ✅ créditos recibidos · 0.3 ✅ salvo OAuth de Cloudflare y `app-store` · 0.4 ✅ · 0.5 ✅ · 0.6 ✅ (bundle inicial 54 KB gzip; `EvidenceStrengthBadge` pasa a 1.15) · 0.7 ✅ en dry-run; el KV se crea en 1.7 y el primer `wrangler deploy` se hace en 1.21, con la UI nueva (decisión del 7 nov) · 0.8 ✅ (ver `docs/demo-validation.md`; ajustes aplicados en REQUIREMENTS v0.4)
@@ -49,7 +57,7 @@ Specs de Kiro: `evidence-core`, `peer-discovery`, `survivor-evolution`, `page-fa
 | 1.6c | Hechos de página con fragmento de origen, en el usuario y en cada par activo | R2.4–R2.6 | Cada hecho muestra el texto del que sale |
 | 1.6d | Canales de lanzamiento (Show HN, App Store) y señales de visibilidad | R6.5, R8 | Conteos por canal con fuente |
 | 1.6f | Relevancia con IA (`same idea` / `adjacent` / `unrelated`, 🔮) en una sola llamada, con respaldo de 2 términos | R3.6–R3.8 | En el caso de la Biblia infantil, los repos de "story bible" para novelistas quedan como `unrelated` |
-| 1.6g | Producto self-reported (formulario y tipo `SelfReportedFacts`) | R2.7 | Brechas de Biblicuentos calculadas desde sus datos cargados |
+| 1.6g | Producto self-reported: formulario (R2.7) y "Ask your coding agent" (R2.8) con el esquema `idea-graveyard/self-reported@1`, validación y filtro de secretos | R2.7, R2.8 | El prompt corrido en el repo de Biblicuentos devuelve un JSON válido sin secretos, y sus brechas se calculan |
 | 1.6e | Benchmark, brechas y playbook en `src/core/benchmark.ts` y `playbook.ts` | R14, R22 | Playbook de las 3 demos con cada recomendación enlazada a sus pares |
 | 1.7 | Caché en KV y límite de 1 solicitud por segundo a Wayback | NF-Caché, NF-Fuentes | Segunda ejecución sin llamadas a Wayback |
 | 1.8 | PBT de las 11 propiedades (REQUIREMENTS §9) sobre `src/core/` | §9 | Propiedades en verde; borrar `tests/pbt/evidence-business-rules.test.ts` |
@@ -89,6 +97,7 @@ Specs de Kiro: `graveyard-mcp`, `crew-watch`, `seance-report`. Orden por valor p
 | 2.2 | Kiro Power `graveyard-check` (MCP + steering de evidencia) | R16.2 | Se instala en otro workspace y revisa una idea |
 | 2.3 | App de Kiro Crew `graveyard-watch` en repo aparte: tarea semanal, skill y página del dashboard | R10 | Un aviso real generado por un cambio |
 | 2.4 | Informe Séance de un par cerrado | R15 | Página compartible con fantasma y posteriores |
+| 2.4a | Subir pitch deck (PDF o PPTX) | R2.9 | Hechos con su diapositiva de origen. **Pasa a F1b si la página de Biblicuentos no está publicada el 22 nov** |
 | 2.5 | Términos sugeridos, relevancia y resumen de cambios como opinión (🔮) | R1.2, R3.6, R6.6 | Las sugerencias se ven distintas de los hechos |
 | 2.6 | Product Hunt API en canales, si dan permiso | R8.1 | Canal con fuente |
 | 2.7 | Volver a revisar la competencia | REQUIREMENTS §3 | Tabla actualizada |
@@ -123,6 +132,7 @@ Solo si la puerta F2 se cumple antes del 29 de noviembre. Si no, pasa a después
 
 ## Registro de cambios
 
+- **8 nov 2026:** R2.8 (prompt para el agente de código) en F1, R2.9 (pitch deck) en F2 con puerta el 22 nov, Plausible como caso exitoso de otra industria, tareas del autor.
 - **7 nov 2026 (d):** decisión A (relevancia con IA en F1, tareas 1.6f). Demos: uptime monitoring, AI bedtime stories, app de Biblicuentos en desarrollo (self-reported, tarea 1.6g) y un producto exitoso del nicho.
 - **7 nov 2026 (c):** validación con datos reales (0.8). Cambian R3.2, R4.3, R5.5, R20.3, R22.1a y NF-Fuentes. Demos para el video: uptime monitoring (cementerio), AI bedtime stories (playbook), soferbible.app ("your product").
 - **7 nov 2026 (b):** benchmark de mercado y playbook (R22) completos en F1, con sus dependencias: IA con tope (R13), hechos de página (R2.4–R2.6), canales (R8), comparación (R14) y App Store como fuente (R20). F1 se alarga al 24 de noviembre y F2 se reduce.

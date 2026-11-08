@@ -94,7 +94,11 @@ Los números, textos y estados de los bocetos son ilustrativos. Los únicos dato
 ```
 
 - Un solo campo para idea o URL; el sistema detecta cuál es.
-- Enlace secundario "My product isn't public yet": abre un formulario corto (promesa, público, plataforma, precio y modelo previstos, canal previsto). Esos datos llevan la etiqueta "Self-reported" en todas las pantallas (R2.7).
+- Enlace secundario "My product isn't public yet": abre un panel con pestañas.
+  - **Ask your coding agent** (primera, R2.8): el prompt en un bloque con botón "Copy prompt", una línea que explica que solo sale el JSON revisado ("Your code never leaves your machine; you review the answer before pasting it") y un área para pegar la respuesta. Al pegar se muestra cada hecho con su archivo de origen y lo que se descartó.
+  - **Fill it in** (R2.7): formulario corto (promesa, público, plataforma, precio y modelo previstos, canal previsto).
+  - **Upload pitch deck** (R2.9, fase 2): PDF o PPTX hasta 10 MB.
+  - Los datos llevan la etiqueta "Self-reported · from your repo / by you / from pitch deck" en todas las pantallas.
 - Las demos son la entrada principal para los jueces: cargan en menos de 1 segundo.
 - Sin "Sign In", sin estadísticas inventadas y sin "Settings" en F1.
 

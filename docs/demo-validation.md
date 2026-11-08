@@ -73,7 +73,7 @@ Términos: "bible stories", "children bible", "kids bible", "bible stories kids 
 | **Uptime monitoring** | El cementerio y los fantasmas | 14 cerrados relevantes con evidencia clara, 4 de ellos con el dominio en venta. Es un mercado que los jueces técnicos conocen |
 | **AI bedtime stories** | El playbook | Mezcla equilibrada (16 activos, 11 cerrados) y precios legibles en 3 de 5 activos |
 | **App de Biblicuentos en desarrollo** (self-reported) | "Your product" y playbook | Decisión del 7 nov. Pares de la App Store con visibilidad clara (§3b). Sin cementerio |
-| **Producto exitoso del nicho** (por URL) | Comparar contra un ganador | Candidatos: Superbook Kids Bible o Bible App for Kids |
+| **Plausible Analytics** (por URL, otra industria) | Cómo se ve un sobreviviente | 2 855 versiones de su home en Wayback desde jul 2019 (CDX con `collapse=digest`), repo con 29 796 estrellas, precios en la home ($9, $14, $19). `plausible.io/pricing` da 404: el precio está en `/#pricing`, así que el adaptador de páginas debe buscar precios también en la home. "privacy analytics" da 397 resultados en Show HN (pasa el umbral de R1.3) |
 | ~~Bible study / soferbible.app~~ | — | Descartado: ~1 cerrado relevante y sin capturas en Wayback |
 
 Siguiente paso del roadmap: F1a (specs `evidence-core` y `peer-discovery`). Las respuestas grabadas en `scripts/validation/out/raw/` sirven de base para los fixtures de los adaptadores (tarea 1.6), copiando solo las que se usen.
