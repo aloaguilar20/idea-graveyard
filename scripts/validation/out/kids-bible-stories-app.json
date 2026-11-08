@@ -1,0 +1,2271 @@
+{
+  "slug": "kids-bible-stories-app",
+  "idea": "Illustrated Bible stories app for kids (Biblicuentos, mobile version in progress)",
+  "run_at": "2026-11-08T15:28:30.753958+00:00",
+  "queries": [
+    {
+      "source": "hn",
+      "term": "bible stories",
+      "nbHits": 3,
+      "with_url": 3
+    },
+    {
+      "source": "github",
+      "term": "bible stories",
+      "total_count": 523
+    },
+    {
+      "source": "itunes",
+      "term": "bible stories",
+      "resultCount": 25
+    },
+    {
+      "source": "hn",
+      "term": "children bible",
+      "nbHits": 2,
+      "with_url": 2
+    },
+    {
+      "source": "github",
+      "term": "children bible",
+      "total_count": 103
+    },
+    {
+      "source": "itunes",
+      "term": "children bible",
+      "resultCount": 25
+    },
+    {
+      "source": "hn",
+      "term": "kids bible",
+      "nbHits": 3,
+      "with_url": 3
+    },
+    {
+      "source": "github",
+      "term": "kids bible",
+      "total_count": 204
+    },
+    {
+      "source": "itunes",
+      "term": "kids bible",
+      "resultCount": 25
+    },
+    {
+      "source": "hn",
+      "term": "bible stories kids app",
+      "nbHits": 0,
+      "with_url": 0
+    },
+    {
+      "source": "github",
+      "term": "bible stories kids app",
+      "total_count": 7
+    },
+    {
+      "source": "itunes",
+      "term": "bible stories kids app",
+      "resultCount": 24
+    }
+  ],
+  "dropped": {
+    "prohibited": 0,
+    "not_a_product": 1
+  },
+  "peers_found": 167,
+  "capped": true,
+  "checked": 60,
+  "status_counts": {
+    "active": 44,
+    "inactive": 10,
+    "closed": 1,
+    "unknown": 5
+  },
+  "pricing_probes": [
+    {
+      "key": "kiku-jw.github.io",
+      "url": null,
+      "prices": [],
+      "free_signal": null,
+      "readable": false
+    },
+    {
+      "key": "aiwritebook.com",
+      "url": "https://aiwritebook.com/en/pricing/",
+      "prices": [
+        "$0",
+        "$12  /mo",
+        "$12/mo",
+        "$120  /mo",
+        "$120/mo",
+        "$144/yr",
+        "$20",
+        "$200"
+      ],
+      "free_signal": false,
+      "readable": true
+    },
+    {
+      "key": "bibelanalys.se",
+      "url": null,
+      "prices": [],
+      "free_signal": null,
+      "readable": false
+    },
+    {
+      "key": "ynnyh.github.io",
+      "url": null,
+      "prices": [],
+      "free_signal": null,
+      "readable": false
+    },
+    {
+      "key": "biblestories.org",
+      "url": null,
+      "prices": [],
+      "free_signal": null,
+      "readable": false
+    }
+  ],
+  "peers": [
+    {
+      "key": "kiku-jw.github.io",
+      "title": "kiku-jw/bible-quiz-kids: Interactive Bible quiz for children with multilingual story screens and illustrations.",
+      "url": "https://kiku-jw.github.io/bible-quiz-kids/",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories",
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-18",
+          "url": "https://github.com/kiku-jw/bible-quiz-kids",
+          "note": "last push 2026-10-18, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://kiku-jw.github.io/bible-quiz-kids/"
+        }
+      ],
+      "launch": "2026-01-26",
+      "home_title": "\u0411\u0456\u0431\u043b\u0456\u0439\u043d\u0430 \u0412\u0456\u043a\u0442\u043e\u0440\u0438\u043d\u0430: \u041f\u043e\u0434\u043e\u0440\u043e\u0436 \u0443 \u0447\u0430\u0441\u0438 \u0446\u0430\u0440\u044f \u0419\u043e\u0441\u0456\u0457 \u0442\u0430 \u043f\u0440\u043e\u0440\u043e\u043a\u0430 \u0404\u0440\u0435\u043c\u0456\u0457",
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 6,
+      "hn_points": null
+    },
+    {
+      "key": "repo:bermufine/dcmp",
+      "title": "bermufine/dcmp: {\"categories\":[{\"name\":\"Movies\",\"videos\":[{\"description\":\"La Radio-T\u00e9l\u00e9vision nationale congolaise e",
+      "url": "https://github.com/bermufine/dcmp",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories",
+        "children bible"
+      ],
+      "status": "inactive",
+      "rule": "Last commit 24+ months ago",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2022-03-10",
+          "url": "https://github.com/bermufine/dcmp",
+          "note": "last push 2022-03-10, archived=False"
+        }
+      ],
+      "launch": "2021-09-06",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 77,
+      "hn_points": null
+    },
+    {
+      "key": "repo:jamesfoster12/effective-winner",
+      "title": "jamesfoster12/effective-winner: The Effective Soul-Winner by Charles C. Cook (1861-19??) When Paul was writing the second letter to ",
+      "url": "https://github.com/jamesfoster12/effective-winner",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories",
+        "children bible"
+      ],
+      "status": "inactive",
+      "rule": "Last commit 24+ months ago",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2022-03-28",
+          "url": "https://github.com/jamesfoster12/effective-winner",
+          "note": "last push 2022-03-28, archived=False"
+        }
+      ],
+      "launch": "2022-03-28",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 5,
+      "hn_points": null
+    },
+    {
+      "key": "repo:akshayyohannan/effective-winner",
+      "title": "AkshayYohannan/effective-winner: When Paul was writing the second letter to Timothy, he summed up the practical purpose of Scripture ",
+      "url": "https://github.com/AkshayYohannan/effective-winner",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories",
+        "children bible"
+      ],
+      "status": "inactive",
+      "rule": "Last commit 24+ months ago",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2022-03-23",
+          "url": "https://github.com/AkshayYohannan/effective-winner",
+          "note": "last push 2022-03-23, archived=False"
+        }
+      ],
+      "launch": "2022-03-23",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 4,
+      "hn_points": null
+    },
+    {
+      "key": "repo:paulrod20/kingdom-kids-ios",
+      "title": "Paulrod20/kingdom-kids-ios: A faith-based interactive app for Christian kids ages 2\u20138, featuring Bible-themed games, stories, an",
+      "url": "https://github.com/Paulrod20/kingdom-kids-ios",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories kids app",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-06-13",
+          "url": "https://github.com/Paulrod20/kingdom-kids-ios",
+          "note": "last push 2026-06-13, archived=False"
+        }
+      ],
+      "launch": "2026-05-26",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 1,
+      "hn_points": null
+    },
+    {
+      "key": "aiwritebook.com",
+      "title": "Show HN: AIWriteBook \u2013 AI tool to write, design, and publish full-length books",
+      "url": "https://aiwritebook.com",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-02-15",
+          "url": "https://news.ycombinator.com/item?id=47022899",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://aiwritebook.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-23",
+          "url": "https://web.archive.org/web/20261023121904/https://aiwritebook.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-02-15",
+      "home_title": "AI Book Writer for Quality Books in Your Voice | AIWriteBook",
+      "wayback": {
+        "captures": 7,
+        "first_200": "2026-02-15",
+        "last_200": "2026-10-23",
+        "last_change": "2026-10-23",
+        "first_ts": "20260215113036",
+        "last_ts": "20261023121904"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "autostockfootage.com",
+      "title": "Show HN: I built an AI that turns scripts into AI stock footage",
+      "url": "https://autostockfootage.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-08-01",
+          "url": "https://news.ycombinator.com/item?id=44756800",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=TimeoutError: The read operation timed out final=https://autostockfootage.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-08-01",
+          "url": "https://web.archive.org/web/20250801154925/https://autostockfootage.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-08-01",
+      "home_title": null,
+      "wayback": {
+        "captures": 1,
+        "first_200": "2025-08-01",
+        "last_200": "2025-08-01",
+        "last_change": "2025-08-01",
+        "first_ts": "20250801154925",
+        "last_ts": "20250801154925"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 1
+    },
+    {
+      "key": "bibelanalys.se",
+      "title": "Show HN: I built an interactive Bible explorer with timelines, popups and maps",
+      "url": "https://bibelanalys.se",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-03-16",
+          "url": "https://news.ycombinator.com/item?id=47401293",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://bibelanalys.se"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-03-16",
+          "url": "https://web.archive.org/web/20260316171615/https://bibelanalys.se",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-03-16",
+      "home_title": "Bibelanalys - Utforska Bibeln interaktivt",
+      "wayback": {
+        "captures": 2,
+        "first_200": "2026-03-16",
+        "last_200": "2026-03-16",
+        "last_change": "2026-03-16",
+        "first_ts": "20260316171040",
+        "last_ts": "20260316171615"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "repo:anshler/graphify-novel",
+      "title": "Anshler/graphify-novel: A knowledge-graph AI writing assistant - tracks characters, threads, and world-building across your ",
+      "url": "https://github.com/Anshler/graphify-novel",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-04-16",
+          "url": "https://github.com/Anshler/graphify-novel",
+          "note": "last push 2026-04-16, archived=False"
+        }
+      ],
+      "launch": "2026-04-11",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 79,
+      "hn_points": null
+    },
+    {
+      "key": "ufw.io",
+      "title": "unfoldingWord-dev/ts-android: A tool to translate Bible stories into your own language",
+      "url": "http://ufw.io/ts",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "unknown",
+      "rule": "Redirects to another domain (https://unfoldingword.org/ts)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2019-07-26",
+          "url": "https://github.com/unfoldingWord-dev/ts-android",
+          "note": "last push 2019-07-26, archived=True"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=403 error=None final=https://unfoldingword.org/ts"
+        }
+      ],
+      "launch": "2014-09-25",
+      "home_title": "Checking your browser...",
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 403,
+      "app": null,
+      "stars": 36,
+      "hn_points": null
+    },
+    {
+      "key": "ynnyh.github.io",
+      "title": "ynnyh/jarvis-write: A controllable, revisable, consistency-first AI system for long-form novel writing \u2014 temporal story ",
+      "url": "https://ynnyh.github.io/jarvis-write/",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-30",
+          "url": "https://github.com/ynnyh/jarvis-write",
+          "note": "last push 2026-10-30, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://ynnyh.github.io/jarvis-write/"
+        }
+      ],
+      "launch": "2026-07-18",
+      "home_title": "\u85cf\u5c71 \u00b7 AI \u957f\u7bc7\u5c0f\u8bf4\u521b\u4f5c\u7cfb\u7edf",
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 15,
+      "hn_points": null
+    },
+    {
+      "key": "repo:tianhengzhuang/chinese-webnovel-master",
+      "title": "TianHengZhuang/Chinese-WebNovel-Master: Chinese web-fiction production workflow: multi-agent planner/writer/editor, platform & genre knowled",
+      "url": "https://github.com/TianHengZhuang/Chinese-WebNovel-Master",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-07",
+          "url": "https://github.com/TianHengZhuang/Chinese-WebNovel-Master",
+          "note": "last push 2026-11-07, archived=False"
+        }
+      ],
+      "launch": "2026-05-29",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 11,
+      "hn_points": null
+    },
+    {
+      "key": "biblestories.org",
+      "title": "leighmcculloch/biblestories.org: Bible Stories presents the bible as short stories. Jump in, read a story and share it.",
+      "url": "https://biblestories.org",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2023-10-11",
+          "url": "https://github.com/leighmcculloch/biblestories.org",
+          "note": "last push 2023-10-11, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://biblestories.org"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-07-15",
+          "url": "https://web.archive.org/web/20260715002944/https://biblestories.org",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2010-10-09",
+      "home_title": "Bible Stories",
+      "wayback": {
+        "captures": 58,
+        "first_200": "2001-02-01",
+        "last_200": "2026-07-15",
+        "last_change": "2026-07-15",
+        "first_ts": "20010201151000",
+        "last_ts": "20260715002944"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 8,
+      "hn_points": null
+    },
+    {
+      "key": "repo:unfoldingword-dev/obs-translation-app",
+      "title": "unfoldingWord-dev/OBS-Translation-App: This is the translation mobile app for Open Bible Stories",
+      "url": "https://github.com/unfoldingWord-dev/OBS-Translation-App",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "inactive",
+      "rule": "Repository archived",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2016-08-31",
+          "url": "https://github.com/unfoldingWord-dev/OBS-Translation-App",
+          "note": "last push 2016-08-31, archived=True"
+        }
+      ],
+      "launch": "2014-03-03",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 7,
+      "hn_points": null
+    },
+    {
+      "key": "repo:yfengj/novel-studio-ai",
+      "title": "YfengJ/novel-studio-ai: Local-first AI long-form fiction writing workbench with story bibles, outlines, character state, gra",
+      "url": "https://github.com/YfengJ/novel-studio-ai",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-07-14",
+          "url": "https://github.com/YfengJ/novel-studio-ai",
+          "note": "last push 2026-07-14, archived=False"
+        }
+      ],
+      "launch": "2026-06-08",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 7,
+      "hn_points": null
+    },
+    {
+      "key": "repo:chaoka-wooji/cinematic-storyboard-skill",
+      "title": "chaoka-wooji/cinematic-storyboard-skill: skill for cinematic storyboard planning: story timeline, shot list, visual bible, image prompts, and",
+      "url": "https://github.com/chaoka-wooji/cinematic-storyboard-skill",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-06-10",
+          "url": "https://github.com/chaoka-wooji/cinematic-storyboard-skill",
+          "note": "last push 2026-06-10, archived=False"
+        }
+      ],
+      "launch": "2026-06-09",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 7,
+      "hn_points": null
+    },
+    {
+      "key": "repo:jonrusso/hand-drawn-2d-animation",
+      "title": "jonrusso/hand-drawn-2d-animation: A tribute to Tyrus Wong's painted forests. Agent skill for 2D shorts that look hand-drawn, made with",
+      "url": "https://github.com/jonrusso/hand-drawn-2d-animation",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-24",
+          "url": "https://github.com/jonrusso/hand-drawn-2d-animation",
+          "note": "last push 2026-10-24, archived=False"
+        }
+      ],
+      "launch": "2026-10-24",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 7,
+      "hn_points": null
+    },
+    {
+      "key": "kaampi.se",
+      "title": "kaampi/Write: kaampi Writer \u2014 local-first prose tool. The Story Bible holds truth. The model drafts. You decide.",
+      "url": "https://www.kaampi.se/write.html",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/kaampi/Write",
+          "note": "last push 2026-11-08, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://www.kaampi.se/write.html"
+        }
+      ],
+      "launch": "2026-09-17",
+      "home_title": "kaampi Write",
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 6,
+      "hn_points": null
+    },
+    {
+      "key": "repo:joshuaopel/inkwell",
+      "title": "joshuaopel/inkwell: A local, private AI writing studio for novels & short stories. Runs on your own Ollama models \u2014 no A",
+      "url": "https://github.com/joshuaopel/inkwell",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-20",
+          "url": "https://github.com/joshuaopel/inkwell",
+          "note": "last push 2026-10-20, archived=False"
+        }
+      ],
+      "launch": "2026-08-05",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 6,
+      "hn_points": null
+    },
+    {
+      "key": "find-bible-scripture.netlify.app",
+      "title": "Era360/find-bible-scripture: Describe a bible story, get its bible reference.",
+      "url": "https://find-bible-scripture.netlify.app/",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-08",
+          "url": "https://github.com/Era360/find-bible-scripture",
+          "note": "last push 2026-10-08, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=404 error=None final=https://find-bible-scripture.netlify.app/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-03-23",
+          "url": "https://web.archive.org/web/20250323070403/https://find-bible-scripture.netlify.app/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2023-05-05",
+      "home_title": null,
+      "wayback": {
+        "captures": 4,
+        "first_200": "2023-07-02",
+        "last_200": "2025-03-23",
+        "last_change": "2025-03-23",
+        "first_ts": "20230702212555",
+        "last_ts": "20250323070403"
+      },
+      "http_status": 404,
+      "app": null,
+      "stars": 5,
+      "hn_points": null
+    },
+    {
+      "key": "repo:arupmaity1/book-writer-mcp",
+      "title": "arupmaity1/book-writer-mcp: MCP server for AI-assisted book and manuscript writing \u2014 story bible, style guide, continuity checke",
+      "url": "https://github.com/arupmaity1/book-writer-mcp",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-04-05",
+          "url": "https://github.com/arupmaity1/book-writer-mcp",
+          "note": "last push 2026-04-05, archived=False"
+        }
+      ],
+      "launch": "2026-04-04",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 5,
+      "hn_points": null
+    },
+    {
+      "key": "door43.org",
+      "title": "unfoldingWord-dev/TheCompassionateFatherApp: \"The Compassionate Father\" is a story from the Bible and is part of the Open Bible Stories project. ",
+      "url": "http://door43.org/stories",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "inactive",
+      "rule": "Responds, repository archived",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2011-04-27",
+          "url": "https://github.com/unfoldingWord-dev/TheCompassionateFatherApp",
+          "note": "last push 2011-04-27, archived=True"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=404 error=None final=https://door43.org/stories"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-03-10",
+          "url": "https://web.archive.org/web/20260310231828/http://door43.org/stories",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2011-04-25",
+      "home_title": "Page Not Found",
+      "wayback": {
+        "captures": 61,
+        "first_200": "2010-01-24",
+        "last_200": "2026-03-10",
+        "last_change": "2026-03-10",
+        "first_ts": "20100124095011",
+        "last_ts": "20260310231828"
+      },
+      "http_status": 404,
+      "app": null,
+      "stars": 4,
+      "hn_points": null
+    },
+    {
+      "key": "repo:hzhang092/novel-agent",
+      "title": "hzhang092/novel-agent: AI-assisted desktop writing workspace for planning novels, managing story bibles and characters, and",
+      "url": "https://github.com/hzhang092/novel-agent",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-09-06",
+          "url": "https://github.com/hzhang092/novel-agent",
+          "note": "last push 2026-09-06, archived=False"
+        }
+      ],
+      "launch": "2026-06-03",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 4,
+      "hn_points": null
+    },
+    {
+      "key": "repo:nekostash/aeonechoes",
+      "title": "NekoStash/AeonEchoes: Long-form fiction writing workspace with Story Bibles, chapter versions, narrative knowledge graphs,",
+      "url": "https://github.com/NekoStash/AeonEchoes",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-07-14",
+          "url": "https://github.com/NekoStash/AeonEchoes",
+          "note": "last push 2026-07-14, archived=False"
+        }
+      ],
+      "launch": "2026-06-26",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 4,
+      "hn_points": null
+    },
+    {
+      "key": "repo:yosrikhiari/versatile",
+      "title": "yosrikhiari/Versatile: Offline-first fiction writing environment. Import a novel, let a local model read it into a story bi",
+      "url": "https://github.com/yosrikhiari/Versatile",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/yosrikhiari/Versatile",
+          "note": "last push 2026-11-08, archived=False"
+        }
+      ],
+      "launch": "2026-04-30",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 4,
+      "hn_points": null
+    },
+    {
+      "key": "repo:orderg-x/storyengine",
+      "title": "OrderG-X/StoryEngine: \u4f60\u6765\u5199\uff0cAI \u7ba1\u8d26\uff1a\u5199\u957f\u7bc7\u5c0f\u8bf4\u7684\u684c\u9762\u8f6f\u4ef6\uff0c\u9010\u7ae0\u8bb0\u8d26\u3001\u6838\u524d\u540e\u77db\u76fe\u3001\u8bbe\u5b9a\u672c\uff0c\u6570\u636e\u5168\u5728\u672c\u673a | Write your novel, let the AI keep the books: per-chapte",
+      "url": "https://github.com/OrderG-X/StoryEngine",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/OrderG-X/StoryEngine",
+          "note": "last push 2026-11-08, archived=False"
+        }
+      ],
+      "launch": "2026-08-11",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 4,
+      "hn_points": null
+    },
+    {
+      "key": "repo:siyuan-liu31/agentic-comic-drama-studio",
+      "title": "siyuan-liu31/agentic-comic-drama-studio: Agent-ready production system for serialized AI comic dramas: story bibles, scripts, storyboards, ch",
+      "url": "https://github.com/siyuan-liu31/agentic-comic-drama-studio",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-09-04",
+          "url": "https://github.com/siyuan-liu31/agentic-comic-drama-studio",
+          "note": "last push 2026-09-04, archived=False"
+        }
+      ],
+      "launch": "2026-08-29",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 3,
+      "hn_points": null
+    },
+    {
+      "key": "brandonjcampbell.github.io",
+      "title": "brandonjcampbell/Silky: A narrative development assistant: a word processor for fiction whose document is a graph. Write on ",
+      "url": "https://brandonjcampbell.github.io/Silky/",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-19",
+          "url": "https://github.com/brandonjcampbell/Silky",
+          "note": "last push 2026-10-19, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://brandonjcampbell.github.io/Silky/"
+        }
+      ],
+      "launch": "2021-05-28",
+      "home_title": "Silky",
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 3,
+      "hn_points": null
+    },
+    {
+      "key": "novel-forge-backend.vercel.app",
+      "title": "nandakumar-nandu/NovelForge: NovelForge is an AI-powered workspace for creating full-length novels. Instead of relying on single-",
+      "url": "https://novel-forge-backend.vercel.app",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "unknown",
+      "rule": "Redirects to another domain (https://novelforge.kpebble.com/)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-08-13",
+          "url": "https://github.com/nandakumar-nandu/NovelForge",
+          "note": "last push 2026-08-13, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://novelforge.kpebble.com/"
+        }
+      ],
+      "launch": "2026-07-14",
+      "home_title": "NovelForge \u2014 AI-Powered Novel Writing Workspace",
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 3,
+      "hn_points": null
+    },
+    {
+      "key": "repo:worker2025/zamin-story-bible",
+      "title": "worker2025/zamin-story-bible: Zamin Story Bible",
+      "url": "https://github.com/worker2025/zamin-story-bible",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-07-16",
+          "url": "https://github.com/worker2025/zamin-story-bible",
+          "note": "last push 2026-07-16, archived=False"
+        }
+      ],
+      "launch": "2026-07-15",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 2,
+      "hn_points": null
+    },
+    {
+      "key": "repo:raboriel/bibletrip",
+      "title": "raboriel/BibleTrip: Bible App for trip story on the map",
+      "url": "https://github.com/raboriel/BibleTrip",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "unknown",
+      "rule": "Repo with commit 12-24 months ago",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2025-03-11",
+          "url": "https://github.com/raboriel/BibleTrip",
+          "note": "last push 2025-03-11, archived=False"
+        }
+      ],
+      "launch": "2019-04-12",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 2,
+      "hn_points": null
+    },
+    {
+      "key": "usegarret.com",
+      "title": "iuliandita/garret: A powerful, free writing studio for novelists. Manuscripts, story bibles, timelines, and editorial r",
+      "url": "https://usegarret.com",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-07",
+          "url": "https://github.com/iuliandita/garret",
+          "note": "last push 2026-11-07, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://usegarret.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-09-30",
+          "url": "https://web.archive.org/web/20260930233608/https://usegarret.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-09-29",
+      "home_title": "A writing studio for the whole novel | garret",
+      "wayback": {
+        "captures": 1,
+        "first_200": "2026-09-30",
+        "last_200": "2026-09-30",
+        "last_change": "2026-09-30",
+        "first_ts": "20260930233608",
+        "last_ts": "20260930233608"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 2,
+      "hn_points": null
+    },
+    {
+      "key": "repo:abhishek-gawande/lorekeeper",
+      "title": "Abhishek-Gawande/lorekeeper: A story bible for fiction writers that catches continuity errors between chapters, built on self-hos",
+      "url": "https://github.com/Abhishek-Gawande/lorekeeper",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible stories"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-07-05",
+          "url": "https://github.com/Abhishek-Gawande/lorekeeper",
+          "note": "last push 2026-07-05, archived=False"
+        }
+      ],
+      "launch": "2026-07-04",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 2,
+      "hn_points": null
+    },
+    {
+      "key": "books-by-ai.vercel.app",
+      "title": "Show HN: Create books on any topic with ChatGPT",
+      "url": "https://books-by-ai.vercel.app/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "children bible"
+      ],
+      "status": "inactive",
+      "rule": "Responds, no commit or content change in 24+ months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2023-08-06",
+          "url": "https://news.ycombinator.com/item?id=37022757",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=402 error=None final=https://books-by-ai.vercel.app/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2023-08-08",
+          "url": "https://web.archive.org/web/20230808020444/https://books-by-ai.vercel.app/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2023-08-06",
+      "home_title": null,
+      "wayback": {
+        "captures": 3,
+        "first_200": "2023-08-06",
+        "last_200": "2023-08-08",
+        "last_change": "2023-08-08",
+        "first_ts": "20230806150730",
+        "last_ts": "20230808020444"
+      },
+      "http_status": 402,
+      "app": null,
+      "stars": null,
+      "hn_points": 13
+    },
+    {
+      "key": "speicherleck.de",
+      "title": "Show HN: Experiments with randomness using client-side Python for children",
+      "url": "https://www.speicherleck.de/iblech/zufall-im-browser/index.en.html",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "children bible"
+      ],
+      "status": "unknown",
+      "rule": "Responds, but no dated change in the last 12 months found",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2016-07-10",
+          "url": "https://news.ycombinator.com/item?id=12065581",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://www.speicherleck.de/iblech/zufall-im-browser/index.en.html"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-04-25",
+          "url": "https://web.archive.org/web/20250425065249/https://www.speicherleck.de/iblech/zufall-im-browser/index.en.html",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2016-07-10",
+      "home_title": "Experimenting with randomness in the browser",
+      "wayback": {
+        "captures": 20,
+        "first_200": "2009-07-14",
+        "last_200": "2025-04-25",
+        "last_change": "2025-04-25",
+        "first_ts": "20090714185709",
+        "last_ts": "20250425065249"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 1
+    },
+    {
+      "key": "repo:tassiannir/taril-s-",
+      "title": "TassianniR/TARIL-S-: Bible inspired clothing for men, women and youths and children.",
+      "url": "https://github.com/TassianniR/TARIL-S-",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "children bible"
+      ],
+      "status": "inactive",
+      "rule": "Last commit 24+ months ago",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2023-01-25",
+          "url": "https://github.com/TassianniR/TARIL-S-",
+          "note": "last push 2023-01-25, archived=False"
+        }
+      ],
+      "launch": "2023-01-25",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 2,
+      "hn_points": null
+    },
+    {
+      "key": "repo:samdaj6/children-bible",
+      "title": "Samdaj6/Children-Bible: ",
+      "url": "https://github.com/Samdaj6/Children-Bible",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "children bible"
+      ],
+      "status": "unknown",
+      "rule": "Repo with commit 12-24 months ago",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2025-04-26",
+          "url": "https://github.com/Samdaj6/Children-Bible",
+          "note": "last push 2025-04-26, archived=False"
+        }
+      ],
+      "launch": "2024-10-15",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 1,
+      "hn_points": null
+    },
+    {
+      "key": "repo:canuk/bible_for_children",
+      "title": "canuk/bible_for_children: Lightweight Bible For Children HTML5 Wrapper for PDF content.",
+      "url": "https://github.com/canuk/bible_for_children",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "children bible"
+      ],
+      "status": "inactive",
+      "rule": "Last commit 24+ months ago",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2017-06-30",
+          "url": "https://github.com/canuk/bible_for_children",
+          "note": "last push 2017-06-30, archived=False"
+        }
+      ],
+      "launch": "2017-06-30",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 1,
+      "hn_points": null
+    },
+    {
+      "key": "repo:m2web/alexabiblequiz",
+      "title": "m2web/AlexaBibleQuiz: Children's Bible Quiz Lamda Function for Amazon's Echo",
+      "url": "https://github.com/m2web/AlexaBibleQuiz",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "children bible"
+      ],
+      "status": "inactive",
+      "rule": "Last commit 24+ months ago",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2016-08-06",
+          "url": "https://github.com/m2web/AlexaBibleQuiz",
+          "note": "last push 2016-08-06, archived=False"
+        }
+      ],
+      "launch": "2016-02-29",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 1,
+      "hn_points": null
+    },
+    {
+      "key": "teachernneka-fwc.vercel.app",
+      "title": "awoyemipatrick/teachernneka.fwc: A Nurturing Christian Community, and Bible School for Children and Teenagers",
+      "url": "https://teachernneka-fwc.vercel.app",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "children bible"
+      ],
+      "status": "inactive",
+      "rule": "Responds, no commit or content change in 24+ months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2024-04-30",
+          "url": "https://github.com/awoyemipatrick/teachernneka.fwc",
+          "note": "last push 2024-04-30, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://teachernneka-fwc.vercel.app"
+        }
+      ],
+      "launch": "2024-04-27",
+      "home_title": "Teacher Nneka",
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 1,
+      "hn_points": null
+    },
+    {
+      "key": "app:668692393",
+      "title": "Bible App for Kids",
+      "url": "https://apps.apple.com/us/app/bible-app-for-kids/id668692393?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories",
+        "bible stories kids app",
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-06",
+          "url": "https://apps.apple.com/us/app/bible-app-for-kids/id668692393?uo=4",
+          "note": "last version 2026-10-06"
+        }
+      ],
+      "launch": "2013-11-28",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.65309,
+        "reviews": 9527,
+        "developer": "Life.Church"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:606378030",
+      "title": "Superbook Kids Bible",
+      "url": "https://apps.apple.com/us/app/superbook-kids-bible/id606378030?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories",
+        "bible stories kids app",
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-28",
+          "url": "https://apps.apple.com/us/app/superbook-kids-bible/id606378030?uo=4",
+          "note": "last version 2026-10-28"
+        }
+      ],
+      "launch": "2013-03-27",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.84654,
+        "reviews": 18350,
+        "developer": "The Christian Broadcasting Network, Inc"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1508607899",
+      "title": "Bible Stories for the Young",
+      "url": "https://apps.apple.com/us/app/bible-stories-for-the-young/id1508607899?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories",
+        "bible stories kids app",
+        "children bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-07-14",
+          "url": "https://apps.apple.com/us/app/bible-stories-for-the-young/id1508607899?uo=4",
+          "note": "last version 2026-07-14"
+        }
+      ],
+      "launch": "2020-04-18",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.81328,
+        "reviews": 241,
+        "developer": "Tangent Media Network, Inc."
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:282935706",
+      "title": "Bible",
+      "url": "https://apps.apple.com/us/app/bible/id282935706?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories",
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-30",
+          "url": "https://apps.apple.com/us/app/bible/id282935706?uo=4",
+          "note": "last version 2026-10-30"
+        }
+      ],
+      "launch": "2019-02-12",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.91422,
+        "reviews": 13876553,
+        "developer": "Life.Church"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6790445150",
+      "title": "Bible for Kids\u30fbStories & Games",
+      "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories",
+        "bible stories kids app",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-08-29",
+          "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4",
+          "note": "last version 2026-08-29"
+        }
+      ],
+      "launch": "2026-08-28",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 5,
+        "reviews": 2,
+        "developer": "KALLUM DANIEL BROOKS"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6772596883",
+      "title": "Bible\u2020 App for Kids",
+      "url": "https://apps.apple.com/us/app/bible-app-for-kids/id6772596883?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories kids app",
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-08-11",
+          "url": "https://apps.apple.com/us/app/bible-app-for-kids/id6772596883?uo=4",
+          "note": "last version 2026-08-11"
+        }
+      ],
+      "launch": "2026-07-21",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 5,
+        "reviews": 1,
+        "developer": "Mirai Skills & Knowledge"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1606903165",
+      "title": "Bible for kids Bedtime stories",
+      "url": "https://apps.apple.com/us/app/bible-for-kids-bedtime-stories/id1606903165?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories kids app",
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-11-06",
+          "url": "https://apps.apple.com/us/app/bible-for-kids-bedtime-stories/id1606903165?uo=4",
+          "note": "last version 2026-11-06"
+        }
+      ],
+      "launch": "2022-02-01",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.57022,
+        "reviews": 1887,
+        "developer": "Karaleuski Stanislau"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1139430785",
+      "title": "Bible Stories in English New",
+      "url": "https://apps.apple.com/us/app/bible-stories-in-english-new/id1139430785?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories",
+        "children bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-06-25",
+          "url": "https://apps.apple.com/us/app/bible-stories-in-english-new/id1139430785?uo=4",
+          "note": "last version 2026-06-25"
+        }
+      ],
+      "launch": "2016-09-02",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.83141,
+        "reviews": 1044,
+        "developer": "Tatsiana Shukalovich"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6745900126",
+      "title": "Bible Bff-Modern Bible Stories",
+      "url": "https://apps.apple.com/us/app/bible-bff-modern-bible-stories/id6745900126?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories",
+        "bible stories kids app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-23",
+          "url": "https://apps.apple.com/us/app/bible-bff-modern-bible-stories/id6745900126?uo=4",
+          "note": "last version 2026-10-23"
+        }
+      ],
+      "launch": "2025-07-15",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.78648,
+        "reviews": 14818,
+        "developer": "Idea Garden LLC"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1632203665",
+      "title": "I Read: The Bible app for kids",
+      "url": "https://apps.apple.com/us/app/i-read-the-bible-app-for-kids/id1632203665?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-09-16",
+          "url": "https://apps.apple.com/us/app/i-read-the-bible-app-for-kids/id1632203665?uo=4",
+          "note": "last version 2026-09-16"
+        }
+      ],
+      "launch": "2022-08-16",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.39171,
+        "reviews": 217,
+        "developer": "Sierra Chica Software SL"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1055647135",
+      "title": "Bible Coloring Book for Kids",
+      "url": "https://apps.apple.com/us/app/bible-coloring-book-for-kids/id1055647135?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-09-30",
+          "url": "https://apps.apple.com/us/app/bible-coloring-book-for-kids/id1055647135?uo=4",
+          "note": "last version 2026-09-30"
+        }
+      ],
+      "launch": "2015-11-12",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.44719,
+        "reviews": 19423,
+        "developer": "Irina Schens"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1583392646",
+      "title": "Brilliant Bible",
+      "url": "https://apps.apple.com/us/app/brilliant-bible/id1583392646?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-30",
+          "url": "https://apps.apple.com/us/app/brilliant-bible/id1583392646?uo=4",
+          "note": "last version 2026-10-30"
+        }
+      ],
+      "launch": "2021-09-05",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.74798,
+        "reviews": 4575,
+        "developer": "Brilliant Illustrations"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:992237916",
+      "title": "The MacArthur Study Bible",
+      "url": "https://apps.apple.com/us/app/the-macarthur-study-bible/id992237916?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-08-12",
+          "url": "https://apps.apple.com/us/app/the-macarthur-study-bible/id992237916?uo=4",
+          "note": "last version 2026-08-12"
+        }
+      ],
+      "launch": "2015-07-07",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.85035,
+        "reviews": 17675,
+        "developer": "Grace to You"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6599496010",
+      "title": "Kids Bible Stories | Grace",
+      "url": "https://apps.apple.com/us/app/kids-bible-stories-grace/id6599496010?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-06",
+          "url": "https://apps.apple.com/us/app/kids-bible-stories-grace/id6599496010?uo=4",
+          "note": "last version 2026-10-06"
+        }
+      ],
+      "launch": "2024-08-05",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.83077,
+        "reviews": 130,
+        "developer": "Chiemeziem Nwoke"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1477465492",
+      "title": "Bible Quiz: Scripture & Trivia",
+      "url": "https://apps.apple.com/us/app/bible-quiz-scripture-trivia/id1477465492?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-27",
+          "url": "https://apps.apple.com/us/app/bible-quiz-scripture-trivia/id1477465492?uo=4",
+          "note": "last version 2026-10-27"
+        }
+      ],
+      "launch": "2019-08-23",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.75064,
+        "reviews": 14838,
+        "developer": "DH3 Games"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6759003412",
+      "title": "Kids Bible by PRAY.COM",
+      "url": "https://apps.apple.com/us/app/kids-bible-by-pray-com/id6759003412?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-11-06",
+          "url": "https://apps.apple.com/us/app/kids-bible-by-pray-com/id6759003412?uo=4",
+          "note": "last version 2026-11-06"
+        }
+      ],
+      "launch": "2026-04-19",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.38462,
+        "reviews": 13,
+        "developer": "Pray, Inc."
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:959883048",
+      "title": "SunScool - Bible for Kids",
+      "url": "https://apps.apple.com/us/app/sunscool-bible-for-kids/id959883048?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories kids app",
+        "children bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-08-19",
+          "url": "https://apps.apple.com/us/app/sunscool-bible-for-kids/id959883048?uo=4",
+          "note": "last version 2026-08-19"
+        }
+      ],
+      "launch": "2015-04-03",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.80713,
+        "reviews": 757,
+        "developer": "Nikolay Abkairov"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1063358442",
+      "title": "God for Kids: Family Bible App",
+      "url": "https://apps.apple.com/us/app/god-for-kids-family-bible-app/id1063358442?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "children bible",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-01-06",
+          "url": "https://apps.apple.com/us/app/god-for-kids-family-bible-app/id1063358442?uo=4",
+          "note": "last version 2026-01-06"
+        }
+      ],
+      "launch": "2016-02-08",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.71654,
+        "reviews": 1330,
+        "developer": "Scripture Union"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6742866659",
+      "title": "Bible Study - Manna",
+      "url": "https://apps.apple.com/us/app/bible-study-manna/id6742866659?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories kids app",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-07-27",
+          "url": "https://apps.apple.com/us/app/bible-study-manna/id6742866659?uo=4",
+          "note": "last version 2026-07-27"
+        }
+      ],
+      "launch": "2025-04-19",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.91411,
+        "reviews": 31857,
+        "developer": "BAYMED LIMITED"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6761736440",
+      "title": "BibleWatch - Watch the Bible",
+      "url": "https://apps.apple.com/us/app/biblewatch-watch-the-bible/id6761736440?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible stories kids app",
+        "kids bible"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-29",
+          "url": "https://apps.apple.com/us/app/biblewatch-watch-the-bible/id6761736440?uo=4",
+          "note": "last version 2026-10-29"
+        }
+      ],
+      "launch": "2026-05-06",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.77385,
+        "reviews": 14747,
+        "developer": "Morfosis"
+      },
+      "stars": null,
+      "hn_points": null
+    }
+  ],
+  "seconds": 64.1
+}

@@ -48,10 +48,12 @@ Specs de Kiro: `evidence-core`, `peer-discovery`, `survivor-evolution`, `page-fa
 | 1.6b | Capa de IA en `src/ai/`: Bedrock con `aws4fetch`, medidor de costo, tope por análisis y tope diario en KV, y respaldo por patrones | R13 | Costo real registrado; con la IA apagada el análisis termina igual |
 | 1.6c | Hechos de página con fragmento de origen, en el usuario y en cada par activo | R2.4–R2.6 | Cada hecho muestra el texto del que sale |
 | 1.6d | Canales de lanzamiento (Show HN, App Store) y señales de visibilidad | R6.5, R8 | Conteos por canal con fuente |
+| 1.6f | Relevancia con IA (`same idea` / `adjacent` / `unrelated`, 🔮) en una sola llamada, con respaldo de 2 términos | R3.6–R3.8 | En el caso de la Biblia infantil, los repos de "story bible" para novelistas quedan como `unrelated` |
+| 1.6g | Producto self-reported (formulario y tipo `SelfReportedFacts`) | R2.7 | Brechas de Biblicuentos calculadas desde sus datos cargados |
 | 1.6e | Benchmark, brechas y playbook en `src/core/benchmark.ts` y `playbook.ts` | R14, R22 | Playbook de las 3 demos con cada recomendación enlazada a sus pares |
 | 1.7 | Caché en KV y límite de 1 solicitud por segundo a Wayback | NF-Caché, NF-Fuentes | Segunda ejecución sin llamadas a Wayback |
 | 1.8 | PBT de las 11 propiedades (REQUIREMENTS §9) sobre `src/core/` | §9 | Propiedades en verde; borrar `tests/pbt/evidence-business-rules.test.ts` |
-| 1.9 | Script de CLI `npm run dig -- "<idea>"` que genera `public/demo/<slug>.json` | R12.2 | Las 3 demos generadas con datos reales |
+| 1.9 | Script de CLI `npm run dig -- "<idea>"` que genera `public/demo/<slug>.json` | R12.2 | Las 4 demos generadas con datos reales |
 | 1.10 | Agentes `forensic` y `devils-advocate` funcionando con los MCP reales (Wayback, HN) sobre las demos | §9 | Informe de refutación por demo; los estados refutados bajan a `unknown` |
 | 1.11 | Hook `Stop` con el PBT del núcleo | §9 | Corre en menos de 10 s y está en verde |
 
@@ -75,7 +77,7 @@ Spec de Kiro: `graveyard-ui`, con [UX_UI.md](./UX_UI.md) como diseño.
 | 1.20 | Agente `ux-critic` y hook de tono en `src/ui/**` | UX_UI §9 | Capturas a 1440×900 y 390×844 revisadas, axe sin violaciones serias |
 | 1.21 | Despliegue público | NF-Disponibilidad | URL pública sin login, Lighthouse móvil: Performance ≥ 85, Accessibility ≥ 95 |
 
-**Puerta F1:** URL pública con 3 demos reales con playbook, análisis en vivo funcionando, costo de IA visible y PBT en verde.
+**Puerta F1:** URL pública con 4 demos reales con playbook, análisis en vivo funcionando, costo de IA visible y PBT en verde.
 
 ## F2. Kiro y extras · 25 – 29 nov
 
@@ -121,6 +123,7 @@ Solo si la puerta F2 se cumple antes del 29 de noviembre. Si no, pasa a después
 
 ## Registro de cambios
 
+- **7 nov 2026 (d):** decisión A (relevancia con IA en F1, tareas 1.6f). Demos: uptime monitoring, AI bedtime stories, app de Biblicuentos en desarrollo (self-reported, tarea 1.6g) y un producto exitoso del nicho.
 - **7 nov 2026 (c):** validación con datos reales (0.8). Cambian R3.2, R4.3, R5.5, R20.3, R22.1a y NF-Fuentes. Demos para el video: uptime monitoring (cementerio), AI bedtime stories (playbook), soferbible.app ("your product").
 - **7 nov 2026 (b):** benchmark de mercado y playbook (R22) completos en F1, con sus dependencias: IA con tope (R13), hechos de página (R2.4–R2.6), canales (R8), comparación (R14) y App Store como fuente (R20). F1 se alarga al 24 de noviembre y F2 se reduce.
 - **7 nov 2026:** roadmap nuevo a partir de REQUIREMENTS v0.2. Limpieza del repo (ver el commit de limpieza).

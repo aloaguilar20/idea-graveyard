@@ -4,7 +4,7 @@
 
 **Pregunta:** ¿Show HN, GitHub y App Store dan al menos 8 pares relevantes con estado probado por caso, aplicando la regla R4.3 tal cual?
 
-**Respuesta corta:** sí en los 3 casos. La regla de estado funciona, pero la validación encontró 6 problemas que hay que corregir en los requerimientos antes de F1a (sección 3). El caso de la Biblia tiene pocos cerrados relevantes y no sirve como "cementerio" en el video.
+**Respuesta corta:** sí en los 3 casos iniciales y en el caso 4 (§3b), agregado después. La regla de estado funciona, pero la validación encontró 6 problemas que hay que corregir en los requerimientos antes de F1a (sección 3). El caso de la Biblia tiene pocos cerrados relevantes y no sirve como "cementerio" en el video.
 
 ---
 
@@ -45,12 +45,26 @@ Ejemplos de evidencia real:
 | 2 | Redirigir a una tienda de dominios no es "otro dominio" | 5 casos: fyipe.com, commonplaceapp.com, servitor.io, checkify.io, checkthe.website → hugedomains, atom.com, expireddomains | Redirección a un mercado de dominios = `closed` si la última captura viva tiene más de 90 días | R4.3 ✏️ |
 | 3 | La App Store solo lista apps vivas | 59 de 60 apps salieron `active`. Las apps retiradas no aparecen en la búsqueda | Las apps encontradas por búsqueda entran al benchmark (R22), pero **no a la tasa base**. Una app solo cuenta como cerrada si la conocimos por otra fuente (por ejemplo, un Show HN que enlaza a la App Store) y ya no aparece en `lookup` | R5.4, R20 ✏️ |
 | 4 | Wayback rechaza conexiones con ráfagas | En la segunda corrida, 31 de 160 consultas fallaron con "Connection refused" y 5 cierres se volvieron `unknown` | Caché obligatorio antes del primer análisis en vivo, 1,5 s entre solicitudes, un reintento con espera, y la cobertura dice cuántos pares quedaron sin revisar. Con caché, la tercera corrida no tuvo rechazos | NF-Fuentes, R9.2 ✏️ |
-| 5 | Los pares irrelevantes contaminan el benchmark | "Bible" como metáfora: "Prompt Engineering Bible", "Wine Bible". Apps de meditación en el caso de cuentos | **Propuesta, sin aplicar:** adelantar R3.6 (relevancia con IA como opinión 🔮) a F1 solo para elegir qué activos entran al benchmark, sin quitar pares de la lista. La alternativa sin IA es exigir 2 términos coincidentes para entrar al benchmark | Decisión pendiente |
+| 5 | Los pares irrelevantes contaminan el benchmark | "Bible" como metáfora: "Prompt Engineering Bible", "Wine Bible". Apps de meditación en el caso de cuentos. Repos de "story bible" para novelistas (§3b) | **Decisión A del 7 nov:** relevancia con IA en F1 como opinión 🔮, solo los `same idea` entran al benchmark y a la tasa base, con respaldo de 2 términos sin IA | R3.6–R3.8 ✏️ |
 | 6 | Leer precios con patrones no alcanza | 6 de 15 | Ya está previsto: extracción con IA (R13) y captura de Wayback como respaldo. Agregar que un precio sin moneda ni periodo no cuenta | R22.1 ✏️ |
 
 ✏️ = aplicado en REQUIREMENTS v0.4.
 
 Otros detalles del script que no afectan a los requerimientos: la búsqueda de GitHub devuelve JSON de más de 400 KB (había que leerla completa) y `check_archive_status` del MCP de Wayback falla (ver MCP_SETUP §3).
+
+## 3b. Caso 4: app de Biblia infantil (Biblicuentos)
+
+Términos: "bible stories", "children bible", "kids bible", "bible stories kids app".
+
+- **Show HN casi no tiene nada:** 3, 2, 3 y 0 resultados. Este nicho no se lanza en Hacker News.
+- **GitHub trae mucho ruido:** "story bible" es un término de escritores de ficción, así que más de la mitad de los 40 repos son herramientas para novelistas (opinión, por los títulos).
+- **La App Store es la fuente real:** ~17 de 20 apps son relevantes (opinión). Todas son gratis (`price: 0`). Hay señales de visibilidad claras: Superbook Kids Bible con 18 350 reseñas (4,8), Bible App for Kids con 9 527 (4,7) y Bible Bff con 14 818 (4,8).
+- **Estados:** 44 activos, 10 inactivos, 1 cerrado y 5 desconocidos. Casi no hay cementerio, porque la App Store solo lista apps vivas (§3, punto 3).
+
+**Consecuencias:**
+- Esta demo sirve para el **benchmark y el playbook**, no para el cementerio.
+- La relevancia con IA (decisión A) es imprescindible: sin ella, el benchmark mezclaría apps de la Biblia para niños con herramientas para novelistas.
+- La iTunes Search API no da los precios de las compras dentro de la app. Queda como decisión pendiente (REQUIREMENTS §12, 0c).
 
 ## 4. Recomendación para las demos y el video
 
@@ -58,6 +72,8 @@ Otros detalles del script que no afectan a los requerimientos: la búsqueda de G
 |---|---|---|
 | **Uptime monitoring** | El cementerio y los fantasmas | 14 cerrados relevantes con evidencia clara, 4 de ellos con el dominio en venta. Es un mercado que los jueces técnicos conocen |
 | **AI bedtime stories** | El playbook | Mezcla equilibrada (16 activos, 11 cerrados) y precios legibles en 3 de 5 activos |
-| **Bible study / soferbible.app** | "Your product" con URL | Es el producto del autor, pero tiene ~1 cerrado relevante: no sirve como cementerio. `soferbible.app` no tiene capturas en Wayback |
+| **App de Biblicuentos en desarrollo** (self-reported) | "Your product" y playbook | Decisión del 7 nov. Pares de la App Store con visibilidad clara (§3b). Sin cementerio |
+| **Producto exitoso del nicho** (por URL) | Comparar contra un ganador | Candidatos: Superbook Kids Bible o Bible App for Kids |
+| ~~Bible study / soferbible.app~~ | — | Descartado: ~1 cerrado relevante y sin capturas en Wayback |
 
 Siguiente paso del roadmap: F1a (specs `evidence-core` y `peer-discovery`). Las respuestas grabadas en `scripts/validation/out/raw/` sirven de base para los fixtures de los adaptadores (tarea 1.6), copiando solo las que se usen.

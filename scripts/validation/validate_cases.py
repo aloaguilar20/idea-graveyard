@@ -33,6 +33,11 @@ CASES = {
         'terms': ['bible app', 'bible study', 'scripture app', 'bible AI'],
         'mobile': True,
     },
+    'kids-bible-stories-app': {
+        'idea': 'Illustrated Bible stories app for kids (Biblicuentos, mobile version in progress)',
+        'terms': ['bible stories', 'children bible', 'kids bible', 'bible stories kids app'],
+        'mobile': True,
+    },
     'uptime-monitoring': {
         'idea': 'Uptime monitoring and status pages for developers',
         'terms': ['uptime monitoring', 'status page', 'website monitoring', 'downtime alerts'],

@@ -1,6 +1,6 @@
 # Idea Graveyard: requerimientos
 
-Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md)) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
+Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
 
 Reemplaza a la versión 0.1 del 30 de octubre (recuperable en el commit `ccbcbb05`). La evaluación que motivó el cambio está en [ASSESSMENT_2026-11-07.md](./ASSESSMENT_2026-11-07.md). El diseño está en [UX_UI.md](./UX_UI.md) y el plan de trabajo en [ROADMAP.md](./ROADMAP.md).
 
@@ -36,7 +36,7 @@ Los textos internos van en español. Todo lo que ve el jurado (interfaz, video, 
 
 **Escenarios de la demo:**
 1. **Idea → pares.** "AI illustrated Bible stories for kids" → pares encontrados, cada uno con estado y evidencia, tasa base y cobertura.
-2. **Página → pares.** `soferbible.app` → título y descripción de la página, sus pares y la evolución de 2 o 3 sobrevivientes en Wayback. Ojo: `soferbible.app` no tenía capturas en Wayback el 7 de noviembre de 2026, así que su propia evolución no se puede mostrar. La de sus pares, sí.
+2. **Producto en desarrollo → pares y playbook.** La nueva app móvil de Biblicuentos (todavía sin página pública): el autor describe la idea y carga sus datos (público, plataforma, precio y modelo previstos) como "self-reported" (R2.7). Sus pares vienen sobre todo de la App Store. Se compara después con un producto exitoso del mismo nicho analizado por URL (por ejemplo, Superbook Kids Bible o Bible App for Kids).
 3. **Playbook.** Desde cualquiera de los dos escenarios anteriores: cuánto cobran los activos, cómo se lanzaron, qué tan visibles son, en qué se diferenciaban de los que cerraron y hasta 5 recomendaciones con sus pares de respaldo.
 4. **Fantasma.** Abrir un par cerrado y ver su última página viva en Wayback, el rango de fecha de cierre y qué intentos parecidos llegaron después.
 5. **Vigilancia** (fase 2). Guardas una idea y un agente de Kiro Crew avisa cada semana si algo cambió.
@@ -95,6 +95,7 @@ La etiqueta **[F1]**, **[F2]** o **[F3]** indica la fase.
 - R2.3 [F1] IF la página no se puede leer, THEN THE System SHALL decirlo y pedir una descripción en texto.
 - R2.4 [F1] THE System SHALL extraer de la página del usuario **y de la home de cada par activo** estos **hechos**: promesa principal, público, precio, acción principal y prueba social, cada uno con el fragmento de la página del que sale.
 - R2.5 [F1] THE System SHALL marcar como **opinión** (🔮) cualquier lectura interpretativa y mostrarla separada de los hechos.
+- R2.7 [F1] WHERE el producto del usuario no tiene página pública (por ejemplo, una app en desarrollo), THE System SHALL aceptar sus datos cargados a mano (promesa, público, plataforma, precio y modelo previstos, canal de lanzamiento previsto), marcarlos como "self-reported" en toda la interfaz y usarlos para las brechas (R22.4) en lugar de los hechos de página.
 - R2.6 [F1] THE System SHALL guardar la captura de la página analizada (HTML en R2) para que los hechos sean verificables.
 
 ### R3. Grupo de pares [F1]
@@ -105,7 +106,9 @@ La etiqueta **[F1]**, **[F2]** o **[F3]** indica la fase.
 - R3.3 THE System SHALL limitar el grupo a 40 pares, ordenados por cantidad de términos que coinciden, y mostrar el límite si se alcanzó.
 - R3.4 THE System SHALL mostrar por qué cada intento se considera un par: los términos y el texto que coinciden.
 - R3.5 WHEN el usuario descarta un par, THE System SHALL quitarlo y recalcular todo lo que depende de él.
-- R3.6 [F2] WHERE la IA esté habilitada, THE System SHALL clasificar la relevancia de cada par como opinión (🔮), sin quitar ninguno automáticamente.
+- R3.6 [F1] WHERE la IA esté habilitada, THE System SHALL clasificar la relevancia de cada par frente a la idea (`same idea`, `adjacent`, `unrelated`) como opinión (🔮), con una frase de motivo, sin quitar ninguno de la lista.
+- R3.7 [F1] THE System SHALL usar solo los pares `same idea` para el benchmark y el playbook (R22) y para la tasa base (R5); los `adjacent` y `unrelated` se muestran aparte y el usuario puede moverlos. IF la IA no está disponible, THEN THE System SHALL usar como respaldo los pares que coinciden en al menos 2 términos, y decirlo en la cobertura.
+- R3.8 [F1] THE System SHALL incluir la clasificación de relevancia en el tope de costo (R13); con 60 pares debe caber en una sola llamada al modelo.
 
 ### R4. Estado con evidencia [F1]
 - R4.1 THE System SHALL asignar a cada par uno de estos estados: `active`, `inactive`, `closed`, `acquired` o `unknown`.
@@ -163,7 +166,7 @@ Prueba manual del 7 de noviembre de 2026, con la búsqueda "bedtime stories" en 
 - R11.2 THE System SHALL describir los vínculos entre intentos como "similar idea", nunca como "copy" o "copied".
 
 ### R12. Demos precargadas [F1]
-- R12.1 THE System SHALL incluir al menos 3 análisis completos precalculados (por ejemplo, soferbible.app, una idea de cuentos infantiles con IA y una idea de herramientas para desarrolladores), servidos como archivos estáticos.
+- R12.1 THE System SHALL incluir al menos 4 análisis completos precalculados, servidos como archivos estáticos: "Uptime monitoring for developers" (cementerio), "AI bedtime stories for kids" (playbook), la app de Biblicuentos en desarrollo con datos self-reported (R2.7) y un producto exitoso del mismo nicho analizado por URL. La lista y el porqué están en [demo-validation.md](./demo-validation.md) §4.
 - R12.2 THE System SHALL generar esas demos con el mismo núcleo, desde un script de CLI, y guardar la fecha de generación.
 - R12.3 WHERE una demo esté disponible, THE System SHALL mostrarla al instante y ofrecer "Re-run live".
 
@@ -397,7 +400,9 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 
 ## 12. Decisiones pendientes
 
-0. **Relevancia en F1** ([demo-validation.md](./demo-validation.md) §3, punto 5): ¿adelantar R3.6 (relevancia con IA, como opinión 🔮) a F1 solo para elegir qué activos entran al benchmark, o exigir 2 términos coincidentes sin IA?
+0. ~~Relevancia en F1~~ → **decidido el 7 nov: opción A**, relevancia con IA en F1 (R3.6–R3.8) con respaldo de 2 términos.
+0b. **Producto exitoso para comparar con Biblicuentos:** Superbook Kids Bible (18 350 reseñas, 4,8) o Bible App for Kids de Life.Church (9 527 reseñas, 4,7), según la App Store el 7 nov.
+0c. **Precios dentro de la app:** la iTunes Search API no da los precios de las compras dentro de la app. Todas las apps del nicho son gratis con compras internas. ¿Se acepta mostrar solo "free + in-app purchases" o se busca otra fuente autorizada?
 
 1. **Categoría:** Resurrection (recomendada), Costume Contest o Frankenstein.
 2. ¿Participas solo o en equipo?

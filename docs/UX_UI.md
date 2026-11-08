@@ -94,6 +94,7 @@ Los números, textos y estados de los bocetos son ilustrativos. Los únicos dato
 ```
 
 - Un solo campo para idea o URL; el sistema detecta cuál es.
+- Enlace secundario "My product isn't public yet": abre un formulario corto (promesa, público, plataforma, precio y modelo previstos, canal previsto). Esos datos llevan la etiqueta "Self-reported" en todas las pantallas (R2.7).
 - Las demos son la entrada principal para los jueces: cargan en menos de 1 segundo.
 - Sin "Sign In", sin estadísticas inventadas y sin "Settings" en F1.
 
@@ -135,6 +136,7 @@ Los números, textos y estados de los bocetos son ilustrativos. Los únicos dato
 - **Aparición:** las tarjetas aparecen a medida que llegan sus estados (R9), con un contador real: "Checking 12 of 21…". Nunca un spinner sin número.
 - **Filtros** por estado, con el conteo en cada uno.
 - **Tu producto** (si entraste por URL) aparece fijo al inicio con un borde distinto y la etiqueta "Your product", fuera de la tasa base.
+- **Relevancia (🔮):** la IA clasifica cada par como "Same idea", "Adjacent" o "Unrelated" con una frase de motivo. Por defecto se ven solo los "Same idea"; los otros dos están en un filtro aparte ("Show 12 adjacent / unrelated"). La etiqueta va en color `spectral` con 🔮, porque es opinión. El usuario puede mover un par entre grupos y todo se recalcula.
 - **Descartar un par:** botón "Not a peer" en la tarjeta y en el detalle. Todo se recalcula y aparece "Undo" durante 5 segundos (R3.5).
 
 ### 4.4 Peer detail [F1]
