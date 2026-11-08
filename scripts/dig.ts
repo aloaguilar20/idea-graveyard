@@ -1,0 +1,67 @@
+/**
+ * CLI: run a live analysis and save it as a demo (REQUIREMENTS R12.2, ROADMAP 1.9).
+ *
+ *   npm run dig -- "AI bedtime stories for kids"
+ *   npm run dig -- "Uptime monitoring" --terms "uptime monitoring,status page" --slug uptime-monitoring
+ *
+ * Reads GITHUB_TOKEN and CONTACT_EMAIL from .env. Writes public/demo/<slug>.json.
+ */
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { buildAnalysis, describeCoverage, proposeTerms } from '../src/core';
+import { makeUserAgent, type SourceContext } from '../src/sources/context';
+import { discover } from '../src/sources/discover';
+
+function loadEnv(): Record<string, string> {
+  if (!existsSync('.env')) return {};
+  return Object.fromEntries(
+    readFileSync('.env', 'utf8')
+      .split('\n')
+      .filter((l) => l.includes('=') && !l.trimStart().startsWith('#'))
+      .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
+  );
+}
+
+function arg(name: string): string | undefined {
+  const i = process.argv.indexOf(`--${name}`);
+  return i > 0 ? process.argv[i + 1] : undefined;
+}
+
+const idea = process.argv.slice(2).find((a, i, all) => !a.startsWith('--') && !all[i - 1]?.startsWith('--'));
+if (!idea) {
+  console.error('Usage: npm run dig -- "<idea>" [--terms "a,b,c"] [--slug name]');
+  process.exit(1);
+}
+
+const env = loadEnv();
+const terms = arg('terms')?.split(',').map((t) => t.trim()).filter(Boolean) ?? proposeTerms(idea).slice(0, 4);
+const slug = arg('slug') ?? idea.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+const today = new Date().toISOString().slice(0, 10);
+
+const ctx: SourceContext = {
+  fetch: (u, init) => fetch(u, { ...init, signal: AbortSignal.timeout(15_000) }),
+  userAgent: makeUserAgent(env.CONTACT_EMAIL),
+  sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+  clock: () => Date.now(),
+  today,
+  githubToken: env.GITHUB_TOKEN,
+};
+
+const t0 = Date.now();
+console.log(`Idea: ${idea}\nTerms: ${terms.join(' | ')}`);
+const result = await discover(terms, ctx, (p) => {
+  if (p.stage === 'search') console.log(`  searching "${p.term}"`);
+  if (p.stage === 'grouped') console.log(`  ${p.found} peers found, checking ${p.peers}`);
+  if (p.stage === 'checking') process.stdout.write(`  [${p.index + 1}/${p.total}] ${p.id} … `);
+  if (p.stage === 'checked') console.log(`${p.status} (${p.ms} ms)`);
+});
+const analysis = buildAnalysis({ peers: result.peers, analyzedAt: today, sources: result.sources });
+
+for (const p of analysis.peers) console.log(`  ${p.claim.status.padEnd(8)} ${p.id.slice(0, 42).padEnd(42)} ${p.claim.rule}`);
+for (const t of result.terms) if (t.tooBroad) console.log(`  ! "${t.term}" is broad: ${t.showHnTotal} Show HN results`);
+console.log(`\n${analysis.baseRateText}\n${analysis.exclusionsText ?? ''}\n${describeCoverage(analysis.coverage)}`);
+console.log(`Found ${result.found} (capped: ${result.capped}), dropped ${JSON.stringify(result.dropped)}, ${Math.round((Date.now() - t0) / 1000)} s`);
+
+mkdirSync('public/demo', { recursive: true });
+const out = { schema: 'idea-graveyard/analysis@1', idea, terms: result.terms, generatedAt: new Date().toISOString(), found: result.found, capped: result.capped, dropped: result.dropped, ...analysis };
+writeFileSync(`public/demo/${slug}.json`, JSON.stringify(out, null, 2));
+console.log(`Saved public/demo/${slug}.json`);

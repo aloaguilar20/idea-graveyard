@@ -5,3 +5,6 @@ export * from './baseRate';
 export * from './coverage';
 export * from './tone';
 export * from './analysis';
+export * from './terms';
+export * from './hosts';
+export * from './discovery';

@@ -136,6 +136,8 @@ export interface Peer {
   url: string;
   launchedAt?: IsoDate;
   matchedTerms: readonly string[];
+  /** Text that matched (R3.4), e.g. the Show HN title, with a link to where it was found. */
+  match?: { text: string; url: string; source: string };
   /** AI opinion (R3.6). Missing when AI was unavailable and the fallback applied upstream. */
   relevance?: Relevance;
   isUserProduct?: boolean;

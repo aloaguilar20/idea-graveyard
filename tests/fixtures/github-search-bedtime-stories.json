@@ -1,0 +1,116 @@
+{
+ "total_count": 1858,
+ "incomplete_results": false,
+ "items": [
+  {
+   "full_name": "stefanom/fably",
+   "html_url": "https://github.com/stefanom/fably",
+   "description": "A device that tells bedtime stories to kids",
+   "homepage": "https://stefanom.github.io/fably/",
+   "stargazers_count": 93,
+   "created_at": "2024-04-14T23:37:23Z",
+   "pushed_at": "2024-07-18T07:50:16Z",
+   "archived": false,
+   "fork": false
+  },
+  {
+   "full_name": "timhanlon/bedtime",
+   "html_url": "https://github.com/timhanlon/bedtime",
+   "description": "A Nuxt module for creating component stories",
+   "homepage": "",
+   "stargazers_count": 35,
+   "created_at": "2025-01-03T09:23:47Z",
+   "pushed_at": "2025-10-25T23:48:27Z",
+   "archived": false,
+   "fork": false
+  },
+  {
+   "full_name": "olololoe110399/bedtime_stories",
+   "html_url": "https://github.com/olololoe110399/bedtime_stories",
+   "description": "\ud83d\ude80 Excited to introduce \"Unique Bedtime Chronicles\" app! \ud83c\udf19\u2728 Transform bedtime into a personalized adventure for your child. Craft custom stories, save favorites, and make bedtime unforgettable. ",
+   "homepage": "",
+   "stargazers_count": 24,
+   "created_at": "2023-10-15T18:17:48Z",
+   "pushed_at": "2024-01-23T07:36:18Z",
+   "archived": false,
+   "fork": false
+  },
+  {
+   "full_name": "tigerabrodi/beru",
+   "html_url": "https://github.com/tigerabrodi/beru",
+   "description": "Let AI generate and read bedtime stories for your kids.",
+   "homepage": "https://beru-bedtime-stories.vercel.app/",
+   "stargazers_count": 18,
+   "created_at": "2025-03-16T19:07:37Z",
+   "pushed_at": "2025-03-29T08:12:33Z",
+   "archived": false,
+   "fork": false
+  },
+  {
+   "full_name": "priyansh-narang2308/KiddieGPT",
+   "html_url": "https://github.com/priyansh-narang2308/KiddieGPT",
+   "description": " KiddieGPT is a fun and interactive web app that generates personalized stories for children using AI. Kids can choose story themes, customize characters, and enjoy engaging bedtime tales designed to spark imagination and learning.",
+   "homepage": "https://kiddiegpt.vercel.app/",
+   "stargazers_count": 17,
+   "created_at": "2025-06-08T10:58:06Z",
+   "pushed_at": "2025-09-10T09:49:57Z",
+   "archived": false,
+   "fork": false
+  },
+  {
+   "full_name": "glaforge/bedtimestories",
+   "html_url": "https://github.com/glaforge/bedtimestories",
+   "description": "Generate kid stories with the PaLM API",
+   "homepage": null,
+   "stargazers_count": 16,
+   "created_at": "2023-05-31T16:15:07Z",
+   "pushed_at": "2023-10-17T08:11:59Z",
+   "archived": false,
+   "fork": false
+  },
+  {
+   "full_name": "moabitcoin/cherry-pytorch",
+   "html_url": "https://github.com/moabitcoin/cherry-pytorch",
+   "description": "Reinforcement Learning Tutorials & other bedtime stories in PyTorch",
+   "homepage": null,
+   "stargazers_count": 13,
+   "created_at": "2019-10-23T16:02:03Z",
+   "pushed_at": "2020-02-25T11:27:28Z",
+   "archived": false,
+   "fork": false
+  },
+  {
+   "full_name": "avayyyyyyy/GenAI-Main",
+   "html_url": "https://github.com/avayyyyyyy/GenAI-Main",
+   "description": "Created a hackathon project called \u201dStoryDev\u201d which helps modern parents who struggle with coming up with new bedtime stories daily, using GEN AI to create engaging stories.",
+   "homepage": "https://main--storydev.netlify.app/",
+   "stargazers_count": 12,
+   "created_at": "2024-06-10T22:59:22Z",
+   "pushed_at": "2024-06-19T07:25:16Z",
+   "archived": false,
+   "fork": false
+  },
+  {
+   "full_name": "bradleyboy/bedtime-ai",
+   "html_url": "https://github.com/bradleyboy/bedtime-ai",
+   "description": "Bedtime stories generated with AI",
+   "homepage": "https://bedtime-ai.nokk.io",
+   "stargazers_count": 11,
+   "created_at": "2023-12-16T21:48:33Z",
+   "pushed_at": "2025-02-09T21:10:57Z",
+   "archived": true,
+   "fork": false
+  },
+  {
+   "full_name": "fernandospr/kmp-storyteller",
+   "html_url": "https://github.com/fernandospr/kmp-storyteller",
+   "description": "Choose a character \ud83d\udc36\ud83d\udc31 and Gemini AI will generate a bedtime story for you.",
+   "homepage": "",
+   "stargazers_count": 11,
+   "created_at": "2024-02-15T21:08:46Z",
+   "pushed_at": "2025-07-30T13:20:57Z",
+   "archived": false,
+   "fork": false
+  }
+ ]
+}
