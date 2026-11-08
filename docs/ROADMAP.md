@@ -52,7 +52,7 @@ Specs de Kiro: `evidence-core`, `peer-discovery`, `survivor-evolution`, `page-fa
 | 1.4 | Diff de capturas en `src/core/changes.ts` | R6.2–R6.4 | Cambios con dos capturas fechadas y enlazadas |
 | 1.5 | Términos deterministas en `src/core/terms.ts` | R1.2 | 3 a 6 términos por idea |
 | 1.6 | Adaptadores en `src/sources/` con `fetch` inyectado: HN Algolia, GitHub, Wayback CDX y capturas `id_`, HTTP, DNS (DoH), RDAP | R3, R4.6 | Cada adaptador probado con respuestas grabadas, sin red |
-| 1.6a | Adaptador de páginas (home y precios, con `robots.txt`), de iTunes Search y la cadena de precios para apps (R22.1b), migrando `app-store-analyzer.ts` al núcleo; arreglar sus 4 tests y los textos que suenan a predicción | R2.1, R20 | Precios de los pares activos de las 3 demos extraídos o marcados "no public pricing" |
+| 1.6a ✅ 8 nov | Adaptador de páginas (home y precios, con `robots.txt`), de iTunes Search y la cadena de precios para apps (R22.1b), migrando `app-store-analyzer.ts` al núcleo; arreglar sus 4 tests y los textos que suenan a predicción | R2.1, R20 | Precios de los pares activos de las 3 demos extraídos o marcados "no public pricing" |
 | 1.6b | Capa de IA en `src/ai/`: Bedrock con `aws4fetch`, medidor de costo, tope por análisis y tope diario en KV, y respaldo por patrones | R13 | Costo real registrado; con la IA apagada el análisis termina igual |
 | 1.6c | Hechos de página con fragmento de origen, en el usuario y en cada par activo | R2.4–R2.6 | Cada hecho muestra el texto del que sale |
 | 1.6d | Canales de lanzamiento (Show HN, App Store) y señales de visibilidad | R6.5, R8 | Conteos por canal con fuente |

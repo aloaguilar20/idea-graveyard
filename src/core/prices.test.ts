@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { parseRobots, isAllowed } from '../sources/robots';
+import { summarizePrices } from './prices';
+
+// Price formats seen on real peer pages during validation (docs/demo-validation.md §2, §3b).
+describe('summarizePrices on real-world formats', () => {
+  const cases: Array<[string, string, number | undefined, string | undefined, string]> = [
+    ['storybooks.app', 'Unlimited stories $4.99 / mo cancel anytime', 4.99, 'month', 'subscription'],
+    ['fantasaur.com', 'Free $0 forever. Premium $4.95 / mo', 4.95, 'month', 'freemium'],
+    ['faithfulkids.app', 'Monthly $ 12.99 /mo or Yearly $ 97 /year. Start your 7-day free trial', 12.99, 'month', 'free_trial'],
+    ['bedtimebiblekids.com', 'Weekly $3.99 a week · Annual $39.99 a year', 3.99, 'week', 'subscription'],
+    ['openstatus.dev', 'Hobby $0/mo Starter $30/mo per user / month', 30, 'month', 'freemium'],
+    ['trydreamtime.com', 'A year of stories for £10', 10, undefined, 'paid'],
+    ['EU format', 'Pro 9,99 € pro Monat', 9.99, undefined, 'paid'],
+  ];
+  it.each(cases)('%s', (_name, text, amount, period, model) => {
+    const s = summarizePrices(text);
+    expect(s.entry?.amount).toBe(amount);
+    expect(s.entry?.period).toBe(period);
+    expect(s.model).toBe(model);
+    expect(text).toContain(s.entry!.quote.slice(0, 10));
+  });
+
+  // Regressions from the live run of 2026-11-08 (quotes as extracted from the pages).
+  it.each([
+    ['fantasaur.com: currency code before the period', 'Read a story 7 days free, then $4.95 USD/month. Payment method required', 4.95, 'month', 'free_trial'],
+    ['trydreamtime.com: spaced decimals', 'Dreamtime Family £ 9 . 99 / month Billed through the App Store. Founding Member £ 7 / month', 7, 'month', 'subscription'],
+    ['oscarstories.com: plans win over per-story credits', 'Oscar Premium $49 / year $4.08 / month — Starter 10 coins $4.99 $0.50 / story', 4.08, 'month', 'subscription'],
+  ] as const)('%s', (_n, text, amount, period, model) => {
+    const s = summarizePrices(text);
+    expect([s.entry?.amount, s.entry?.period, s.model]).toEqual([amount, period, model]);
+  });
+
+  it('tendollaradventure.com: money in a story is not a price', () => {
+    const s = summarizePrices('He ended up with $16 - $10 at the end! Daphne\'s Cumulative Earnings $ 1,044 Super Entrepreneur');
+    expect(s.entry).toBeUndefined();
+  });
+
+  it('a free app with no price in its description is in-app only when it says so', () => {
+    expect(summarizePrices('Unlock all stories with a subscription.', { appDownloadPrice: 0 }).model).toBe('in_app_purchases');
+    expect(summarizePrices('Read Bible stories with your kids.', { appDownloadPrice: 0 }).model).toBe('unknown');
+  });
+
+  it('ignores numbers without a currency (R22.1a)', () => {
+    expect(summarizePrices('Join 10,000 parents. 4.9 stars. 30 day refund.').entry).toBeUndefined();
+  });
+});
+
+describe('robots.txt', () => {
+  // apps.apple.com/robots.txt as read on 2026-11-08, plus a common "block everything" file.
+  const apple = 'User-agent: *\nDisallow: /WebObjects/*\nDisallow: /api/*\nDisallow: */search?*\n';
+  it('applies Disallow with wildcards and longest-match Allow', () => {
+    const r = parseRobots(apple);
+    expect(isAllowed(r, '/us/app/x/id1')).toBe(true);
+    expect(isAllowed(r, '/api/v1/apps')).toBe(false);
+    expect(isAllowed(r, '/us/search?term=bible')).toBe(false);
+    const blockAll = parseRobots('User-agent: *\nDisallow: /\nAllow: /pricing$\n');
+    expect(isAllowed(blockAll, '/pricing')).toBe(true);
+    expect(isAllowed(blockAll, '/pricing/team')).toBe(false);
+  });
+});

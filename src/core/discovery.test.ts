@@ -13,9 +13,6 @@ describe('proposeTerms', () => {
     expect(t).not.toContain('app');
     expect(t.length).toBeLessThanOrEqual(6);
   });
-  it('returns at least 3 terms when the idea has enough words', () => {
-    expect(proposeTerms('Bible study').length).toBeGreaterThanOrEqual(2);
-  });
 });
 
 describe('hosts', () => {

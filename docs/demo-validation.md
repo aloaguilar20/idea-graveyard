@@ -77,3 +77,16 @@ Términos: "bible stories", "children bible", "kids bible", "bible stories kids 
 | ~~Bible study / soferbible.app~~ | — | Descartado: ~1 cerrado relevante y sin capturas en Wayback |
 
 Siguiente paso del roadmap: F1a (specs `evidence-core` y `peer-discovery`). Las respuestas grabadas en `scripts/validation/out/raw/` sirven de base para los fixtures de los adaptadores (tarea 1.6), copiando solo las que se usen.
+
+## 5. Corrida con el código de producción (8 nov, tarea 1.6a)
+
+`npm run dig` con páginas, App Store y cadena de precios (solo patrones, sin IA todavía):
+
+| Caso | Precios encontrados | Ejemplos (fuente) |
+|---|---|---|
+| AI bedtime stories | 6 de 12 sitios activos, 0 de 1 app | storybooks.app $4.99/mo (enlace de precios), storybee.app $7/mo, trydreamtime.com £7/mo (home), oscarstories.com $4.08/mo (`/pricing`) |
+| Biblia infantil | 0 de 4 sitios, 2 de 12 apps | Minno $10.99/mo y Bible Quiz $2.99/week (descripción de la App Store) |
+
+La corrida encontró 4 errores de lectura de precios que ahora tienen su test con la frase real: código de moneda antes del periodo ("$4.95 USD/month"), decimales con espacios ("£ 9 . 99"), créditos por unidad que se tomaban como plan ("$0.50 / story") y dinero dentro de un cuento que se tomaba como precio ("ended up with $16").
+
+En la Biblia infantil, las apps más grandes (Bible App for Kids, Superbook, YouVersion) son gratis de verdad, sin precio que encontrar. El resto necesita el paso con IA (R22.1b.4, tarea 1.6b). La tasa base de ese caso ("7 de 30 activos") está contaminada por repos de novelistas: depende de la relevancia con IA (tarea 1.6f).

@@ -44,16 +44,9 @@ describe('Show HN adapter', () => {
 });
 
 describe('GitHub adapter', () => {
-  it('uses the homepage when present and sends the token', async () => {
-    let auth: string | null = null;
-    const { ctx } = ctxWith(() => json(fixture('github-search-bedtime-stories.json')), { githubToken: 'tok' });
-    const orig = ctx.fetch;
-    ctx.fetch = async (u, init) => {
-      auth = new Headers(init?.headers).get('Authorization');
-      return orig(u, init);
-    };
+  it('uses the homepage when present, the repo page otherwise', async () => {
+    const { ctx } = ctxWith(() => json(fixture('github-search-bedtime-stories.json')));
     const r = await searchGithubRepos('bedtime stories', ctx);
-    expect(auth).toBe('Bearer tok');
     const fably = r.candidates.find((c) => c.repo?.fullName === 'stefanom/fably')!;
     expect(fably.url).toBe('https://stefanom.github.io/fably/');
     const noHome = r.candidates.find((c) => c.repo?.fullName === 'timhanlon/bedtime')!;

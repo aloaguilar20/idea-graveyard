@@ -362,7 +362,7 @@ Fuerza de la evidencia, junto a cada estado: 💎💎💎 (3 o más fuentes), �
 | `GraveyardView3D.tsx` | Existe, no compila (`skyColor`) | Se conserva para F3, fuera del bundle inicial |
 | `CoachingInterface.tsx` | Existe, con mocks y una imagen de Reddit | Se conserva para F3; quitar la referencia a Reddit |
 | `VerticalSelector.tsx` | Existe | F3 |
-| `AppStoreComparison.tsx` | Existe | Reutilizar dentro del ledger para pares de App Store [F1] |
+| `AppStoreComparison.tsx` | Borrado el 8 nov (dependía de un analizador con datos de ejemplo) | Lo reemplaza `SurvivorsLedger` [F1] |
 | `AnalysisReport.tsx` | Existe, con mocks | Se reemplaza por `GraveyardGrid` y `CoronersNotes` [F1] |
 | `SearchRitual` | Nuevo | Chips de términos con conteos [F1] |
 | `Tombstone` | Nuevo | Tarjeta por par, una variante por estado [F1] |

@@ -48,7 +48,9 @@ export function computeBaseRate(peers: readonly Peer[]): BaseRate {
     const claim = p.claim;
     if (claim.status === 'unknown') continue;
     counts[claim.status] += 1;
-    if ((claim.status === 'closed' || claim.status === 'inactive') && claim.closure && p.launchedAt) {
+    // Repo-only peers are left out of lifespans: a repo created and abandoned the same day was never a launch
+    // (live run 2026-11-08: 23 cases with a median of 0 years).
+    if ((claim.status === 'closed' || claim.status === 'inactive') && claim.closure && p.launchedAt && p.kind !== 'repo') {
       const days = daysBetween(p.launchedAt, claim.closure.lastAlive);
       if (days >= 0) lifespans.push(days / 365.25);
     }
@@ -76,7 +78,7 @@ export function describeBaseRate(r: BaseRate): string {
   const head = `Of ${r.known} attempts with a known status, ${r.active} ${r.active === 1 ? 'is' : 'are'} still active (${pct}%).`;
   const life =
     r.medianLifespanYears !== null
-      ? ` Median lifespan of closed or inactive attempts: ${r.medianLifespanYears} years (${plural(r.lifespanSample, 'case', 'cases')}).`
+      ? ` Median lifespan of closed or inactive attempts: ${r.medianLifespanYears >= 1 ? `${r.medianLifespanYears} years` : plural(Math.round(r.medianLifespanYears * 12), 'month', 'months')} (${plural(r.lifespanSample, 'case', 'cases')}).`
       : '';
   return head + life;
 }

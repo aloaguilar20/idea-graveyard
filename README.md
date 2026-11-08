@@ -232,7 +232,6 @@ Each vertical = data sources + agents + UI customization
 - [Roadmap](./docs/ROADMAP.md)
 - [Assessment, Nov 7 2026](./docs/ASSESSMENT_2026-11-07.md)
 - [MCP setup](./docs/MCP_SETUP.md)
-- [App Store analysis setup](./docs/APP_STORE_SETUP.md) (phase 3)
 
 > This README still describes the v0.1 concept. It will be rewritten for submission once phase 1 ships.
 

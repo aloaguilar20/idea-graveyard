@@ -7,11 +7,15 @@ import { searchGithubRepos } from './github';
 import { searchShowHn } from './hn';
 import { checkDns, checkSite } from './site';
 import { createWaybackClient } from './wayback';
+import { searchApps, type AppRecord } from './itunes';
+import { createPageReader } from './page';
+import { findAppPrice, findSitePrice, type PriceFinding } from './pricing';
 
 export interface TermReport {
   term: string;
   showHnTotal?: number;
   githubTotal?: number;
+  appStoreTotal?: number;
   tooBroad: boolean;
 }
 
@@ -22,7 +26,19 @@ export interface DiscoveryResult {
   found: number;
   capped: boolean;
   dropped: { prohibited: number; notAProduct: number; invalidUrl: number };
+  /** R22.1b: price findings for active peers, by peer id. */
+  prices: Record<string, PriceFinding>;
+  apps: Record<string, AppRecord>;
 }
+
+export interface DiscoverOptions {
+  /** Search the App Store too (mobile ideas, R20). */
+  apps?: boolean;
+  /** How many active sites, and separately how many active apps, to price (R22.1: up to 12). 0 disables pricing. */
+  priceActive?: number;
+}
+
+export const MAX_APP_PEERS = 20;
 
 type Failures = Map<SourceReport['source'], { reason: string; peers: number }>;
 
@@ -76,13 +92,16 @@ export type DiscoveryProgress =
   | { stage: 'search'; term: string }
   | { stage: 'grouped'; peers: number; found: number }
   | { stage: 'checking'; index: number; total: number; id: string }
-  | { stage: 'checked'; index: number; total: number; id: string; status: string; ms: number };
+  | { stage: 'checked'; index: number; total: number; id: string; status: string; ms: number }
+  | { stage: 'pricing'; index: number; total: number; id: string };
 
 export async function discover(
   terms: readonly string[],
   ctx: SourceContext,
   onProgress: (p: DiscoveryProgress) => void = () => undefined,
+  options: DiscoverOptions = {},
 ): Promise<DiscoveryResult> {
+  const appsById = new Map<number, { app: AppRecord; terms: Set<string> }>();
   const failures: Failures = new Map();
   const termReports: TermReport[] = [];
   const candidates: Candidate[] = [];
@@ -90,7 +109,19 @@ export async function discover(
   for (const term of terms) {
     onProgress({ stage: 'search', term });
     const report: TermReport = { term, tooBroad: false };
-    const [hn, gh] = await Promise.allSettled([searchShowHn(term, ctx), searchGithubRepos(term, ctx)]);
+    const [hn, gh, ap] = await Promise.allSettled([
+      searchShowHn(term, ctx),
+      searchGithubRepos(term, ctx),
+      options.apps ? searchApps(term, ctx) : Promise.resolve(null),
+    ]);
+    if (ap.status === 'fulfilled' && ap.value) {
+      report.appStoreTotal = ap.value.total;
+      for (const app of ap.value.apps) {
+        const e = appsById.get(app.id) ?? { app, terms: new Set<string>() };
+        e.terms.add(term);
+        appsById.set(app.id, e);
+      }
+    } else if (ap.status === 'rejected') fail(failures, 'itunes', reasonOf(ap.reason));
     if (hn.status === 'fulfilled') {
       report.showHnTotal = hn.value.total;
       report.tooBroad = hn.value.tooBroad;
@@ -117,11 +148,51 @@ export async function discover(
     onProgress({ stage: 'checked', index, total, id: d.id, status: peer.claim.status, ms: ctx.clock() - started });
   }
 
-  const used: SourceReport['source'][] = ['show_hn', 'github', 'wayback', 'http', 'dns'];
+  // App peers (R20): found by App Store search only, so they stay out of the base rate (R5.5).
+  const appEntries = [...appsById.values()]
+    .sort((a, b) => b.terms.size - a.terms.size || (b.app.reviews ?? 0) - (a.app.reviews ?? 0) || a.app.id - b.app.id)
+    .slice(0, MAX_APP_PEERS);
+  const apps: Record<string, AppRecord> = {};
+  for (const { app, terms: t } of appEntries) {
+    const id = `app:${app.id}`;
+    apps[id] = app;
+    peers.push({
+      id,
+      name: app.name,
+      kind: 'app',
+      url: app.url,
+      launchedAt: app.releasedAt,
+      matchedTerms: [...t].sort(),
+      match: { text: `${app.name} by ${app.developer}`, url: app.url, source: 'App Store' },
+      appSearchOnly: true,
+      claim: decideStatus({ kind: 'app', app: { url: app.url, listedToday: true, lastVersion: app.lastVersionAt, knownFromOtherSource: false } }, ctx.today),
+    });
+  }
+
+  // R22.1b: price chain for active peers (sites first, then apps), up to options.priceActive.
+  const prices: Record<string, PriceFinding> = {};
+  const limit = options.priceActive ?? 12;
+  if (limit > 0) {
+    const reader = createPageReader(ctx);
+    const active = peers.filter((p) => p.claim.status === 'active' && p.kind !== 'repo');
+    // Sites and apps each get their own quota; apps by review count (the visibility signal).
+    const appsByReviews = active.filter((p) => p.kind === 'app').sort((a, b) => (apps[b.id]?.reviews ?? 0) - (apps[a.id]?.reviews ?? 0));
+    const pick = [...active.filter((p) => p.kind === 'site').slice(0, limit), ...appsByReviews.slice(0, limit)];
+    for (const [index, p] of pick.entries()) {
+      onProgress({ stage: 'pricing', index, total: pick.length, id: p.id });
+      try {
+        prices[p.id] = p.kind === 'app' ? await findAppPrice(apps[p.id], reader) : await findSitePrice(`https://${p.id}/`, reader);
+      } catch (e) {
+        fail(failures, 'pages', reasonOf(e), 1);
+      }
+    }
+  }
+
+  const used: SourceReport['source'][] = ['show_hn', 'github', 'wayback', 'http', 'dns', ...(options.apps ? (['itunes'] as const) : []), ...(limit > 0 ? (['pages'] as const) : [])];
   const sources: SourceReport[] = used.map((source) => {
     const f = failures.get(source);
     return f ? { source, state: 'failed', reason: f.reason, peersAffected: f.peers || undefined } : { source, state: 'checked' };
   });
 
-  return { peers, terms: termReports, sources, found: grouped.found, capped: grouped.capped, dropped: grouped.dropped };
+  return { peers, terms: termReports, sources, found: grouped.found + appsById.size, capped: grouped.capped, dropped: grouped.dropped, prices, apps };
 }

@@ -28,7 +28,7 @@ function arg(name: string): string | undefined {
 
 const idea = process.argv.slice(2).find((a, i, all) => !a.startsWith('--') && !all[i - 1]?.startsWith('--'));
 if (!idea) {
-  console.error('Usage: npm run dig -- "<idea>" [--terms "a,b,c"] [--slug name]');
+  console.error('Usage: npm run dig -- "<idea>" [--terms "a,b,c"] [--slug name] [--apps]');
   process.exit(1);
 }
 
@@ -53,15 +53,17 @@ const result = await discover(terms, ctx, (p) => {
   if (p.stage === 'grouped') console.log(`  ${p.found} peers found, checking ${p.peers}`);
   if (p.stage === 'checking') process.stdout.write(`  [${p.index + 1}/${p.total}] ${p.id} … `);
   if (p.stage === 'checked') console.log(`${p.status} (${p.ms} ms)`);
-});
+  if (p.stage === 'pricing') console.log(`  pricing [${p.index + 1}/${p.total}] ${p.id}`);
+}, { apps: process.argv.includes('--apps') });
 const analysis = buildAnalysis({ peers: result.peers, analyzedAt: today, sources: result.sources });
 
 for (const p of analysis.peers) console.log(`  ${p.claim.status.padEnd(8)} ${p.id.slice(0, 42).padEnd(42)} ${p.claim.rule}`);
 for (const t of result.terms) if (t.tooBroad) console.log(`  ! "${t.term}" is broad: ${t.showHnTotal} Show HN results`);
 console.log(`\n${analysis.baseRateText}\n${analysis.exclusionsText ?? ''}\n${describeCoverage(analysis.coverage)}`);
+for (const [id, f] of Object.entries(result.prices)) console.log(`  $ ${id.slice(0, 40).padEnd(40)} ${f.status.padEnd(10)} ${f.model.padEnd(16)} ${f.entry ? `${f.entry.currency} ${f.entry.amount}${f.entry.period ? '/' + f.entry.period : ''} via ${f.source?.step}` : ''}`);
 console.log(`Found ${result.found} (capped: ${result.capped}), dropped ${JSON.stringify(result.dropped)}, ${Math.round((Date.now() - t0) / 1000)} s`);
 
 mkdirSync('public/demo', { recursive: true });
-const out = { schema: 'idea-graveyard/analysis@1', idea, terms: result.terms, generatedAt: new Date().toISOString(), found: result.found, capped: result.capped, dropped: result.dropped, ...analysis };
+const out = { schema: 'idea-graveyard/analysis@1', idea, terms: result.terms, prices: result.prices, apps: result.apps, generatedAt: new Date().toISOString(), found: result.found, capped: result.capped, dropped: result.dropped, ...analysis };
 writeFileSync(`public/demo/${slug}.json`, JSON.stringify(out, null, 2));
 console.log(`Saved public/demo/${slug}.json`);

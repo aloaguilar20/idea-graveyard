@@ -14,6 +14,15 @@ Source of truth: `docs/REQUIREMENTS.md` section 7. Plan and order of work: `docs
 - **AI:** Claude on Amazon Bedrock, signed with `aws4fetch` from the Worker. Every call goes through the cost meter in `src/ai/`.
 - **Tests:** Vitest + fast-check. Run once with `npx vitest run`, never in watch mode.
 
+## Testing policy (user decision, Nov 8)
+
+Keep tests few and meaningful. Write a test only when it can catch a real mistake:
+- business rules and invariants (status rules, evidence, base rate, playbook), preferably as properties;
+- parsing of messy real-world input (prices, CDX, robots.txt), using recorded real snippets;
+- a bug that already happened once (regression).
+
+Don't write tests that restate the implementation, check plumbing (that a function calls fetch, that a field is copied), or exist only to raise counts. Prefer one live run with a written result over many mocked adapter tests. If a test never failed and can't plausibly fail, delete it.
+
 ## Rules
 
 - `src/core/` is pure: no `fetch`, no `Date.now()` without injection, no environment access. Pass time and data in.

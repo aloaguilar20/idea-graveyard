@@ -9,8 +9,6 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:pbt": "vitest run tests/pbt",
-    "test:app-store": "vitest run src/tools/__tests__/app-store-analyzer.test.ts",
-    "example:app-store": "npx tsx examples/app-store-analysis.ts",
     "lint": "eslint src --ext ts,tsx",
     "format": "prettier --write \"src/**/*.{ts,tsx,json,md}\"",
     "tauri": "tauri",
