@@ -1,6 +1,6 @@
 # Idea Graveyard: requerimientos
 
-Versión 0.3 · 7 de noviembre de 2026 (0.3: benchmark de mercado y playbook en fase 1) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
+Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md)) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
 
 Reemplaza a la versión 0.1 del 30 de octubre (recuperable en el commit `ccbcbb05`). La evaluación que motivó el cambio está en [ASSESSMENT_2026-11-07.md](./ASSESSMENT_2026-11-07.md). El diseño está en [UX_UI.md](./UX_UI.md) y el plan de trabajo en [ROADMAP.md](./ROADMAP.md).
 
@@ -101,7 +101,7 @@ La etiqueta **[F1]**, **[F2]** o **[F3]** indica la fase.
 - R3.1 THE System SHALL buscar intentos parecidos en Show HN (API de Algolia) y en la búsqueda de repositorios de GitHub, y guardar por cada uno la fuente donde se encontró.
 - R3.1a THE System SHALL buscar cada término por separado y unir los resultados, porque la búsqueda de Algolia exige todas las palabras (la frase "bible stories kids" devolvió 0 resultados en Show HN y "bedtime stories" devolvió 39, el 7 de noviembre de 2026).
 - R3.1b THE System SHALL descartar como par cualquier URL de un dominio prohibido (§8) o de una red social, como `twitter.com`. Un repo de GitHub sin `homepage` sí cuenta como par, y su estado sale de los commits.
-- R3.2 THE System SHALL agrupar los resultados por dominio registrable, de modo que un producto aparezca una sola vez aunque esté en varias fuentes.
+- R3.2 THE System SHALL agrupar los resultados por producto: el host sin `www.`, `app.` ni `m.` (así `bedtime-ai.nokk.io` y `nokk.io` son productos distintos), un repo de GitHub sin sitio como su propio par y una app por id. En dominios multiusuario (`vercel.app`, `github.io`, `js.org`, `lovable.app`, `gumroad.com`, `streamlit.app`, `netlify.app` y similares, lista en el código) el subdominio es el producto. Un producto aparece una sola vez aunque esté en varias fuentes.
 - R3.3 THE System SHALL limitar el grupo a 40 pares, ordenados por cantidad de términos que coinciden, y mostrar el límite si se alcanzó.
 - R3.4 THE System SHALL mostrar por qué cada intento se considera un par: los términos y el texto que coinciden.
 - R3.5 WHEN el usuario descarta un par, THE System SHALL quitarlo y recalcular todo lo que depende de él.
@@ -114,7 +114,7 @@ La etiqueta **[F1]**, **[F2]** o **[F3]** indica la fase.
 
 | Estado | Regla (todas las condiciones de la fila) |
 |---|---|
-| `closed` | Hay un anuncio de cierre enlazable, **o** el dominio no resuelve o no acepta conexiones hoy **y** la última captura con estado 200 en Wayback tiene más de 90 días |
+| `closed` | Hay un anuncio de cierre enlazable, **o** el dominio no resuelve, no acepta conexiones o redirige a un mercado de dominios (hugedomains, atom.com, dan.com, sedo…) **y** la última captura con estado 200 en Wayback tiene más de 90 días |
 | `inactive` | El sitio responde hoy, **pero** el repo está archivado, **o** el último commit tiene más de 24 meses, **o** el contenido no cambia en Wayback hace más de 24 meses, **o** la página es de dominio estacionado |
 | `active` | El sitio responde hoy (siguiendo redirecciones dentro del mismo dominio) **y** hay un commit **o** un cambio de contenido en Wayback en los últimos 12 meses |
 | `acquired` | Hay un anuncio de adquisición enlazable ([F2]; en F1 no se asigna) |
@@ -131,6 +131,7 @@ Prueba manual del 7 de noviembre de 2026, con la búsqueda "bedtime stories" en 
 - R5.2 IF hay menos de 8, THEN THE System SHALL mostrar "Too few cases to conclude" en lugar de porcentajes.
 - R5.3 THE System SHALL redactar la tasa base como descripción del pasado ("Of 23 attempts, 4 are still active"), nunca como probabilidad para el usuario.
 - R5.4 THE System SHALL excluir los pares `unknown` y el producto del usuario del cálculo, y decir cuántos se excluyeron.
+- R5.5 THE System SHALL excluir de la tasa base las apps encontradas solo por búsqueda en la App Store, porque la búsqueda solo devuelve apps vivas (59 de 60 en la validación). Esas apps sí entran al benchmark (R22).
 
 ### R6. Evolución de los sobrevivientes [F1]
 - R6.1 THE System SHALL elegir hasta 3 pares `active` con al menos 6 capturas distintas en Wayback (CDX con `collapse=digest`).
@@ -204,7 +205,7 @@ Es la vista de tabla del benchmark (R22) cuando hay página del usuario.
 No se publica ninguna app en la App Store. Se usa la iTunes Search API como fuente de datos sobre apps parecidas.
 - R20.1 WHEN la idea o el producto es una app móvil (la URL es de `apps.apple.com` o el usuario lo indica), THE System SHALL buscar apps parecidas con la iTunes Search API y agregarlas como pares.
 - R20.2 THE System SHALL usar de cada app: precio, compras dentro de la app, rating, número de reseñas, fecha de lanzamiento y fecha de la última versión, como evidencia fechada.
-- R20.3 THE System SHALL tratar una app que ya no aparece en `lookup` como señal de cierre, y una app sin versión nueva en más de 24 meses como `inactive`.
+- R20.3 THE System SHALL tratar una app que ya no aparece en `lookup` como señal de cierre, solo si se conoció por otra fuente (por ejemplo, un Show HN que enlaza a `apps.apple.com`), y una app sin versión nueva en más de 24 meses como `inactive`.
 - R20.4 THE System SHALL revisar los términos de uso de la API antes de la fase 1b y reescribir los textos del código actual que suenan a predicción (por ejemplo, "suggesting quality freemium is viable").
 
 ### R21. Escritorio y español [F3]
@@ -234,6 +235,7 @@ Responde "¿qué hacen los que siguen activos y cómo fortalezco mi idea?": cóm
 - R22.5 THE System SHALL generar un **playbook** de hasta 5 recomendaciones, ordenadas por la diferencia entre activos y cerrados en esa dimensión. Cada recomendación SHALL tener: la observación contada, los pares que la respaldan con enlace, la brecha del usuario si existe y una acción redactada como prueba ("Survivors did X; consider testing X"), nunca como promesa.
 - R22.6 IF el usuario entró solo con una idea, THEN THE System SHALL generar un playbook de lanzamiento (precio de entrada habitual, canal habitual, mensajes de los activos) sin brechas.
 - R22.7 THE System SHALL decidir conteos, brechas y orden del playbook con código. La IA solo extrae mensaje y público y redacta el texto final. Toda recomendación sin evidencia directa lleva 🔮 y se oculta si `show_speculative_insights = false`.
+- R22.1a THE System SHALL contar un precio solo si tiene moneda y monto; si no tiene periodo, se muestra como "one-time or unspecified".
 - R22.8 THE System SHALL registrar en la cobertura cuántos pares tenían página de precios legible, cuántos se extrajeron con IA o con patrones y cuántos quedaron sin dato.
 
 ---
@@ -245,7 +247,7 @@ Responde "¿qué hacen los que siguen activos y cómo fortalezco mi idea?": cóm
 | Evidencia | 0 afirmaciones sin fuente en la interfaz. Lo verifican las propiedades de PBT sobre el núcleo real (§9) | F1 |
 | Tiempo | Demo precargada: menos de 1 s. Análisis en vivo: primeros pares en menos de 20 s y análisis completo en menos de 2 min, mostrado a medida que avanza | F1 |
 | Caché | Respuestas de fuentes en KV hasta 7 días | F1 |
-| Fuentes | `User-Agent` identificable con correo de contacto. Menos de 1 solicitud por segundo a Wayback | F1 |
+| Fuentes | `User-Agent` identificable con correo de contacto. Una solicitud cada 1,5 s a Wayback, con un reintento tras 8 s; la caché se consulta antes que Wayback. En la validación, las ráfagas sin caché tuvieron 31 de 160 consultas rechazadas | F1 |
 | Abuso | Límite por IP en `/api/*` (binding de rate limiting de Workers) | F1 |
 | Costo | Tope por análisis y tope diario de IA (R13) | F1 |
 | Disponibilidad | App gratis y accesible para los jueces durante todo el periodo de juicio, sin login | F1 |
@@ -394,6 +396,8 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 ---
 
 ## 12. Decisiones pendientes
+
+0. **Relevancia en F1** ([demo-validation.md](./demo-validation.md) §3, punto 5): ¿adelantar R3.6 (relevancia con IA, como opinión 🔮) a F1 solo para elegir qué activos entran al benchmark, o exigir 2 términos coincidentes sin IA?
 
 1. **Categoría:** Resurrection (recomendada), Costume Contest o Frankenstein.
 2. ¿Participas solo o en equipo?

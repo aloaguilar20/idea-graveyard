@@ -1,0 +1,2205 @@
+{
+  "slug": "uptime-monitoring",
+  "idea": "Uptime monitoring and status pages for developers",
+  "run_at": "2026-11-08T15:07:07.675969+00:00",
+  "queries": [
+    {
+      "source": "hn",
+      "term": "uptime monitoring",
+      "nbHits": 118,
+      "with_url": 46
+    },
+    {
+      "source": "github",
+      "term": "uptime monitoring",
+      "total_count": 10043
+    },
+    {
+      "source": "hn",
+      "term": "status page",
+      "nbHits": 387,
+      "with_url": 50
+    },
+    {
+      "source": "github",
+      "term": "status page",
+      "total_count": 12470
+    },
+    {
+      "source": "hn",
+      "term": "website monitoring",
+      "nbHits": 183,
+      "with_url": 45
+    },
+    {
+      "source": "github",
+      "term": "website monitoring",
+      "total_count": 11544
+    },
+    {
+      "source": "hn",
+      "term": "downtime alerts",
+      "nbHits": 17,
+      "with_url": 16
+    },
+    {
+      "source": "github",
+      "term": "downtime alerts",
+      "total_count": 466
+    }
+  ],
+  "dropped": {
+    "prohibited": 0,
+    "not_a_product": 24
+  },
+  "peers_found": 215,
+  "capped": true,
+  "checked": 40,
+  "status_counts": {
+    "active": 16,
+    "closed": 14,
+    "unknown": 5,
+    "inactive": 5
+  },
+  "pricing_probes": [
+    {
+      "key": "upptime.js.org",
+      "url": null,
+      "prices": [],
+      "free_signal": null,
+      "readable": false
+    },
+    {
+      "key": "kuvasz-uptime.dev",
+      "url": null,
+      "prices": [],
+      "free_signal": null,
+      "readable": false
+    },
+    {
+      "key": "servercheck.in",
+      "url": "https://servercheck.in/",
+      "prices": [],
+      "free_signal": false,
+      "readable": false
+    },
+    {
+      "key": "openstatus.dev",
+      "url": "https://www.openstatus.dev/pricing",
+      "prices": [
+        "$1,00",
+        "$100/mo",
+        "$15/mo",
+        "$20/mo",
+        "$25/mo",
+        "$250/mo",
+        "$30/mo",
+        "$300/mo"
+      ],
+      "free_signal": true,
+      "readable": true
+    },
+    {
+      "key": "tianji.dev",
+      "url": "https://tianji.dev/pricing",
+      "prices": [
+        "$0 / mo"
+      ],
+      "free_signal": false,
+      "readable": true
+    }
+  ],
+  "peers": [
+    {
+      "key": "upptime.js.org",
+      "title": "upptime/upptime: \u2b06\ufe0f GitHub Actions uptime monitor & status page by @AnandChowdhary",
+      "url": "https://upptime.js.org",
+      "sources": [
+        "github",
+        "show_hn"
+      ],
+      "terms": [
+        "status page",
+        "uptime monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/upptime/upptime",
+          "note": "last push 2026-11-08, archived=False"
+        },
+        {
+          "type": "post",
+          "date": "2020-08-10",
+          "url": "https://news.ycombinator.com/item?id=24109023",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://upptime.js.org"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-24",
+          "url": "https://web.archive.org/web/20261024223221/https://upptime.js.org",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2020-08-08",
+      "home_title": "Upptime",
+      "wayback": {
+        "captures": 153,
+        "first_200": "2020-08-10",
+        "last_200": "2026-10-24",
+        "last_change": "2026-10-24",
+        "first_ts": "20200810140035",
+        "last_ts": "20261024223221"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 17197,
+      "hn_points": 4
+    },
+    {
+      "key": "fyipe.com",
+      "title": "Show HN: Fyipe \u2013 Status Page, PagerDuty, Pingdom All in One",
+      "url": "https://fyipe.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "status page",
+        "website monitoring"
+      ],
+      "status": "closed",
+      "rule": "Domain redirects to a domain marketplace (www.hugedomains.com)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2020-12-23",
+          "url": "https://news.ycombinator.com/item?id=25518477",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=403 error=None final=https://www.hugedomains.com/domain_profile.cfm?d=fyipe.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2021-08-03",
+          "url": "https://web.archive.org/web/20210803000631/https://fyipe.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2018-06-04",
+      "home_title": "Just a moment...",
+      "wayback": {
+        "captures": 28,
+        "first_200": "2015-12-13",
+        "last_200": "2021-08-03",
+        "last_change": "2021-08-03",
+        "first_ts": "20151213053949",
+        "last_ts": "20210803000631"
+      },
+      "http_status": 403,
+      "app": null,
+      "stars": null,
+      "hn_points": 17
+    },
+    {
+      "key": "kuvasz-uptime.dev",
+      "title": "Show HN: Added a live demo to my uptime monitoring tool, called Kuvasz Uptime",
+      "url": "https://kuvasz-uptime.dev/demo/",
+      "sources": [
+        "github",
+        "show_hn"
+      ],
+      "terms": [
+        "status page",
+        "uptime monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-06",
+          "url": "https://github.com/kuvasz-uptime/kuvasz",
+          "note": "last push 2026-11-06, archived=False"
+        },
+        {
+          "type": "post",
+          "date": "2025-07-17",
+          "url": "https://news.ycombinator.com/item?id=44595686",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://kuvasz-uptime.dev/demo/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-15",
+          "url": "https://web.archive.org/web/20261015183117/https://kuvasz-uptime.dev/demo/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2020-07-17",
+      "home_title": "Live demo - Kuvasz Uptime",
+      "wayback": {
+        "captures": 26,
+        "first_200": "2025-07-04",
+        "last_200": "2026-10-15",
+        "last_change": "2026-10-15",
+        "first_ts": "20250704125202",
+        "last_ts": "20261015183117"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 671,
+      "hn_points": 1
+    },
+    {
+      "key": "servercheck.in",
+      "title": "Show HN: Server Check.in - inexpensive website uptime monitoring",
+      "url": "https://servercheck.in/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring",
+        "website monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2012-12-10",
+          "url": "https://news.ycombinator.com/item?id=4901350",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://servercheck.in/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-07-22",
+          "url": "https://web.archive.org/web/20260722142747/https://servercheck.in/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2012-12-10",
+      "home_title": "Server Check.in | Simple website and server uptime monitoring.",
+      "wayback": {
+        "captures": 79,
+        "first_200": "2012-11-25",
+        "last_200": "2026-07-22",
+        "last_change": "2026-07-22",
+        "first_ts": "20121125085347",
+        "last_ts": "20260722142747"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 32
+    },
+    {
+      "key": "pingstack.io",
+      "title": "Show HN: PingStack.io \u2013 Simple uptime monitoring for websites and APIs",
+      "url": "https://pingstack.io",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring",
+        "website monitoring"
+      ],
+      "status": "unknown",
+      "rule": "Responds, but no dated change in the last 12 months found",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2019-02-18",
+          "url": "https://news.ycombinator.com/item?id=19191647",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://pingstack.io"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-04-19",
+          "url": "https://web.archive.org/web/20250419110714/https://pingstack.io",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2019-02-18",
+      "home_title": "Pingstack: cron job, uptime and SSL monitoring",
+      "wayback": {
+        "captures": 30,
+        "first_200": "2019-02-18",
+        "last_200": "2025-04-19",
+        "last_change": "2025-04-19",
+        "first_ts": "20190218161635",
+        "last_ts": "20250419110714"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 17
+    },
+    {
+      "key": "webuptime.io",
+      "title": "Show HN: Web Uptime \u2013 Multi-location website uptime monitoring",
+      "url": "https://webuptime.io",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring",
+        "website monitoring"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2016-05-25",
+          "url": "https://news.ycombinator.com/item?id=11768465",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=False rcode=2"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> final=https://webuptime.io"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-05-20",
+          "url": "https://web.archive.org/web/20260520162955/https://webuptime.io",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2016-05-25",
+      "home_title": null,
+      "wayback": {
+        "captures": 18,
+        "first_200": "2017-03-31",
+        "last_200": "2026-05-20",
+        "last_change": "2026-05-20",
+        "first_ts": "20170331231036",
+        "last_ts": "20260520162955"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 8
+    },
+    {
+      "key": "updown.fly.dev",
+      "title": "Show HN: UpDown \u2013 Simple website uptime monitoring",
+      "url": "https://updown.fly.dev/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring",
+        "website monitoring"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-12-29",
+          "url": "https://news.ycombinator.com/item?id=46423070",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=False rcode=3"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> final=https://updown.fly.dev/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-12-31",
+          "url": "https://web.archive.org/web/20251231035953/https://updown.fly.dev/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-12-29",
+      "home_title": null,
+      "wayback": {
+        "captures": 2,
+        "first_200": "2025-12-27",
+        "last_200": "2025-12-31",
+        "last_change": "2025-12-31",
+        "first_ts": "20251227230406",
+        "last_ts": "20251231035953"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 7
+    },
+    {
+      "key": "postseam.com",
+      "title": "Show HN: Better Uptime Monitoring",
+      "url": "https://postseam.com/prober",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "downtime alerts",
+        "uptime monitoring"
+      ],
+      "status": "unknown",
+      "rule": "Responds, but no dated change in the last 12 months found",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2024-06-24",
+          "url": "https://news.ycombinator.com/item?id=40775290",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=404 error=None final=https://postseam.com/prober"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-07-14",
+          "url": "https://web.archive.org/web/20250714184613/https://postseam.com/prober",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2024-06-24",
+      "home_title": "Postseam",
+      "wayback": {
+        "captures": 15,
+        "first_200": "2024-06-24",
+        "last_200": "2025-07-14",
+        "last_change": "2025-07-14",
+        "first_ts": "20240624140646",
+        "last_ts": "20250714184613"
+      },
+      "http_status": 404,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "prouptime.com",
+      "title": "Show HN: Prouptime \u2013 Wordpress Uptime Monitoring and Downtime Alerts",
+      "url": "https://prouptime.com",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "downtime alerts",
+        "uptime monitoring"
+      ],
+      "status": "inactive",
+      "rule": "Responds, no commit or content change in 24+ months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2020-04-02",
+          "url": "https://news.ycombinator.com/item?id=22757922",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=500 error=None final=https://prouptime.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2020-04-02",
+          "url": "https://web.archive.org/web/20200402112954/https://prouptime.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2020-04-02",
+      "home_title": null,
+      "wayback": {
+        "captures": 2,
+        "first_200": "2013-07-15",
+        "last_200": "2020-04-02",
+        "last_change": "2020-04-02",
+        "first_ts": "20130715040954",
+        "last_ts": "20200402112954"
+      },
+      "http_status": 500,
+      "app": null,
+      "stars": null,
+      "hn_points": 1
+    },
+    {
+      "key": "openstatus.dev",
+      "title": "openstatusHQ/openstatus: Open-source status page, incident response and uptime monitoring",
+      "url": "https://openstatus.dev",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "status page",
+        "uptime monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/openstatusHQ/openstatus",
+          "note": "last push 2026-11-08, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://www.openstatus.dev/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-25",
+          "url": "https://web.archive.org/web/20261025035439/https://openstatus.dev",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2023-06-19",
+      "home_title": "Open Source Status Page, Uptime Monitoring &amp; Incident Response",
+      "wayback": {
+        "captures": 192,
+        "first_200": "2023-06-27",
+        "last_200": "2026-10-25",
+        "last_change": "2026-10-25",
+        "first_ts": "20230627175202",
+        "last_ts": "20261025035439"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 9250,
+      "hn_points": null
+    },
+    {
+      "key": "repo:lyc8503/uptimeflare",
+      "title": "lyc8503/UptimeFlare: \u2714 Free and serverless uptime monitoring / status page on Cloudflare Workers, with Geo-specific check",
+      "url": "https://github.com/lyc8503/UptimeFlare",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "status page",
+        "uptime monitoring"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-21",
+          "url": "https://github.com/lyc8503/UptimeFlare",
+          "note": "last push 2026-10-21, archived=False"
+        }
+      ],
+      "launch": "2023-10-14",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 3928,
+      "hn_points": null
+    },
+    {
+      "key": "tianji.dev",
+      "title": "msgbyte/tianji: Tianji: Insight into everything, Website Analytics + Uptime Monitor + Server Status. not only anothe",
+      "url": "https://tianji.dev",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "uptime monitoring",
+        "website monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/msgbyte/tianji",
+          "note": "last push 2026-11-08, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://tianji.dev"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-17",
+          "url": "https://web.archive.org/web/20261017200300/https://tianji.dev",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2023-08-31",
+      "home_title": "Tianji = Website Analytics + Uptime Monitor + Server Status | Tianji",
+      "wayback": {
+        "captures": 32,
+        "first_200": "2025-07-12",
+        "last_200": "2026-10-17",
+        "last_change": "2026-10-17",
+        "first_ts": "20250712065439",
+        "last_ts": "20261017200300"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 3118,
+      "hn_points": null
+    },
+    {
+      "key": "status.vrian.de",
+      "title": "VrianCao/Uptimer: A Powerful Serverless Uptime Monitoring & Status Page on Cloudflare's Edge Network",
+      "url": "https://status.vrian.de",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "status page",
+        "uptime monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-31",
+          "url": "https://github.com/VrianCao/Uptimer",
+          "note": "last push 2026-10-31, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://status.vrian.de"
+        }
+      ],
+      "launch": "2026-01-28",
+      "home_title": "Uptimer",
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 485,
+      "hn_points": null
+    },
+    {
+      "key": "af.codes",
+      "title": "afollestad/nock-nock: \ud83d\udeaa Monitor and validate your websites to maintain maximum uptime.",
+      "url": "https://af.codes",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "uptime monitoring",
+        "website monitoring"
+      ],
+      "status": "inactive",
+      "rule": "Responds, repository archived",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2022-05-09",
+          "url": "https://github.com/afollestad/nock-nock",
+          "note": "last push 2022-05-09, archived=True"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://af.codes"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-07-13",
+          "url": "https://web.archive.org/web/20260713012412/https://af.codes",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2016-07-30",
+      "home_title": "Aidan Follestad",
+      "wayback": {
+        "captures": 43,
+        "first_200": "2019-06-07",
+        "last_200": "2026-07-13",
+        "last_change": "2026-07-13",
+        "first_ts": "20190607155305",
+        "last_ts": "20260713012412"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 377,
+      "hn_points": null
+    },
+    {
+      "key": "repo:abhixdd/uptimekit",
+      "title": "abhixdd/UptimeKit: A simple uptime monitoring dashboard to keep track of your websites and APIs.",
+      "url": "https://github.com/abhixdd/UptimeKit",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "uptime monitoring",
+        "website monitoring"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-04-11",
+          "url": "https://github.com/abhixdd/UptimeKit",
+          "note": "last push 2026-04-11, archived=False"
+        }
+      ],
+      "launch": "2025-10-26",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 352,
+      "hn_points": null
+    },
+    {
+      "key": "spatie.be",
+      "title": "spatie/uptime-monitor-app: A PHP application to monitor uptime and ssl certificates",
+      "url": "https://spatie.be/opensource/php",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "uptime monitoring",
+        "website monitoring"
+      ],
+      "status": "inactive",
+      "rule": "Responds, repository archived",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2019-04-08",
+          "url": "https://github.com/spatie/uptime-monitor-app",
+          "note": "last push 2019-04-08, archived=True"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://spatie.be/open-source"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-06",
+          "url": "https://web.archive.org/web/20261006090305/https://spatie.be/opensource/php",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2014-05-06",
+      "home_title": "Committed to open source | Spatie",
+      "wayback": {
+        "captures": 424,
+        "first_200": "2004-04-29",
+        "last_200": "2026-10-06",
+        "last_change": "2026-10-06",
+        "first_ts": "20040429073802",
+        "last_ts": "20261006090305"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 219,
+      "hn_points": null
+    },
+    {
+      "key": "demo.statping.com",
+      "title": "statping/statping: Status Page for monitoring your websites and applications with beautiful graphs, analytics, and plug",
+      "url": "https://demo.statping.com",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "status page",
+        "website monitoring"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2024-07-05",
+          "url": "https://github.com/statping/statping",
+          "note": "last push 2024-07-05, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=TimeoutError: The read operation timed out final=https://demo.statping.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-01-13",
+          "url": "https://web.archive.org/web/20250113141217/https://demo.statping.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2018-06-10",
+      "home_title": null,
+      "wayback": {
+        "captures": 20,
+        "first_200": "2019-07-20",
+        "last_200": "2025-01-13",
+        "last_change": "2025-01-13",
+        "first_ts": "20190720183246",
+        "last_ts": "20250113141217"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": 7291,
+      "hn_points": null
+    },
+    {
+      "key": "status-page.eidam.dev",
+      "title": "eidam/cf-workers-status-page: Monitor your websites, showcase status including daily history, and get Slack/Telegram/Discord notif",
+      "url": "https://status-page.eidam.dev",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "status page",
+        "website monitoring"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2024-08-21",
+          "url": "https://github.com/eidam/cf-workers-status-page",
+          "note": "last push 2024-08-21, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=False rcode=2"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> final=https://status-page.eidam.dev"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-03-30",
+          "url": "https://web.archive.org/web/20260330230904/https://status-page.eidam.dev",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2020-11-08",
+      "home_title": null,
+      "wayback": {
+        "captures": 32,
+        "first_200": "2020-12-03",
+        "last_200": "2026-03-30",
+        "last_change": "2026-03-30",
+        "first_ts": "20201203201602",
+        "last_ts": "20260330230904"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": 2812,
+      "hn_points": null
+    },
+    {
+      "key": "odown.io",
+      "title": "Show HN: What are the best features you want to find in uptime monitoring?",
+      "url": "https://odown.io",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "unknown",
+      "rule": "Redirects to another domain (https://odown.com/)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2021-05-21",
+          "url": "https://news.ycombinator.com/item?id=27234801",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://odown.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2024-11-18",
+          "url": "https://web.archive.org/web/20241118061823/https://odown.io",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2021-05-20",
+      "home_title": "Odown: Uptime Monitoring Tool &amp; Status Pages",
+      "wayback": {
+        "captures": 27,
+        "first_200": "2021-04-21",
+        "last_200": "2024-11-18",
+        "last_change": "2024-11-18",
+        "first_ts": "20210421092621",
+        "last_ts": "20241118061823"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 14
+    },
+    {
+      "key": "servitor.io",
+      "title": "Show HN: Servitor.io \u2013 Server and website monitoring made easy",
+      "url": "https://servitor.io",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "website monitoring"
+      ],
+      "status": "closed",
+      "rule": "Domain redirects to a domain marketplace (www.atom.com)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2018-04-07",
+          "url": "https://news.ycombinator.com/item?id=16780573",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=403 error=None final=https://www.atom.com/name/Servitor.io"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-06-17",
+          "url": "https://web.archive.org/web/20250617175749/https://servitor.io",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2018-03-05",
+      "home_title": "Just a moment...",
+      "wayback": {
+        "captures": 16,
+        "first_200": "2018-03-05",
+        "last_200": "2025-06-17",
+        "last_change": "2025-06-17",
+        "first_ts": "20180305110132",
+        "last_ts": "20250617175749"
+      },
+      "http_status": 403,
+      "app": null,
+      "stars": null,
+      "hn_points": 4
+    },
+    {
+      "key": "webmon.com",
+      "title": "Show HN: Webmon.com, website monitoring with unlimited SMS",
+      "url": "https://webmon.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "website monitoring"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2015-08-13",
+          "url": "https://news.ycombinator.com/item?id=10054174",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl. final=https://webmon.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2022-04-27",
+          "url": "https://web.archive.org/web/20220427121416/https://webmon.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2014-11-11",
+      "home_title": null,
+      "wayback": {
+        "captures": 51,
+        "first_200": "2002-09-30",
+        "last_200": "2022-04-27",
+        "last_change": "2022-04-27",
+        "first_ts": "20020930115004",
+        "last_ts": "20220427121416"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "pingr.io",
+      "title": "Show HN: Pingr \u2013 Uptime Monitoring",
+      "url": "https://pingr.io",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2020-08-23",
+          "url": "https://news.ycombinator.com/item?id=24251162",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error timed out> final=https://pingr.io"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-03-04",
+          "url": "https://web.archive.org/web/20250304220919/https://pingr.io",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2020-08-15",
+      "home_title": null,
+      "wayback": {
+        "captures": 24,
+        "first_200": "2020-05-13",
+        "last_200": "2025-03-04",
+        "last_change": "2025-03-04",
+        "first_ts": "20200513223656",
+        "last_ts": "20250304220919"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 10
+    },
+    {
+      "key": "nines.ws",
+      "title": "Show HN: Nines \u2013 Insanely Detailed Uptime Monitoring",
+      "url": "http://www.nines.ws/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2016-12-27",
+          "url": "https://news.ycombinator.com/item?id=13265125",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=ConnectionResetError: [Errno 54] Connection reset by peer final=http://www.nines.ws/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2017-08-31",
+          "url": "https://web.archive.org/web/20170831105951/http://www.nines.ws/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2016-12-27",
+      "home_title": null,
+      "wayback": {
+        "captures": 1,
+        "first_200": "2017-08-31",
+        "last_200": "2017-08-31",
+        "last_change": "2017-08-31",
+        "first_ts": "20170831105951",
+        "last_ts": "20170831105951"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 4
+    },
+    {
+      "key": "dstatuspage.net",
+      "title": "Show HN: A Decentralized StatusPage on IPFS",
+      "url": "https://www.dstatuspage.net/",
+      "sources": [
+        "github",
+        "show_hn"
+      ],
+      "terms": [
+        "status page"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2018-02-13",
+          "url": "https://github.com/paulogr/dstatuspage",
+          "note": "last push 2018-02-13, archived=False"
+        },
+        {
+          "type": "post",
+          "date": "2018-01-31",
+          "url": "https://news.ycombinator.com/item?id=16273609",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=False rcode=3"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> final=https://www.dstatuspage.net/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-09-02",
+          "url": "https://web.archive.org/web/20250902180255/https://www.dstatuspage.net/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2018-01-30",
+      "home_title": null,
+      "wayback": {
+        "captures": 21,
+        "first_200": "2018-01-31",
+        "last_200": "2025-09-02",
+        "last_change": "2025-09-02",
+        "first_ts": "20180131133151",
+        "last_ts": "20250902180255"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": 627,
+      "hn_points": 316
+    },
+    {
+      "key": "sourcegraph.github.io",
+      "title": "Show HN: Checkup \u2013 Self-hosted health checks and status pages",
+      "url": "https://sourcegraph.github.io/checkup/",
+      "sources": [
+        "github",
+        "show_hn"
+      ],
+      "terms": [
+        "status page"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-09-16",
+          "url": "https://github.com/sourcegraph/checkup",
+          "note": "last push 2026-09-16, archived=False"
+        },
+        {
+          "type": "post",
+          "date": "2016-08-04",
+          "url": "https://news.ycombinator.com/item?id=12226929",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://sourcegraph.github.io/checkup/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2022-08-15",
+          "url": "https://web.archive.org/web/20220815134954/https://sourcegraph.github.io/checkup/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2016-04-13",
+      "home_title": "Checkup",
+      "wayback": {
+        "captures": 1,
+        "first_200": "2022-08-15",
+        "last_200": "2022-08-15",
+        "last_change": "2022-08-15",
+        "first_ts": "20220815134954",
+        "last_ts": "20220815134954"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 3463,
+      "hn_points": 9
+    },
+    {
+      "key": "cachethq.io",
+      "title": "Show HN: A self-hosted alternative to StatusPage.io",
+      "url": "https://cachethq.io",
+      "sources": [
+        "github",
+        "show_hn"
+      ],
+      "terms": [
+        "status page"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-02",
+          "url": "https://github.com/cachethq/cachet",
+          "note": "last push 2026-11-02, archived=False"
+        },
+        {
+          "type": "post",
+          "date": "2016-09-01",
+          "url": "https://news.ycombinator.com/item?id=12405378",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://cachethq.io"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-24",
+          "url": "https://web.archive.org/web/20261024221115/https://cachethq.io",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2014-11-16",
+      "home_title": "The open source status page system - Cachet Website",
+      "wayback": {
+        "captures": 774,
+        "first_200": "2015-01-02",
+        "last_200": "2026-10-24",
+        "last_change": "2026-10-24",
+        "first_ts": "20150102234129",
+        "last_ts": "20261024221115"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 15262,
+      "hn_points": 5
+    },
+    {
+      "key": "monity.ai",
+      "title": "Show HN: free website changes monitoring app with instant alerts",
+      "url": "https://monity.ai",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "website monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-03-06",
+          "url": "https://news.ycombinator.com/item?id=43285049",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://monity.ai"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-11",
+          "url": "https://web.archive.org/web/20261011130611/https://monity.ai",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-03-06",
+      "home_title": "AI Website Change Monitoring - Only the Alerts That Matter",
+      "wayback": {
+        "captures": 33,
+        "first_200": "2025-02-16",
+        "last_200": "2026-10-11",
+        "last_change": "2026-10-11",
+        "first_ts": "20250216173956",
+        "last_ts": "20261011130611"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "pingularity.dev",
+      "title": "Show HN: Pingularity \u2013 scheduled Ookla/iperf3 speedtest dashboard, outage alerts",
+      "url": "https://pingularity.dev/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "downtime alerts"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-09-25",
+          "url": "https://news.ycombinator.com/item?id=49844310",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://pingularity.dev/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-09-25",
+          "url": "https://web.archive.org/web/20260925132610/https://pingularity.dev/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-09-17",
+      "home_title": "Pingularity - Self-Hosted Internet Connection Monitor",
+      "wayback": {
+        "captures": 3,
+        "first_200": "2026-09-17",
+        "last_200": "2026-09-25",
+        "last_change": "2026-09-25",
+        "first_ts": "20260917150601",
+        "last_ts": "20260925132610"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 2
+    },
+    {
+      "key": "text.sourcegraph.com",
+      "title": "Show HN: Checkup, an open-source uptime monitoring tool built for developers",
+      "url": "https://text.sourcegraph.com/why-we-open-sourced-our-uptime-monitoring-system-d4503d1a7ba0#.o7l90nrka",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "inactive",
+      "rule": "Responds, no commit or content change in 24+ months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2016-09-08",
+          "url": "https://news.ycombinator.com/item?id=12455185",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=404 error=None final=https://sourcegraph.com/blog/why-we-open-sourced-our-uptime-monitoring-system-d4503d1a7ba0"
+        },
+        {
+          "type": "snapshot",
+          "date": "2016-10-04",
+          "url": "https://web.archive.org/web/20161004191317/https://text.sourcegraph.com/why-we-open-sourced-our-uptime-monitoring-system-d4503d1a7ba0#.o7l90nrka",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2016-09-08",
+      "home_title": "404 \u2013 Sourcegraph",
+      "wayback": {
+        "captures": 1,
+        "first_200": "2016-10-04",
+        "last_200": "2016-10-04",
+        "last_change": "2016-10-04",
+        "first_ts": "20161004191317",
+        "last_ts": "20161004191317"
+      },
+      "http_status": 404,
+      "app": null,
+      "stars": null,
+      "hn_points": 22
+    },
+    {
+      "key": "ilert.com",
+      "title": "Show HN: iLert \u2013 one platform for uptime monitoring, alerting and being on-call",
+      "url": "https://www.ilert.com",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2020-02-19",
+          "url": "https://news.ycombinator.com/item?id=22365178",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://www.ilert.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-08",
+          "url": "https://web.archive.org/web/20261008125641/https://www.ilert.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2020-02-19",
+      "home_title": "ilert: AI-First Incident Management Platform. With Privacy in Mind",
+      "wayback": {
+        "captures": 138,
+        "first_200": "2002-09-22",
+        "last_200": "2026-10-08",
+        "last_change": "2026-10-08",
+        "first_ts": "20020922070837",
+        "last_ts": "20261008125641"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 12
+    },
+    {
+      "key": "failpulse.com",
+      "title": "Show HN: Failpulse, simple HTTP and TCP uptime monitoring",
+      "url": "https://failpulse.com",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "unknown",
+      "rule": "Down today but captured recently (or never captured)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2015-04-28",
+          "url": "https://news.ycombinator.com/item?id=9454800",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=False rcode=3"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> final=https://failpulse.com"
+        }
+      ],
+      "launch": "2015-04-28",
+      "home_title": null,
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 7
+    },
+    {
+      "key": "checkify.io",
+      "title": "Show HN: Super minimal, simple and inexpensive 24/7 uptime monitoring service",
+      "url": "https://checkify.io",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "closed",
+      "rule": "Domain redirects to a domain marketplace (www.atom.com)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2021-07-15",
+          "url": "https://news.ycombinator.com/item?id=27842207",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=403 error=None final=https://www.atom.com/name/Checkify.io"
+        },
+        {
+          "type": "snapshot",
+          "date": "2022-08-27",
+          "url": "https://web.archive.org/web/20220827003059/https://checkify.io",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2021-07-15",
+      "home_title": "Just a moment...",
+      "wayback": {
+        "captures": 10,
+        "first_200": "2021-03-05",
+        "last_200": "2022-08-27",
+        "last_change": "2022-08-27",
+        "first_ts": "20210305225936",
+        "last_ts": "20220827003059"
+      },
+      "http_status": 403,
+      "app": null,
+      "stars": null,
+      "hn_points": 6
+    },
+    {
+      "key": "uptimefunk.com",
+      "title": "Show HN: UptimeFunk, Because the World Needs Another Uptime Monitoring Service",
+      "url": "https://uptimefunk.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "inactive",
+      "rule": "Responds, no commit or content change in 24+ months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2023-11-08",
+          "url": "https://news.ycombinator.com/item?id=38191609",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://uptimefunk.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2024-03-19",
+          "url": "https://web.archive.org/web/20240319225611/https://uptimefunk.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2023-11-08",
+      "home_title": "Uptime Funk \u2014 Visual &amp; Flow Monitoring That Never Misses a Beat",
+      "wayback": {
+        "captures": 4,
+        "first_200": "2022-05-31",
+        "last_200": "2024-03-19",
+        "last_change": "2024-03-19",
+        "first_ts": "20220531025600",
+        "last_ts": "20240319225611"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 5
+    },
+    {
+      "key": "pingrd.com",
+      "title": "Show HN: Pingrd \u2013 Uptime Monitoring Service",
+      "url": "https://www.pingrd.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "unknown",
+      "rule": "Down today but captured recently (or never captured)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2015-07-13",
+          "url": "https://news.ycombinator.com/item?id=9875718",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=False rcode=3"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> final=https://www.pingrd.com/"
+        }
+      ],
+      "launch": "2015-07-13",
+      "home_title": null,
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 5
+    },
+    {
+      "key": "checkthe.website",
+      "title": "Show HN: I made a simple uptime monitoring tool for free",
+      "url": "https://checkthe.website/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "closed",
+      "rule": "Domain redirects to a domain marketplace (expireddomains.com)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2022-09-27",
+          "url": "https://news.ycombinator.com/item?id=32993188",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://expireddomains.com/domain/checkthe.website?utm_source=redi"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-09-07",
+          "url": "https://web.archive.org/web/20250907014427/https://checkthe.website/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2022-09-27",
+      "home_title": "Get checkthe.website \u2014 Afternic / GoDaddy | ED.com",
+      "wayback": {
+        "captures": 29,
+        "first_200": "2022-05-21",
+        "last_200": "2025-09-07",
+        "last_change": "2025-09-07",
+        "first_ts": "20220521221643",
+        "last_ts": "20250907014427"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 4
+    },
+    {
+      "key": "noty.im",
+      "title": "Show HN: Noty \u2013 Uptime monitoring with SMS/Phone call alert",
+      "url": "https://noty.im",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2017-03-16",
+          "url": "https://news.ycombinator.com/item?id=13881817",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=False rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> final=https://noty.im"
+        },
+        {
+          "type": "snapshot",
+          "date": "2019-10-16",
+          "url": "https://web.archive.org/web/20191016202736/https://noty.im",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2017-03-16",
+      "home_title": null,
+      "wayback": {
+        "captures": 8,
+        "first_200": "2015-07-27",
+        "last_200": "2019-10-16",
+        "last_change": "2019-10-16",
+        "first_ts": "20150727022532",
+        "last_ts": "20191016202736"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 4
+    },
+    {
+      "key": "curler.amixr.io",
+      "title": "Show HN: Curler \u2013 Dead Simple Uptime Monitoring",
+      "url": "http://curler.amixr.io",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2019-02-07",
+          "url": "https://news.ycombinator.com/item?id=19104819",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error timed out> final=http://curler.amixr.io"
+        },
+        {
+          "type": "snapshot",
+          "date": "2021-10-23",
+          "url": "https://web.archive.org/web/20211023110846/http://curler.amixr.io",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2019-02-07",
+      "home_title": null,
+      "wayback": {
+        "captures": 5,
+        "first_200": "2019-02-07",
+        "last_200": "2021-10-23",
+        "last_change": "2021-10-23",
+        "first_ts": "20190207124625",
+        "last_ts": "20211023110846"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 4
+    },
+    {
+      "key": "solidping.io",
+      "title": "Show HN: SolidPing \u2014 open-source uptime monitoring, agents inside your network",
+      "url": "https://solidping.io/d/login?demo=true",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-09-11",
+          "url": "https://news.ycombinator.com/item?id=49656831",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://solidping.io/d/login?demo=true"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-03",
+          "url": "https://web.archive.org/web/20261003235046/https://solidping.io/d/login?demo=true",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-09-11",
+      "home_title": "SolidPing - Status Dashboard",
+      "wayback": {
+        "captures": 3,
+        "first_200": "2026-09-10",
+        "last_200": "2026-10-03",
+        "last_change": "2026-10-03",
+        "first_ts": "20260910230657",
+        "last_ts": "20261003235046"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "pulsemon.dev",
+      "title": "Show HN: I built a heartbeat and uptime monitoring for developers",
+      "url": "https://pulsemon.dev/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-03-14",
+          "url": "https://news.ycombinator.com/item?id=47379068",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=503 error=None final=https://pulsemon.dev/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-07-11",
+          "url": "https://web.archive.org/web/20260711084934/https://pulsemon.dev/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-03-14",
+      "home_title": null,
+      "wayback": {
+        "captures": 2,
+        "first_200": "2026-03-14",
+        "last_200": "2026-07-11",
+        "last_change": "2026-07-11",
+        "first_ts": "20260314200155",
+        "last_ts": "20260711084934"
+      },
+      "http_status": 503,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "eurker.com",
+      "title": "Show HN: Eurker \u2013 A Developer-First Uptime Monitoring Platform with JSON Configs",
+      "url": "https://www.eurker.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "uptime monitoring"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-05-12",
+          "url": "https://news.ycombinator.com/item?id=43963793",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://www.eurker.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-01-15",
+          "url": "https://web.archive.org/web/20260115023735/https://www.eurker.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-05-12",
+      "home_title": "Eurker \u2013 Uptime Monitoring",
+      "wayback": {
+        "captures": 8,
+        "first_200": "2021-12-03",
+        "last_200": "2026-01-15",
+        "last_change": "2026-01-15",
+        "first_ts": "20211203093700",
+        "last_ts": "20260115023735"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    }
+  ],
+  "seconds": 66.5
+}

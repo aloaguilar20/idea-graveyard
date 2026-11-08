@@ -19,7 +19,7 @@ Sale de [REQUIREMENTS.md](./REQUIREMENTS.md) v0.2 y de [UX_UI.md](./UX_UI.md). F
 
 ## F0. Cimientos · 7 – 9 nov
 
-**Avance al 7 nov:** 0.1 ✅ · 0.2 ✅ créditos recibidos · 0.3 ✅ salvo OAuth de Cloudflare y `app-store` · 0.4 ✅ · 0.5 ✅ · 0.6 ✅ (bundle inicial 54 KB gzip; `EvidenceStrengthBadge` pasa a 1.15) · 0.7 ✅ en dry-run; el KV se crea en 1.7 y el primer `wrangler deploy` se hace en 1.21, con la UI nueva (decisión del 7 nov) · 0.8 pendiente
+**Avance al 7 nov:** 0.1 ✅ · 0.2 ✅ créditos recibidos · 0.3 ✅ salvo OAuth de Cloudflare y `app-store` · 0.4 ✅ · 0.5 ✅ · 0.6 ✅ (bundle inicial 54 KB gzip; `EvidenceStrengthBadge` pasa a 1.15) · 0.7 ✅ en dry-run; el KV se crea en 1.7 y el primer `wrangler deploy` se hace en 1.21, con la UI nueva (decisión del 7 nov) · 0.8 ✅ (ver `docs/demo-validation.md`; ajustes aplicados en REQUIREMENTS v0.4)
 
 | # | Tarea | Listo cuando |
 |---|---|---|
@@ -121,5 +121,6 @@ Solo si la puerta F2 se cumple antes del 29 de noviembre. Si no, pasa a después
 
 ## Registro de cambios
 
+- **7 nov 2026 (c):** validación con datos reales (0.8). Cambian R3.2, R4.3, R5.5, R20.3, R22.1a y NF-Fuentes. Demos para el video: uptime monitoring (cementerio), AI bedtime stories (playbook), soferbible.app ("your product").
 - **7 nov 2026 (b):** benchmark de mercado y playbook (R22) completos en F1, con sus dependencias: IA con tope (R13), hechos de página (R2.4–R2.6), canales (R8), comparación (R14) y App Store como fuente (R20). F1 se alarga al 24 de noviembre y F2 se reduce.
 - **7 nov 2026:** roadmap nuevo a partir de REQUIREMENTS v0.2. Limpieza del repo (ver el commit de limpieza).

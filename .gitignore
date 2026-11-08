@@ -51,3 +51,6 @@ Thumbs.db
 # Cloudflare
 .wrangler/
 .dev.vars
+
+# Validation raw responses
+scripts/validation/out/raw/

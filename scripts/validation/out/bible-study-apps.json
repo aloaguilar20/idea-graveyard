@@ -1,0 +1,2826 @@
+{
+  "slug": "bible-study-apps",
+  "idea": "Bible study app",
+  "run_at": "2026-11-08T15:07:07.675969+00:00",
+  "queries": [
+    {
+      "source": "hn",
+      "term": "bible app",
+      "nbHits": 36,
+      "with_url": 34
+    },
+    {
+      "source": "github",
+      "term": "bible app",
+      "total_count": 5763
+    },
+    {
+      "source": "itunes",
+      "term": "bible app",
+      "resultCount": 24
+    },
+    {
+      "source": "hn",
+      "term": "bible study",
+      "nbHits": 9,
+      "with_url": 9
+    },
+    {
+      "source": "github",
+      "term": "bible study",
+      "total_count": 3048
+    },
+    {
+      "source": "itunes",
+      "term": "bible study",
+      "resultCount": 24
+    },
+    {
+      "source": "hn",
+      "term": "scripture app",
+      "nbHits": 6,
+      "with_url": 6
+    },
+    {
+      "source": "github",
+      "term": "scripture app",
+      "total_count": 876
+    },
+    {
+      "source": "itunes",
+      "term": "scripture app",
+      "resultCount": 25
+    },
+    {
+      "source": "hn",
+      "term": "bible AI",
+      "nbHits": 17,
+      "with_url": 17
+    },
+    {
+      "source": "github",
+      "term": "bible AI",
+      "total_count": 1585
+    },
+    {
+      "source": "itunes",
+      "term": "bible AI",
+      "resultCount": 19
+    }
+  ],
+  "dropped": {
+    "prohibited": 0,
+    "not_a_product": 17
+  },
+  "peers_found": 201,
+  "capped": true,
+  "checked": 60,
+  "status_counts": {
+    "closed": 3,
+    "active": 48,
+    "unknown": 7,
+    "inactive": 2
+  },
+  "pricing_probes": [
+    {
+      "key": "biblenotejournal.com",
+      "url": null,
+      "prices": [],
+      "free_signal": null,
+      "readable": false
+    },
+    {
+      "key": "blog.vect.pro",
+      "url": "https://blog.vect.pro/pricing",
+      "prices": [],
+      "free_signal": false,
+      "readable": false
+    },
+    {
+      "key": "thewordincontext.org",
+      "url": "https://www.thewordincontext.org/#pricing",
+      "prices": [
+        "$0 /mo",
+        "$39.99/yr",
+        "$4.99 /mo",
+        "$4.99/mo"
+      ],
+      "free_signal": true,
+      "readable": true
+    },
+    {
+      "key": "winebible.club",
+      "url": null,
+      "prices": [],
+      "free_signal": null,
+      "readable": false
+    },
+    {
+      "key": "dimitriosmitsos.gumroad.com",
+      "url": null,
+      "prices": [],
+      "free_signal": null,
+      "readable": false
+    }
+  ],
+  "peers": [
+    {
+      "key": "kuralgpt.app",
+      "title": "Show HN: KuralGPT. Search ancient Tamil scripture with ChatGPT",
+      "url": "https://kuralgpt.app/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app",
+        "bible study",
+        "scripture app"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2024-04-12",
+          "url": "https://news.ycombinator.com/item?id=40014403",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=False rcode=3"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> final=https://kuralgpt.app/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-04-09",
+          "url": "https://web.archive.org/web/20250409095150/https://kuralgpt.app/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2024-04-12",
+      "home_title": null,
+      "wayback": {
+        "captures": 6,
+        "first_200": "2024-04-20",
+        "last_200": "2025-04-09",
+        "last_change": "2025-04-09",
+        "first_ts": "20240420184319",
+        "last_ts": "20250409095150"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 2
+    },
+    {
+      "key": "biblenotejournal.com",
+      "title": "Show HN: Bible Note Journal \u2013 AI transcription and study tools for sermons (iOS)",
+      "url": "https://www.biblenotejournal.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-12-05",
+          "url": "https://news.ycombinator.com/item?id=46167011",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://www.biblenotejournal.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-01-23",
+          "url": "https://web.archive.org/web/20260123023018/https://www.biblenotejournal.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-12-05",
+      "home_title": "Sermon Notes & Transcription App for Bible Study | Bible Note Journal",
+      "wayback": {
+        "captures": 2,
+        "first_200": "2025-12-05",
+        "last_200": "2026-01-23",
+        "last_change": "2026-01-23",
+        "first_ts": "20251205225648",
+        "last_ts": "20260123023018"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 6
+    },
+    {
+      "key": "repo:polystrategist/bible-app",
+      "title": "polystrategist/bible-app: Believers Sword is a desktop Bible application designed to help believers stay close to Scripture th",
+      "url": "https://github.com/polystrategist/bible-app",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible app",
+        "bible study",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-08-21",
+          "url": "https://github.com/polystrategist/bible-app",
+          "note": "last push 2026-08-21, archived=False"
+        }
+      ],
+      "launch": "2026-07-14",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 56,
+      "hn_points": null
+    },
+    {
+      "key": "blog.vect.pro",
+      "title": "Show HN: Vect \u2013 An Operating System for Autonomous Marketing Agents",
+      "url": "https://blog.vect.pro/vect-ai-bible-guide",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-12-16",
+          "url": "https://news.ycombinator.com/item?id=46295164",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://blog.vect.pro/vect-ai-bible-guide"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-01-15",
+          "url": "https://web.archive.org/web/20260115111236/https://blog.vect.pro/vect-ai-bible-guide",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-12-16",
+      "home_title": "The Vect AI Bible: Guide To Autonomous Marketing OS Now!!! | Vect AI",
+      "wayback": {
+        "captures": 2,
+        "first_200": "2026-01-07",
+        "last_200": "2026-01-15",
+        "last_change": "2026-01-15",
+        "first_ts": "20260107101124",
+        "last_ts": "20260115111236"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 2
+    },
+    {
+      "key": "thewordincontext.org",
+      "title": "Show HN: Voice-first Bible study app with original Greek and Hebrew context",
+      "url": "https://www.thewordincontext.org/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-10-27",
+          "url": "https://news.ycombinator.com/item?id=50266439",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://www.thewordincontext.org/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-27",
+          "url": "https://web.archive.org/web/20261027220042/https://www.thewordincontext.org/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-10-27",
+      "home_title": "The Word in Context \u2022 Voice-First Bible Study with Grok",
+      "wayback": {
+        "captures": 1,
+        "first_200": "2026-10-27",
+        "last_200": "2026-10-27",
+        "last_change": "2026-10-27",
+        "first_ts": "20261027220042",
+        "last_ts": "20261027220042"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 2
+    },
+    {
+      "key": "winebible.club",
+      "title": "Show HN: I Made the Duolingo for Wine \u2013 Wine Bible",
+      "url": "https://winebible.club/launch",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-04-21",
+          "url": "https://news.ycombinator.com/item?id=43750469",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://winebible.club/launch"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-01-06",
+          "url": "https://web.archive.org/web/20260106151306/https://winebible.club/launch",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-04-21",
+      "home_title": "Wine Bible - Your Ultimate AI-Powered Wine Discovery Experience",
+      "wayback": {
+        "captures": 9,
+        "first_200": "2025-01-25",
+        "last_200": "2026-01-06",
+        "last_change": "2026-01-06",
+        "first_ts": "20250125073301",
+        "last_ts": "20260106151306"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "dimitriosmitsos.gumroad.com",
+      "title": "Show HN: The Prompt Engineering Bible \u2013 Complete Guide to AI Communication",
+      "url": "https://dimitriosmitsos.gumroad.com/l/prompt-engineering-bible",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-11-12",
+          "url": "https://news.ycombinator.com/item?id=45907630",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://dimitriosmitsos.gumroad.com/l/prompt-engineering-bible"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-11-13",
+          "url": "https://web.archive.org/web/20251113012305/https://dimitriosmitsos.gumroad.com/l/prompt-engineering-bible",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-11-12",
+      "home_title": "Prompt Engineering Bible",
+      "wayback": {
+        "captures": 2,
+        "first_200": "2025-11-13",
+        "last_200": "2025-11-13",
+        "last_change": "2025-11-13",
+        "first_ts": "20251113001939",
+        "last_ts": "20251113012305"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "holytextai.com",
+      "title": "Show HN: An AI Bible",
+      "url": "https://holytextai.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app"
+      ],
+      "status": "unknown",
+      "rule": "Responds, but no dated change in the last 12 months found",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-02-07",
+          "url": "https://news.ycombinator.com/item?id=42971243",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://holytextai.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-02-19",
+          "url": "https://web.archive.org/web/20250219103807/https://holytextai.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-02-07",
+      "home_title": "AI-Powered Bible and Spiritual Guide",
+      "wayback": {
+        "captures": 2,
+        "first_200": "2025-02-07",
+        "last_200": "2025-02-19",
+        "last_change": "2025-02-19",
+        "first_ts": "20250207110008",
+        "last_ts": "20250219103807"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 2
+    },
+    {
+      "key": "books-by-ai.vercel.app",
+      "title": "Show HN: Create books on any topic with ChatGPT",
+      "url": "https://books-by-ai.vercel.app/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app"
+      ],
+      "status": "inactive",
+      "rule": "Responds, no commit or content change in 24+ months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2023-08-06",
+          "url": "https://news.ycombinator.com/item?id=37022757",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=402 error=None final=https://books-by-ai.vercel.app/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2023-08-08",
+          "url": "https://web.archive.org/web/20230808020444/https://books-by-ai.vercel.app/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2023-08-06",
+      "home_title": null,
+      "wayback": {
+        "captures": 3,
+        "first_200": "2023-08-06",
+        "last_200": "2023-08-08",
+        "last_change": "2023-08-08",
+        "first_ts": "20230806150730",
+        "last_ts": "20230808020444"
+      },
+      "http_status": 402,
+      "app": null,
+      "stars": null,
+      "hn_points": 13
+    },
+    {
+      "key": "commonplaceapp.com",
+      "title": "Show HN: CommonPlace, a digital library for your reading annotations",
+      "url": "https://commonplaceapp.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "closed",
+      "rule": "Domain redirects to a domain marketplace (www.hugedomains.com)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2023-02-22",
+          "url": "https://news.ycombinator.com/item?id=34896233",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=403 error=None final=https://www.hugedomains.com/domain_profile.cfm?d=commonplaceapp.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-02-14",
+          "url": "https://web.archive.org/web/20250214052724/https://commonplaceapp.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2023-02-22",
+      "home_title": "Just a moment...",
+      "wayback": {
+        "captures": 27,
+        "first_200": "2018-08-05",
+        "last_200": "2025-02-14",
+        "last_change": "2025-02-14",
+        "first_ts": "20180805000608",
+        "last_ts": "20250214052724"
+      },
+      "http_status": 403,
+      "app": null,
+      "stars": null,
+      "hn_points": 2
+    },
+    {
+      "key": "vvmlist.github.io",
+      "title": "Show HN: VVMList \u2013 Vulnerable VMs organized by attack techniques",
+      "url": "https://vvmlist.github.io",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-02-24",
+          "url": "https://news.ycombinator.com/item?id=47134315",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://vvmlist.github.io"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-03-03",
+          "url": "https://web.archive.org/web/20260303021056/https://vvmlist.github.io",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-02-24",
+      "home_title": "vvmlist",
+      "wayback": {
+        "captures": 13,
+        "first_200": "2021-04-03",
+        "last_200": "2026-03-03",
+        "last_change": "2026-03-03",
+        "first_ts": "20210403155117",
+        "last_ts": "20260303021056"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 1
+    },
+    {
+      "key": "hidetheword.app",
+      "title": "Show HN: Turn Scripture Memory into a Fun, Daily Game",
+      "url": "https://www.hidetheword.app/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2024-11-04",
+          "url": "https://news.ycombinator.com/item?id=42045400",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://www.hidetheword.app/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-02-13",
+          "url": "https://web.archive.org/web/20260213133817/https://www.hidetheword.app/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2024-11-04",
+      "home_title": "HideTheWord \u2013 Fix Your Scripture Memory.",
+      "wayback": {
+        "captures": 25,
+        "first_200": "2024-08-27",
+        "last_200": "2026-02-13",
+        "last_change": "2026-02-13",
+        "first_ts": "20240827210813",
+        "last_ts": "20260213133817"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 1
+    },
+    {
+      "key": "repo:thiagobodruk/bible",
+      "title": "thiagobodruk/bible: Bible text in JSON and XML \u2014 141 versions across 85 languages, ready for apps, verse search, and NLP",
+      "url": "https://github.com/thiagobodruk/bible",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-24",
+          "url": "https://github.com/thiagobodruk/bible",
+          "note": "last push 2026-10-24, archived=False"
+        }
+      ],
+      "launch": "2015-11-13",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 784,
+      "hn_points": null
+    },
+    {
+      "key": "openrhema.com",
+      "title": "openbezal/rhema: Real-time AI Bible verse detection for live sermons. Tauri desktop app with NDI broadcast output",
+      "url": "https://openrhema.com",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-02",
+          "url": "https://github.com/openbezal/rhema",
+          "note": "last push 2026-11-02, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://openrhema.com"
+        }
+      ],
+      "launch": "2026-03-30",
+      "home_title": "Rhema \u2014 AI Bible verse detection for live sermons",
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 356,
+      "hn_points": null
+    },
+    {
+      "key": "antiochtech.bai.uno",
+      "title": "tim-hub/obsidian-bible-reference: Take Bible Study notes easily in the popular note-taking app Obsidian, with automatic verse and refe",
+      "url": "https://antiochtech.bai.uno/obsidian-bible-reference/",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-06",
+          "url": "https://github.com/tim-hub/obsidian-bible-reference",
+          "note": "last push 2026-11-06, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://antiochtech.bai.uno/obsidian-bible-reference/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-06-07",
+          "url": "https://web.archive.org/web/20260607051352/https://antiochtech.bai.uno/obsidian-bible-reference/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2021-09-18",
+      "home_title": "Obsidian Bible Reference - Antioch Tech",
+      "wayback": {
+        "captures": 5,
+        "first_200": "2025-11-08",
+        "last_200": "2026-06-07",
+        "last_change": "2026-06-07",
+        "first_ts": "20251108194508",
+        "last_ts": "20260607051352"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 348,
+      "hn_points": null
+    },
+    {
+      "key": "ezrabibleapp.net",
+      "title": "ezra-bible-app/ezra-bible-app: Ezra Bible App is a modern and user-friendly Bible app for desktops, tablets and mobiles focussing o",
+      "url": "https://ezrabibleapp.net",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-07",
+          "url": "https://github.com/ezra-bible-app/ezra-bible-app",
+          "note": "last push 2026-11-07, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://ezrabibleapp.net"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-06-09",
+          "url": "https://web.archive.org/web/20260609025701/https://ezrabibleapp.net",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2019-02-02",
+      "home_title": "Ezra Bible App | A modern and user-friendly Bible study app for your desktop, tablet and mobile",
+      "wayback": {
+        "captures": 38,
+        "first_200": "2021-04-23",
+        "last_200": "2026-06-09",
+        "last_change": "2026-06-09",
+        "first_ts": "20210423162146",
+        "last_ts": "20260609025701"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 238,
+      "hn_points": null
+    },
+    {
+      "key": "bibleforge.com",
+      "title": "bibleforge/BibleForge: BibleForge is a free, open source Bible study web app.",
+      "url": "http://bibleforge.com",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "inactive",
+      "rule": "Responds, no commit or content change in 24+ months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2022-06-08",
+          "url": "https://github.com/bibleforge/BibleForge",
+          "note": "last push 2022-06-08, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://bibleforge.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-05-24",
+          "url": "https://web.archive.org/web/20250524030544/http://bibleforge.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2009-12-10",
+      "home_title": "BibleForge",
+      "wayback": {
+        "captures": 46,
+        "first_200": "2011-02-02",
+        "last_200": "2025-05-24",
+        "last_change": "2025-05-24",
+        "first_ts": "20110202223112",
+        "last_ts": "20250524030544"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 66,
+      "hn_points": null
+    },
+    {
+      "key": "repo:crynta/bibleos",
+      "title": "crynta/BibleOS: Bible reader cross-platform app with AI chat, built with Tauri ",
+      "url": "https://github.com/crynta/BibleOS",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-04-14",
+          "url": "https://github.com/crynta/BibleOS",
+          "note": "last push 2026-04-14, archived=False"
+        }
+      ],
+      "launch": "2026-03-16",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 34,
+      "hn_points": null
+    },
+    {
+      "key": "kjvstudy.org",
+      "title": "kennethreitz/kjvstudy.org: A modern KJV Bible study platform with interlinear Hebrew/Greek, Strong's Concordance,   AI commenta",
+      "url": "https://kjvstudy.org",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible AI",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-07-08",
+          "url": "https://github.com/kennethreitz/kjvstudy.org",
+          "note": "last push 2026-07-08, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://kjvstudy.org"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-12",
+          "url": "https://web.archive.org/web/20261012113728/https://kjvstudy.org",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-05-26",
+      "home_title": "The King James Bible",
+      "wayback": {
+        "captures": 11,
+        "first_200": "2025-08-29",
+        "last_200": "2026-10-12",
+        "last_change": "2026-10-12",
+        "first_ts": "20250829171722",
+        "last_ts": "20261012113728"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 38,
+      "hn_points": null
+    },
+    {
+      "key": "bible-ai-explorer.vercel.app",
+      "title": "spragginsdesigns/bible-ai-explorer: SureWord: AI Bible study across web, Android, and macOS with streaming chat, Scripture retrieval, no",
+      "url": "https://bible-ai-explorer.vercel.app",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible AI",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/spragginsdesigns/bible-ai-explorer",
+          "note": "last push 2026-11-08, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://bible-ai-explorer.vercel.app"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-10-10",
+          "url": "https://web.archive.org/web/20251010091345/https://bible-ai-explorer.vercel.app",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2024-07-16",
+      "home_title": "SureWord: KJV Bible Study App with AI",
+      "wayback": {
+        "captures": 1,
+        "first_200": "2025-10-10",
+        "last_200": "2025-10-10",
+        "last_change": "2025-10-10",
+        "first_ts": "20251010091345",
+        "last_ts": "20251010091345"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 30,
+      "hn_points": null
+    },
+    {
+      "key": "repo:tj-frederick/theologai",
+      "title": "TJ-Frederick/TheologAI: Bible and theological study MCP server",
+      "url": "https://github.com/TJ-Frederick/TheologAI",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible AI",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-06",
+          "url": "https://github.com/TJ-Frederick/TheologAI",
+          "note": "last push 2026-11-06, archived=False"
+        }
+      ],
+      "launch": "2025-09-29",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 25,
+      "hn_points": null
+    },
+    {
+      "key": "biblemate.ai",
+      "title": "eliranwong/biblemate: BibleMate AI is an autonomous AI agent able to make plans and execute multiple steps to complete bib",
+      "url": "https://biblemate.ai",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible AI",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-07-11",
+          "url": "https://github.com/eliranwong/biblemate",
+          "note": "last push 2026-07-11, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://biblemate.ai"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-06-30",
+          "url": "https://web.archive.org/web/20260630001953/https://biblemate.ai",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-09-08",
+      "home_title": "BibleMate.AI - Your Autonomous AI Bible Study Partner",
+      "wayback": {
+        "captures": 1,
+        "first_200": "2026-06-30",
+        "last_200": "2026-06-30",
+        "last_change": "2026-06-30",
+        "first_ts": "20260630001953",
+        "last_ts": "20260630001953"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 24,
+      "hn_points": null
+    },
+    {
+      "key": "repo:eliranwong/biblemate-agentic-workspace",
+      "title": "eliranwong/biblemate-agentic-workspace: BibleMate AI + UniqueBible Data (running on Google Antigravity / Claude Code / Grok Build / Cursor /",
+      "url": "https://github.com/eliranwong/biblemate-agentic-workspace",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible AI",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Commit in last 12 months (repo only, no site)",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/eliranwong/biblemate-agentic-workspace",
+          "note": "last push 2026-11-08, archived=False"
+        }
+      ],
+      "launch": "2026-06-18",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": null,
+      "stars": 13,
+      "hn_points": null
+    },
+    {
+      "key": "kdco.dev",
+      "title": "kdcokenny/lsbible: Bible SDK and MCP server \u2013 give Claude, Cursor, and AI apps ground-truth Scripture context",
+      "url": "https://kdco.dev",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible AI",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-08-09",
+          "url": "https://github.com/kdcokenny/lsbible",
+          "note": "last push 2026-08-09, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://kdco.dev"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-02-10",
+          "url": "https://web.archive.org/web/20260210120516/https://kdco.dev",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-10-24",
+      "home_title": "Kenny | Founder &amp; Maker",
+      "wayback": {
+        "captures": 1,
+        "first_200": "2026-02-10",
+        "last_200": "2026-02-10",
+        "last_change": "2026-02-10",
+        "first_ts": "20260210120516",
+        "last_ts": "20260210120516"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 9,
+      "hn_points": null
+    },
+    {
+      "key": "bolls.life",
+      "title": "Show HN: I am developing Bolls Bible A free and open soure app",
+      "url": "https://bolls.life",
+      "sources": [
+        "github",
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-10-21",
+          "url": "https://github.com/Bolls-Bible/bain",
+          "note": "last push 2026-10-21, archived=False"
+        },
+        {
+          "type": "post",
+          "date": "2021-06-22",
+          "url": "https://news.ycombinator.com/item?id=27595818",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://bolls.life"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-07-12",
+          "url": "https://web.archive.org/web/20260712185207/https://bolls.life",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2021-06-22",
+      "home_title": "Bolls Bible",
+      "wayback": {
+        "captures": 43,
+        "first_200": "2020-08-15",
+        "last_200": "2026-07-12",
+        "last_change": "2026-07-12",
+        "first_ts": "20200815030312",
+        "last_ts": "20260712185207"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 146,
+      "hn_points": 1
+    },
+    {
+      "key": "parabible.com",
+      "title": "parabible/parabible-production-client: \ud83d\udcd6 React frontend to parabible.com (cf. https://github.com/parabible/parabible-server): an intuitive ",
+      "url": "https://parabible.com",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2023-03-04",
+          "url": "https://github.com/parabible/parabible-production-client",
+          "note": "last push 2023-03-04, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://parabible.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-22",
+          "url": "https://web.archive.org/web/20261022202834/https://parabible.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2017-08-09",
+      "home_title": "Parabible",
+      "wayback": {
+        "captures": 43,
+        "first_200": "2013-06-19",
+        "last_200": "2026-10-22",
+        "last_change": "2026-10-22",
+        "first_ts": "20130619043833",
+        "last_ts": "20261022202834"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 23,
+      "hn_points": null
+    },
+    {
+      "key": "sparkbible.com",
+      "title": "Show HN: I made a new kind of Bible app",
+      "url": "https://sparkbible.com",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2021-06-22",
+          "url": "https://news.ycombinator.com/item?id=27592473",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://sparkbible.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-07-15",
+          "url": "https://web.archive.org/web/20260715110913/https://sparkbible.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2021-06-22",
+      "home_title": "Spark Bible | Learn the Bible with video from top Bible teachers.",
+      "wayback": {
+        "captures": 129,
+        "first_200": "2013-09-25",
+        "last_200": "2026-07-15",
+        "last_change": "2026-07-15",
+        "first_ts": "20130925162250",
+        "last_ts": "20260715110913"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 347
+    },
+    {
+      "key": "tovbible.com",
+      "title": "Show HN: Tov \u2013 a minimalist Bible app for distraction-free reading on iOS",
+      "url": "https://tovbible.com",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "unknown",
+      "rule": "Responds, but no dated change in the last 12 months found",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-03-05",
+          "url": "https://news.ycombinator.com/item?id=43273725",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://tovbible.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-07-14",
+          "url": "https://web.archive.org/web/20250714181155/https://tovbible.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-03-05",
+      "home_title": "Tov: a Bible without noise",
+      "wayback": {
+        "captures": 9,
+        "first_200": "2024-08-27",
+        "last_200": "2025-07-14",
+        "last_change": "2025-07-14",
+        "first_ts": "20240827013022",
+        "last_ts": "20250714181155"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 8
+    },
+    {
+      "key": "biblos.app",
+      "title": "Show HN: Rebuilt Bible search app to run 100% client-side with Transformers.js",
+      "url": "https://www.biblos.app/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-10-10",
+          "url": "https://news.ycombinator.com/item?id=45543912",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://www.biblos.app/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-02-01",
+          "url": "https://web.archive.org/web/20260201172530/https://www.biblos.app/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-10-10",
+      "home_title": "Bible Reader and Semantic Search",
+      "wayback": {
+        "captures": 18,
+        "first_200": "2023-11-01",
+        "last_200": "2026-02-01",
+        "last_change": "2026-02-01",
+        "first_ts": "20231101051926",
+        "last_ts": "20260201172530"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 8
+    },
+    {
+      "key": "daily-bible.lovable.app",
+      "title": "Show HN: I built a complete Bible app with Lovable and no coding experience",
+      "url": "https://daily-bible.lovable.app/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "unknown",
+      "rule": "Responds, but no dated change in the last 12 months found",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-03-30",
+          "url": "https://news.ycombinator.com/item?id=43524345",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://daily-bible.lovable.app/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-03-30",
+          "url": "https://web.archive.org/web/20250330075320/https://daily-bible.lovable.app/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-03-30",
+      "home_title": "Daily Bible \u2014 Duolingo for the Bible",
+      "wayback": {
+        "captures": 3,
+        "first_200": "2025-03-29",
+        "last_200": "2025-03-30",
+        "last_change": "2025-03-30",
+        "first_ts": "20250329195907",
+        "last_ts": "20250330075320"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 4
+    },
+    {
+      "key": "john11.app",
+      "title": "Show HN: New Forms of Reading",
+      "url": "https://john11.app",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-10-21",
+          "url": "https://news.ycombinator.com/item?id=50182657",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://john11.app"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-10-21",
+          "url": "https://web.archive.org/web/20261021153206/https://john11.app",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-10-21",
+      "home_title": "John 1:1 \u2014 read the Bible through its connections",
+      "wayback": {
+        "captures": 1,
+        "first_200": "2026-10-21",
+        "last_200": "2026-10-21",
+        "last_change": "2026-10-21",
+        "first_ts": "20261021153206",
+        "last_ts": "20261021153206"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 1
+    },
+    {
+      "key": "hoffa-bible-search-app-1uj1m3.streamlitapp.com",
+      "title": "Show HN: Bible Semantic Search",
+      "url": "https://hoffa-bible-search-app-1uj1m3.streamlitapp.com",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "unknown",
+      "rule": "Redirects to another domain (https://hoffa-bible-search-app-1uj1m3.streamlit.app/-/login?payload=MTc5NDE1MDUzNnwyX3NQd21oN3E1SEhrSmt5N3FPT1dNa3dMdHFLbDhjTDJVcUNZbjZRaDFpVXpqXzJfMmRIRzczT0pLdUxTN19aSEdPaWpGVjJkRmlPVjU4TkpxWm5zNTlnTXFyQVNHX2pOdWxoMmJkX0Z0M0NFZnpLajJGOHUtTDZPWEw0RVN1VlNSOGpVRklXZVJqZTJjZmZXR1hiYkU5VWlMakJSWENrRTd6dmFnYWNrZFZ0XzRYOEVWUkwwaV9LSEhRRWdrVlhRdGktYWpKdW1aNzI2cHhEdW5PdFhyNzN6WHJEaU96b2VvTTFKZ19OajY4TkxTN0x0YkZBYkw4M083T0ZmYjJUN2lZZXVTNzBCa3FtcTlJWWtvWmhuRkNDcm02NGlUTzB3bDlsMTZCY19YOTRZMnB3NXRjdlhsRWUyaVRpTXcyMXU2TGJpR1k4aXAtSjIwUTlOVkVISzlWTUYtT05leXRMMmQtX2hQMHVBVUE2NVd2dkFZaEd5dUJkZW9xQklValR1WlZjdHRUWUJuNkEzUk11UGd6NmMyQU9aN0RQSENpQUtaa21VSEFQNmJlWFhmVU5KOTV6Tzc3bFdoSVdOeUhnbjJuZ1l6MkNKaXRMWDBXaHBWcFpNZ3MyZHFnUzRrMGRUZFlESV8yWlUxT1JrTnB6czhyTHhJaDVDNzNsRUNtb0l0R1hsUy1Mek5vQ0FybWlOdkloczVNa29odHUzck0tTnFXNmI5OVBabWQtNEE9PXxJBixMA-FCat_RU7zlCDiZ3fZAIY_kZ5CzAE8cpT6WKw%3D%3D)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2022-06-28",
+          "url": "https://news.ycombinator.com/item?id=31903549",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=303 error=None final=https://hoffa-bible-search-app-1uj1m3.streamlit.app/-/login?payload=MTc5NDE1MDUzNnwyX3NQd21oN3E1SEhrSmt5N3FPT1dNa3dMdHFLbDhjTDJVcUNZbjZRaDFpVXpqXzJfMmRIRzczT0pLdUxTN19aSEdPaWpGVjJkRmlPVjU4TkpxWm5zNTlnTXFyQVNHX2pOdWxoMmJkX0Z0M0NFZnpLajJGOHUtTDZPWEw0RVN1VlNSOGpVRklXZVJqZTJjZmZXR1hiYkU5VWlMakJSWENrRTd6dmFnYWNrZFZ0XzRYOEVWUkwwaV9LSEhRRWdrVlhRdGktYWpKdW1aNzI2cHhEdW5PdFhyNzN6WHJEaU96b2VvTTFKZ19OajY4TkxTN0x0YkZBYkw4M083T0ZmYjJUN2lZZXVTNzBCa3FtcTlJWWtvWmhuRkNDcm02NGlUTzB3bDlsMTZCY19YOTRZMnB3NXRjdlhsRWUyaVRpTXcyMXU2TGJpR1k4aXAtSjIwUTlOVkVISzlWTUYtT05leXRMMmQtX2hQMHVBVUE2NVd2dkFZaEd5dUJkZW9xQklValR1WlZjdHRUWUJuNkEzUk11UGd6NmMyQU9aN0RQSENpQUtaa21VSEFQNmJlWFhmVU5KOTV6Tzc3bFdoSVdOeUhnbjJuZ1l6MkNKaXRMWDBXaHBWcFpNZ3MyZHFnUzRrMGRUZFlESV8yWlUxT1JrTnB6czhyTHhJaDVDNzNsRUNtb0l0R1hsUy1Mek5vQ0FybWlOdkloczVNa29odHUzck0tTnFXNmI5OVBabWQtNEE9PXxJBixMA-FCat_RU7zlCDiZ3fZAIY_kZ5CzAE8cpT6WKw%3D%3D"
+        },
+        {
+          "type": "snapshot",
+          "date": "2022-06-28",
+          "url": "https://web.archive.org/web/20220628034629/https://hoffa-bible-search-app-1uj1m3.streamlitapp.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2022-06-28",
+      "home_title": null,
+      "wayback": {
+        "captures": 1,
+        "first_200": "2022-06-28",
+        "last_200": "2022-06-28",
+        "last_change": "2022-06-28",
+        "first_ts": "20220628034629",
+        "last_ts": "20220628034629"
+      },
+      "http_status": 303,
+      "app": null,
+      "stars": null,
+      "hn_points": 51
+    },
+    {
+      "key": "bible.goodnightjournal.com",
+      "title": "Show HN: Bible Journal \u2013 Bible Verse Prompted Journal App",
+      "url": "https://bible.goodnightjournal.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "unknown",
+      "rule": "Responds, but no dated change in the last 12 months found",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2020-09-09",
+          "url": "https://news.ycombinator.com/item?id=24424105",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://bible.goodnightjournal.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-08-14",
+          "url": "https://web.archive.org/web/20250814050139/https://bible.goodnightjournal.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2020-09-09",
+      "home_title": "Bible Journal - Bible prompted journal from Goodnight Journal",
+      "wayback": {
+        "captures": 5,
+        "first_200": "2020-09-09",
+        "last_200": "2025-08-14",
+        "last_change": "2025-08-14",
+        "first_ts": "20200909180911",
+        "last_ts": "20250814050139"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 3
+    },
+    {
+      "key": "bibdle.com",
+      "title": "Show HN: A Daily Bible Game",
+      "url": "https://bibdle.com",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-01-08",
+          "url": "https://news.ycombinator.com/item?id=46541885",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://bibdle.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-08-29",
+          "url": "https://web.archive.org/web/20260829214423/https://bibdle.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-01-08",
+      "home_title": null,
+      "wayback": {
+        "captures": 9,
+        "first_200": "2026-01-08",
+        "last_200": "2026-08-29",
+        "last_change": "2026-08-29",
+        "first_ts": "20260108152514",
+        "last_ts": "20260829214423"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 49
+    },
+    {
+      "key": "scrollhope.com",
+      "title": "Show HN: I built a Bible verse feed to replace doomscrolling",
+      "url": "https://scrollhope.com/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2026-11-04",
+          "url": "https://news.ycombinator.com/item?id=50367367",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://scrollhope.com/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-11-04",
+          "url": "https://web.archive.org/web/20261104155610/https://scrollhope.com/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2026-11-04",
+      "home_title": "Scroll Hope: Bible Verse Feed \u00b7 Daily Scripture &amp; App Blocker",
+      "wayback": {
+        "captures": 2,
+        "first_200": "2026-03-13",
+        "last_200": "2026-11-04",
+        "last_change": "2026-11-04",
+        "first_ts": "20260313141428",
+        "last_ts": "20261104155610"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 8
+    },
+    {
+      "key": "siliconscripture.org",
+      "title": "Show HN: Semantic Bible Search using OpenAI's latest embedding model",
+      "url": "https://siliconscripture.org/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "closed",
+      "rule": "Does not resolve or refuses connections, last live capture 90+ days old",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2023-01-30",
+          "url": "https://news.ycombinator.com/item?id=34583154",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=False rcode=3"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=None error=URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> final=https://siliconscripture.org/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2023-02-01",
+          "url": "https://web.archive.org/web/20230201010839/https://siliconscripture.org/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2023-01-30",
+      "home_title": null,
+      "wayback": {
+        "captures": 4,
+        "first_200": "2023-01-19",
+        "last_200": "2023-02-01",
+        "last_change": "2023-02-01",
+        "first_ts": "20230119215822",
+        "last_ts": "20230201010839"
+      },
+      "http_status": null,
+      "app": null,
+      "stars": null,
+      "hn_points": 8
+    },
+    {
+      "key": "deeperingod.com",
+      "title": "Show HN: I build an app to record my 'rhema' while reading the Bible",
+      "url": "https://deeperingod.com",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "unknown",
+      "rule": "Responds, but no dated change in the last 12 months found",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2020-10-31",
+          "url": "https://news.ycombinator.com/item?id=24952069",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=404 error=None final=https://deeperingod.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2025-07-14",
+          "url": "https://web.archive.org/web/20250714002805/https://deeperingod.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2020-10-31",
+      "home_title": "404 - Page Not Found",
+      "wayback": {
+        "captures": 15,
+        "first_200": "2020-10-31",
+        "last_200": "2025-07-14",
+        "last_change": "2025-07-14",
+        "first_ts": "20201031151819",
+        "last_ts": "20250714002805"
+      },
+      "http_status": 404,
+      "app": null,
+      "stars": null,
+      "hn_points": 4
+    },
+    {
+      "key": "searchyah.app",
+      "title": "Show HN: Vector Search for the Bible",
+      "url": "https://searchyah.app/",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2025-12-16",
+          "url": "https://news.ycombinator.com/item?id=46285747",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://searchyah.app/"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-06-16",
+          "url": "https://web.archive.org/web/20260616150952/https://searchyah.app/",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2025-12-16",
+      "home_title": "Bible Search \u2013 Searchyah",
+      "wayback": {
+        "captures": 8,
+        "first_200": "2024-11-14",
+        "last_200": "2026-06-16",
+        "last_change": "2026-06-16",
+        "first_ts": "20241114174835",
+        "last_ts": "20260616150952"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": null,
+      "hn_points": 1
+    },
+    {
+      "key": "bimble.app",
+      "title": "Show HN: Bimble \u2013 All Your Favourite Places",
+      "url": "https://bimble.app",
+      "sources": [
+        "show_hn"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "unknown",
+      "rule": "Redirects to App Store listing (check with iTunes lookup, R20.3)",
+      "evidence": [
+        {
+          "type": "post",
+          "date": "2020-02-03",
+          "url": "https://news.ycombinator.com/item?id=22226553",
+          "note": "Show HN"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=404 error=None final=https://apps.apple.com/gb/app/bimble/id1488651663"
+        }
+      ],
+      "launch": "2020-02-03",
+      "home_title": null,
+      "wayback": {
+        "captures": 0
+      },
+      "http_status": 404,
+      "app": null,
+      "stars": null,
+      "hn_points": 2
+    },
+    {
+      "key": "bible-api.com",
+      "title": "seven1m/bible_api: Ruby web app that serves JSON API for open and public domain bibles",
+      "url": "https://bible-api.com",
+      "sources": [
+        "github"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "Responds, and a commit or Wayback content change in last 12 months",
+      "evidence": [
+        {
+          "type": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/seven1m/bible_api",
+          "note": "last push 2026-11-08, archived=False"
+        },
+        {
+          "type": "dns_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "resolves=True rcode=0"
+        },
+        {
+          "type": "http_check",
+          "date": "2026-11-08",
+          "url": "Idea Graveyard check",
+          "note": "status=200 error=None final=https://bible-api.com"
+        },
+        {
+          "type": "snapshot",
+          "date": "2026-09-15",
+          "url": "https://web.archive.org/web/20260915145756/https://bible-api.com",
+          "note": "last 200 capture"
+        }
+      ],
+      "launch": "2014-07-07",
+      "home_title": "bible-api.com",
+      "wayback": {
+        "captures": 102,
+        "first_200": "2014-11-04",
+        "last_200": "2026-09-15",
+        "last_change": "2026-09-15",
+        "first_ts": "20141104081554",
+        "last_ts": "20260915145756"
+      },
+      "http_status": 200,
+      "app": null,
+      "stars": 847,
+      "hn_points": null
+    },
+    {
+      "key": "app:282935706",
+      "title": "Bible",
+      "url": "https://apps.apple.com/us/app/bible/id282935706?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app",
+        "bible study",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-30",
+          "url": "https://apps.apple.com/us/app/bible/id282935706?uo=4",
+          "note": "last version 2026-10-30"
+        }
+      ],
+      "launch": "2019-02-12",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.91422,
+        "reviews": 13876553,
+        "developer": "Life.Church"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6448849666",
+      "title": "Bible Chat: Daily Devotional",
+      "url": "https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app",
+        "bible study",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-27",
+          "url": "https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666?uo=4",
+          "note": "last version 2026-10-27"
+        }
+      ],
+      "launch": "2023-05-11",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.92184,
+        "reviews": 372485,
+        "developer": "Book Vitals Inc."
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6503387382",
+      "title": "Haven - Bible Chat",
+      "url": "https://apps.apple.com/us/app/haven-bible-chat/id6503387382?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-11-06",
+          "url": "https://apps.apple.com/us/app/haven-bible-chat/id6503387382?uo=4",
+          "note": "last version 2026-11-06"
+        }
+      ],
+      "launch": "2024-06-03",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.87983,
+        "reviews": 150214,
+        "developer": "E12 Holdings"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1447879414",
+      "title": "Bible for Women & Daily Study",
+      "url": "https://apps.apple.com/us/app/bible-for-women-daily-study/id1447879414?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-07-02",
+          "url": "https://apps.apple.com/us/app/bible-for-women-daily-study/id1447879414?uo=4",
+          "note": "last version 2026-07-02"
+        }
+      ],
+      "launch": "2019-01-01",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.8823,
+        "reviews": 118179,
+        "developer": "Nataliia Shukalovich"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:365547505",
+      "title": "Blue Letter Bible",
+      "url": "https://apps.apple.com/us/app/blue-letter-bible/id365547505?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-29",
+          "url": "https://apps.apple.com/us/app/blue-letter-bible/id365547505?uo=4",
+          "note": "last version 2026-10-29"
+        }
+      ],
+      "launch": "2010-05-17",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.8724,
+        "reviews": 361087,
+        "developer": "Blue Letter Bible"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:506512797",
+      "title": "Bible Gateway",
+      "url": "https://apps.apple.com/us/app/bible-gateway/id506512797?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-11-05",
+          "url": "https://apps.apple.com/us/app/bible-gateway/id506512797?uo=4",
+          "note": "last version 2026-11-05"
+        }
+      ],
+      "launch": "2012-03-08",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 3.65547,
+        "reviews": 10121,
+        "developer": "HarperCollins Christian Publishing, Inc."
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:336400266",
+      "title": "Logos Bible",
+      "url": "https://apps.apple.com/us/app/logos-bible/id336400266?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible AI",
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-19",
+          "url": "https://apps.apple.com/us/app/logos-bible/id336400266?uo=4",
+          "note": "last version 2026-10-19"
+        }
+      ],
+      "launch": "2009-11-01",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.86073,
+        "reviews": 177639,
+        "developer": "Faithlife Corporation"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:325955298",
+      "title": "Life Bible App",
+      "url": "https://apps.apple.com/us/app/life-bible-app/id325955298?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-11-03",
+          "url": "https://apps.apple.com/us/app/life-bible-app/id325955298?uo=4",
+          "note": "last version 2026-11-03"
+        }
+      ],
+      "launch": "2009-08-15",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.85314,
+        "reviews": 106325,
+        "developer": "Tecarta, Inc."
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:332615624",
+      "title": "Bible Study App by Olive Tree",
+      "url": "https://apps.apple.com/us/app/bible-study-app-by-olive-tree/id332615624?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-26",
+          "url": "https://apps.apple.com/us/app/bible-study-app-by-olive-tree/id332615624?uo=4",
+          "note": "last version 2026-10-26"
+        }
+      ],
+      "launch": "2009-10-02",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.84029,
+        "reviews": 325094,
+        "developer": "Gospel Technologies LLC"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1255711035",
+      "title": "#Bible - Verse of the Day",
+      "url": "https://apps.apple.com/us/app/bible-verse-of-the-day/id1255711035?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-08",
+          "url": "https://apps.apple.com/us/app/bible-verse-of-the-day/id1255711035?uo=4",
+          "note": "last version 2026-10-08"
+        }
+      ],
+      "launch": "2017-10-21",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.88206,
+        "reviews": 392828,
+        "developer": "Godward LLC"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6479348235",
+      "title": "Bible For Women.",
+      "url": "https://apps.apple.com/us/app/bible-for-women/id6479348235?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-31",
+          "url": "https://apps.apple.com/us/app/bible-for-women/id6479348235?uo=4",
+          "note": "last version 2026-10-31"
+        }
+      ],
+      "launch": "2024-03-26",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.89698,
+        "reviews": 270815,
+        "developer": "PANDAS OF CARIBBEAN LIMITED"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:992237916",
+      "title": "The MacArthur Study Bible",
+      "url": "https://apps.apple.com/us/app/the-macarthur-study-bible/id992237916?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-08-12",
+          "url": "https://apps.apple.com/us/app/the-macarthur-study-bible/id992237916?uo=4",
+          "note": "last version 2026-08-12"
+        }
+      ],
+      "launch": "2015-07-07",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.85035,
+        "reviews": 17675,
+        "developer": "Grace to You"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6742866659",
+      "title": "Bible Study - Manna",
+      "url": "https://apps.apple.com/us/app/bible-study-manna/id6742866659?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-07-27",
+          "url": "https://apps.apple.com/us/app/bible-study-manna/id6742866659?uo=4",
+          "note": "last version 2026-07-27"
+        }
+      ],
+      "launch": "2025-04-19",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.91411,
+        "reviews": 31857,
+        "developer": "BAYMED LIMITED"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6469683435",
+      "title": "The: Bible App",
+      "url": "https://apps.apple.com/us/app/the-bible-app/id6469683435?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-04-08",
+          "url": "https://apps.apple.com/us/app/the-bible-app/id6469683435?uo=4",
+          "note": "last version 2026-04-08"
+        }
+      ],
+      "launch": "2023-10-19",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.80739,
+        "reviews": 34406,
+        "developer": "HMA Mobile LLC"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1343917374",
+      "title": "Dwell: Audio Bible",
+      "url": "https://apps.apple.com/us/app/dwell-audio-bible/id1343917374?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-15",
+          "url": "https://apps.apple.com/us/app/dwell-audio-bible/id1343917374?uo=4",
+          "note": "last version 2026-10-15"
+        }
+      ],
+      "launch": "2018-08-02",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.89281,
+        "reviews": 88068,
+        "developer": "Dwell App, LLC"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1523687027",
+      "title": "BibleProject",
+      "url": "https://apps.apple.com/us/app/bibleproject/id1523687027?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-10-13",
+          "url": "https://apps.apple.com/us/app/bibleproject/id1523687027?uo=4",
+          "note": "last version 2026-10-13"
+        }
+      ],
+      "launch": "2021-12-15",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.88884,
+        "reviews": 2789,
+        "developer": "BibleProject"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:496790833",
+      "title": "The Bible Memory App",
+      "url": "https://apps.apple.com/us/app/the-bible-memory-app/id496790833?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible study",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-11-06",
+          "url": "https://apps.apple.com/us/app/the-bible-memory-app/id496790833?uo=4",
+          "note": "last version 2026-11-06"
+        }
+      ],
+      "launch": "2012-01-31",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.80036,
+        "reviews": 33170,
+        "developer": "Millennial Apps, LLC"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:528246186",
+      "title": "PARALLEL PLUS Bible-study app",
+      "url": "https://apps.apple.com/us/app/parallel-plus-bible-study-app/id528246186?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible study",
+        "scripture app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-09-25",
+          "url": "https://apps.apple.com/us/app/parallel-plus-bible-study-app/id528246186?uo=4",
+          "note": "last version 2026-09-25"
+        }
+      ],
+      "launch": "2013-01-19",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.87622,
+        "reviews": 15035,
+        "developer": "Scripture Network"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:6743159952",
+      "title": "Bible Note: Sermon Notes",
+      "url": "https://apps.apple.com/us/app/bible-note-sermon-notes/id6743159952?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible AI",
+        "bible study"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-11-06",
+          "url": "https://apps.apple.com/us/app/bible-note-sermon-notes/id6743159952?uo=4",
+          "note": "last version 2026-11-06"
+        }
+      ],
+      "launch": "2025-04-02",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.82732,
+        "reviews": 24409,
+        "developer": "Note AI"
+      },
+      "stars": null,
+      "hn_points": null
+    },
+    {
+      "key": "app:1357464684",
+      "title": "Bible - Daily Bible Verse KJV",
+      "url": "https://apps.apple.com/us/app/bible-daily-bible-verse-kjv/id1357464684?uo=4",
+      "sources": [
+        "itunes"
+      ],
+      "terms": [
+        "bible app"
+      ],
+      "status": "active",
+      "rule": "App Store version in last 12 months",
+      "evidence": [
+        {
+          "type": "app_store",
+          "date": "2026-11-04",
+          "url": "https://apps.apple.com/us/app/bible-daily-bible-verse-kjv/id1357464684?uo=4",
+          "note": "last version 2026-11-04"
+        }
+      ],
+      "launch": "2018-04-22",
+      "home_title": null,
+      "wayback": null,
+      "http_status": null,
+      "app": {
+        "price": 0.0,
+        "rating": 4.86855,
+        "reviews": 498822,
+        "developer": "Ozion"
+      },
+      "stars": null,
+      "hn_points": null
+    }
+  ],
+  "seconds": 47.1
+}

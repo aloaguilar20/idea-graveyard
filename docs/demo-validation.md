@@ -1,0 +1,63 @@
+# Validación de las demos (tarea 0.8)
+
+7 de noviembre de 2026 · Script: `scripts/validation/validate_cases.py` · Resultados por caso: `scripts/validation/out/<caso>.json`
+
+**Pregunta:** ¿Show HN, GitHub y App Store dan al menos 8 pares relevantes con estado probado por caso, aplicando la regla R4.3 tal cual?
+
+**Respuesta corta:** sí en los 3 casos. La regla de estado funciona, pero la validación encontró 6 problemas que hay que corregir en los requerimientos antes de F1a (sección 3). El caso de la Biblia tiene pocos cerrados relevantes y no sirve como "cementerio" en el video.
+
+---
+
+## 1. Método
+
+1. Por caso, 4 términos, cada uno buscado por separado (R3.1a) en Show HN (Algolia, solo posts con URL), en GitHub (repos por estrellas) y, en los casos móviles, en la iTunes Search API.
+2. Agrupación por producto: host sin `www.`/`app.`, un repo de GitHub sin sitio cuenta como su propio par, y una app por id.
+3. Se descartan dominios prohibidos y URLs que no son productos (YouTube, Medium, App Store como enlace, etc.).
+4. Hasta 40 sitios y repos y hasta 20 apps por caso. Para cada sitio: DNS sobre HTTPS, una solicitud HTTP de hoy y Wayback CDX (`statuscode:200`, `collapse=digest`).
+5. Regla R4.3 en código, con dos ajustes que salieron de esta validación (sección 3, puntos 1 y 2).
+6. Para 5 activos por caso: intento de leer precios en `/pricing` o en el enlace "pricing" de la home (R22).
+7. Revisé a mano 4 cierres (bedtimefable.ai, doggobo.com, pingr.io, nines.ws) con `curl`: los 4 coinciden.
+
+La relevancia de cada par (si de verdad es "la misma idea") la juzgué leyendo los títulos. Es **opinión mía**, no un dato medido.
+
+## 2. Resultados
+
+| Caso | Pares encontrados | Revisados | Activos | Inactivos | Cerrados | Desconocidos | Relevantes (opinión) | Cerrados relevantes (opinión) | ≥ 8 con estado |
+|---|---|---|---|---|---|---|---|---|---|
+| AI bedtime stories for kids | 273 | 40 sitios y repos + 20 apps | 16 + 19 apps | 2 + 1 app | 11 | 11 | ~32 de 40 sitios · ~11 de 20 apps | ~9 | ✅ |
+| Bible study app | 201 | 40 + 20 apps | 28 + 20 apps | 2 | 3 | 7 | ~32 de 40 · 20 de 20 apps | ~1 | ✅ |
+| Uptime monitoring for developers | 215 | 40 | 16 | 5 | 14 | 5 | ~37 de 40 | 14 | ✅ |
+
+Ejemplos de evidencia real:
+- `bedtimefable.ai`: el DNS responde NXDOMAIN hoy y la última captura 200 es del 16 de abril de 2026 → `closed`, entre abril y noviembre de 2026.
+- `fyipe.com`: redirige a `hugedomains.com` → `closed` (dominio en venta).
+- `storybooks.app`: responde y tiene cambios en Wayback en 2026 → `active`. Precio leído: "$4.99 / mo".
+
+**Precios (R22):** se leyeron precios en 6 de los 15 activos probados. Los 9 restantes no tienen `/pricing`, lo cargan con JavaScript o no son el producto correcto (3 de los 15 eran pares irrelevantes: winebible.club, un libro en Gumroad y vect.pro). El patrón también recogió ruido ("$1,00").
+
+**Términos:** Show HN da entre 6 y 387 resultados por término. "status page" (387) pasa el umbral de 200 de R1.3, así que la advertencia de "idea muy amplia" saltaría en ese caso.
+
+## 3. Problemas encontrados y ajustes
+
+| # | Problema | Evidencia | Ajuste | Dónde |
+|---|---|---|---|---|
+| 1 | Agrupar por dominio registrable junta productos distintos | `bedtime-ai.nokk.io` se revisaba como `nokk.io` y salía `unknown`; con el host sale `closed` | Agrupar por host sin `www.`, `app.` y `m.`. Lista de dominios multiusuario (`vercel.app`, `github.io`, `js.org`, `lovable.app`, `gumroad.com`, `streamlit.app`…) donde el subdominio es el producto | R3.2 ✏️ |
+| 2 | Redirigir a una tienda de dominios no es "otro dominio" | 5 casos: fyipe.com, commonplaceapp.com, servitor.io, checkify.io, checkthe.website → hugedomains, atom.com, expireddomains | Redirección a un mercado de dominios = `closed` si la última captura viva tiene más de 90 días | R4.3 ✏️ |
+| 3 | La App Store solo lista apps vivas | 59 de 60 apps salieron `active`. Las apps retiradas no aparecen en la búsqueda | Las apps encontradas por búsqueda entran al benchmark (R22), pero **no a la tasa base**. Una app solo cuenta como cerrada si la conocimos por otra fuente (por ejemplo, un Show HN que enlaza a la App Store) y ya no aparece en `lookup` | R5.4, R20 ✏️ |
+| 4 | Wayback rechaza conexiones con ráfagas | En la segunda corrida, 31 de 160 consultas fallaron con "Connection refused" y 5 cierres se volvieron `unknown` | Caché obligatorio antes del primer análisis en vivo, 1,5 s entre solicitudes, un reintento con espera, y la cobertura dice cuántos pares quedaron sin revisar. Con caché, la tercera corrida no tuvo rechazos | NF-Fuentes, R9.2 ✏️ |
+| 5 | Los pares irrelevantes contaminan el benchmark | "Bible" como metáfora: "Prompt Engineering Bible", "Wine Bible". Apps de meditación en el caso de cuentos | **Propuesta, sin aplicar:** adelantar R3.6 (relevancia con IA como opinión 🔮) a F1 solo para elegir qué activos entran al benchmark, sin quitar pares de la lista. La alternativa sin IA es exigir 2 términos coincidentes para entrar al benchmark | Decisión pendiente |
+| 6 | Leer precios con patrones no alcanza | 6 de 15 | Ya está previsto: extracción con IA (R13) y captura de Wayback como respaldo. Agregar que un precio sin moneda ni periodo no cuenta | R22.1 ✏️ |
+
+✏️ = aplicado en REQUIREMENTS v0.4.
+
+Otros detalles del script que no afectan a los requerimientos: la búsqueda de GitHub devuelve JSON de más de 400 KB (había que leerla completa) y `check_archive_status` del MCP de Wayback falla (ver MCP_SETUP §3).
+
+## 4. Recomendación para las demos y el video
+
+| Caso | Mejor para | Por qué |
+|---|---|---|
+| **Uptime monitoring** | El cementerio y los fantasmas | 14 cerrados relevantes con evidencia clara, 4 de ellos con el dominio en venta. Es un mercado que los jueces técnicos conocen |
+| **AI bedtime stories** | El playbook | Mezcla equilibrada (16 activos, 11 cerrados) y precios legibles en 3 de 5 activos |
+| **Bible study / soferbible.app** | "Your product" con URL | Es el producto del autor, pero tiene ~1 cerrado relevante: no sirve como cementerio. `soferbible.app` no tiene capturas en Wayback |
+
+Siguiente paso del roadmap: F1a (specs `evidence-core` y `peer-discovery`). Las respuestas grabadas en `scripts/validation/out/raw/` sirven de base para los fixtures de los adaptadores (tarea 1.6), copiando solo las que se usen.
