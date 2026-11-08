@@ -20,7 +20,7 @@ Write an idea or paste a product URL, and Idea Graveyard finds similar attempts 
 ### 🤖 Agentic MVP Evaluator
 - **Multistep reasoning**: Inspects your page, finds peers, analyzes patterns
 - **Multiple modes**: Report (auto), Coaching (conversational), Quick, Deep
-- **Tool calling**: 8+ specialized tools for screenshots, scraping, analysis
+- **Tool calling**: 9+ specialized tools for screenshots, scraping, app store analysis
 - **Evidence-first**: Every claim cites its source with dates
 
 ### 📦 Vertical Packs Framework
@@ -37,6 +37,7 @@ Each vertical has custom data sources, agents, and terminology.
 - **3D Graveyard**: Navigate tombstones and buildings (Three.js)
 - **Before/After Slider**: See how survivors pivoted over time
 - **Evidence Strength**: 💎💎💎 → 🔮 indicators
+- **App Store Comparison**: Compare with top performers in your category
 - **Coaching Canvas**: Split-screen chat + live evidence
 
 ### 🔬 Kiro-Powered Development
@@ -66,6 +67,7 @@ Data & Tools (MCP Servers)
     ├─ Puppeteer (screenshots)
     ├─ Hacker News
     ├─ GitHub
+    ├─ App Store (iTunes Search API)
     └─ Memory
     ↓
 Storage (D1 + R2 + KV)
@@ -196,7 +198,7 @@ npm run test:pbt
 - **IDE**: Specs, PBT, custom agents
 - **Hooks**: Evidence validation, blocked domains
 - **Steering**: Product principles always active
-- **MCP**: 5 servers (Wayback, Puppeteer, GitHub, HN, Memory)
+- **MCP**: 6 servers (Wayback, Puppeteer, GitHub, HN, App Store, Memory)
 - **Agents**: 8 custom agents with tool calling
 - **Crew**: Surveillance agent (separate repo)
 
@@ -227,6 +229,7 @@ Each vertical = data sources + agents + UI customization
 
 - [Requirements (Full Spec)](./docs/REQUIREMENTS.md)
 - [MCP Setup Guide](./docs/MCP_SETUP.md)
+- [App Store Analysis Setup](./docs/APP_STORE_SETUP.md)
 - [Vertical Pack Development](#) (coming soon)
 - [Agent Architecture](#) (coming soon)
 

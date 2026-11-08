@@ -1,0 +1,443 @@
+/* Executive UI Styles - Professional Article Format */
+
+:root {
+  /* Executive Color Palette */
+  --executive-primary: #1a1a2e;
+  --executive-secondary: #2d3748;
+  --executive-accent: #2563eb;
+  --executive-success: #059669;
+  --executive-warning: #d97706;
+  --executive-danger: #dc2626;
+  --executive-neutral: #6b7280;
+  
+  /* Typography - Executive */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Executive Spacing */
+  --space-unit: 1rem;
+  --space-xs: calc(var(--space-unit) * 0.25);
+  --space-sm: calc(var(--space-unit) * 0.5);
+  --space-md: calc(var(--space-unit) * 1);
+  --space-lg: calc(var(--space-unit) * 2);
+  --space-xl: calc(var(--space-unit) * 3);
+  
+  /* Executive Shadows */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-elevated: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+  --shadow-executive: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+  
+  /* Executive Borders */
+  --border-subtle: 1px solid #e5e7eb;
+  --border-focus: 1px solid var(--executive-accent);
+  --border-divider: 1px solid #f3f4f6;
+}
+
+/* Executive Base Styles */
+.executive-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: #374151;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Executive Headers */
+.executive-h1 {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111827;
+  margin-bottom: var(--space-md);
+}
+
+.executive-h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #111827;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--border-divider);
+}
+
+.executive-h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #111827;
+  margin-bottom: var(--space-sm);
+}
+
+.executive-h4 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #374151;
+  margin-bottom: var(--space-sm);
+}
+
+/* Executive Components */
+.executive-card {
+  background: #ffffff;
+  border: var(--border-subtle);
+  border-radius: 8px;
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-subtle);
+  transition: box-shadow 0.2s ease;
+}
+
+.executive-card:hover {
+  box-shadow: var(--shadow-elevated);
+}
+
+.executive-stat-card {
+  background: #ffffff;
+  border: var(--border-subtle);
+  border-radius: 8px;
+  padding: var(--space-md);
+  text-align: center;
+}
+
+.executive-stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+}
+
+.executive-stat-label {
+  font-size: 0.875rem;
+  color: var(--executive-neutral);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Executive Tables */
+.executive-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.executive-table th {
+  background: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--border-divider);
+}
+
+.executive-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--border-divider);
+}
+
+.executive-table tr:hover {
+  background: #f9fafb;
+}
+
+/* Executive Forms */
+.executive-input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-subtle);
+  border-radius: 6px;
+  font-size: 1rem;
+  color: #374151;
+  background: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.executive-input:focus {
+  outline: none;
+  border-color: var(--executive-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.executive-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.executive-button-primary {
+  background: var(--executive-accent);
+  color: #ffffff;
+}
+
+.executive-button-primary:hover {
+  background: #1d4ed8;
+}
+
+.executive-button-secondary {
+  background: #f3f4f6;
+  color: #374151;
+  border: var(--border-subtle);
+}
+
+.executive-button-secondary:hover {
+  background: #e5e7eb;
+}
+
+/* Executive Badges */
+.executive-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.executive-badge-success {
+  background: #d1fae5;
+  color: var(--executive-success);
+}
+
+.executive-badge-warning {
+  background: #fef3c7;
+  color: var(--executive-warning);
+}
+
+.executive-badge-danger {
+  background: #fee2e2;
+  color: var(--executive-danger);
+}
+
+.executive-badge-neutral {
+  background: #f3f4f6;
+  color: var(--executive-neutral);
+}
+
+/* Executive Evidence Indicators */
+.evidence-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.evidence-strong {
+  color: var(--executive-success);
+}
+
+.evidence-moderate {
+  color: var(--executive-accent);
+}
+
+.evidence-weak {
+  color: var(--executive-warning);
+}
+
+/* Executive Layout Grid */
+.executive-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.executive-grid-article {
+  display: grid;
+  gap: var(--space-xl);
+  grid-template-columns: 2fr 1fr;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Executive Sidebar */
+.executive-sidebar {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: var(--space-lg);
+}
+
+.executive-sidebar-section {
+  margin-bottom: var(--space-lg);
+}
+
+.executive-sidebar-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--executive-neutral);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+/* Executive Content Block */
+.executive-content-block {
+  margin-bottom: var(--space-xl);
+}
+
+.executive-content-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.executive-content-block-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.executive-content-block-meta {
+  font-size: 0.875rem;
+  color: var(--executive-neutral);
+}
+
+/* Executive Print Styles */
+@media print {
+  .executive-body {
+    background: #ffffff;
+    color: #000000;
+  }
+  
+  .executive-card {
+    border: 1px solid #ccc;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  
+  .executive-button {
+    display: none;
+  }
+  
+  .executive-sidebar {
+    background: #f9f9f9;
+  }
+}
+
+/* Executive Responsive */
+@media (max-width: 768px) {
+  .executive-h1 {
+    font-size: 2rem;
+  }
+  
+  .executive-h2 {
+    font-size: 1.75rem;
+  }
+  
+  .executive-grid-article {
+    grid-template-columns: 1fr;
+  }
+  
+  .executive-stat-value {
+    font-size: 2rem;
+  }
+}
+
+/* Executive Utilities */
+.executive-text-lead {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #4b5563;
+  margin-bottom: var(--space-md);
+}
+
+.executive-text-muted {
+  color: var(--executive-neutral);
+  font-size: 0.875rem;
+}
+
+.executive-text-highlight {
+  background: linear-gradient(120deg, #e0f2fe 0%, #fef3c7 100%);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.executive-divider {
+  height: 1px;
+  background: var(--border-divider);
+  margin: var(--space-lg) 0;
+  border: none;
+}
+
+/* Executive Evidence Cards */
+.executive-evidence-card {
+  border-left: 4px solid var(--executive-accent);
+  padding-left: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.executive-evidence-card.strong {
+  border-left-color: var(--executive-success);
+}
+
+.executive-evidence-card.moderate {
+  border-left-color: var(--executive-accent);
+}
+
+.executive-evidence-card.weak {
+  border-left-color: var(--executive-warning);
+}
+
+.executive-evidence-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.executive-evidence-card-title {
+  font-weight: 600;
+  color: #111827;
+}
+
+.executive-evidence-card-date {
+  font-size: 0.75rem;
+  color: var(--executive-neutral);
+}
+
+.executive-evidence-card-description {
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+/* Executive Data Visualization */
+.executive-chart-container {
+  background: #ffffff;
+  border: var(--border-subtle);
+  border-radius: 8px;
+  padding: var(--space-lg);
+}
+
+.executive-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.executive-chart-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.executive-chart-meta {
+  font-size: 0.875rem;
+  color: var(--executive-neutral);
+}
