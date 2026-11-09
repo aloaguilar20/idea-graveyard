@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idea Graveyard · Dig</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07080a;padding:24px;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#ECE6D6;font-size:16px}
+.wrap{background:#0E1013;max-width:1240px;margin:0 auto;border-radius:12px;padding:28px 40px 34px;
+  background-image:radial-gradient(ellipse at 50% 115%,rgba(180,187,196,.07),transparent 60%)}
+a{color:#9CC3F5;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(156,195,245,.4)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #F2B04A;outline-offset:3px;border-radius:4px}
+button{font:inherit;cursor:pointer}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid #2A2F37;flex-wrap:wrap}
+.brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:none;border:0;color:#B4BBC4;padding:6px 10px;font-size:15px}
+.tab[aria-current=page]{color:#F2B04A;box-shadow:inset 0 -2px 0 #F2B04A}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#B4BBC4}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:46px;line-height:1.08;margin:10px 0 12px;max-width:940px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:28px;line-height:1.15;margin:6px 0 8px}
+.lede{font-size:18px;line-height:1.55;max-width:860px}
+.muted{color:#B4BBC4} .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.card{background:#171A1F;border:1px solid #2A2F37;border-radius:12px}
+.btn{display:inline-block;border:1px solid #2A2F37;background:#171A1F;color:#ECE6D6;border-radius:999px;padding:8px 16px;font-size:15px;text-decoration:none}
+.btn.primary{background:#F2B04A;color:#0E1013;border-color:#F2B04A;font-weight:600}
+.tag{display:inline-block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:#ECE6D6;border:1px dashed #E0715A;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.badge{display:inline-block;font-size:13px;border-radius:999px;padding:3px 10px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+.mocknote{margin-top:22px;font-size:13px;color:#8D96A1}
+.only-mobile{display:none}
+@media (max-width:900px){
+  body{padding:0} .wrap{border-radius:0;padding:20px 18px 26px}
+  h1{font-size:34px} h2{font-size:24px} .lede{font-size:17px}
+  .grid2{grid-template-columns:1fr} .only-desktop{display:none} .only-mobile{display:block}
+}
+</style></head><body><main class="wrap"><nav class="nav" aria-label="Main"><div class="brand">Idea Graveyard</div><div class="tabs"><a class="tab" href="mock-1-start.html" aria-current=page style="text-decoration:none">Dig</a><a class="tab" href="mock-2-graveyard.html"  style="text-decoration:none">Graveyard</a><a class="tab" href="mock-3-moves.html"  style="text-decoration:none">What to do</a><span class="tab" style="color:#8D96A1">Market map · soon</span></div></nav>
+<section style="margin-top:34px;max-width:900px">
+  <div class="kicker">Who tried this before, and what happened to them?</div>
+  <h1>Describe your idea or paste your product's URL.</h1>
+  <form style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap" onsubmit="return false">
+    <label for="idea" class="muted" style="position:absolute;left:-9999px">Idea or URL</label>
+    <input id="idea" value="AI bedtime stories for kids" style="flex:1;min-width:260px;background:#171A1F;border:1px solid #2A2F37;border-radius:10px;padding:14px 16px;color:#ECE6D6;font-size:18px">
+    <button class="btn primary" type="submit">Dig ▸</button>
+  </form>
+  <div style="margin-top:10px;font-size:15px" class="muted">Or open a finished case: <a href="mock-2-graveyard.html">AI bedtime stories</a> · <a href="#">Uptime monitoring</a> · <a href="#">Kids Bible apps</a> · <a href="#">Privacy analytics</a> · <a href="#">My product isn't public yet</a></div>
+  <div style="margin-top:22px;display:flex;gap:8px;flex-wrap:wrap" aria-label="Search terms, editable"><span style="display:inline-flex;gap:8px;align-items:center;border:1px solid #2A2F37;border-radius:999px;padding:6px 12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px">bedtime stories <span class="muted">39 on Show HN</span> <button aria-label="Remove bedtime stories" style="background:none;border:0;color:#B4BBC4;padding:0">×</button></span><span style="display:inline-flex;gap:8px;align-items:center;border:1px solid #2A2F37;border-radius:999px;padding:6px 12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px">kids stories <span class="muted">137 on Show HN</span> <button aria-label="Remove kids stories" style="background:none;border:0;color:#B4BBC4;padding:0">×</button></span><span style="display:inline-flex;gap:8px;align-items:center;border:1px solid #2A2F37;border-radius:999px;padding:6px 12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px">children stories AI <span class="muted">49 on Show HN</span> <button aria-label="Remove children stories AI" style="background:none;border:0;color:#B4BBC4;padding:0">×</button></span><span style="display:inline-flex;gap:8px;align-items:center;border:1px solid #2A2F37;border-radius:999px;padding:6px 12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px">story generator kids <span class="muted">6 on Show HN</span> <button aria-label="Remove story generator kids" style="background:none;border:0;color:#B4BBC4;padding:0">×</button></span><button class="btn" style="padding:6px 12px">+ term</button></div>
+</section>
+<section class="grid2" style="margin-top:28px">
+  <div class="card" style="padding:18px 22px">
+    <h2>Digging · 1 min 10 s so far</h2>
+    <div class="muted" style="font-size:15px">Six sources that were never meant to work together, stitched into one record per product.</div>
+    <ul style="list-style:none;padding:0;margin:12px 0 0"><li style="display:grid;grid-template-columns:26px 190px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1px dashed #E0715A"><span style="color:#F2B04A;font-weight:600">✓</span><span style="color:#F2B04A">Hacker News<br><span class="muted" style="font-size:14px">a forum, since 2007</span></span><span class="mono" style="font-size:14px;color:#ECE6D6">231 Show HN posts matched</span></li><li style="display:grid;grid-template-columns:26px 190px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1px dashed #E0715A"><span style="color:#F2B04A;font-weight:600">✓</span><span style="color:#F2B04A">GitHub<br><span class="muted" style="font-size:14px">code</span></span><span class="mono" style="font-size:14px;color:#ECE6D6">4,229 repositories matched</span></li><li style="display:grid;grid-template-columns:26px 190px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1px dashed #E0715A"><span style="color:#F2B04A;font-weight:600">✓</span><span style="color:#F2B04A">App Store<br><span class="muted" style="font-size:14px">an app store</span></span><span class="mono" style="font-size:14px;color:#ECE6D6">93 apps matched</span></li><li style="display:grid;grid-template-columns:26px 190px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1px dashed #E0715A"><span style="color:#ECE6D6;font-weight:600">…</span><span style="color:#ECE6D6">Wayback Machine<br><span class="muted" style="font-size:14px">a 30-year web archive</span></span><span class="mono" style="font-size:14px;color:#ECE6D6">last signs of life · 12 of 40 checked</span></li><li style="display:grid;grid-template-columns:26px 190px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1px dashed #E0715A"><span style="color:#ECE6D6;font-weight:600">…</span><span style="color:#ECE6D6">DNS + HTTP<br><span class="muted" style="font-size:14px">a heartbeat, today</span></span><span class="mono" style="font-size:14px;color:#ECE6D6">12 of 40 checked</span></li><li style="display:grid;grid-template-columns:26px 190px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1px dashed #2A2F37"><span style="color:#8D96A1;font-weight:600">·</span><span style="color:#8D96A1">Workers AI<br><span class="muted" style="font-size:14px">reads, never decides</span></span><span class="mono" style="font-size:14px;color:#B4BBC4">waiting: sorts same idea from look-alikes</span></li></ul>
+  </div>
+  <div class="card" style="padding:18px 22px">
+    <div class="kicker" style="color:#F2B04A">First results</div>
+    <h2>60 products matched. Checking which are still alive.</h2>
+    <ol style="padding-left:20px;line-height:1.9;font-size:15px;margin:10px 0 0">
+      <li><span class="mono">storybooks.app</span> · <span style="color:#F2B04A">still running</span> · launched Jun 2023</li>
+      <li><span class="mono">soozie.xyz</span> · <span class="muted">closed · last seen Jul 2024</span></li>
+      <li><span class="mono">fantasaur.com</span> · <span style="color:#F2B04A">still running</span> · launched Sep 2023</li>
+      <li class="muted">9 more being checked…</li></ol>
+    <div style="margin-top:14px;font-size:14px" class="muted">A full dig takes 2 to 4 minutes, mostly waiting politely for the Wayback Machine. You can leave and come back with the same link.</div>
+  </div>
+</section>
+<div class="mocknote">MOCK v3 · term counts and source totals are real (report of 2026-11-09); the in-progress numbers (12 of 40, 1 min 10 s) illustrate a moment of the live run.</div></main></body></html>
