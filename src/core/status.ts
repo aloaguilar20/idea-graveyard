@@ -231,7 +231,10 @@ function decideSite(s: PeerSignals, now: IsoDate, ev: Evidence[]): StatusClaim {
   if (http.parked) {
     return known('inactive', 'site_parked', 'The domain shows a parked-domain page.', ev, closureRange(lastAlive, http.checkedAt));
   }
-  if (s.repo?.archived) {
+  // An archived repo only says the site stopped when the site itself shows no recent change: one archived
+  // app among many that link to a living site is not the site's death (door43.org, live run of Nov 9).
+  const siteChangedRecently = wayback?.lastChange !== undefined && ageInMonths(wayback.lastChange, now) <= THRESHOLDS.recentMonths;
+  if (s.repo?.archived && !siteChangedRecently) {
     return known('inactive', 'site_repo_archived', 'The site responds, but its repository is archived.', ev, closureRange(lastAlive, http.checkedAt));
   }
 

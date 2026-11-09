@@ -67,6 +67,11 @@ export interface UserOut {
 }
 
 const reasonOf = (e: unknown) => (e instanceof SourceError ? e.message : ((e as Error)?.message ?? 'error')).slice(0, 160);
+/** An AI error inside a page read is an AI failure, not a Wayback or page failure (demo of Nov 9 showed "wayback: Workers AI 429"). */
+const failureOf = (e: unknown, fallback: StepFailure['source']): StepFailure => {
+  const reason = reasonOf(e);
+  return { source: /Workers AI|AiError/.test(reason) ? 'ai' : fallback, reason };
+};
 const costOf = (m: CostMeter): StepCost => ({ neurons: m.spentNeurons, usd: m.spentUsd });
 
 export interface StepDeps {
@@ -194,7 +199,7 @@ export async function readStep(target: { id: string; kind: 'site' | 'app'; app?:
       }
     }
   } catch (e) {
-    out.failures.push({ source: 'pages', reason: reasonOf(e) });
+    out.failures.push(failureOf(e, 'pages'));
   }
   out.cost = costOf(meter);
   return out;
@@ -221,7 +226,7 @@ export async function ghostStep(target: { id: string; timestamp: string }, budge
       ? { model: s.model, entry: s.entry, mentions: s.mentions.slice(0, 6), source: { url: src, via: 'wayback', step: 'last_capture', by: 'patterns' }, tried: [{ step: 'last_capture', url: src, outcome: `price ${s.entry.amount}` }], status: 'found' }
       : { model: s.model, mentions: s.mentions.slice(0, 6), source: { url: home.url, via: 'wayback', step: 'last_capture' }, tried: [{ step: 'last_capture', url: home.url, outcome: 'no price' }], status: s.model === 'free' ? 'free_only' : 'not_public' };
   } catch (e) {
-    out.failures.push({ source: 'wayback', reason: reasonOf(e) });
+    out.failures.push(failureOf(e, 'wayback'));
   }
   out.cost = costOf(meter);
   return out;

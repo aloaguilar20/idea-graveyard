@@ -1,0 +1,136 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { runAnalysis, type Progress } from '../analysis/orchestrator';
+import { buildReport, type Report, type SavedAnalysis } from '../core/report';
+import { proposeTerms } from '../core/terms';
+import { ApiError, remoteSteps } from '../ui/api';
+import { DigProgress } from '../ui/components/DigProgress';
+import { ProductInput, type YourProduct } from '../ui/components/ProductInput';
+import { DEMOS } from '../ui/demos';
+
+const today = () => new Date().toISOString().slice(0, 10);
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: SavedAnalysis) => void }) {
+  const [idea, setIdea] = useState(prefill ?? '');
+  const [edited, setEdited] = useState<string[] | null>(null);
+  const [newTerm, setNewTerm] = useState('');
+  const [apps, setApps] = useState(true);
+  const [product, setProduct] = useState<YourProduct>({ kind: 'none' });
+  const [running, setRunning] = useState(false);
+  const [progress, setProgress] = useState<Progress>();
+  const [partial, setPartial] = useState<Report>();
+  const [error, setError] = useState<string>();
+  const [seconds, setSeconds] = useState(0);
+  const started = useRef(0);
+
+  const terms = useMemo(() => edited ?? proposeTerms(idea, 4), [edited, idea]);
+  const counts = new Map(partial?.terms.map((t) => [t.term, t]) ?? []);
+
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => setSeconds(Math.round((Date.now() - started.current) / 1000)), 1000);
+    return () => clearInterval(t);
+  }, [running]);
+
+  const dig = async () => {
+    if (!idea.trim() || !terms.length) return;
+    setError(undefined);
+    setRunning(true);
+    setPartial(undefined);
+    // Show the source rows at once, before the first step returns (live run: 50 s of a blank screen).
+    setProgress({ stage: 'search', done: 0, total: terms.length, sources: {} as Progress['sources'] });
+    started.current = Date.now();
+    setSeconds(0);
+    try {
+      const saved = await runAnalysis(remoteSteps, {
+        idea: idea.trim(),
+        terms,
+        apps,
+        today: today(),
+        paceMs: 1500,
+        sleep,
+        userUrl: product.kind === 'url' ? product.url : undefined,
+        provided: product.kind === 'deck' ? { label: 'your pitch deck', facts: product.deck.facts, price: product.deck.price } : undefined,
+        onUpdate: (a, p) => {
+          setProgress(p);
+          setPartial(buildReport(a));
+        },
+      });
+      onDone(saved);
+    } catch (e) {
+      setError(
+        e instanceof ApiError && e.status === 429
+          ? 'Live digs are paused for now (daily limit reached). Try a finished case below.'
+          : e instanceof ApiError && e.status === 400
+            ? e.message
+            : `The dig stopped: ${(e as Error).message}. Try again in a minute, or open a finished case.`,
+      );
+    } finally {
+      setRunning(false);
+    }
+  };
+
+  const removeTerm = (t: string) => setEdited(terms.filter((x) => x !== t));
+  const addTerm = () => {
+    const t = newTerm.trim().toLowerCase();
+    if (t && !terms.includes(t)) setEdited([...terms, t]);
+    setNewTerm('');
+  };
+
+  return (
+    <>
+      <section style={{ marginTop: 34, maxWidth: 900 }}>
+        <div className="kicker">Who tried this before, and what happened to them?</div>
+        <h1>Describe your idea. We'll find who tried it and what became of them.</h1>
+        <form className="row" style={{ marginTop: 16 }} onSubmit={(e) => (e.preventDefault(), dig())}>
+          <label htmlFor="idea" className="sr-only">Your idea</label>
+          <input id="idea" className="input" placeholder="e.g. AI bedtime stories for kids" value={idea} disabled={running} onChange={(e) => (setIdea(e.target.value), setEdited(null))} />
+          <button className="btn primary" type="submit" disabled={running || !idea.trim() || !terms.length}>{running ? 'Digging…' : 'Dig ▸'}</button>
+        </form>
+        <div style={{ marginTop: 10, fontSize: 15 }} className="muted">
+          Or open a finished case:{' '}
+          {DEMOS.map((d, i) => (
+            <span key={d.slug}>{i > 0 && ' · '}<a href={`#/case/${d.slug}`}>{d.title}</a></span>
+          ))}
+        </div>
+
+        {terms.length > 0 && (
+          <div style={{ marginTop: 22 }}>
+            <div className="kicker" id="terms-label">We'll search for</div>
+            <div className="row" style={{ marginTop: 8 }} aria-labelledby="terms-label">
+              {terms.map((t) => {
+                const c = counts.get(t);
+                return (
+                  <span key={t} className="chip" style={c?.tooBroad ? { borderColor: 'var(--ember)' } : undefined}>
+                    {t}
+                    {c?.showHnTotal !== undefined && <span className="muted">{c.showHnTotal} on Show HN</span>}
+                    {c?.tooBroad && <span style={{ color: 'var(--ember)' }}>too broad, try a narrower phrase</span>}
+                    {!running && <button type="button" aria-label={`Remove ${t}`} onClick={() => removeTerm(t)}>×</button>}
+                  </span>
+                );
+              })}
+              {!running && (
+                <form className="row" style={{ gap: 6 }} onSubmit={(e) => (e.preventDefault(), addTerm())}>
+                  <label htmlFor="new-term" className="sr-only">Add a search term</label>
+                  <input id="new-term" className="chip" style={{ background: 'transparent', color: 'var(--bone)', width: 170 }} placeholder="+ add a term" value={newTerm} onChange={(e) => setNewTerm(e.target.value)} />
+                </form>
+              )}
+            </div>
+            <label className="row small muted" style={{ marginTop: 10, gap: 8 }}>
+              <input type="checkbox" checked={apps} disabled={running} onChange={(e) => setApps(e.target.checked)} /> Also search the App Store (apps found only there are shown but not counted in the rate)
+            </label>
+          </div>
+        )}
+      </section>
+
+      {!running && (
+        <section style={{ marginTop: 22, maxWidth: 900 }}>
+          <ProductInput value={product} onChange={setProduct} disabled={running} />
+        </section>
+      )}
+      {error && <p className="warn" role="alert" style={{ marginTop: 18 }}>{error}</p>}
+      {progress && <DigProgress progress={progress} report={partial} seconds={seconds} />}
+      <p className="muted small" style={{ marginTop: 26 }}>Every status is backed by a dated source. We describe what happened; we don't predict.</p>
+    </>
+  );
+}

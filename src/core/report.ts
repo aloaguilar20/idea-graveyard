@@ -2,6 +2,7 @@
  * The report: the only shape the UI reads (docs/UX_UI.md §4.0). Built from a saved analysis
  * (`public/demo/*.json`, written by `npm run dig`) or, later, from the live API. Pure.
  */
+import { buildAnalysis } from './analysis';
 import { exclusionReason, MIN_KNOWN_FOR_RATE, type BaseRate, type ExclusionReason } from './baseRate';
 import { buildBenchmark, type Benchmark, type BenchPrice } from './benchmark';
 import type { Coverage, SourceReport } from './coverage';
@@ -80,12 +81,17 @@ export interface Report {
   peers: ReportPeer[];
   counts: Record<Status, number> & { sameIdea: number; adjacent: number; unrelated: number };
   /** The one set every screen counts (benchmark.inCohort): living vs closed or inactive. */
-  cohort: { active: number; gone: number; ids: string[] };
+  cohort: { active: number; gone: number; ids: string[]; read: { active: number; gone: number } };
   /**
    * Where every found product went. The parts always add up to `found` (property in tests):
    * shown = the cohort; the rest is why each other product is not counted.
    */
   funnel: { found: number; shown: number; notSameIdea: number; unknownFate: number; appSearchOnly: number; yourProduct: number };
+  /**
+   * "Seen alive for": launch → last live capture, in months, for closed and inactive sites in the cohort.
+   * A lower bound of the real life (we don't know the exact closing day). Repos left out (R5.4 note).
+   */
+  lifelines: { goneMonths: number[]; medianGoneMonths?: number; byLaunchYear: Array<{ year: string; launched: number; stillRunning: number }> };
   benchmark: Benchmark;
   /** Notes the UI must show next to the benchmark (R22.5a, R5.5). */
   notes: string[];
@@ -194,7 +200,14 @@ export function buildReport(a: SavedAnalysis): Report {
 
   // Rejected AI facts are a sign the quote check works, not a source failure.
   const aiNotes = (a.ai?.errors ?? []).filter(Boolean);
-  const sources = a.coverage.sources.map((s) => (s.source === 'ai' && s.reason && /rejected/.test(s.reason) ? { source: s.source, state: 'checked' as const } : s));
+  // An AI error raised while reading a capture was once filed under Wayback (analyses before Nov 10): file it under the AI.
+  const misfiled = a.coverage.sources.find((s) => s.source === 'wayback' && s.state === 'failed' && s.reason && /Workers AI|AiError/.test(s.reason));
+  const sources = a.coverage.sources.map((s) => {
+    if (s === misfiled) return { source: s.source, state: 'checked' as const };
+    if (s.source === 'ai' && misfiled) return { ...misfiled, source: 'ai' as const };
+    if (s.source === 'ai' && s.reason && /rejected/.test(s.reason)) return { source: s.source, state: 'checked' as const };
+    return s;
+  });
 
   return {
     schema: REPORT_SCHEMA,
@@ -211,6 +224,16 @@ export function buildReport(a: SavedAnalysis): Report {
       gone: benchmark.closedCount,
       // Same set as the base rate and the funnel's "shown": no separate rule per screen.
       ids: a.peers.filter((p) => exclusionReason(p) === null).map((p) => p.id).sort(),
+      // Cohort products whose page (live, or last capture for the dead) gave us a price or facts.
+      read: (() => {
+        const r = { active: 0, gone: 0 };
+        for (const p of a.peers) {
+          if (exclusionReason(p) !== null || !(prices[p.id] || facts[p.id])) continue;
+          if (p.claim.status === 'active') r.active++;
+          else if (p.claim.status === 'closed' || p.claim.status === 'inactive') r.gone++;
+        }
+        return r;
+      })(),
     },
     funnel: (() => {
       const f = { found: a.peers.length, shown: 0, notSameIdea: 0, unknownFate: 0, appSearchOnly: 0, yourProduct: 0 };
@@ -223,6 +246,30 @@ export function buildReport(a: SavedAnalysis): Report {
         else f.yourProduct++;
       }
       return f;
+    })(),
+    lifelines: (() => {
+      const months = (a: string, b: string) => Math.round(((Date.parse(b) - Date.parse(a)) / (30.44 * 86_400_000)) * 10) / 10;
+      const cohortPeers = a.peers.filter((p) => exclusionReason(p) === null);
+      const goneMonths = cohortPeers
+        .filter((p) => p.kind === 'site' && (p.claim.status === 'closed' || p.claim.status === 'inactive') && p.launchedAt && p.claim.closure)
+        .map((p) => months(p.launchedAt!, (p.claim as { closure: ClosureRange }).closure.lastAlive))
+        .filter((m) => m >= 0)
+        .sort((x, y) => x - y);
+      const mid = goneMonths.length ? (goneMonths.length % 2 ? goneMonths[(goneMonths.length - 1) / 2] : (goneMonths[goneMonths.length / 2 - 1] + goneMonths[goneMonths.length / 2]) / 2) : undefined;
+      const years = new Map<string, { launched: number; stillRunning: number }>();
+      for (const p of cohortPeers) {
+        const y = p.launchedAt?.slice(0, 4);
+        if (!y) continue;
+        const e = years.get(y) ?? { launched: 0, stillRunning: 0 };
+        e.launched++;
+        if (p.claim.status === 'active') e.stillRunning++;
+        years.set(y, e);
+      }
+      return {
+        goneMonths,
+        medianGoneMonths: mid === undefined ? undefined : Math.round(mid * 10) / 10,
+        byLaunchYear: [...years.entries()].sort((x, y) => x[0].localeCompare(y[0])).map(([year, v]) => ({ year, ...v })),
+      };
     })(),
     benchmark,
     notes,
@@ -237,4 +284,15 @@ export function buildReport(a: SavedAnalysis): Report {
       ai: { usedFor: a.ai?.usedFor ?? [], neurons: a.ai?.neurons ?? 0, costUsd: a.ai?.costUsd ?? a.coverage.aiCostUsd, capUsd: a.ai?.capUsd ?? a.coverage.aiCapUsd, notes: aiNotes, rejected: a.ai?.rejected ?? [] },
     },
   };
+}
+
+/**
+ * The report after the user removes peers ("Not a peer", R3.5). The base rate, coverage and
+ * benchmark are recomputed from the remaining set; adding a peer back restores the report (P3).
+ */
+export function reportWithout(a: SavedAnalysis, removed: ReadonlySet<string>): Report {
+  if (removed.size === 0) return buildReport(a);
+  const kept = a.peers.filter((p) => !removed.has(p.id));
+  const re = buildAnalysis({ peers: kept, analyzedAt: a.coverage.analyzedAt, sources: a.coverage.sources, aiCostUsd: a.coverage.aiCostUsd, aiCapUsd: a.coverage.aiCapUsd });
+  return buildReport({ ...a, ...re });
 }

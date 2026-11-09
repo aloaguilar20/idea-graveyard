@@ -4,6 +4,12 @@ Versión 1.1 · 9 de noviembre de 2026 · Referencia de diseño ("el norte")
 
 1.1: contrato de datos (§4.0), filas de cerrados, notas de sesgo, estados de precio, modo en vivo, mapa de mercados (§4.9) y Séance bloqueada por la tarea 1.4. Categoría: Frankenstein.
 
+1.2 (9 nov): la UI real sigue los mocks v3 (`docs/mocks/`), que cambian tres pantallas de este documento a propósito:
+- **Dig** (reemplaza §4.1 y §4.2): idea, chips de términos editables, "Your product · optional" con URL pública o pitch deck (PDF, PPTX, DOCX) y progreso en vivo por fuente con conteos reales. Las pestañas "Ask your coding agent" y "Fill it in" quedan pendientes.
+- **Graveyard** (reemplaza la cuadrícula de lápidas de §4.3): titular contado ("8 of 19 are gone…"), lifelines de lanzamiento a última señal de vida y, al lado, el **death certificate** (§4.4 como tarjeta, no panel lateral): evidencia con etiqueta de fuente y costuras punteadas entre fuentes, fantasma en iframe opcional, intentos posteriores y "Not a peer" con Undo. Los no contados se listan por motivo bajo "Not counted here".
+- **What to do** (reemplaza el ledger de §4.7): moves por horizonte (this week / next / stop) con esfuerzo, prueba sugerida marcada "our suggestion", medida y fuentes con fecha de lectura; "Did not separate them" (table stakes), nota de mercado 🔮 como opinión y "How to read this" (caso-control). El ledger en tabla queda fuera de F1.
+- **How we know** (§4.6) une embudo, fuentes, costo y las citas de la IA rechazadas (tachadas).
+
 Este documento manda sobre cualquier decisión de interfaz. Si una pantalla, un componente o un texto lo contradice, se cambia la pantalla o se cambia este documento a propósito, nunca en silencio. Reemplaza a `UI_UX_DESIGN.md`, `UI_2026_IMPROVEMENTS.md` y `AUTOCRITIQUE_2026.md` (recuperables en el commit `ccbcbb05`).
 
 Requerimientos relacionados: [REQUIREMENTS.md](./REQUIREMENTS.md). Las fases ([F1], [F2], [F3]) son las mismas.

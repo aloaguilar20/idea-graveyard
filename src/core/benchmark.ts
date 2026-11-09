@@ -446,7 +446,8 @@ function buildPlan(traits: TraitCount[], pc: PriceComparison | undefined, user: 
     }
   });
   const marketNote: MarketNote | undefined =
-    differentiators === 0
+    // Only when shared habits were actually measured: with too few pages there is nothing to say "they did the same" about (live run Nov 9).
+    differentiators === 0 && tableStakes.length > 0
       ? { text: 'Survivors and closed products did the same things on their pages: price, free entry, trials, proof. What decided who lasted is probably not on these pages, so put your effort where pages can\'t show it: how you reach your first users, and whether they come back.', opinion: true }
       : undefined;
   const order = { this_week: 0, next: 1, stop: 2 } as const;

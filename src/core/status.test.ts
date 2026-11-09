@@ -23,6 +23,21 @@ describe('decideStatus: validation cases', () => {
     expect(c.evidence.map((e) => e.kind)).toEqual(['post', 'commit', 'snapshot', 'dns_check', 'http_check']);
   });
 
+  it('door43.org: an archived 2011 app repo does not outrank a site that changed in 2026 (regression, Nov 9)', () => {
+    const c = decideStatus(
+      {
+        kind: 'site',
+        dns: { checkedAt: NOW, resolves: true, rcode: 0 },
+        http: { checkedAt: NOW, responds: true, statusCode: 404, finalUrl: 'https://door43.org/stories', crossDomainRedirect: false, forSaleRedirect: false, parked: false },
+        wayback: { captures: 300, firstLive: '2014-01-01', lastLive: '2026-03-10', lastChange: '2026-03-10' },
+        repo: { url: 'https://github.com/unfoldingWord-dev/TheCompassionateFatherApp', archived: true, lastCommit: '2011-04-27' },
+      },
+      NOW,
+    );
+    expect(c.status).toBe('active');
+    expect(c.rule).toBe('site_recent_change');
+  });
+
   it('storybooks.app: responds (even with HTTP 500) and changed on 2026-04-16 → active', () => {
     const c = decideStatus(
       {

@@ -39,7 +39,7 @@ export interface Progress {
 export interface ProvidedProduct {
   label: 'your page' | 'your pitch deck' | 'your self-reported data';
   facts?: PageFacts;
-  price?: PriceFinding;
+  price?: { model: PriceFinding['model']; entry?: PriceFinding['entry']; source?: { url: string } };
 }
 
 export interface RunOptions {

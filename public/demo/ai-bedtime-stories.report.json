@@ -4284,7 +4284,11 @@
       "storybooks.app",
       "trydreamtime.com",
       "trystorytime.com"
-    ]
+    ],
+    "read": {
+      "active": 9,
+      "gone": 6
+    }
   },
   "funnel": {
     "found": 60,
@@ -4293,6 +4297,40 @@
     "unknownFate": 6,
     "appSearchOnly": 20,
     "yourProduct": 0
+  },
+  "lifelines": {
+    "goneMonths": [
+      1.4,
+      3.2,
+      11.1,
+      13.4,
+      15.2,
+      21.5,
+      22.8
+    ],
+    "medianGoneMonths": 13.4,
+    "byLaunchYear": [
+      {
+        "year": "2023",
+        "launched": 6,
+        "stillRunning": 3
+      },
+      {
+        "year": "2024",
+        "launched": 5,
+        "stillRunning": 3
+      },
+      {
+        "year": "2025",
+        "launched": 5,
+        "stillRunning": 2
+      },
+      {
+        "year": "2026",
+        "launched": 3,
+        "stillRunning": 3
+      }
+    ]
   },
   "benchmark": {
     "activeCount": 11,
@@ -4809,7 +4847,9 @@
     "sources": [
       {
         "source": "ai",
-        "state": "checked"
+        "state": "failed",
+        "reason": "Workers AI 429: AiError: AiError: Capacity temporarily exceeded, please try again. (f978d268-7c11-463f-9555-b8381f491dfd)",
+        "peersAffected": 1
       },
       {
         "source": "dns",
@@ -4837,9 +4877,7 @@
       },
       {
         "source": "wayback",
-        "state": "failed",
-        "reason": "Workers AI 429: AiError: AiError: Capacity temporarily exceeded, please try again. (f978d268-7c11-463f-9555-b8381f491dfd)",
-        "peersAffected": 1
+        "state": "checked"
       }
     ],
     "peersFound": 60,

@@ -80,7 +80,7 @@ export function describeBaseRate(r: BaseRate): string {
   const head = `Of ${r.known} attempts with a known status, ${r.active} ${r.active === 1 ? 'is' : 'are'} still active (${pct}%).`;
   const life =
     r.medianLifespanYears !== null && r.lifespanSample >= MIN_LIFESPAN_SAMPLE
-      ? ` Median lifespan of closed or inactive attempts: ${r.medianLifespanYears >= 1 ? `${r.medianLifespanYears} years` : plural(Math.round(r.medianLifespanYears * 12), 'month', 'months')} (${plural(r.lifespanSample, 'case', 'cases')}).`
+      ? ` Median lifespan of closed or inactive attempts: ${r.medianLifespanYears >= 1 ? plural(r.medianLifespanYears, 'year', 'years') : plural(Math.round(r.medianLifespanYears * 12), 'month', 'months')} (${plural(r.lifespanSample, 'case', 'cases')}).`
       : '';
   return head + life;
 }
