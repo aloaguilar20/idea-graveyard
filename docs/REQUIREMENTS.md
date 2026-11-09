@@ -36,7 +36,7 @@ Los textos internos van en español. Todo lo que ve el jurado (interfaz, video, 
 
 **Escenarios de la demo:**
 1. **Idea → pares.** "AI illustrated Bible stories for kids" → pares encontrados, cada uno con estado y evidencia, tasa base y cobertura.
-2. **Producto en desarrollo → pares y playbook.** La nueva app móvil de Biblicuentos. Plan: publicar su página antes de la entrega y analizarla por URL. Respaldo, en este orden: los datos que devuelve el agente de código desde su repo privado (R2.8), el formulario a mano (R2.7) o el pitch deck (R2.9). Sus pares vienen sobre todo de la App Store.
+2. **Producto en desarrollo → pares y playbook.** La nueva app móvil de Biblicuentos: un repositorio de historias bíblicas para niños, ilustradas con IA pero fieles al texto bíblico (definición del autor, 8 nov). La prueba exacta se hace desde la UI cuando su web esté publicada; mientras tanto, los casos "AI bedtime stories" y "kids Bible stories" sirven de aproximación. Plan: publicar su página antes de la entrega y analizarla por URL. Respaldo, en este orden: los datos que devuelve el agente de código desde su repo privado (R2.8), el formulario a mano (R2.7) o el pitch deck (R2.9). Sus pares vienen sobre todo de la App Store.
 3. **Un producto exitoso de otra industria, por URL.** Plausible Analytics (plausible.io): analítica web con privacidad. Muestra cómo se ve un sobreviviente con historia larga: 2 855 versiones distintas de su home en Wayback desde julio de 2019, repo con 29 796 estrellas y precios en la home ($9, $14, $19 el 8 nov 2026). Su nicho tiene muchos pares en Show HN ("privacy analytics": 397), así que también muestra el aviso de idea muy amplia (R1.3).
 4. **Playbook.** Desde cualquiera de los dos escenarios anteriores: cuánto cobran los activos, cómo se lanzaron, qué tan visibles son, en qué se diferenciaban de los que cerraron y hasta 5 recomendaciones con sus pares de respaldo.
 5. **Fantasma.** Abrir un par cerrado y ver su última página viva en Wayback, el rango de fecha de cierre y qué intentos parecidos llegaron después.
@@ -252,6 +252,7 @@ Responde "¿qué hacen los que siguen activos y cómo fortalezco mi idea?": cóm
   4. Con el texto reunido, el modelo (R13) extrae plan, monto, moneda y periodo, y SHALL devolver la frase exacta de donde sale cada precio. Un precio sin frase de origen se descarta.
   5. IF ninguna fuente da un precio, THEN THE System SHALL mostrar "Free download + in-app purchases · price not public" y contarlo en la cobertura (R22.8).
 - R22.1c THE System SHALL NOT leer las páginas web de `apps.apple.com` ni de `play.google.com`. Los términos del sitio de Apple prohíben extraer páginas con programas automáticos ([Website Terms of Use](https://www.apple.com/legal/internet-services/terms/site.html)); Google Play queda fuera por prudencia hasta revisar sus términos. Sí se puede enlazar a ellas como evidencia.
+- R22.5a THE System SHALL NOT recomendar un rasgo que sale de cómo se encontraron los pares. Como los pares vienen de buscar en Show HN, "8 of 10 active peers launched on Show HN" es un sesgo de selección: se muestra en el benchmark con esa aclaración, pero no entra al playbook (corrida del 8 nov).
 - R22.8 THE System SHALL registrar en la cobertura cuántos pares tenían página de precios legible, cuántos se extrajeron con IA o con patrones y cuántos quedaron sin dato.
 
 ---

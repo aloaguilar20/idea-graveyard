@@ -143,6 +143,10 @@ export interface Peer {
   relevanceReason?: string;
   /** 'ai' = model opinion (🔮); 'terms' = fallback rule R3.7. */
   relevanceBy?: 'ai' | 'terms';
+  /** R8.1: first visible launch channel, with its source. */
+  launch?: { channel: 'show_hn' | 'app_store' | 'github'; date?: IsoDate; url: string };
+  /** R6.5, R22.1: visibility signals, each from an API. */
+  visibility?: { hnPoints?: number; githubStars?: number; appRating?: number; appReviews?: number };
   isUserProduct?: boolean;
   /** Found only through App Store search, which lists live apps only (R5.5). */
   appSearchOnly?: boolean;

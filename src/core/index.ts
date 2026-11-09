@@ -8,3 +8,6 @@ export * from './analysis';
 export * from './terms';
 export * from './hosts';
 export * from './discovery';
+export * from './prices';
+export * from './facts';
+export * from './benchmark';

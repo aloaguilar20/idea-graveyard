@@ -13,7 +13,16 @@ export interface SourceContext {
   /** Analysis date, used to date our own checks. */
   today: IsoDate;
   githubToken?: string;
+  /** Response cache (KV in the Worker, a folder for the CLI). REQUIREMENTS NF-Caché: 7 days. */
+  cache?: SourceCache;
 }
+
+export interface SourceCache {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, ttlSeconds: number): Promise<void>;
+}
+
+export const CACHE_TTL_SECONDS = 7 * 24 * 3600;
 
 export function makeUserAgent(contact: string | undefined): string {
   return `IdeaGraveyard/0.1 (evidence-based product research${contact ? `; +mailto:${contact}` : ''})`;
@@ -30,6 +39,24 @@ export class SourceError extends Error {
 }
 
 export async function getJson<T>(ctx: SourceContext, source: string, url: string, headers: Record<string, string> = {}): Promise<T> {
+  // Only successful JSON is cached, so a failure is retried next time. The token never goes into the key.
+  const key = `json:${url}`;
+  if (ctx.cache) {
+    const hit = await ctx.cache.get(key).catch(() => null);
+    if (hit) {
+      try {
+        return JSON.parse(hit) as T;
+      } catch {
+        /* corrupt entry: fetch again */
+      }
+    }
+  }
+  const data = await getJsonUncached<T>(ctx, source, url, headers);
+  if (ctx.cache) await ctx.cache.put(key, JSON.stringify(data), CACHE_TTL_SECONDS).catch(() => undefined);
+  return data;
+}
+
+async function getJsonUncached<T>(ctx: SourceContext, source: string, url: string, headers: Record<string, string>): Promise<T> {
   let res: Response;
   try {
     res = await ctx.fetch(url, { headers: { 'User-Agent': ctx.userAgent, Accept: 'application/json', ...headers } });

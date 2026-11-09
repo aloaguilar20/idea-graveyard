@@ -8,9 +8,11 @@
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { buildAnalysis, describeCoverage, proposeTerms } from '../src/core';
+import { benchmarkFromAnalysis, printBenchmark } from './bench-lib';
 import { makeUserAgent, type SourceContext } from '../src/sources/context';
 import { discover } from '../src/sources/discover';
 import { restClient } from '../src/ai/client';
+import { fileCache } from './file-cache';
 
 function loadEnv(): Record<string, string> {
   if (!existsSync('.env')) return {};
@@ -45,6 +47,7 @@ const ctx: SourceContext = {
   clock: () => Date.now(),
   today,
   githubToken: env.GITHUB_TOKEN,
+  cache: process.argv.includes('--no-cache') ? undefined : fileCache(),
 };
 
 const t0 = Date.now();
@@ -61,7 +64,12 @@ const result = await discover(terms, ctx, (p) => {
   idea,
   userUrl: arg('url'),
   ai: !process.argv.includes('--no-ai') && env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_AI_TOKEN
-    ? restClient({ accountId: env.CLOUDFLARE_ACCOUNT_ID, apiToken: env.CLOUDFLARE_AI_TOKEN, fetch })
+    ? restClient({
+        accountId: env.CLOUDFLARE_ACCOUNT_ID,
+        apiToken: env.CLOUDFLARE_AI_TOKEN,
+        // A model call that hangs must not hang the analysis (live run, Nov 8: stuck > 2 min on one page).
+        fetch: (u, init) => fetch(u, { ...init, signal: AbortSignal.timeout(60_000) }),
+      })
     : null,
 });
 const analysis = buildAnalysis({ peers: result.peers, analyzedAt: today, sources: result.sources, aiCostUsd: result.ai.costUsd, aiCapUsd: result.ai.capUsd });
@@ -76,7 +84,10 @@ for (const [id, f] of Object.entries(result.facts)) console.log(`  » ${id.slice
 if (result.userProduct) console.log(`  YOUR PRODUCT ${result.userProduct.url}: ${result.userProduct.error ?? JSON.stringify(result.userProduct.facts)}`);
 console.log(`Found ${result.found} (capped: ${result.capped}), dropped ${JSON.stringify(result.dropped)}, ${Math.round((Date.now() - t0) / 1000)} s`);
 
+const bench = benchmarkFromAnalysis({ peers: analysis.peers, prices: result.prices, facts: result.facts, userProduct: result.userProduct });
+printBenchmark(bench);
+
 mkdirSync('public/demo', { recursive: true });
-const out = { schema: 'idea-graveyard/analysis@1', idea, terms: result.terms, prices: result.prices, apps: result.apps, facts: result.facts, userProduct: result.userProduct, ai: result.ai, generatedAt: new Date().toISOString(), found: result.found, capped: result.capped, dropped: result.dropped, ...analysis };
+const out = { schema: 'idea-graveyard/analysis@1', idea, terms: result.terms, prices: result.prices, apps: result.apps, facts: result.facts, userProduct: result.userProduct, ai: result.ai, benchmark: bench, generatedAt: new Date().toISOString(), found: result.found, capped: result.capped, dropped: result.dropped, ...analysis };
 writeFileSync(`public/demo/${slug}.json`, JSON.stringify(out, null, 2));
 console.log(`Saved public/demo/${slug}.json`);

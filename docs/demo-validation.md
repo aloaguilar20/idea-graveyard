@@ -122,3 +122,25 @@ AI bedtime stories con IA: 9 activos de la misma idea (8 sitios y 1 app).
 | Precio | 5 de 8 sitios | storybooks $4.99/mo, fantasaur $4.95/mo con prueba gratis, storybee $7/mo, oscarstories $4.08/mo, dreamtime £7/mo |
 
 Se rechazó 1 hecho de la IA porque su cita no estaba en la página. Costo total de IA del análisis: 166 neurons (USD 0,0018). Tiempo: 156 s; Wayback respondió lento esta vez (algunos pares tardaron más de un minuto), así que pasó los 2 minutos de R6.
+
+## 8. Benchmark y playbook (8 nov, tareas 1.6d y 1.6e)
+
+AI bedtime stories, sin producto del usuario (playbook de lanzamiento):
+
+| Rasgo | Activos | Cerrados o inactivos |
+|---|---|---|
+| Precio público | 5 de 9 | sin datos |
+| Entrada gratis (plan gratis, freemium o prueba) | 3 de 5 | sin datos |
+| Prueba gratis | 3 de 9 | sin datos |
+| Prueba social | 3 de 9 | sin datos |
+| Botón que invita a probar gratis | 1 de 7 | sin datos |
+| Lanzado en Show HN | 8 de 10 | 6 de 8 |
+| 10 o más puntos en HN | 2 de 8 | 0 de 6 |
+
+Precio de entrada: mediana USD 4.97 al mes (de 4.08 a 7, 4 pares).
+
+Playbook generado: 1) "3 of 5 active peers offer a free way in", 2) "5 of 9 active peers show a price on their site or store listing", cada una con sus pares de respaldo enlazados.
+
+**Sesgo detectado:** la primera versión recomendaba "Consider launching on Show HN" porque 8 de 10 activos se lanzaron ahí. Pero los pares se encuentran buscando en Show HN, así que es circular. Se quitó del playbook (R22.5a) y queda solo como descripción.
+
+**Pendiente:** los cerrados no tienen precios ni hechos (solo se leen las páginas de los activos), así que el contraste activos contra cerrados solo existe para el canal y los puntos en HN. Leer la última captura de Wayback de los cerrados (R22.3) queda para después.

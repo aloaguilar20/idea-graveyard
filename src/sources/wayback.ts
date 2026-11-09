@@ -42,6 +42,14 @@ export function createWaybackClient(ctx: SourceContext) {
     const url =
       `https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(host)}` +
       '&output=json&fl=timestamp,statuscode,digest&collapse=digest&filter=statuscode:200';
+    const cached = ctx.cache ? await ctx.cache.get(`json:${url}`).catch(() => null) : null;
+    if (cached) {
+      try {
+        return parseCdx(JSON.parse(cached) as string[][], host);
+      } catch {
+        /* fall through to a live request */
+      }
+    }
     const once = () => paced(() => getJson<string[][]>(ctx, 'wayback', url));
     let rows: string[][];
     try {

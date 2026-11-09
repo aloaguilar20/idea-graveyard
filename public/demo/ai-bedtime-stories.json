@@ -728,13 +728,13 @@
         }
       ],
       "promise": {
-        "value": "Create personalized, illustrated, and audio-narrated bedtime stories for children aged 2–13.",
+        "value": "Create magical bedtime stories that adapt to ages 2–13.",
         "quote": "Create magical bedtime stories that adapt to ages 2–13. Personalized, illustrated, and audio-narrated stories made just for your child.",
         "by": "ai"
       },
       "audience": {
-        "value": "Parents of children aged 2–13.",
-        "quote": "ages 2–13",
+        "value": "Kids aged 2–13 and their parents.",
+        "quote": "Create magical bedtime stories that adapt to ages 2–13.",
         "by": "ai",
         "opinion": true
       }
@@ -806,13 +806,13 @@
       },
       "socialProof": [],
       "promise": {
-        "value": "Bring siblings closer through personalized stories featuring unique adventures and heroes.",
-        "quote": "Bring Siblings Closer Through Personalized Stories",
+        "value": "Create endless adventures featuring unique stories and heroes made from your photos",
+        "quote": "Create endless adventures featuring unique stories and heroes made from your photos!",
         "by": "ai"
       },
       "audience": {
-        "value": "kids and siblings",
-        "quote": "Bedtime Stories for Kids",
+        "value": "Siblings",
+        "quote": "Bring Siblings Closer Through Personalized Stories",
         "by": "ai",
         "opinion": true
       }
@@ -860,15 +860,346 @@
       "relevance",
       "page_facts"
     ],
-    "costUsd": 0.001820899943232536,
-    "neurons": 165.53635847568512,
+    "costUsd": 0.0018181999772787093,
+    "neurons": 165.29090702533722,
     "capUsd": 0.25,
     "skipped": 0,
     "errors": [
       "1 AI facts rejected: quote not found on the page"
     ]
   },
-  "generatedAt": "2026-11-09T00:02:06.768Z",
+  "benchmark": {
+    "activeCount": 11,
+    "closedCount": 8,
+    "traits": [
+      {
+        "trait": "public_price",
+        "activeWithData": 9,
+        "activeHave": 5,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://www.fantasaur.com/",
+            "note": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
+          },
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+            "note": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
+          },
+          {
+            "peerId": "storybee.app",
+            "url": "https://storybee.app/pricing",
+            "note": ". Bee Lite Starter for curious families $ 7 / month Billed monthly 40 sto"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/pricing",
+            "note": "ary Daily reading reminders Storyteller $4.99 / month Inspire a love for re"
+          },
+          {
+            "peerId": "trydreamtime.com",
+            "url": "https://trydreamtime.com/",
+            "note": "lay · Cancel any time ⭐ Founding Member £ 7 / month Locked in for life ·"
+          }
+        ]
+      },
+      {
+        "trait": "free_entry",
+        "activeWithData": 5,
+        "activeHave": 3,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://www.fantasaur.com/",
+            "note": "Pricing model: free_trial"
+          },
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+            "note": "Pricing model: free_trial"
+          },
+          {
+            "peerId": "trydreamtime.com",
+            "url": "https://trydreamtime.com/",
+            "note": "Pricing model: free_trial"
+          }
+        ]
+      },
+      {
+        "trait": "free_trial",
+        "activeWithData": 9,
+        "activeHave": 3,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://www.fantasaur.com/",
+            "note": "Create a story"
+          },
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+            "note": "Download Bedtime Stories"
+          },
+          {
+            "peerId": "trydreamtime.com",
+            "url": "https://trydreamtime.com/",
+            "note": "Get the app"
+          }
+        ]
+      },
+      {
+        "trait": "social_proof",
+        "activeWithData": 9,
+        "activeHave": 3,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": [
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://oscarstories.com/",
+            "note": "ries Home About Lora Moneyfox Testimonials FAQ English Create your own B"
+          },
+          {
+            "peerId": "storybee.app",
+            "url": "https://storybee.app/",
+            "note": "s No ads, ever 5,000+ stories 11,000+ families Works in any phone or tablet"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/",
+            "note": "What a great tool. I have kids, it is always hard to come up with my own ideas as they like new stories all the time. Now I can make new stories fast, and your tool elevates the whole game! This is a "
+          }
+        ]
+      },
+      {
+        "trait": "try_free_cta",
+        "activeWithData": 7,
+        "activeHave": 1,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": [
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/",
+            "note": "Main button: \"Try Free for 7 Days\""
+          }
+        ]
+      },
+      {
+        "trait": "launched_on_show_hn",
+        "activeWithData": 10,
+        "activeHave": 8,
+        "closedWithData": 8,
+        "closedHave": 6,
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://news.ycombinator.com/item?id=37422725",
+            "note": "Launch: show_hn (2023-09-07)"
+          },
+          {
+            "peerId": "kidsbook.connelly.casa",
+            "url": "https://news.ycombinator.com/item?id=40029145",
+            "note": "Launch: show_hn (2024-04-14)"
+          },
+          {
+            "peerId": "kidstelltales.com",
+            "url": "https://news.ycombinator.com/item?id=42585311",
+            "note": "Launch: show_hn (2025-01-03)"
+          },
+          {
+            "peerId": "koroworld.com",
+            "url": "https://news.ycombinator.com/item?id=43322599",
+            "note": "Launch: show_hn (2025-03-10)"
+          },
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://news.ycombinator.com/item?id=40104023",
+            "note": "Launch: show_hn (2024-04-21)"
+          },
+          {
+            "peerId": "storybee.app",
+            "url": "https://news.ycombinator.com/item?id=38228672",
+            "note": "Launch: show_hn (2023-11-11)"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://news.ycombinator.com/item?id=36153110",
+            "note": "Launch: show_hn (2023-06-01)"
+          },
+          {
+            "peerId": "trydreamtime.com",
+            "url": "https://news.ycombinator.com/item?id=47847287",
+            "note": "Launch: show_hn (2026-04-21)"
+          }
+        ]
+      },
+      {
+        "trait": "hn_traction",
+        "activeWithData": 8,
+        "activeHave": 2,
+        "closedWithData": 6,
+        "closedHave": 0,
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://news.ycombinator.com/item?id=37422725",
+            "note": "11 points on Hacker News"
+          },
+          {
+            "peerId": "storybee.app",
+            "url": "https://news.ycombinator.com/item?id=38228672",
+            "note": "18 points on Hacker News"
+          }
+        ]
+      }
+    ],
+    "entryPrice": {
+      "currency": "USD",
+      "median": 4.97,
+      "min": 4.08,
+      "max": 7,
+      "count": 4,
+      "period": "month"
+    },
+    "launchChannels": [
+      {
+        "channel": "show_hn",
+        "active": 8,
+        "closed": 6
+      },
+      {
+        "channel": "github",
+        "active": 2,
+        "closed": 2
+      },
+      {
+        "channel": "app_store",
+        "active": 1,
+        "closed": 0
+      }
+    ],
+    "gaps": [],
+    "playbook": [
+      {
+        "trait": "free_entry",
+        "observation": "3 of 5 active peers offer a free way in (free plan, freemium or free trial).",
+        "action": "Consider testing a free way in.",
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://www.fantasaur.com/",
+            "note": "Pricing model: free_trial"
+          },
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+            "note": "Pricing model: free_trial"
+          },
+          {
+            "peerId": "trydreamtime.com",
+            "url": "https://trydreamtime.com/",
+            "note": "Pricing model: free_trial"
+          }
+        ],
+        "activeHave": 3,
+        "activeWithData": 5
+      },
+      {
+        "trait": "public_price",
+        "observation": "5 of 9 active peers show a price on their site or store listing.",
+        "action": "Consider testing a public price.",
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://www.fantasaur.com/",
+            "note": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
+          },
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+            "note": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
+          },
+          {
+            "peerId": "storybee.app",
+            "url": "https://storybee.app/pricing",
+            "note": ". Bee Lite Starter for curious families $ 7 / month Billed monthly 40 sto"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/pricing",
+            "note": "ary Daily reading reminders Storyteller $4.99 / month Inspire a love for re"
+          },
+          {
+            "peerId": "trydreamtime.com",
+            "url": "https://trydreamtime.com/",
+            "note": "lay · Cancel any time ⭐ Founding Member £ 7 / month Locked in for life ·"
+          }
+        ],
+        "activeHave": 5,
+        "activeWithData": 9
+      },
+      {
+        "trait": "launched_on_show_hn",
+        "observation": "8 of 10 active peers launched on Show HN.",
+        "contrast": "6 of 8 closed or inactive peers did.",
+        "action": "Consider launching on Show HN.",
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://news.ycombinator.com/item?id=37422725",
+            "note": "Launch: show_hn (2023-09-07)"
+          },
+          {
+            "peerId": "kidsbook.connelly.casa",
+            "url": "https://news.ycombinator.com/item?id=40029145",
+            "note": "Launch: show_hn (2024-04-14)"
+          },
+          {
+            "peerId": "kidstelltales.com",
+            "url": "https://news.ycombinator.com/item?id=42585311",
+            "note": "Launch: show_hn (2025-01-03)"
+          },
+          {
+            "peerId": "koroworld.com",
+            "url": "https://news.ycombinator.com/item?id=43322599",
+            "note": "Launch: show_hn (2025-03-10)"
+          },
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://news.ycombinator.com/item?id=40104023",
+            "note": "Launch: show_hn (2024-04-21)"
+          },
+          {
+            "peerId": "storybee.app",
+            "url": "https://news.ycombinator.com/item?id=38228672",
+            "note": "Launch: show_hn (2023-11-11)"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://news.ycombinator.com/item?id=36153110",
+            "note": "Launch: show_hn (2023-06-01)"
+          },
+          {
+            "peerId": "trydreamtime.com",
+            "url": "https://news.ycombinator.com/item?id=47847287",
+            "note": "Launch: show_hn (2026-04-21)"
+          }
+        ],
+        "activeHave": 8,
+        "activeWithData": 10
+      }
+    ],
+    "mode": "launch"
+  },
+  "generatedAt": "2026-11-09T00:35:12.279Z",
   "found": 274,
   "capped": true,
   "dropped": {
@@ -891,6 +1222,15 @@
         "text": "Slumber－Calm Stories for Sleep by Slumber Studios, LLC",
         "url": "https://apps.apple.com/us/app/slumber-calm-stories-for-sleep/id1109543953?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2016-12-15",
+        "url": "https://apps.apple.com/us/app/slumber-calm-stories-for-sleep/id1109543953?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.70881,
+        "appReviews": 27473
       },
       "appSearchOnly": true,
       "claim": {
@@ -925,6 +1265,15 @@
         "url": "https://apps.apple.com/us/app/sleepiest-meditation-for-sleep/id1244690083?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2018-08-04",
+        "url": "https://apps.apple.com/us/app/sleepiest-meditation-for-sleep/id1244690083?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.64438,
+        "appReviews": 31494
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -940,8 +1289,8 @@
           }
         ]
       },
-      "relevance": "adjacent",
-      "relevanceReason": "Meditation for sleep app.",
+      "relevance": "unrelated",
+      "relevanceReason": "Meditation app for sleep.",
       "relevanceBy": "ai"
     },
     {
@@ -957,6 +1306,15 @@
         "text": "Moshi Kids: Sleep, Relax, Play by Mind Candy Ltd",
         "url": "https://apps.apple.com/us/app/moshi-kids-sleep-relax-play/id1306719339?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2017-11-24",
+        "url": "https://apps.apple.com/us/app/moshi-kids-sleep-relax-play/id1306719339?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.72603,
+        "appReviews": 70588
       },
       "appSearchOnly": true,
       "claim": {
@@ -974,7 +1332,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Sleep, relax, and play app for kids.",
+      "relevanceReason": "Sleep and play app for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -990,6 +1348,15 @@
         "text": "Yoto: Music, Stories, Sleep by Yoto Ltd",
         "url": "https://apps.apple.com/us/app/yoto-music-stories-sleep/id1412039719?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2018-10-17",
+        "url": "https://apps.apple.com/us/app/yoto-music-stories-sleep/id1412039719?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.7596,
+        "appReviews": 30786
       },
       "appSearchOnly": true,
       "claim": {
@@ -1024,6 +1391,15 @@
         "url": "https://apps.apple.com/us/app/vooks-read-aloud-kids-books/id1435813450?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2018-10-23",
+        "url": "https://apps.apple.com/us/app/vooks-read-aloud-kids-books/id1435813450?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.54322,
+        "appReviews": 9869
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -1040,7 +1416,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Read-aloud kids' books app.",
+      "relevanceReason": "Read-aloud kids' books.",
       "relevanceBy": "ai"
     },
     {
@@ -1056,6 +1432,15 @@
         "text": "tonies by tonies GmbH",
         "url": "https://apps.apple.com/us/app/tonies/id1504496868?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2020-09-21",
+        "url": "https://apps.apple.com/us/app/tonies/id1504496868?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.59732,
+        "appReviews": 8811
       },
       "appSearchOnly": true,
       "claim": {
@@ -1090,6 +1475,15 @@
         "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2021-02-17",
+        "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.89215,
+        "appReviews": 20457
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -1122,6 +1516,15 @@
         "text": "Book Creator: Author AI by Murphy Brantley",
         "url": "https://apps.apple.com/us/app/book-creator-author-ai/id1670723178?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2023-03-02",
+        "url": "https://apps.apple.com/us/app/book-creator-author-ai/id1670723178?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.52614,
+        "appReviews": 3883
       },
       "appSearchOnly": true,
       "claim": {
@@ -1156,6 +1559,15 @@
         "url": "https://apps.apple.com/us/app/bettersleep-relax-and-sleep/id314498713?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2009-05-07",
+        "url": "https://apps.apple.com/us/app/bettersleep-relax-and-sleep/id314498713?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.74146,
+        "appReviews": 390895
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -1171,8 +1583,8 @@
           }
         ]
       },
-      "relevance": "adjacent",
-      "relevanceReason": "Relaxation and sleep app.",
+      "relevance": "unrelated",
+      "relevanceReason": "Sleep and relaxation app.",
       "relevanceBy": "ai"
     },
     {
@@ -1189,6 +1601,15 @@
         "text": "Bedtime Stories: Learn To Read by KidloLand Kids & Toddler Games",
         "url": "https://apps.apple.com/us/app/bedtime-stories-learn-to-read/id467067115?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2011-12-21",
+        "url": "https://apps.apple.com/us/app/bedtime-stories-learn-to-read/id467067115?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.45674,
+        "appReviews": 16933
       },
       "appSearchOnly": true,
       "claim": {
@@ -1223,6 +1644,15 @@
         "url": "https://apps.apple.com/us/app/kids-a-z/id474207297?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2011-11-01",
+        "url": "https://apps.apple.com/us/app/kids-a-z/id474207297?uo=4"
+      },
+      "visibility": {
+        "appRating": 3.61058,
+        "appReviews": 6656
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -1239,7 +1669,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Reading app for kids.",
+      "relevanceReason": "Digital reading platform for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -1256,6 +1686,15 @@
         "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2012-02-02",
+        "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.84212,
+        "appReviews": 973749
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -1271,8 +1710,8 @@
           }
         ]
       },
-      "relevance": "adjacent",
-      "relevanceReason": "Sleep and meditation app.",
+      "relevance": "unrelated",
+      "relevanceReason": "Meditation and sleep app.",
       "relevanceBy": "ai"
     },
     {
@@ -1289,6 +1728,15 @@
         "url": "https://apps.apple.com/us/app/calm/id571800810?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2013-02-22",
+        "url": "https://apps.apple.com/us/app/calm/id571800810?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.77189,
+        "appReviews": 1993195
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -1304,8 +1752,8 @@
           }
         ]
       },
-      "relevance": "adjacent",
-      "relevanceReason": "Meditation and sleep app.",
+      "relevance": "unrelated",
+      "relevanceReason": "Meditation and sleep app, not stories.",
       "relevanceBy": "ai"
     },
     {
@@ -1321,6 +1769,15 @@
         "text": "Kindroid: Your Personal AI by Beautifully Incorporated",
         "url": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2023-08-02",
+        "url": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.74631,
+        "appReviews": 10777
       },
       "appSearchOnly": true,
       "claim": {
@@ -1338,7 +1795,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "Personal AI companion app.",
+      "relevanceReason": "Personal AI companion.",
       "relevanceBy": "ai"
     },
     {
@@ -1356,6 +1813,15 @@
         "url": "https://apps.apple.com/us/app/novel-writing-ai-story-writer/id6478595172?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2024-03-03",
+        "url": "https://apps.apple.com/us/app/novel-writing-ai-story-writer/id6478595172?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.31606,
+        "appReviews": 193
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -1372,7 +1838,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "General AI story writer for novel writing.",
+      "relevanceReason": "AI story writer for novel writing.",
       "relevanceBy": "ai"
     },
     {
@@ -1389,6 +1855,15 @@
         "text": "Popia - AI Stories & Creators by METASTONE PTE. LTD.",
         "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2026-01-29",
+        "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.45336,
+        "appReviews": 1930
       },
       "appSearchOnly": true,
       "claim": {
@@ -1424,6 +1899,15 @@
         "url": "https://apps.apple.com/us/app/epic-kids-books-reading/id719219382?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2013-12-01",
+        "url": "https://apps.apple.com/us/app/epic-kids-books-reading/id719219382?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.71919,
+        "appReviews": 519393
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -1440,7 +1924,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Digital library of kids' books and reading.",
+      "relevanceReason": "Digital library of kids' books.",
       "relevanceBy": "ai"
     },
     {
@@ -1456,6 +1940,15 @@
         "text": "Dr. Seuss Treasury Kids Books by Oceanhouse Media",
         "url": "https://apps.apple.com/us/app/dr-seuss-treasury-kids-books/id909110675?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2014-10-16",
+        "url": "https://apps.apple.com/us/app/dr-seuss-treasury-kids-books/id909110675?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.63277,
+        "appReviews": 16529
       },
       "appSearchOnly": true,
       "claim": {
@@ -1491,6 +1984,15 @@
         "url": "https://apps.apple.com/us/app/fairy-tales-bedtime-stories/id947235578?uo=4",
         "source": "App Store"
       },
+      "launch": {
+        "channel": "app_store",
+        "date": "2014-12-11",
+        "url": "https://apps.apple.com/us/app/fairy-tales-bedtime-stories/id947235578?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.50933,
+        "appReviews": 9328
+      },
       "appSearchOnly": true,
       "claim": {
         "status": "active",
@@ -1507,7 +2009,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Fairy tales and bedtime stories app.",
+      "relevanceReason": "Fairy tales for bedtime.",
       "relevanceBy": "ai"
     },
     {
@@ -1524,6 +2026,15 @@
         "text": "Little Stories: Bedtime Books by Diveo Media",
         "url": "https://apps.apple.com/us/app/little-stories-bedtime-books/id977016099?uo=4",
         "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2015-08-07",
+        "url": "https://apps.apple.com/us/app/little-stories-bedtime-books/id977016099?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.64806,
+        "appReviews": 46720
       },
       "appSearchOnly": true,
       "claim": {
@@ -1558,6 +2069,15 @@
         "url": "https://news.ycombinator.com/item?id=38817509",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-12-30",
+        "url": "https://news.ycombinator.com/item?id=38817509"
+      },
+      "visibility": {
+        "hnPoints": 3,
+        "githubStars": 11
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -1586,14 +2106,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain does not resolve (rcode 2)"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -1602,7 +2122,7 @@
         "closure": {
           "lastAlive": "2025-11-10",
           "start": "2025-11-10",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "same_idea",
@@ -1625,6 +2145,14 @@
         "url": "https://news.ycombinator.com/item?id=40843507",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-07-01",
+        "url": "https://news.ycombinator.com/item?id=40843507"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -1646,14 +2174,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain does not resolve (rcode 3)"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -1662,11 +2190,11 @@
         "closure": {
           "lastAlive": "2026-04-16",
           "start": "2026-04-16",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "same_idea",
-      "relevanceReason": "Uses AI to create bedtime stories for children.",
+      "relevanceReason": "Uses AI to generate bedtime stories for children.",
       "relevanceBy": "ai"
     },
     {
@@ -1683,6 +2211,14 @@
         "text": "Show HN: Make your own Kids Stories using AI",
         "url": "https://news.ycombinator.com/item?id=34518875",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-01-25",
+        "url": "https://news.ycombinator.com/item?id=34518875"
+      },
+      "visibility": {
+        "hnPoints": 1
       },
       "claim": {
         "status": "unknown",
@@ -1705,14 +2241,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://bedtimestories.ai/)"
@@ -1739,6 +2275,14 @@
         "url": "https://news.ycombinator.com/item?id=45032269",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-08-26",
+        "url": "https://news.ycombinator.com/item?id=45032269"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -1760,14 +2304,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -1776,7 +2320,7 @@
         "closure": {
           "lastAlive": "2025-10-07",
           "start": "2025-10-07",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "same_idea",
@@ -1798,6 +2342,14 @@
         "url": "https://github.com/tigerabrodi/beru",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2025-03-16",
+        "url": "https://github.com/tigerabrodi/beru"
+      },
+      "visibility": {
+        "githubStars": 18
+      },
       "claim": {
         "status": "unknown",
         "rule": "no_rule",
@@ -1812,14 +2364,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://beru-bedtime-stories.vercel.app/)"
@@ -1845,6 +2397,14 @@
         "url": "https://news.ycombinator.com/item?id=43306490",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-03-09",
+        "url": "https://news.ycombinator.com/item?id=43306490"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -1866,14 +2426,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -1882,7 +2442,7 @@
         "closure": {
           "lastAlive": "2026-06-15",
           "start": "2026-06-15",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "same_idea",
@@ -1905,6 +2465,14 @@
         "url": "https://news.ycombinator.com/item?id=43411848",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-03-19",
+        "url": "https://news.ycombinator.com/item?id=43411848"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -1926,14 +2494,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -1942,7 +2510,7 @@
         "closure": {
           "lastAlive": "2026-02-19",
           "start": "2026-02-19",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "same_idea",
@@ -1963,6 +2531,14 @@
         "text": "Show HN: Doggobo – Animated tales for kids and parents [iPad Beta]",
         "url": "https://news.ycombinator.com/item?id=44423077",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-06-30",
+        "url": "https://news.ycombinator.com/item?id=44423077"
+      },
+      "visibility": {
+        "hnPoints": 2
       },
       "claim": {
         "status": "closed",
@@ -1985,14 +2561,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain does not resolve (rcode 3)"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -2001,11 +2577,11 @@
         "closure": {
           "lastAlive": "2025-10-08",
           "start": "2025-10-08",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "Animated tales for kids and parents.",
+      "relevanceReason": "Animated tales for kids, not specified as AI bedtime.",
       "relevanceBy": "ai"
     },
     {
@@ -2022,6 +2598,14 @@
         "text": "Show HN: Choose-your-own-adventure bedtime stories by AI",
         "url": "https://news.ycombinator.com/item?id=38786294",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-09-07",
+        "url": "https://news.ycombinator.com/item?id=37422725"
+      },
+      "visibility": {
+        "hnPoints": 11
       },
       "claim": {
         "status": "active",
@@ -2044,14 +2628,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://www.fantasaur.com/)"
@@ -2076,6 +2660,14 @@
         "url": "https://news.ycombinator.com/item?id=12631033",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2016-10-03",
+        "url": "https://news.ycombinator.com/item?id=12631033"
+      },
+      "visibility": {
+        "hnPoints": 6
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -2097,14 +2689,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain does not resolve (rcode 3)"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -2113,11 +2705,11 @@
         "closure": {
           "lastAlive": "2020-10-20",
           "start": "2020-10-20",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "Platform to write stories to your kids.",
+      "relevanceReason": "Write stories to your kids, no AI specified.",
       "relevanceBy": "ai"
     },
     {
@@ -2134,6 +2726,14 @@
         "text": "Show HN: Learn multiplication with goofy AI-generated stories",
         "url": "https://news.ycombinator.com/item?id=36227222",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-06-07",
+        "url": "https://news.ycombinator.com/item?id=36227222"
+      },
+      "visibility": {
+        "hnPoints": 2
       },
       "claim": {
         "status": "unknown",
@@ -2156,14 +2756,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 404 (https://www.nautilushomeschool.com/story-multiplier)"
@@ -2171,7 +2771,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "AI stories used for educational multiplication purposes.",
+      "relevanceReason": "AI stories for learning multiplication, not bedtime.",
       "relevanceBy": "ai"
     },
     {
@@ -2189,6 +2789,14 @@
         "url": "https://news.ycombinator.com/item?id=48845945",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-07-09",
+        "url": "https://news.ycombinator.com/item?id=48845945"
+      },
+      "visibility": {
+        "hnPoints": 4
+      },
       "claim": {
         "status": "unknown",
         "rule": "no_rule",
@@ -2203,14 +2811,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 403 (https://www.hushwillow.com/)"
@@ -2235,6 +2843,14 @@
         "url": "https://news.ycombinator.com/item?id=5991650",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2013-07-04",
+        "url": "https://news.ycombinator.com/item?id=5991650"
+      },
+      "visibility": {
+        "hnPoints": 12
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -2256,14 +2872,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain does not resolve (rcode 3)"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -2272,11 +2888,11 @@
         "closure": {
           "lastAlive": "2023-10-30",
           "start": "2023-10-30",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "Platform for collecting kids' stories from everywhere.",
+      "relevanceReason": "App for collecting kids' stories from everywhere.",
       "relevanceBy": "ai"
     },
     {
@@ -2294,6 +2910,14 @@
         "text": "Show HN: Kidcast.fm – personalised audio stories for kids (not AI generated)",
         "url": "https://news.ycombinator.com/item?id=35406965",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-04-02",
+        "url": "https://news.ycombinator.com/item?id=35406965"
+      },
+      "visibility": {
+        "hnPoints": 1
       },
       "claim": {
         "status": "unknown",
@@ -2316,14 +2940,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://kidcast.fm/)"
@@ -2350,6 +2974,14 @@
         "url": "https://github.com/priyansh-narang2308/KiddieGPT",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2025-06-08",
+        "url": "https://github.com/priyansh-narang2308/KiddieGPT"
+      },
+      "visibility": {
+        "githubStars": 17
+      },
       "claim": {
         "status": "unknown",
         "rule": "site_down_recent",
@@ -2364,14 +2996,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -2379,7 +3011,7 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "AI web app generating personalized stories for children.",
+      "relevanceReason": "Generates personalized AI stories for children.",
       "relevanceBy": "ai"
     },
     {
@@ -2396,6 +3028,14 @@
         "text": "Show HN: AI Kids Book Generator",
         "url": "https://news.ycombinator.com/item?id=40029145",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-04-14",
+        "url": "https://news.ycombinator.com/item?id=40029145"
+      },
+      "visibility": {
+        "hnPoints": 2
       },
       "claim": {
         "status": "active",
@@ -2418,14 +3058,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://kidsbook.connelly.casa/)"
@@ -2452,6 +3092,14 @@
         "url": "https://news.ycombinator.com/item?id=42585311",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-01-03",
+        "url": "https://news.ycombinator.com/item?id=42585311"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
       "claim": {
         "status": "active",
         "rule": "site_recent_change",
@@ -2473,14 +3121,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://kidstelltales.com/)"
@@ -2506,6 +3154,14 @@
         "url": "https://news.ycombinator.com/item?id=42525679",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-12-27",
+        "url": "https://news.ycombinator.com/item?id=42525679"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -2527,14 +3183,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -2543,7 +3199,7 @@
         "closure": {
           "lastAlive": "2025-04-02",
           "start": "2025-04-02",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "same_idea",
@@ -2564,6 +3220,14 @@
         "text": "Show HN: Studio-quality children stories by AI",
         "url": "https://news.ycombinator.com/item?id=43322599",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-03-10",
+        "url": "https://news.ycombinator.com/item?id=43322599"
+      },
+      "visibility": {
+        "hnPoints": 6
       },
       "claim": {
         "status": "active",
@@ -2586,14 +3250,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://koroworld.com/)"
@@ -2619,6 +3283,14 @@
         "url": "https://news.ycombinator.com/item?id=44059128",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-05-22",
+        "url": "https://news.ycombinator.com/item?id=44059128"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
       "claim": {
         "status": "unknown",
         "rule": "site_cross_domain_redirect",
@@ -2640,14 +3312,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://hungermountaini.com/writing/)"
@@ -2673,6 +3345,14 @@
         "url": "https://news.ycombinator.com/item?id=40104023",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-04-21",
+        "url": "https://news.ycombinator.com/item?id=40104023"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
       "claim": {
         "status": "active",
         "rule": "site_recent_change",
@@ -2694,14 +3374,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://oscarstories.com/)"
@@ -2726,6 +3406,14 @@
         "url": "https://github.com/ballance/WedLib",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2015-10-03",
+        "url": "https://github.com/ballance/WedLib"
+      },
+      "visibility": {
+        "githubStars": 2
+      },
       "claim": {
         "status": "inactive",
         "rule": "repo_stale",
@@ -2742,7 +3430,7 @@
         "closure": {
           "lastAlive": "2015-10-06",
           "start": "2015-10-06",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "unrelated",
@@ -2764,6 +3452,14 @@
         "url": "https://github.com/glaforge/bedtimestories",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2023-05-31",
+        "url": "https://github.com/glaforge/bedtimestories"
+      },
+      "visibility": {
+        "githubStars": 16
+      },
       "claim": {
         "status": "inactive",
         "rule": "repo_stale",
@@ -2780,7 +3476,7 @@
         "closure": {
           "lastAlive": "2023-10-17",
           "start": "2023-10-17",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "same_idea",
@@ -2801,6 +3497,14 @@
         "url": "https://github.com/MarkipTheMudkip/in-class-project-2",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2017-05-05",
+        "url": "https://github.com/MarkipTheMudkip/in-class-project-2"
+      },
+      "visibility": {
+        "githubStars": 97
+      },
       "claim": {
         "status": "inactive",
         "rule": "repo_stale",
@@ -2817,11 +3521,11 @@
         "closure": {
           "lastAlive": "2022-06-04",
           "start": "2022-06-04",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "unrelated",
-      "relevanceReason": "Random text about bee aviation.",
+      "relevanceReason": "Text about bee aviation laws.",
       "relevanceBy": "ai"
     },
     {
@@ -2838,6 +3542,14 @@
         "text": "qhvssonic/mommy-story-on-device: On-device AI bedtime story app for kids. Generates stories with Qwen3.5 (MNN) and reads aloud using cloned voice (ZipVoi",
         "url": "https://github.com/qhvssonic/mommy-story-on-device",
         "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-08-29",
+        "url": "https://github.com/qhvssonic/mommy-story-on-device"
+      },
+      "visibility": {
+        "githubStars": 10
       },
       "claim": {
         "status": "active",
@@ -2871,6 +3583,14 @@
         "url": "https://github.com/qixuanHou/Mapping-My-Break",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2016-01-25",
+        "url": "https://github.com/qixuanHou/Mapping-My-Break"
+      },
+      "visibility": {
+        "githubStars": 35
+      },
       "claim": {
         "status": "inactive",
         "rule": "repo_stale",
@@ -2887,7 +3607,7 @@
         "closure": {
           "lastAlive": "2016-01-25",
           "start": "2016-01-25",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "unrelated",
@@ -2908,6 +3628,14 @@
         "text": "TheApo/aiStories: AI-powered children's bedtime story generator. Pick characters, worlds and themes — GPT or Gemini writes the story, Elev",
         "url": "https://github.com/TheApo/aiStories",
         "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-02-25",
+        "url": "https://github.com/TheApo/aiStories"
+      },
+      "visibility": {
+        "githubStars": 6
       },
       "claim": {
         "status": "active",
@@ -2941,6 +3669,14 @@
         "url": "https://github.com/tpdorsey/RubyStory",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2014-01-15",
+        "url": "https://github.com/tpdorsey/RubyStory"
+      },
+      "visibility": {
+        "githubStars": 6
+      },
       "claim": {
         "status": "inactive",
         "rule": "repo_stale",
@@ -2957,11 +3693,11 @@
         "closure": {
           "lastAlive": "2014-02-01",
           "start": "2014-02-01",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "Teaches kids Ruby through interactive stories.",
+      "relevanceReason": "Interactive story to teach kids Ruby.",
       "relevanceBy": "ai"
     },
     {
@@ -2977,6 +3713,14 @@
         "text": "Xantipo/Hexxit-ModPack:  var ender = 0; var mon = 0; var ninja = 0; var DwarfS = 0; var Wind = 0; var Dg = 0; var Zen = 0; var Inf = 0; var min ",
         "url": "https://github.com/Xantipo/Hexxit-ModPack",
         "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2015-02-13",
+        "url": "https://github.com/Xantipo/Hexxit-ModPack"
+      },
+      "visibility": {
+        "githubStars": 7
       },
       "claim": {
         "status": "inactive",
@@ -2994,7 +3738,7 @@
         "closure": {
           "lastAlive": "2015-02-13",
           "start": "2015-02-13",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "unrelated",
@@ -3014,6 +3758,14 @@
         "text": "Show HN: I'm writing short stories to help teach kids Python",
         "url": "https://news.ycombinator.com/item?id=4747765",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2012-11-06",
+        "url": "https://news.ycombinator.com/item?id=4747765"
+      },
+      "visibility": {
+        "hnPoints": 7
       },
       "claim": {
         "status": "active",
@@ -3036,14 +3788,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://shkspr.mobi/blog/2012/11/python-pals-write-a-worry/)"
@@ -3069,6 +3821,14 @@
         "url": "https://github.com/0alfred00/storyai",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2023-06-05",
+        "url": "https://github.com/0alfred00/storyai"
+      },
+      "visibility": {
+        "githubStars": 5
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -3090,14 +3850,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain does not resolve (rcode 3)"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -3106,7 +3866,7 @@
         "closure": {
           "lastAlive": "2024-07-16",
           "start": "2024-07-16",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "same_idea",
@@ -3128,6 +3888,14 @@
         "url": "https://github.com/stefanom/fably",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2024-04-14",
+        "url": "https://github.com/stefanom/fably"
+      },
+      "visibility": {
+        "githubStars": 94
+      },
       "claim": {
         "status": "inactive",
         "rule": "site_stale",
@@ -3142,14 +3910,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://stefanom.github.io/fably/)"
@@ -3158,7 +3926,7 @@
         "closure": {
           "lastAlive": "2024-07-18",
           "start": "2024-07-18",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "adjacent",
@@ -3179,6 +3947,14 @@
         "text": "Show HN: Stories for Kids Using AI",
         "url": "https://news.ycombinator.com/item?id=38228672",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-11-11",
+        "url": "https://news.ycombinator.com/item?id=38228672"
+      },
+      "visibility": {
+        "hnPoints": 18
       },
       "claim": {
         "status": "active",
@@ -3201,14 +3977,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://storybee.app/)"
@@ -3234,6 +4010,14 @@
         "url": "https://news.ycombinator.com/item?id=37969956",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-06-01",
+        "url": "https://news.ycombinator.com/item?id=36153110"
+      },
+      "visibility": {
+        "hnPoints": 8
+      },
       "claim": {
         "status": "active",
         "rule": "site_recent_change",
@@ -3255,14 +4039,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://www.storybooks.app/)"
@@ -3288,6 +4072,14 @@
         "url": "https://news.ycombinator.com/item?id=37443790",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-09-09",
+        "url": "https://news.ycombinator.com/item?id=37443790"
+      },
+      "visibility": {
+        "hnPoints": 17
+      },
       "claim": {
         "status": "unknown",
         "rule": "site_cross_domain_redirect",
@@ -3309,14 +4101,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 403 (https://www.lighthouseacademypenang.com/special-education)"
@@ -3341,6 +4133,14 @@
         "url": "https://github.com/nimboids/bedtime-story",
         "source": "GitHub"
       },
+      "launch": {
+        "channel": "github",
+        "date": "2010-08-18",
+        "url": "https://github.com/nimboids/bedtime-story"
+      },
+      "visibility": {
+        "githubStars": 3
+      },
       "claim": {
         "status": "closed",
         "rule": "site_down_stale",
@@ -3362,14 +4162,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain does not resolve (rcode 3)"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "No response: fetch failed"
@@ -3378,7 +4178,7 @@
         "closure": {
           "lastAlive": "2013-08-09",
           "start": "2013-08-09",
-          "end": "2026-11-08"
+          "end": "2026-11-09"
         }
       },
       "relevance": "unrelated",
@@ -3398,6 +4198,14 @@
         "text": "Show HN: A 'Choose Your Own Adventure' written in Emacs Org Mode",
         "url": "https://news.ycombinator.com/item?id=44587248",
         "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-07-01",
+        "url": "https://news.ycombinator.com/item?id=44434140"
+      },
+      "visibility": {
+        "hnPoints": 155
       },
       "claim": {
         "status": "active",
@@ -3420,14 +4228,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://tendollaradventure.com/)"
@@ -3453,6 +4261,14 @@
         "url": "https://news.ycombinator.com/item?id=47847287",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-04-21",
+        "url": "https://news.ycombinator.com/item?id=47847287"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
       "claim": {
         "status": "active",
         "rule": "site_recent_change",
@@ -3474,14 +4290,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://trydreamtime.com/)"
@@ -3507,6 +4323,14 @@
         "url": "https://news.ycombinator.com/item?id=40998238",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-07-18",
+        "url": "https://news.ycombinator.com/item?id=40998238"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
       "claim": {
         "status": "active",
         "rule": "site_recent_change",
@@ -3528,14 +4352,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://trystorytime.com/)"
@@ -3561,6 +4385,14 @@
         "url": "https://news.ycombinator.com/item?id=37321924",
         "source": "Hacker News"
       },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-08-30",
+        "url": "https://news.ycombinator.com/item?id=37321924"
+      },
+      "visibility": {
+        "hnPoints": 2
+      },
       "claim": {
         "status": "unknown",
         "rule": "site_cross_domain_redirect",
@@ -3582,14 +4414,14 @@
           },
           {
             "kind": "dns_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Domain resolves"
           },
           {
             "kind": "http_check",
-            "date": "2026-11-08",
+            "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
             "note": "Responds with HTTP 200 (https://www.whimsyaudio.com/)"
@@ -3597,7 +4429,7 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Personalized stories for kids narrated by AI voices.",
+      "relevanceReason": "Personalized stories for kids narrated by AI.",
       "relevanceBy": "ai"
     }
   ],
@@ -3620,7 +4452,7 @@
   "baseRateText": "Of 18 attempts with a known status, 10 are still active (56%). Median lifespan of closed or inactive attempts: 1.1 years (7 cases).",
   "exclusionsText": "Not counted: 6 with unknown status, 16 not the same idea, 20 found only through App Store search, which lists live apps only.",
   "coverage": {
-    "analyzedAt": "2026-11-08",
+    "analyzedAt": "2026-11-09",
     "sources": [
       {
         "source": "ai",
@@ -3660,7 +4492,7 @@
     "peersWithProvenStatus": 51,
     "peersUnknown": 9,
     "excludedFromBaseRate": 42,
-    "aiCostUsd": 0.001820899943232536,
+    "aiCostUsd": 0.0018181999772787093,
     "aiCapUsd": 0.25
   }
 }

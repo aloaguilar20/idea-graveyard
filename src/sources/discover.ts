@@ -37,7 +37,7 @@ export interface DiscoveryResult {
   /** R2.4: facts for same-idea active peers, by peer id. */
   facts: Record<string, PageFacts>;
   /** Facts of the user's own page, when a URL was given. */
-  userProduct?: { url: string; facts?: PageFacts; error?: string };
+  userProduct?: { url: string; facts?: PageFacts; price?: PriceFinding; error?: string };
   ai: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[] };
 }
 
@@ -87,6 +87,18 @@ async function signalsFor(d: PeerDraft, ctx: SourceContext, wayback: ReturnType<
   return { kind: 'site', dns, http: httpSignals, wayback: wb, repo, posts };
 }
 
+/** R8.1: earliest Show HN post is the launch channel; otherwise the repo. Visibility from the same APIs. */
+function launchAndVisibility(d: PeerDraft): Pick<Peer, 'launch' | 'visibility'> {
+  const hn = d.candidates.filter((c) => c.source === 'show_hn' && c.date).sort((a, b) => a.date!.localeCompare(b.date!));
+  const repo = d.candidates.find((c) => c.repo)?.repo;
+  const repoCand = d.candidates.find((c) => c.repo);
+  const hnPoints = Math.max(0, ...d.candidates.map((c) => c.points ?? 0)) || undefined;
+  const launch = hn[0]
+    ? { channel: 'show_hn' as const, date: hn[0].date, url: hn[0].sourceUrl }
+    : repoCand ? { channel: 'github' as const, date: repoCand.date, url: repoCand.sourceUrl } : undefined;
+  return { launch, visibility: { hnPoints, githubStars: repo?.stars } };
+}
+
 function toPeer(d: PeerDraft, signals: PeerSignals, today: string): Peer {
   const best: Candidate = d.candidates.find((c) => c.source === 'show_hn') ?? d.candidates[0];
   return {
@@ -97,6 +109,7 @@ function toPeer(d: PeerDraft, signals: PeerSignals, today: string): Peer {
     launchedAt: d.launchedAt,
     matchedTerms: d.matchedTerms,
     match: { text: best.title, url: best.sourceUrl, source: best.source === 'show_hn' ? 'Hacker News' : 'GitHub' },
+    ...launchAndVisibility(d),
     claim: decideStatus(signals, today),
   };
 }
@@ -182,6 +195,8 @@ export async function discover(
       launchedAt: app.releasedAt,
       matchedTerms: [...t].sort(),
       match: { text: `${app.name} by ${app.developer}`, url: app.url, source: 'App Store' },
+      launch: { channel: 'app_store', date: app.releasedAt, url: app.url },
+      visibility: { appRating: app.rating, appReviews: app.reviews },
       appSearchOnly: true,
       claim: decideStatus({ kind: 'app', app: { url: app.url, listedToday: true, lastVersion: app.lastVersionAt, knownFromOtherSource: false } }, ctx.today),
     });
@@ -254,7 +269,8 @@ export async function discover(
     const page = await reader.read(options.userUrl);
     if (isPageRead(page)) {
       const r = await extractPageFacts({ ...page, via: page.via }, aiDeps).catch(() => null);
-      userProduct = r ? { url: options.userUrl, facts: r.facts } : { url: options.userUrl, error: 'facts could not be extracted' };
+      const price = await findSitePrice(options.userUrl, reader, {}, aiDeps).catch(() => undefined);
+      userProduct = r ? { url: options.userUrl, facts: r.facts, price } : { url: options.userUrl, price, error: 'facts could not be extracted' };
       if (r) factsRejected += r.rejected;
     } else {
       userProduct = { url: options.userUrl, error: `We couldn't read that page (${page.reason}).` };
