@@ -96,7 +96,7 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
 
   const snapshot = (): SavedAnalysis => {
     const sources: SourceReport[] = [...new Set<SourceReport['source']>(['show_hn', 'github', 'wayback', 'http', 'dns', ...(o.apps ? (['itunes'] as const) : []), 'pages', 'ai'])].map((source) => {
-      const f = failures.get(source);
+      const f = failures.get(source as StepFailure['source']);
       return f ? { source, state: 'failed', reason: f.reason, peersAffected: f.peers || undefined } : { source, state: 'checked' };
     });
     const a = buildAnalysis({ peers, analyzedAt: o.today, sources, aiCostUsd: spentUsd, aiCapUsd: cap });
