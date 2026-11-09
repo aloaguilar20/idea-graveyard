@@ -127,3 +127,43 @@ Probado el 7 de noviembre de 2026 con una llamada real a cada servidor.
 
 - [Kiro: configuración MCP](https://kiro.dev/docs/mcp/configuration/) · [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · [GitHub MCP Server](https://github.com/github/github-mcp-server) · [MCP de Cloudflare](https://developers.cloudflare.com/agents/model-context-protocol/) · [hn-mcp](https://github.com/devabdultech/hn-mcp) · [a11y-mcp](https://github.com/priyankark/a11y-mcp)
 - Versiones en npm el 7 de noviembre de 2026: `chrome-devtools-mcp` 1.12.0, `mcp-wayback-machine` 3.7.1, `@devabdultech/hn-mcp-server` 1.2.2, `a11y-mcp` 1.1.1
+
+---
+
+## Anexo: el MCP propio de Idea Graveyard y su Kiro Power (9 nov 2026)
+
+Lo de arriba son los MCP que usamos para **desarrollar**. Este es el MCP que Idea Graveyard **ofrece** a quien construye una app: el agente (Kiro, Claude Code, Claude Desktop) pone el modelo y la suscripción del usuario, y el servidor pone hechos de mercado con fecha y fuente. No necesita API key de modelo.
+
+### Herramientas
+
+| Herramienta | Qué devuelve | Red |
+|---|---|---|
+| `list_cases`, `get_case` | Casos guardados: titular, nicho, tu producto, acciones sugeridas, brechas y diferencias | No |
+| `compare_apps`, `trait_quotes` | Tabla contra tu app y citas exactas de cada rasgo | No |
+| `complaints`, `market_brief` | Quejas de reseñas con citas; el brief en markdown | No |
+| `search_app_store`, `get_app` | Búsqueda por frase y tienda; ficha con rasgos y precios declarados | iTunes, en caché 7 días |
+| `get_reviews`, `get_chart` | Hasta 250 reseñas recientes con conteo por versión; rankings de Apple | iTunes, con pausas |
+| `dig`, `dig_status` | Análisis completo como trabajo de fondo (3 a 7 min); el caso se guarda en `.cache/cases/` (gitignored) | Todas las fuentes del motor |
+
+Cada respuesta trae `facts` con `id`, `source`, `date` y `url`; el skill del Power exige citarlos como `[id]`.
+
+### Instalar
+
+```bash
+npm run power:build        # genera .cache/power-idea-graveyard/ con rutas de esta máquina
+```
+
+- **Kiro:** panel Powers → Add Custom Power → Import power from a folder → `.cache/power-idea-graveyard`. Se activa con palabras como "competitors", "paywall", "pricing", "app store", "market brief".
+- **Claude Code:** el comando que imprime `power:build` (`claude mcp add idea-graveyard -e IDEA_GRAVEYARD_HOME=… -- node …/idea-graveyard-mcp.mjs`).
+- **Sin Power:** en `.kiro/settings/mcp.json` del repo de la app, `"command": "node", "args": ["…/idea-graveyard-mcp.mjs"], "env": {"IDEA_GRAVEYARD_HOME": "…/idea-graveyard"}`.
+
+Lee `CONTACT_EMAIL` y, si existen, `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_AI_TOKEN` (para leer decks y juzgar relevancia) desde el `.env` de Idea Graveyard. Sin claves de Cloudflare funciona igual, con las reglas de respaldo.
+
+### Probar
+
+```bash
+npx tsx scripts/mcp-smoke.ts          # cliente MCP real por stdio contra el bundle
+npx tsx scripts/mcp-smoke.ts --dig    # además, un dig completo como trabajo de fondo
+```
+
+Resultado del 9 nov 2026: 12 herramientas; los casos responden en menos de 15 ms; `get_reviews` 1,5 s; un `dig` sin App Store terminó y su caso se abrió con `get_case`.

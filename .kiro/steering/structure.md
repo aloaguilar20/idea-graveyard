@@ -28,6 +28,8 @@ scripts/         CLI scripts (e.g. dig: generate demo JSON)
 public/demo/     precomputed analyses served as static files
 tests/pbt/       property-based tests over src/core
 mcp-servers/     local MCP servers used during development (app-store)
+mcp/             Idea Graveyard's own MCP server (stdio) for coding agents: tools over cases and live sources
+power/           Kiro Power templates (plugin.json, skills); `npm run power:build` makes the installable power
 ```
 
 Conventions:

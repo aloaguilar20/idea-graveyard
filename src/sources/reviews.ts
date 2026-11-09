@@ -27,7 +27,7 @@ interface RssEntry {
   content?: Label;
 }
 
-export const reviewsUrl = (appId: number, store: string) => `https://itunes.apple.com/${store}/rss/customerreviews/page=1/id=${appId}/sortby=mostrecent/json`;
+export const reviewsUrl = (appId: number, store: string, page = 1) => `https://itunes.apple.com/${store}/rss/customerreviews/page=${page}/id=${appId}/sortby=mostrecent/json`;
 
 /** Parses the feed. The feed returns one object instead of an array when there is one entry, and older feeds put the app itself first (no rating). */
 export function parseReviews(data: unknown, appId: number, store: string): Review[] {
@@ -54,7 +54,9 @@ export function parseReviews(data: unknown, appId: number, store: string): Revie
   return out;
 }
 
-export async function fetchReviews(appId: number, store: string, ctx: SourceContext): Promise<Review[]> {
-  if (!/^[a-z]{2}$/.test(store) || !Number.isInteger(appId)) throw new Error('invalid app or store');
-  return parseReviews(await getJson<unknown>(ctx, 'itunes', reviewsUrl(appId, store)), appId, store);
+/** One page of 50; the feed serves pages 1 to 10 (page 11 answers 400, checked Nov 9). */
+export async function fetchReviews(appId: number, store: string, ctx: SourceContext, page = 1): Promise<Review[]> {
+  if (!/^[a-z]{2}$/.test(store) || !Number.isInteger(appId) || !Number.isInteger(page) || page < 1 || page > 10) throw new Error('invalid app, store or page');
+  const r = parseReviews(await getJson<unknown>(ctx, 'itunes', reviewsUrl(appId, store, page)), appId, store);
+  return page === 1 ? r : r.map((x) => ({ ...x, url: reviewsUrl(appId, store, page) }));
 }

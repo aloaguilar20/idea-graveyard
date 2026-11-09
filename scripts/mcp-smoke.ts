@@ -1,0 +1,54 @@
+/**
+ * Live smoke test of the MCP server, as a client sees it (stdio): list tools, then call each kind.
+ *   npx tsx scripts/mcp-smoke.ts [command args...]   (default: the bundled server)
+ */
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+
+const DIG = process.argv.includes('--dig');
+const rest = process.argv.slice(2).filter((a) => a !== '--dig');
+const [command, ...args] = rest.length ? rest : ['node', `${process.cwd()}/.cache/power-idea-graveyard/server/idea-graveyard-mcp.mjs`];
+const client = new Client({ name: 'smoke', version: '0.0.1' });
+await client.connect(new StdioClientTransport({ command, args, cwd: '/tmp', env: { ...process.env, IDEA_GRAVEYARD_HOME: process.cwd() } as Record<string, string> }));
+
+const { tools } = await client.listTools();
+console.log(`tools (${tools.length}): ${tools.map((t) => t.name).join(', ')}`);
+
+async function call(name: string, args: Record<string, unknown>) {
+  const t0 = Date.now();
+  const r = (await client.callTool({ name, arguments: args })) as { isError?: boolean; content: Array<{ text?: string }> };
+  const text = r.content[0]?.text ?? '';
+  let shown = text.slice(0, 300);
+  try {
+    const j = JSON.parse(text) as { summary?: string; facts?: Array<{ id: string }>; state?: string; stage?: string };
+    shown = j.state ? `${j.state} · ${j.stage}` : `${j.summary} · ${j.facts?.length ?? 0} facts · first id ${j.facts?.[0]?.id ?? '-'}`;
+  } catch {
+    /* markdown */
+  }
+  console.log(`${r.isError ? 'ERROR ' : ''}${name} (${Date.now() - t0} ms): ${shown.replace(/\s+/g, ' ')}`);
+  return text;
+}
+
+await call('list_cases', {});
+await call('get_case', { case: 'bible-stories-kids' });
+await call('compare_apps', { case: 'bible-stories-kids', limit: 5 });
+await call('trait_quotes', { case: 'bible-stories-kids', trait: 'devotional' });
+await call('complaints', { case: 'bible-stories-kids', theme: 'paywall' });
+await call('market_brief', { case: 'bible-stories-kids' });
+await call('search_app_store', { phrase: 'biblia para niños', store: 'mx', limit: 5 });
+await call('get_app', { app_id: 705286113, stores: ['us', 'mx'] });
+await call('get_reviews', { app_id: 705286113, store: 'us', pages: 2, max_stars: 3, contains: 'pay' });
+await call('get_chart', { store: 'us', genre_id: '6016', list: 'topgrossingapplications', find_app_ids: [705286113] });
+await call('get_case', { case: 'does-not-exist' });
+if (DIG) {
+  // The job mechanism end to end: start, poll, open the saved case.
+  const started = JSON.parse(await call('dig', { idea: 'Privacy-friendly web analytics', case: 'smoke-analytics', apps: false, terms: ['privacy analytics', 'web analytics'] })) as { facts: Array<{ job: string }> };
+  const job = started.facts[0].job;
+  for (;;) {
+    await new Promise((r) => setTimeout(r, 20_000));
+    const s = JSON.parse(await call('dig_status', { job })) as { state: string };
+    if (s.state !== 'running') break;
+  }
+  await call('get_case', { case: 'smoke-analytics' });
+}
+await client.close();

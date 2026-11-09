@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "idea-graveyard",
+  "version": "0.1.0",
+  "description": "Review your app against its market with dated evidence: who tried the idea, which apps are listed, what they charge and say they offer, what their users complain about, and Apple's charts. Facts with sources, no predictions.",
+  "author": { "name": "Idea Graveyard" },
+  "keywords": [
+    "idea graveyard",
+    "market",
+    "competitors",
+    "competition",
+    "app store",
+    "paywall",
+    "pricing",
+    "store listing",
+    "benchmark",
+    "reviews",
+    "who tried this",
+    "market brief"
+  ],
+  "license": "MIT"
+}
