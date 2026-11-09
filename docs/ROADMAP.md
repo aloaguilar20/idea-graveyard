@@ -57,6 +57,8 @@ Specs de Kiro: `evidence-core`, `peer-discovery`, `survivor-evolution`, `page-fa
 | 1.6c ✅ 8 nov | Hechos de página con fragmento de origen, en el usuario y en cada par activo | R2.4–R2.6 | Cada hecho muestra el texto del que sale |
 | 1.6d ✅ 8 nov | Canales de lanzamiento (Show HN, App Store) y señales de visibilidad | R6.5, R8 | Conteos por canal con fuente |
 | 1.6f ✅ 8 nov | Relevancia con IA (`same idea` / `adjacent` / `unrelated`, 🔮) en una sola llamada, con respaldo de 2 términos | R3.6–R3.8 | En el caso de la Biblia infantil, los repos de "story bible" para novelistas quedan como `unrelated` |
+| 1.6h | Mapa de mercados: `lookup` por país en 20 tiendas, normalización con el Banco Mundial, observaciones para el playbook | R23 | Caso Biblia infantil con el mapa y la advertencia de cuota de iPhone |
+| 1.6i ✅ 9 nov | Lectura de la última captura de los cerrados (precio y hechos) | R22.3 | El benchmark muestra un contraste activos contra cerrados en precio o en entrada gratis |
 | 1.6g | Producto self-reported: formulario (R2.7) y "Ask your coding agent" (R2.8) con el esquema `idea-graveyard/self-reported@1`, validación y filtro de secretos | R2.7, R2.8 | El prompt corrido en el repo de Biblicuentos devuelve un JSON válido sin secretos, y sus brechas se calculan |
 | 1.6e ✅ 8 nov | Benchmark, brechas y playbook en `src/core/benchmark.ts` y `playbook.ts` | R14, R22 | Playbook de las 3 demos con cada recomendación enlazada a sus pares |
 | 1.7 ◐ 8 nov: interfaz de caché y caché en archivos para la CLI; falta KV en el Worker | Caché en KV y límite de 1 solicitud por segundo a Wayback | NF-Caché, NF-Fuentes | Segunda ejecución sin llamadas a Wayback |
@@ -80,6 +82,7 @@ Spec de Kiro: `graveyard-ui`, con [UX_UI.md](./UX_UI.md) como diseño.
 | 1.16 | `PeerDetail`, `EvidenceList`, `GhostFrame` y "Not a peer" con "Undo" | UX_UI §4.4, R3.5, R7 | Descartar un par recalcula todo |
 | 1.17 | `SeanceTimeline` con `BeforeAfterSlider` | UX_UI §4.5, R6 | Diff literal y slider con teclado |
 | 1.18 | `CoronersNotes` | UX_UI §4.6, R9 | Visible en resultados y demos |
+| 1.18b | `MarketMap`: mapa del mundo interactivo (SVG con `d3-geo` y un TopoJSON de países de dominio público, cargado aparte del bundle inicial) con tabla accesible equivalente | UX_UI §4.9, R23 | Navegable con teclado; la advertencia se ve junto al mapa |
 | 1.18a | `Playbook`, `GapList` y `SurvivorsLedger`, reutilizando `AppStoreComparison` | UX_UI §4.7, R22 | Cada recomendación y cada celda abre su fuente |
 | 1.19 | API del Worker: `/api/peers`, `/api/status`, `/api/changes`, `/api/benchmark` | §7 | Análisis en vivo de punta a punta |
 | 1.20 | Agente `ux-critic` y hook de tono en `src/ui/**` | UX_UI §9 | Capturas a 1440×900 y 390×844 revisadas, axe sin violaciones serias |
@@ -132,6 +135,7 @@ Solo si la puerta F2 se cumple antes del 29 de noviembre. Si no, pasa a después
 
 ## Registro de cambios
 
+- **9 nov 2026:** categoría Frankenstein. Nuevas tareas 1.6h (mapa de mercados, R23), 1.6i (lectura de cerrados en Wayback, R22.3) y 1.18b (componente de mapa). La interfaz con "costuras" visibles queda sujeta a aprobar el mock.
 - **8 nov 2026 (b):** cadena de precios para apps (R22.1b) y exclusión de las páginas de `apps.apple.com` y `play.google.com` (R22.1c, también en el hook).
 - **8 nov 2026:** R2.8 (prompt para el agente de código) en F1, R2.9 (pitch deck) en F2 con puerta el 22 nov, Plausible como caso exitoso de otra industria, tareas del autor.
 - **7 nov 2026 (d):** decisión A (relevancia con IA en F1, tareas 1.6f). Demos: uptime monitoring, AI bedtime stories, app de Biblicuentos en desarrollo (self-reported, tarea 1.6g) y un producto exitoso del nicho.

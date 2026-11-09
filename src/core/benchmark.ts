@@ -47,6 +47,12 @@ export interface Gap {
 
 export interface Recommendation {
   trait: TraitId;
+  /**
+   * differentiator: more common among the living than the dead.
+   * table_stakes: common to both; expected, but not what separates them.
+   * survivor_trait: common among the living, no dead peers with data to compare.
+   */
+  kind: 'differentiator' | 'table_stakes' | 'survivor_trait';
   observation: string;
   contrast?: string;
   gap?: string;
@@ -175,8 +181,10 @@ const counts = (p: Peer) => !p.isUserProduct && (p.relevance === undefined || p.
 const isActive = (p: Peer) => p.claim.status === 'active';
 const isGone = (p: Peer) => p.claim.status === 'closed' || p.claim.status === 'inactive';
 
-/** R22.5: recommend only what at least 3 active peers do, and at least half of those with data. */
+/** R22.5: recommend only what at least 3 active peers do. */
 export const MIN_SUPPORT = 3;
+/** Share difference (active − closed) that counts as a difference and not noise. */
+export const MIN_DIFFERENCE = 0.15;
 
 function median(xs: number[]): number {
   const s = [...xs].sort((a, b) => a - b);
@@ -229,22 +237,35 @@ export function buildBenchmark(input: BenchmarkInput): Benchmark {
   const gaps: Gap[] = [];
   const playbook: Recommendation[] = [];
   const scored = TRAITS.map((t, i) => ({ t, c: traits[i] }))
-    .filter(({ t, c }) => t.recommendable !== false && c.activeHave >= MIN_SUPPORT && c.activeHave * 2 >= c.activeWithData)
+    .filter(({ t, c }) => t.recommendable !== false && c.activeHave >= MIN_SUPPORT)
     .map(({ t, c }) => {
       const userHas = user && t.user ? t.user(user) : undefined;
       const activeShare = c.activeHave / c.activeWithData;
       const closedShare = c.closedWithData >= MIN_SUPPORT ? c.closedHave / c.closedWithData : null;
-      return { t, c, userHas, score: activeShare - (closedShare ?? 0.5) };
+      // Case-control reading (R22.3): a trait only "separates" the living from the dead if it is
+      // clearly more common among the living. If the dead did it as often, it is table stakes.
+      const kind: Recommendation['kind'] =
+        closedShare === null ? 'survivor_trait' : activeShare - closedShare >= MIN_DIFFERENCE ? 'differentiator' : 'table_stakes';
+      const keep = kind === 'differentiator' || activeShare >= 0.5;
+      const order = kind === 'differentiator' ? 0 : kind === 'survivor_trait' ? 1 : 2;
+      return { t, c, userHas, kind, keep, order, score: activeShare - (closedShare ?? 0.5) };
     })
-    .sort((a, b) => Number(b.userHas === false) - Number(a.userHas === false) || b.score - a.score || a.t.id.localeCompare(b.t.id));
+    .filter((x) => x.keep)
+    .sort((a, b) => a.order - b.order || Number(b.userHas === false) - Number(a.userHas === false) || b.score - a.score || a.t.id.localeCompare(b.t.id));
 
-  for (const { t, c, userHas } of scored) {
+  for (const { t, c, userHas, kind } of scored) {
     const observation = `${c.activeHave} of ${c.activeWithData} active peers ${t.label}.`;
-    const contrast = c.closedWithData >= MIN_SUPPORT ? `${c.closedHave} of ${c.closedWithData} closed or inactive peers did.` : undefined;
+    const contrast =
+      c.closedWithData >= MIN_SUPPORT
+        ? kind === 'table_stakes'
+          ? `${c.closedHave} of ${c.closedWithData} closed or inactive peers did too, so it does not separate them.`
+          : `Only ${c.closedHave} of ${c.closedWithData} closed or inactive peers did.`
+        : undefined;
     const gap = userHas === false && user ? `${user.label[0].toUpperCase()}${user.label.slice(1)}: ${t.userNo}.` : undefined;
     if (gap) gaps.push({ trait: t.id, text: `${observation} ${gap}`, activeHave: c.activeHave, activeWithData: c.activeWithData, supporters: c.supporters });
     if (playbook.length < 5 && userHas !== true) {
-      playbook.push({ trait: t.id, observation, contrast, gap, action: `${t.action}.`, supporters: c.supporters, activeHave: c.activeHave, activeWithData: c.activeWithData });
+      const action = kind === 'table_stakes' ? `Expected in this market: ${t.action.replace(/^Consider /, 'consider ')}.` : `${t.action}.`;
+      playbook.push({ trait: t.id, kind, observation, contrast, gap, action, supporters: c.supporters, activeHave: c.activeHave, activeWithData: c.activeWithData });
     }
   }
 

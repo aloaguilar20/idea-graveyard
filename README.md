@@ -2,7 +2,7 @@
 
 **Evidence-based product lifecycle analyzer with vertical packs framework**
 
-> Kiroween Hackathon 2026 • Category: to be confirmed (Resurrection recommended)  
+> Kiroween Hackathon 2026 • Category: Frankenstein  
 > Built with Kiro IDE • Powered by Claude via AWS Bedrock
 
 ---

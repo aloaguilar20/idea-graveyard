@@ -93,7 +93,28 @@ export function createPageReader(ctx: SourceContext) {
     return { requestedUrl: url, reason: 'http_error', status: live.status };
   }
 
-  return { read };
+  /**
+   * R22.3: a page as Wayback captured it at (or near) a timestamp. Wayback is the source here,
+   * so the original site's robots.txt does not apply; the caller paces these requests.
+   */
+  function readArchived(url: string, timestamp: string): Promise<PageRead | PageFailure> {
+    const key = `wb|${timestamp}|${url}`;
+    if (!cache.has(key)) {
+      cache.set(
+        key,
+        (async () => {
+          const wb = await fetchHtml(`https://web.archive.org/web/${timestamp}id_/${url}`);
+          if (wb && wb.status === 200 && wb.html) {
+            return { requestedUrl: url, via: 'wayback' as const, url: `https://web.archive.org/web/${timestamp}/${url}`, status: 200, html: wb.html, ...parseHtml(wb.html, url) };
+          }
+          return { requestedUrl: url, reason: wb ? ('http_error' as const) : ('unreachable' as const), status: wb?.status };
+        })(),
+      );
+    }
+    return cache.get(key)!;
+  }
+
+  return { read, readArchived };
 }
 
 export const isPageRead = (r: PageRead | PageFailure): r is PageRead => 'text' in r;

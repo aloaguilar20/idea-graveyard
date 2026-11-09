@@ -11,6 +11,7 @@ import { searchApps, type AppRecord } from './itunes';
 import { createPageReader, isPageRead } from './page';
 import { extractPageFacts } from '../ai/facts';
 import type { PageFacts } from '../core/facts';
+import { summarizePrices } from '../core/prices';
 import { findAppPrice, findSitePrice, type AiDeps, type PriceFinding } from './pricing';
 import { classifyRelevance } from '../ai/relevance';
 import { CostMeter } from '../ai/meter';
@@ -51,6 +52,8 @@ export interface DiscoverOptions {
   /** null = no AI: term fallback for relevance, patterns only for prices. */
   ai?: AiClient | null;
   aiCapUsd?: number;
+  /** How many closed or inactive same-idea sites to read from Wayback (R22.3). */
+  readGone?: number;
   /** The user's own product page (R2.1, R2.2). */
   userUrl?: string;
 }
@@ -124,7 +127,8 @@ export type DiscoveryProgress =
   | { stage: 'checking'; index: number; total: number; id: string }
   | { stage: 'checked'; index: number; total: number; id: string; status: string; ms: number }
   | { stage: 'pricing'; index: number; total: number; id: string }
-  | { stage: 'facts'; index: number; total: number; id: string };
+  | { stage: 'facts'; index: number; total: number; id: string }
+  | { stage: 'ghost'; index: number; total: number; id: string };
 
 export async function discover(
   terms: readonly string[],
@@ -260,6 +264,35 @@ export async function discover(
       } catch (e) {
         fail(failures, 'pages', reasonOf(e), 1);
       }
+    }
+  }
+
+  // R22.3: the same reading for closed and inactive same-idea sites, from their last live capture.
+  // This is what lets the benchmark compare the living with the dead on price and page facts.
+  const goneLimit = options.readGone ?? 10;
+  const gone = peers.filter((p) => p.kind === 'site' && (p.claim.status === 'closed' || p.claim.status === 'inactive') && p.relevance === 'same_idea').slice(0, goneLimit);
+  for (const [index, p] of gone.entries()) {
+    const snap = [...p.claim.evidence].reverse().find((e) => e.kind === 'snapshot' && e.url.startsWith('https://web.archive.org/web/'));
+    const ts = snap?.url.match(/\/web\/(\d{8,14})\//)?.[1];
+    if (!ts) continue;
+    onProgress({ stage: 'ghost', index, total: gone.length, id: p.id });
+    try {
+      await ctx.sleep(1500); // same pace as CDX (NF-Fuentes)
+      const home = await reader.readArchived(`https://${p.id}/`, ts);
+      if (!isPageRead(home)) continue;
+      const r = await extractPageFacts({ ...home, via: 'wayback' }, aiDeps);
+      facts[p.id] = r.facts;
+      factsRejected += r.rejected;
+      await ctx.sleep(1500);
+      const pricing = await reader.readArchived(`https://${p.id}/pricing`, ts);
+      const text = [home.text, isPageRead(pricing) ? pricing.text : ''].join(' \n ');
+      const s = summarizePrices(text);
+      const src = isPageRead(pricing) && summarizePrices(pricing.text).entry ? pricing.url : home.url;
+      prices[p.id] = s.entry
+        ? { model: s.model, entry: s.entry, mentions: s.mentions.slice(0, 6), source: { url: src, via: 'wayback', step: 'last_capture', by: 'patterns' }, tried: [{ step: 'last_capture', url: src, outcome: `price ${s.entry.amount}` }], status: 'found' }
+        : { model: s.model, mentions: s.mentions.slice(0, 6), source: { url: home.url, via: 'wayback', step: 'last_capture' }, tried: [{ step: 'last_capture', url: home.url, outcome: 'no price' }], status: s.model === 'free' ? 'free_only' : 'not_public' };
+    } catch (e) {
+      fail(failures, 'wayback', reasonOf(e), 1);
     }
   }
 

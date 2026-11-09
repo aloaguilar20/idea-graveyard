@@ -11,3 +11,4 @@ export * from './discovery';
 export * from './prices';
 export * from './facts';
 export * from './benchmark';
+export * from './report';

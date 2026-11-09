@@ -1,12 +1,12 @@
 # Idea Graveyard: requerimientos
 
-Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas · 0.6: prompt para el agente de código, pitch deck y Plausible como caso exitoso · 0.7: búsqueda de precios en cadena para apps · 0.8: IA con Cloudflare Workers AI en lugar de Bedrock) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
+Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas · 0.6: prompt para el agente de código, pitch deck y Plausible como caso exitoso · 0.7: búsqueda de precios en cadena para apps · 0.8: IA con Cloudflare Workers AI en lugar de Bedrock · 0.9: Frankenstein, lectura de los cerrados en Wayback y mapa de mercados R23) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
 
 Reemplaza a la versión 0.1 del 30 de octubre (recuperable en el commit `ccbcbb05`). La evaluación que motivó el cambio está en [ASSESSMENT_2026-11-07.md](./ASSESSMENT_2026-11-07.md). El diseño está en [UX_UI.md](./UX_UI.md) y el plan de trabajo en [ROADMAP.md](./ROADMAP.md).
 
 **En una frase:** escribes una idea o pegas la dirección de un producto, y la herramienta encuentra a quienes ya lo intentaron, vivos y muertos. Muestra con evidencia fechada cómo les fue y qué cambiaron los que sobrevivieron. Solo describe el pasado; no predice.
 
-**Categoría recomendada:** Resurrection (decisión pendiente de confirmar, ver §12). El ángulo es literal: devolver a la vista los productos muertos ("fantasmas" reconstruidos desde Wayback) y mostrar qué pasó después con los intentos parecidos.
+**Categoría:** Frankenstein (decisión del autor, 9 nov). La quimera: un método de la epidemiología (estudio de casos y controles), un archivo web de 30 años (Wayback), un foro (Hacker News), GitHub, la App Store, DNS y un modelo de IA abierto al que el código no le deja decidir nada.
 
 Los textos internos van en español. Todo lo que ve el jurado (interfaz, video, descripción, write-up) va en inglés.
 
@@ -252,8 +252,23 @@ Responde "¿qué hacen los que siguen activos y cómo fortalezco mi idea?": cóm
   4. Con el texto reunido, el modelo (R13) extrae plan, monto, moneda y periodo, y SHALL devolver la frase exacta de donde sale cada precio. Un precio sin frase de origen se descarta.
   5. IF ninguna fuente da un precio, THEN THE System SHALL mostrar "Free download + in-app purchases · price not public" y contarlo en la cobertura (R22.8).
 - R22.1c THE System SHALL NOT leer las páginas web de `apps.apple.com` ni de `play.google.com`. Los términos del sitio de Apple prohíben extraer páginas con programas automáticos ([Website Terms of Use](https://www.apple.com/legal/internet-services/terms/site.html)); Google Play queda fuera por prudencia hasta revisar sus términos. Sí se puede enlazar a ellas como evidencia.
+- R22.5b THE System SHALL clasificar cada recomendación como `differentiator` (el rasgo es al menos 15 puntos más común entre los activos que entre los cerrados, con 3 o más cerrados con dato), `table_stakes` (común a vivos y muertos: se presenta como "expected in this market", no como lo que los separa) o `survivor_trait` (sin cerrados con dato para comparar). Los `differentiator` van primero. Corrida del 9 nov: 4 de 6 cerrados mostraban precio y 3 de 4 ofrecían entrada gratis, igual o más que los activos.
 - R22.5a THE System SHALL NOT recomendar un rasgo que sale de cómo se encontraron los pares. Como los pares vienen de buscar en Show HN, "8 of 10 active peers launched on Show HN" es un sesgo de selección: se muestra en el benchmark con esa aclaración, pero no entra al playbook (corrida del 8 nov).
 - R22.8 THE System SHALL registrar en la cobertura cuántos pares tenían página de precios legible, cuántos se extrajeron con IA o con patrones y cuántos quedaron sin dato.
+
+### R23. Mapa de mercados ("census of the living and the dead") [F1]
+
+Pedido del autor el 9 nov: una pieza de otra tecnología (un mapa) que muestre dónde los productos parecidos tienen más tracción y quién ya atiende cada idioma, para orientar a qué mercados apuntar. Solo describe; no predice éxito por país (principio 2).
+
+- R23.1 WHEN el grupo tiene apps de la misma idea, THE System SHALL consultar la iTunes Search API (`lookup` con hasta 100 ids, parámetro `country`) en una lista fija de 20 tiendas y guardar por país: si cada app está disponible, su número de calificaciones, su rating y su nombre en esa tienda.
+- R23.2 THE System SHALL normalizar las calificaciones por millones de usuarios de internet del país con dos indicadores del Banco Mundial (`SP.POP.TOTL` y `IT.NET.USER.ZS`, licencia CC BY 4.0), citando año y fuente.
+- R23.3 THE System SHALL marcar por país cuántas de las apps tienen nombre localizado en esa tienda y qué idiomas declaran (`languageCodesISO2A`), como observación de quién ya atiende ese idioma.
+- R23.4 THE System SHALL mostrar el resultado como un mapa del mundo interactivo (coropleta por calificaciones por millón, punto por localización) con tabla equivalente accesible, y SHALL mostrar junto al mapa la advertencia: "Ratings depend on iPhone share, which varies by country; this is not a measure of demand."
+- R23.5 THE System SHALL convertir el mapa en observaciones para el playbook solo con lenguaje descriptivo ("In Mexico and Colombia, similar apps have 16 to 18 ratings per million internet users; 3 of the 5 largest are not in Spanish") y una acción de prueba ("Consider testing a Spanish-language launch in…"). Nunca "more likely to succeed".
+- R23.6 IF el usuario dio idioma o país de su producto (R2.7, R2.8), THEN THE System SHALL resaltar los países que comparten ese idioma.
+- R23.7 [F2] THE System SHALL normalizar también por cuota de iOS por país, después de revisar los términos de StatCounter.
+
+Medición del 9 nov (5 apps de Biblia infantil, 16 tiendas): EE. UU. 148 calificaciones por millón de usuarios de internet, México 18, Filipinas 17, Colombia 16, Brasil 11, Corea 11, España 7, Argentina 5, Nigeria 4. Superbook y Bible App for Kids tienen nombre localizado en las tiendas de español y portugués; las otras 3, no.
 
 ---
 
@@ -334,7 +349,8 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 | **crt.sh** | Certificados TLS como señal de vida fechada | Público | Inestable y con límites; verificar términos | F2 | ⚠️ |
 | **Vistas de Wikipedia** (Wikimedia REST) | Interés por un concepto desde 2015 | Público, con `User-Agent` | Normalizar por la caída de tráfico humano de 2025 | F3 | ✅ |
 | **npm, PyPI** | Última publicación de paquetes | Público | Verificar límites | F3 | ✅ |
-| **iTunes Search API** | Pares de apps móviles: precio de descarga, descripción, `sellerUrl`, rating, reseñas, lanzamiento y última versión (R20, R22.1b) | Público, sin clave | Revisar términos antes de F1b | F1 | ⚠️ |
+| **Banco Mundial, API de indicadores** | Población e internet por país para el mapa (R23.2) | Público, sin clave | CC BY 4.0, citar la fuente | F1 | ✅ |
+| **iTunes Search API** | Pares de apps móviles y su presencia por país (R23): precio de descarga, descripción, `sellerUrl`, rating, reseñas, lanzamiento y última versión (R20, R22.1b) | Público, sin clave | Revisar términos antes de F1b | F1 | ⚠️ |
 | Páginas web de `apps.apple.com` y `play.google.com` | — | — | Apple prohíbe extraer páginas de su sitio; Google Play, sin revisar | — | ❌ |
 | **Páginas de los pares** (home y precios) | Hechos, precio y modelo (R2.4, R22) | Público, respetando `robots.txt` | Una solicitud por página, `User-Agent` identificable, caché de 7 días | F1 | ✅ |
 | **Bluesky** (AT Protocol) | Menciones desde 2023 | Público | Abierto | F3 | ✅ |
@@ -420,7 +436,7 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 0d. **Marcas en el video:** las reglas piden no incluir marcas de terceros sin permiso. Los nombres de productos reales aparecen en la app como datos con fuente, pero en el video conviene no mostrar sus logos ni capturas de sus páginas en primer plano (el fantasma y la Séance se pueden grabar con un caso cuyo dueño dé permiso, o desenfocados). Confirmar el criterio antes de grabar.
 0c. ~~Precios dentro de la app~~ → **decidido el 8 nov:** el sistema los busca en cadena (R22.1b). Medido a mano: 13 de 70 apps por descripción y 10 de 53 por sitio del desarrollador, antes de usar IA y Wayback.
 
-1. **Categoría:** Resurrection (recomendada), Costume Contest o Frankenstein.
+1. ~~Categoría~~ → **Frankenstein**, decidido el 9 nov.
 2. ¿Participas solo o en equipo?
 3. ¿Te inscribiste en Kiroween 2025? Habilita el premio Ghost of Kiroween Past (USD 2 000).
 4. ¿Escribir a Product Hunt para pedir permiso de usar su API?

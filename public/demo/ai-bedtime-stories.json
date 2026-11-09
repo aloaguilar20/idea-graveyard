@@ -351,6 +351,176 @@
         }
       ],
       "status": "not_public"
+    },
+    "bedtimefable.ai": {
+      "model": "freemium",
+      "entry": {
+        "amount": 7,
+        "currency": "USD",
+        "quote": "s Basic Package Create up to 15 stories $7 only once Get started Create"
+      },
+      "mentions": [
+        {
+          "amount": 0,
+          "currency": "USD",
+          "quote": "ack Free Access to Free Bedtime Stories $0 Sign up Create 2 free text st"
+        },
+        {
+          "amount": 7,
+          "currency": "USD",
+          "quote": "s Basic Package Create up to 15 stories $7 only once Get started Create"
+        }
+      ],
+      "source": {
+        "url": "https://web.archive.org/web/20260416133031/https://bedtimefable.ai/pricing",
+        "via": "wayback",
+        "step": "last_capture",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20260416133031/https://bedtimefable.ai/pricing",
+          "outcome": "price 7"
+        }
+      ],
+      "status": "found"
+    },
+    "crazystory.xyz": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 14.99,
+        "currency": "USD",
+        "period": "month",
+        "quote": "ity sharing Coming Soon Popular Creator $14.99 / month Ideal for regular cre"
+      },
+      "mentions": [
+        {
+          "amount": 14.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "ity sharing Coming Soon Popular Creator $14.99 / month Ideal for regular cre"
+        },
+        {
+          "amount": 24.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "Start Creating Coming Soon Professional $24.99 per month For professional au"
+        }
+      ],
+      "source": {
+        "url": "https://web.archive.org/web/20260219101641/https://crazystory.xyz/",
+        "via": "wayback",
+        "step": "last_capture",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20260219101641/https://crazystory.xyz/",
+          "outcome": "price 14.99"
+        }
+      ],
+      "status": "found"
+    },
+    "bedtimestories.pro": {
+      "model": "freemium",
+      "entry": {
+        "amount": 9.95,
+        "currency": "USD",
+        "period": "month",
+        "quote": "rration Start Free Most Popular Premium $9.95 per month 30 stories per mont"
+      },
+      "mentions": [
+        {
+          "amount": 0,
+          "currency": "USD",
+          "quote": "art creating magical stories today Free $0 Perfect for trying out our se"
+        },
+        {
+          "amount": 9.95,
+          "currency": "USD",
+          "period": "month",
+          "quote": "rration Start Free Most Popular Premium $9.95 per month 30 stories per mont"
+        }
+      ],
+      "source": {
+        "url": "https://web.archive.org/web/20251007220330/https://bedtimestories.pro/",
+        "via": "wayback",
+        "step": "last_capture",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20251007220330/https://bedtimestories.pro/",
+          "outcome": "price 9.95"
+        }
+      ],
+      "status": "found"
+    },
+    "kidtalesai.com": {
+      "model": "paid",
+      "entry": {
+        "amount": 89,
+        "currency": "USD",
+        "quote": "ed Preview Story Pricing Yearly Monthly $89 3 day free trial 40 stories p"
+      },
+      "mentions": [
+        {
+          "amount": 89,
+          "currency": "USD",
+          "quote": "ed Preview Story Pricing Yearly Monthly $89 3 day free trial 40 stories p"
+        }
+      ],
+      "source": {
+        "url": "https://web.archive.org/web/20250402201830/https://kidtalesai.com/",
+        "via": "wayback",
+        "step": "last_capture",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20250402201830/https://kidtalesai.com/",
+          "outcome": "price 89"
+        }
+      ],
+      "status": "found"
+    },
+    "bravekids.app": {
+      "model": "unknown",
+      "mentions": [],
+      "source": {
+        "url": "https://web.archive.org/web/20260615090019/https://bravekids.app/",
+        "via": "wayback",
+        "step": "last_capture"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20260615090019/https://bravekids.app/",
+          "outcome": "no price"
+        }
+      ],
+      "status": "not_public"
+    },
+    "bedtime-ai.nokk.io": {
+      "model": "unknown",
+      "mentions": [],
+      "source": {
+        "url": "https://web.archive.org/web/20251110014654/https://bedtime-ai.nokk.io/",
+        "via": "wayback",
+        "step": "last_capture"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20251110014654/https://bedtime-ai.nokk.io/",
+          "outcome": "no price"
+        }
+      ],
+      "status": "not_public"
     }
   },
   "apps": {
@@ -728,12 +898,12 @@
         }
       ],
       "promise": {
-        "value": "Create magical bedtime stories that adapt to ages 2–13.",
+        "value": "Create personalized, illustrated, and audio-narrated bedtime stories that adapt to ages 2–13.",
         "quote": "Create magical bedtime stories that adapt to ages 2–13. Personalized, illustrated, and audio-narrated stories made just for your child.",
         "by": "ai"
       },
       "audience": {
-        "value": "Kids aged 2–13 and their parents.",
+        "value": "Parents of children aged 2–13",
         "quote": "Create magical bedtime stories that adapt to ages 2–13.",
         "by": "ai",
         "opinion": true
@@ -785,7 +955,7 @@
         }
       ],
       "promise": {
-        "value": "Create personalized, educational bedtime stories for children using AI.",
+        "value": "Create personalized bedtime stories for children using AI to teach valuable lessons.",
         "quote": "Create your own bedtime stories for your children using AI.",
         "by": "ai"
       },
@@ -827,12 +997,12 @@
       },
       "socialProof": [],
       "promise": {
-        "value": "A new, personalized, and beautifully illustrated bedtime story every night.",
+        "value": "A new, personalized, and beautifully illustrated bedtime story every single night.",
         "quote": "A new bedtime story, every night",
         "by": "ai"
       },
       "audience": {
-        "value": "Children from newborns to preschool age.",
+        "value": "Children ranging from newborns to preschool age.",
         "quote": "Baby Under 1 Toddler 1–2 years Preschool 3–4 years",
         "by": "ai",
         "opinion": true
@@ -843,13 +1013,183 @@
       "via": "app_store_description",
       "socialProof": [],
       "promise": {
-        "value": "Create AI characters, interactive stories, and evolving fictional worlds.",
+        "value": "Create AI characters and interactive stories that evolve through natural conversations.",
         "quote": "Create AI characters, enter interactive stories, and build fictional worlds that evolve with every conversation.",
         "by": "ai"
       },
       "audience": {
         "value": "storytellers, creators, dreamers, and fiction lovers",
         "quote": "Whether you are a storyteller, creator, dreamer, fiction lover, or someone looking for a richer AI storytelling experience",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "bedtimefable.ai": {
+      "url": "https://web.archive.org/web/20260416133031/https://bedtimefable.ai/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Start your adventure",
+        "quote": "Start your adventure",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "Built by parents, for parents by 137 + people like you!",
+          "by": "ai"
+        },
+        {
+          "value": "testimonials",
+          "quote": "As a busy parent, finding quality time with my child was becoming a challenge. My daughter and I create our own tales, and she can t wait to share them with her friends. Highly recommend it to all par",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Co-create personalized bedtime stories to boost imagination and strengthen bonds with your kids.",
+        "quote": "Create, share adventures, and bond with your child through Bedtime Stories.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Parents",
+        "quote": "Built by parents, for parents",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "crazystory.xyz": {
+      "url": "https://web.archive.org/web/20260219101641/https://crazystory.xyz/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Get Started",
+        "quote": "Get Started",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "re Explore the Magic TM AB JK 5,000+ stories created today CrazyStory Terminal Ent",
+          "by": "patterns"
+        },
+        {
+          "value": "testimonials",
+          "quote": "zyStory Features How It Works Testimonials Pricing Sign In Get Started A",
+          "by": "patterns"
+        },
+        {
+          "value": "ratings",
+          "quote": "⭐ Loved by 10,000+ users",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Transform your imagination into enchanting interactive storybooks with AI magic.",
+        "quote": "Transform your imagination into enchanting interactive storybooks with AI magic.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Children and families seeking engaging stories",
+        "quote": "Create Fun Stories for Children with AI",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "bedtimestories.pro": {
+      "url": "https://web.archive.org/web/20251007220330/https://bedtimestories.pro/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Sign Up",
+        "quote": "Sign Up",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "testimonials",
+          "quote": "Create Your Story See Samples Loved by families worldwide Create Mag",
+          "by": "patterns"
+        },
+        {
+          "value": "user_counts",
+          "quote": "Loved by families worldwide",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "AI-powered personalized bedtime stories that spark wonder and teach life lessons.",
+        "quote": "AI-powered bedtime stories that spark wonder and teach life lessons.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Children aged 2-12 and their families.",
+        "quote": "All stories are designed specifically for children aged 2-12",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "kidtalesai.com": {
+      "url": "https://web.archive.org/web/20250402201830/https://kidtalesai.com/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Get Started",
+        "quote": "Get Started",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Turn ideas into instant Bed-time stories",
+        "quote": "Turn ideas into instant Bed-time stories",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "kids",
+        "quote": "Stories for kids",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "bravekids.app": {
+      "url": "https://web.archive.org/web/20260615090019/https://bravekids.app/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "See More Themes",
+        "quote": "See More Themes",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "Made with for children worldwide",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Transform your child into the hero of every story through personalized AI narratives.",
+        "quote": "Transform Your Child Into The Hero of Every Story",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "For Parents & Educators",
+        "quote": "For Parents & Educators",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "bedtime-ai.nokk.io": {
+      "url": "https://web.archive.org/web/20251110014654/https://bedtime-ai.nokk.io/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Try creating your own",
+        "quote": "Try creating your own",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "AI-powered bedtime stories generated daily with images and audio.",
+        "quote": "AI-powered bedtime stories generated daily",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "children of all ages",
+        "quote": "bedtime stories for children of all ages",
         "by": "ai",
         "opinion": true
       }
@@ -860,8 +1200,8 @@
       "relevance",
       "page_facts"
     ],
-    "costUsd": 0.0018181999772787093,
-    "neurons": 165.29090702533722,
+    "costUsd": 0.002605199904680252,
+    "neurons": 236.836354970932,
     "capUsd": 0.25,
     "skipped": 0,
     "errors": [
@@ -876,8 +1216,8 @@
         "trait": "public_price",
         "activeWithData": 9,
         "activeHave": 5,
-        "closedWithData": 0,
-        "closedHave": 0,
+        "closedWithData": 6,
+        "closedHave": 4,
         "supporters": [
           {
             "peerId": "fantasaur.com",
@@ -910,8 +1250,8 @@
         "trait": "free_entry",
         "activeWithData": 5,
         "activeHave": 3,
-        "closedWithData": 0,
-        "closedHave": 0,
+        "closedWithData": 4,
+        "closedHave": 3,
         "supporters": [
           {
             "peerId": "fantasaur.com",
@@ -934,8 +1274,8 @@
         "trait": "free_trial",
         "activeWithData": 9,
         "activeHave": 3,
-        "closedWithData": 0,
-        "closedHave": 0,
+        "closedWithData": 6,
+        "closedHave": 1,
         "supporters": [
           {
             "peerId": "fantasaur.com",
@@ -958,8 +1298,8 @@
         "trait": "social_proof",
         "activeWithData": 9,
         "activeHave": 3,
-        "closedWithData": 0,
-        "closedHave": 0,
+        "closedWithData": 6,
+        "closedHave": 4,
         "supporters": [
           {
             "peerId": "oscarstories.com",
@@ -982,8 +1322,8 @@
         "trait": "try_free_cta",
         "activeWithData": 7,
         "activeHave": 1,
-        "closedWithData": 0,
-        "closedHave": 0,
+        "closedWithData": 6,
+        "closedHave": 1,
         "supporters": [
           {
             "peerId": "storybooks.app",
@@ -1089,32 +1429,9 @@
     "gaps": [],
     "playbook": [
       {
-        "trait": "free_entry",
-        "observation": "3 of 5 active peers offer a free way in (free plan, freemium or free trial).",
-        "action": "Consider testing a free way in.",
-        "supporters": [
-          {
-            "peerId": "fantasaur.com",
-            "url": "https://www.fantasaur.com/",
-            "note": "Pricing model: free_trial"
-          },
-          {
-            "peerId": "oscarstories.com",
-            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
-            "note": "Pricing model: free_trial"
-          },
-          {
-            "peerId": "trydreamtime.com",
-            "url": "https://trydreamtime.com/",
-            "note": "Pricing model: free_trial"
-          }
-        ],
-        "activeHave": 3,
-        "activeWithData": 5
-      },
-      {
         "trait": "public_price",
         "observation": "5 of 9 active peers show a price on their site or store listing.",
+        "contrast": "4 of 6 closed or inactive peers did.",
         "action": "Consider testing a public price.",
         "supporters": [
           {
@@ -1147,59 +1464,34 @@
         "activeWithData": 9
       },
       {
-        "trait": "launched_on_show_hn",
-        "observation": "8 of 10 active peers launched on Show HN.",
-        "contrast": "6 of 8 closed or inactive peers did.",
-        "action": "Consider launching on Show HN.",
+        "trait": "free_entry",
+        "observation": "3 of 5 active peers offer a free way in (free plan, freemium or free trial).",
+        "contrast": "3 of 4 closed or inactive peers did.",
+        "action": "Consider testing a free way in.",
         "supporters": [
           {
             "peerId": "fantasaur.com",
-            "url": "https://news.ycombinator.com/item?id=37422725",
-            "note": "Launch: show_hn (2023-09-07)"
-          },
-          {
-            "peerId": "kidsbook.connelly.casa",
-            "url": "https://news.ycombinator.com/item?id=40029145",
-            "note": "Launch: show_hn (2024-04-14)"
-          },
-          {
-            "peerId": "kidstelltales.com",
-            "url": "https://news.ycombinator.com/item?id=42585311",
-            "note": "Launch: show_hn (2025-01-03)"
-          },
-          {
-            "peerId": "koroworld.com",
-            "url": "https://news.ycombinator.com/item?id=43322599",
-            "note": "Launch: show_hn (2025-03-10)"
+            "url": "https://www.fantasaur.com/",
+            "note": "Pricing model: free_trial"
           },
           {
             "peerId": "oscarstories.com",
-            "url": "https://news.ycombinator.com/item?id=40104023",
-            "note": "Launch: show_hn (2024-04-21)"
-          },
-          {
-            "peerId": "storybee.app",
-            "url": "https://news.ycombinator.com/item?id=38228672",
-            "note": "Launch: show_hn (2023-11-11)"
-          },
-          {
-            "peerId": "storybooks.app",
-            "url": "https://news.ycombinator.com/item?id=36153110",
-            "note": "Launch: show_hn (2023-06-01)"
+            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+            "note": "Pricing model: free_trial"
           },
           {
             "peerId": "trydreamtime.com",
-            "url": "https://news.ycombinator.com/item?id=47847287",
-            "note": "Launch: show_hn (2026-04-21)"
+            "url": "https://trydreamtime.com/",
+            "note": "Pricing model: free_trial"
           }
         ],
-        "activeHave": 8,
-        "activeWithData": 10
+        "activeHave": 3,
+        "activeWithData": 5
       }
     ],
     "mode": "launch"
   },
-  "generatedAt": "2026-11-09T00:35:12.279Z",
+  "generatedAt": "2026-11-09T03:50:40.479Z",
   "found": 274,
   "capped": true,
   "dropped": {
@@ -1290,7 +1582,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "Meditation app for sleep.",
+      "relevanceReason": "Meditation for sleep.",
       "relevanceBy": "ai"
     },
     {
@@ -1332,7 +1624,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Sleep and play app for kids.",
+      "relevanceReason": "Sleep and relaxation for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -1374,7 +1666,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Music and stories for sleep.",
+      "relevanceReason": "Audio player for music and stories.",
       "relevanceBy": "ai"
     },
     {
@@ -1458,7 +1750,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Audio player for kids' stories.",
+      "relevanceReason": "Audio player for children's stories.",
       "relevanceBy": "ai"
     },
     {
@@ -1584,7 +1876,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "Sleep and relaxation app.",
+      "relevanceReason": "Relaxation and sleep app.",
       "relevanceBy": "ai"
     },
     {
@@ -1753,7 +2045,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "Meditation and sleep app, not stories.",
+      "relevanceReason": "Meditation and sleep app.",
       "relevanceBy": "ai"
     },
     {
@@ -1838,7 +2130,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "AI story writer for novel writing.",
+      "relevanceReason": "General AI story writer for novel writing.",
       "relevanceBy": "ai"
     },
     {
@@ -1966,7 +2258,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Digital collection of Dr. Seuss books.",
+      "relevanceReason": "Collection of Dr. Seuss books.",
       "relevanceBy": "ai"
     },
     {
@@ -2009,7 +2301,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Fairy tales for bedtime.",
+      "relevanceReason": "Fairy tales and bedtime stories.",
       "relevanceBy": "ai"
     },
     {
@@ -2194,7 +2486,7 @@
         }
       },
       "relevance": "same_idea",
-      "relevanceReason": "Uses AI to generate bedtime stories for children.",
+      "relevanceReason": "Uses AI to create bedtime stories for children.",
       "relevanceBy": "ai"
     },
     {
@@ -2581,7 +2873,7 @@
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "Animated tales for kids, not specified as AI bedtime.",
+      "relevanceReason": "Animated tales for kids and parents.",
       "relevanceBy": "ai"
     },
     {
@@ -2709,7 +3001,7 @@
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "Write stories to your kids, no AI specified.",
+      "relevanceReason": "Writing stories to kids, AI not specified.",
       "relevanceBy": "ai"
     },
     {
@@ -2771,7 +3063,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "AI stories for learning multiplication, not bedtime.",
+      "relevanceReason": "AI stories used for educational multiplication purposes.",
       "relevanceBy": "ai"
     },
     {
@@ -2892,7 +3184,7 @@
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "App for collecting kids' stories from everywhere.",
+      "relevanceReason": "Platform for collecting kids' stories.",
       "relevanceBy": "ai"
     },
     {
@@ -3011,7 +3303,7 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Generates personalized AI stories for children.",
+      "relevanceReason": "AI web app generating personalized stories for children.",
       "relevanceBy": "ai"
     },
     {
@@ -3697,7 +3989,7 @@
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "Interactive story to teach kids Ruby.",
+      "relevanceReason": "Interactive story to teach Ruby programming.",
       "relevanceBy": "ai"
     },
     {
@@ -3742,7 +4034,7 @@
         }
       },
       "relevance": "unrelated",
-      "relevanceReason": "Minecraft modpack code snippet.",
+      "relevanceReason": "Minecraft modpack code.",
       "relevanceBy": "ai"
     },
     {
@@ -4243,7 +4535,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "Choose your own adventure written in Emacs Org Mode.",
+      "relevanceReason": "Choose-your-own-adventure written in Emacs Org Mode.",
       "relevanceBy": "ai"
     },
     {
@@ -4305,7 +4597,7 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Fresh AI bedtime stories for children every night.",
+      "relevanceReason": "Fresh bedtime stories for children every night.",
       "relevanceBy": "ai"
     },
     {
@@ -4367,7 +4659,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Turns photos into illustrated stories, not necessarily AI bedtime.",
+      "relevanceReason": "Turns photos into illustrated stories, likely not purely AI bedtime.",
       "relevanceBy": "ai"
     },
     {
@@ -4429,7 +4721,7 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Personalized stories for kids narrated by AI.",
+      "relevanceReason": "Personalized stories for kids narrated by AI voices.",
       "relevanceBy": "ai"
     }
   ],
@@ -4492,7 +4784,7 @@
     "peersWithProvenStatus": 51,
     "peersUnknown": 9,
     "excludedFromBaseRate": 42,
-    "aiCostUsd": 0.0018181999772787093,
+    "aiCostUsd": 0.002605199904680252,
     "aiCapUsd": 0.25
   }
 }

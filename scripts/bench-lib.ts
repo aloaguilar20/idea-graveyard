@@ -23,5 +23,5 @@ export function printBenchmark(b: Benchmark) {
   console.log(`  launch channels: ${b.launchChannels.map((c) => `${c.channel} ${c.active} active / ${c.closed} closed`).join('; ')}`);
   for (const g of b.gaps) console.log(`  GAP: ${g.text}`);
   console.log(`${b.mode === 'launch' ? 'LAUNCH PLAYBOOK' : 'PLAYBOOK'}:`);
-  b.playbook.forEach((r, i) => console.log(`  ${i + 1}. ${r.observation}${r.contrast ? ` ${r.contrast}` : ''}${r.gap ? ` ${r.gap}` : ''}\n     ${r.action}  [${r.supporters.map((s) => s.peerId).join(', ')}]`));
+  b.playbook.forEach((r, i) => console.log(`  ${i + 1}. [${r.kind}] ${r.observation}${r.contrast ? ` ${r.contrast}` : ''}${r.gap ? ` ${r.gap}` : ''}\n     ${r.action}  [${r.supporters.map((s) => s.peerId).join(', ')}]`));
 }

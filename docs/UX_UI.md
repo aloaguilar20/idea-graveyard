@@ -1,6 +1,8 @@
 # Idea Graveyard: UX y UI
 
-Versión 1.0 · 7 de noviembre de 2026 · Referencia de diseño ("el norte")
+Versión 1.1 · 9 de noviembre de 2026 · Referencia de diseño ("el norte")
+
+1.1: contrato de datos (§4.0), filas de cerrados, notas de sesgo, estados de precio, modo en vivo, mapa de mercados (§4.9) y Séance bloqueada por la tarea 1.4. Categoría: Frankenstein.
 
 Este documento manda sobre cualquier decisión de interfaz. Si una pantalla, un componente o un texto lo contradice, se cambia la pantalla o se cambia este documento a propósito, nunca en silencio. Reemplaza a `UI_UX_DESIGN.md`, `UI_2026_IMPROVEMENTS.md` y `AUTOCRITIQUE_2026.md` (recuperables en el commit `ccbcbb05`).
 
@@ -71,6 +73,12 @@ Prohibido en toda la interfaz: "copy", "copied", "will succeed", "will fail", "c
 
 ## 4. Pantallas
 
+### 4.0 Contrato de datos
+
+La UI solo lee el **report** (`src/core/report.ts`, esquema `idea-graveyard/report@1`), construido con `buildReport()` desde un análisis guardado (`public/demo/*.json`) o, más adelante, desde la API. Ningún componente lee campos internos del motor. Si a una pantalla le falta un dato, se agrega al report, no se calcula en el componente.
+
+Campos que usa cada pantalla: `headline` y `counts` (4.3), `peers[]` con `status`, `evidence`, `evidenceStrength`, `closure`, `ghost`, `laterPeers`, `relevance`, `price`, `facts`, `launch`, `visibility` (4.3, 4.4, 4.7), `benchmark` y `notes` (4.7), `coverage` (4.6).
+
 Los números, textos y estados de los bocetos son ilustrativos. Los únicos datos reales son los de `bedtime-ai.nokk.io` en 4.4, tomados de la prueba manual del 7 de noviembre de 2026 (REQUIREMENTS R4.3). En la app solo aparecen datos con evidencia.
 
 ### 4.1 Landing [F1]
@@ -139,6 +147,7 @@ Los números, textos y estados de los bocetos son ilustrativos. Los únicos dato
 - **Disposición:** una cuadrícula de lápidas, no un 3D. En escritorio, 4 columnas; en móvil, 1. El orden es por fecha de lanzamiento, para que se lea como una historia.
 - **Aparición:** las tarjetas aparecen a medida que llegan sus estados (R9), con un contador real: "Checking 12 of 21…". Nunca un spinner sin número.
 - **Filtros** por estado, con el conteo en cada uno.
+- **Apps:** las apps encontradas solo por búsqueda en la App Store se muestran como velas (siempre están vivas) con la etiqueta "App Store", pero no cuentan en la tasa base. La nota de `report.notes` lo explica debajo de la frase.
 - **Tu producto** (si entraste por URL) aparece fijo al inicio con un borde distinto y la etiqueta "Your product", fuera de la tasa base.
 - **Relevancia (🔮):** la IA clasifica cada par como "Same idea", "Adjacent" o "Unrelated" con una frase de motivo. Por defecto se ven solo los "Same idea"; los otros dos están en un filtro aparte ("Show 12 adjacent / unrelated"). La etiqueta va en color `spectral` con 🔮, porque es opinión. El usuario puede mover un par entre grupos y todo se recalcula.
 - **Descartar un par:** botón "Not a peer" en la tarjeta y en el detalle. Todo se recalcula y aparece "Undo" durante 5 segundos (R3.5).
@@ -182,6 +191,8 @@ Panel lateral en escritorio, pantalla completa en móvil.
 - **Unknown:** sin lápida ni fantasma. Se dice qué se revisó y por qué no alcanzó.
 
 ### 4.5 Séance: cambios de los sobrevivientes [F1]
+
+> **Bloqueada hasta la tarea 1.4** (diff de capturas en `src/core/changes.ts`). No se construye con datos de ejemplo.
 
 ```
 ┌───────────────────────────────────────────────────────────────────┐
@@ -247,10 +258,24 @@ Pestaña junto a "Graveyard" en los resultados. Tres bloques, de arriba abajo.
 - **El playbook va primero**, porque responde la pregunta del usuario. Cada recomendación tiene la observación contada, el contraste con los cerrados, tu brecha y los pares que la respaldan como enlaces.
 - **La acción se redacta como prueba** ("Consider testing…"), nunca como promesa. Las recomendaciones sin evidencia directa llevan 🔮 en color `spectral` y se ocultan si el usuario desactiva lo especulativo.
 - **Tus brechas** solo aparecen si entraste con URL. Si entraste con una idea, el bloque se llama "Launch playbook" y no tiene brechas (R22.6).
+- **Notas de método** (`report.notes`), siempre visibles bajo el benchmark: por ejemplo, que "launched on Show HN" describe cómo se encontraron los pares y por eso no se recomienda (R22.5a).
+- **Estados del precio:** precio con su cita y enlace · "Free" · "Free download + in-app purchases · price not public" · "No public price". Un precio hallado con IA lleva 🔮 junto a la cita verificada.
+- **Filas de cerrados:** sus precios y hechos salen de la última captura en Wayback (R22.3) y se marcan "as of <fecha de la captura>". Si no hay dato, la fila muestra lo que sí existe: vida (de lanzamiento a última señal), canal, puntos en HN y el enlace al fantasma.
 - **Ledger:** tabla de activos arriba y cerrados abajo, separados por una línea. Cada celda abre su fuente (la página de precios, la captura o el post). "—" significa sin dato, con tooltip que dice qué se buscó.
 - **Hechos de página:** al abrir una fila se ven los hechos con el fragmento de origen a la izquierda y las opiniones 🔮 en una columna aparte (R2.4, R2.5).
 - **Pocos casos:** con menos de 8 casos, solo conteos ("3 of 5"), sin porcentajes ni medianas destacadas.
 - En móvil, el ledger se muestra como tarjetas, una por par.
+
+### 4.9 Market map [F1] (R23)
+
+Pestaña "Market map" junto al ledger. Es la pieza de otra tecnología: un mapa del mundo interactivo, no una tabla más.
+
+- Coropleta en tonos de `candle`: calificaciones de las apps de la misma idea por millón de usuarios de internet. Gris para "ninguna app disponible".
+- Un punto `moss` sobre los países donde al menos una de esas apps tiene nombre localizado, y un anillo vacío donde ninguna lo tiene: es el hueco de idioma.
+- Al pasar o enfocar un país: las apps disponibles, sus calificaciones, el nombre en esa tienda y la fecha de la medición.
+- Debajo, siempre visible: "Ratings depend on iPhone share, which varies by country; this is not a measure of demand." y las fuentes (iTunes Search API, World Bank, año).
+- Tabla equivalente para lectores de pantalla y teclado (los países son focusables en el orden de la tabla).
+- Las observaciones del mapa entran al playbook con el mismo formato que el resto.
 
 ### 4.8 Pantallas de fases siguientes
 
@@ -330,6 +355,7 @@ Fuerza de la evidencia, junto a cada estado: 💎💎💎 (3 o más fuentes), �
 
 | Situación | Qué se ve |
 |---|---|
+| Análisis en vivo (2 a 3 min) | La API trabaja como un trabajo con progreso: primero devuelve los pares, después estados, relevancia, precios y hechos, en ese orden. Cada etapa reemplaza contornos por datos. Se puede salir y volver con el mismo enlace |
 | Cargando pares | "Digging through Show HN and GitHub…" con conteo real de resultados |
 | Cargando benchmark | "Reading 4 of 9 pricing pages…" con conteo real; el playbook aparece cuando termina |
 | Cargando estados | Lápidas de contorno que se llenan al llegar su estado; contador "Checking 12 of 21" |

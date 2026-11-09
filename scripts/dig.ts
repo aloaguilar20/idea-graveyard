@@ -59,6 +59,7 @@ const result = await discover(terms, ctx, (p) => {
   if (p.stage === 'checked') console.log(`${p.status} (${p.ms} ms)`);
   if (p.stage === 'pricing') console.log(`  pricing [${p.index + 1}/${p.total}] ${p.id}`);
   if (p.stage === 'facts') console.log(`  facts [${p.index + 1}/${p.total}] ${p.id}`);
+  if (p.stage === 'ghost') console.log(`  ghost [${p.index + 1}/${p.total}] ${p.id}`);
 }, {
   apps: process.argv.includes('--apps'),
   idea,

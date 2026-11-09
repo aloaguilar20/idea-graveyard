@@ -1,0 +1,214 @@
+/**
+ * The report: the only shape the UI reads (docs/UX_UI.md §4.0). Built from a saved analysis
+ * (`public/demo/*.json`, written by `npm run dig`) or, later, from the live API. Pure.
+ */
+import { exclusionReason, MIN_KNOWN_FOR_RATE, type BaseRate, type ExclusionReason } from './baseRate';
+import { buildBenchmark, type Benchmark, type BenchPrice } from './benchmark';
+import type { Coverage, SourceReport } from './coverage';
+import type { PageFacts } from './facts';
+import type { PriceMention, PricingModel } from './prices';
+import type { ClosureRange, Evidence, IsoDate, Peer, Relevance, Status } from './types';
+
+export const REPORT_SCHEMA = 'idea-graveyard/report@1';
+
+/** What `dig` saves today (schema idea-graveyard/analysis@1). Only the fields the report needs. */
+export interface SavedAnalysis {
+  idea: string;
+  generatedAt: string;
+  terms: Array<{ term: string; showHnTotal?: number; githubTotal?: number; appStoreTotal?: number; tooBroad: boolean }>;
+  peers: Peer[];
+  baseRate: BaseRate;
+  baseRateText: string;
+  exclusionsText: string | null;
+  coverage: Coverage;
+  prices?: Record<string, { model: PricingModel; entry?: PriceMention; status: 'found' | 'free_only' | 'not_public'; source?: { url: string; by?: 'patterns' | 'ai' } }>;
+  facts?: Record<string, PageFacts>;
+  userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; source?: { url: string } }; error?: string };
+  ai?: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[] };
+}
+
+/** UI labels (UX_UI §2). Data words in the app, decoration words only in titles. */
+export const STATUS_LABEL: Record<Status, string> = {
+  active: 'Active',
+  inactive: 'Inactive',
+  closed: 'Closed',
+  acquired: 'Acquired',
+  unknown: 'Unknown',
+};
+
+export interface ReportPeer {
+  id: string;
+  name: string;
+  kind: Peer['kind'];
+  url: string;
+  status: Status;
+  statusLabel: string;
+  rule: string;
+  explanation: string;
+  evidence: readonly Evidence[];
+  /** 💎 count: distinct sources behind the status (product.md, Evidence Standards). */
+  evidenceStrength: 0 | 1 | 2 | 3;
+  closure?: ClosureRange;
+  launchedAt?: IsoDate;
+  match?: Peer['match'];
+  matchedTerms: readonly string[];
+  /** 🔮 when by === 'ai'. */
+  relevance?: { value: Relevance; reason?: string; by: 'ai' | 'terms' };
+  launch?: Peer['launch'];
+  visibility?: Peer['visibility'];
+  price?: { model: PricingModel; entry?: PriceMention; status: 'found' | 'free_only' | 'not_public'; sourceUrl?: string; byAi: boolean };
+  facts?: PageFacts;
+  inBaseRate: boolean;
+  excludedBecause?: ExclusionReason;
+  /** R7.1: last live capture in Wayback, for closed and inactive peers. */
+  ghost?: { url: string; date: IsoDate; iframeUrl: string };
+  /** R7.3: same-idea peers launched after this one stopped. */
+  laterPeers: string[];
+  /** Lifespan in years (launch → last sign of life), for closed and inactive peers. */
+  lifespanYears?: number;
+}
+
+export interface Report {
+  schema: typeof REPORT_SCHEMA;
+  idea: string;
+  generatedAt: string;
+  analyzedAt: IsoDate;
+  terms: SavedAnalysis['terms'];
+  headline: { text: string; enough: boolean; known: number; active: number; minForRate: number };
+  exclusionsText: string | null;
+  /** Peers in display order: same idea first, then by launch date (UX_UI §4.3). */
+  peers: ReportPeer[];
+  counts: Record<Status, number> & { sameIdea: number; adjacent: number; unrelated: number };
+  benchmark: Benchmark;
+  /** Notes the UI must show next to the benchmark (R22.5a, R5.5). */
+  notes: string[];
+  userProduct?: SavedAnalysis['userProduct'];
+  coverage: {
+    analyzedAt: IsoDate;
+    sources: SourceReport[];
+    peersFound: number;
+    peersWithProvenStatus: number;
+    peersUnknown: number;
+    excludedFromBaseRate: number;
+    ai: { usedFor: string[]; neurons: number; costUsd: number; capUsd: number; notes: string[] };
+  };
+}
+
+function strength(evidence: readonly Evidence[]): 0 | 1 | 2 | 3 {
+  const sources = new Set(evidence.map((e) => e.source));
+  return Math.min(3, sources.size) as 0 | 1 | 2 | 3;
+}
+
+function ghostOf(p: Peer): ReportPeer['ghost'] {
+  if (p.claim.status !== 'closed' && p.claim.status !== 'inactive') return undefined;
+  const snap = [...p.claim.evidence].reverse().find((e) => e.kind === 'snapshot' && e.url.startsWith('https://web.archive.org/web/'));
+  if (!snap) return undefined;
+  // "web/<ts>/<url>" → "web/<ts>if_/<url>": the capture without the Wayback toolbar, for an iframe.
+  const iframeUrl = snap.url.replace(/\/web\/(\d{8,14})\//, '/web/$1if_/');
+  return { url: snap.url, date: snap.date, iframeUrl };
+}
+
+export function buildReport(a: SavedAnalysis): Report {
+  const prices = a.prices ?? {};
+  const facts = a.facts ?? {};
+  const same = (p: Peer) => p.relevance === undefined || p.relevance === 'same_idea';
+
+  const peers: ReportPeer[] = a.peers.map((p) => {
+    const reason = exclusionReason(p);
+    const c = p.claim;
+    const closure = c.status === 'unknown' ? undefined : c.closure;
+    const pr = prices[p.id];
+    const lifespan = closure && p.launchedAt ? (Date.parse(closure.lastAlive) - Date.parse(p.launchedAt)) / (365.25 * 86_400_000) : undefined;
+    return {
+      id: p.id,
+      name: p.name,
+      kind: p.kind,
+      url: p.url,
+      status: c.status,
+      statusLabel: STATUS_LABEL[c.status],
+      rule: c.rule,
+      explanation: c.explanation,
+      evidence: c.evidence,
+      evidenceStrength: strength(c.evidence),
+      closure,
+      launchedAt: p.launchedAt,
+      match: p.match,
+      matchedTerms: p.matchedTerms,
+      relevance: p.relevance ? { value: p.relevance, reason: p.relevanceReason, by: p.relevanceBy ?? 'ai' } : undefined,
+      launch: p.launch,
+      visibility: p.visibility,
+      price: pr ? { model: pr.model, entry: pr.entry, status: pr.status, sourceUrl: pr.source?.url, byAi: pr.source?.by === 'ai' } : undefined,
+      facts: facts[p.id],
+      inBaseRate: reason === null,
+      excludedBecause: reason ?? undefined,
+      ghost: ghostOf(p),
+      laterPeers: [],
+      lifespanYears: lifespan !== undefined && lifespan >= 0 && p.kind !== 'repo' ? Math.round(lifespan * 10) / 10 : undefined,
+    };
+  });
+
+  // R7.3: for each stopped same-idea peer, the same-idea peers launched after its last sign of life.
+  for (const p of peers) {
+    if (!p.closure || !(p.relevance === undefined || p.relevance.value === 'same_idea')) continue;
+    p.laterPeers = peers
+      .filter((q) => q.id !== p.id && q.launchedAt && q.launchedAt > p.closure!.lastAlive && (q.relevance === undefined || q.relevance.value === 'same_idea'))
+      .map((q) => q.id);
+  }
+
+  const rank = (p: ReportPeer) => (p.relevance === undefined || p.relevance.value === 'same_idea' ? 0 : p.relevance.value === 'adjacent' ? 1 : 2);
+  peers.sort((x, y) => rank(x) - rank(y) || (x.launchedAt ?? '9999').localeCompare(y.launchedAt ?? '9999') || x.id.localeCompare(y.id));
+
+  const counts = { active: 0, inactive: 0, closed: 0, acquired: 0, unknown: 0, sameIdea: 0, adjacent: 0, unrelated: 0 };
+  for (const p of a.peers) {
+    if (same(p)) {
+      counts[p.claim.status]++;
+      counts.sameIdea++;
+    } else if (p.relevance === 'adjacent') counts.adjacent++;
+    else counts.unrelated++;
+  }
+
+  const benchPrices: Record<string, BenchPrice> = Object.fromEntries(Object.entries(prices).map(([k, f]) => [k, { model: f.model, entry: f.entry, sourceUrl: f.source?.url }]));
+  const up = a.userProduct;
+  const benchmark = buildBenchmark({
+    peers: a.peers,
+    prices: benchPrices,
+    facts,
+    user: up?.facts || up?.price ? { facts: up.facts, price: up.price ? { model: up.price.model, entry: up.price.entry, sourceUrl: up.price.source?.url } : undefined, label: 'your page' } : undefined,
+  });
+
+  const notes: string[] = [];
+  if (benchmark.traits.some((t) => t.trait === 'launched_on_show_hn' && t.activeWithData > 0)) {
+    notes.push('Most peers here were found by searching Show HN, so "launched on Show HN" describes how we found them, not what made them last.');
+  }
+  if (a.baseRate.excluded.app_search_only > 0) {
+    notes.push('Apps found only through App Store search are left out of the rate: the App Store lists live apps only.');
+  }
+
+  // Rejected AI facts are a sign the quote check works, not a source failure.
+  const aiNotes = (a.ai?.errors ?? []).filter(Boolean);
+  const sources = a.coverage.sources.map((s) => (s.source === 'ai' && s.reason && /rejected/.test(s.reason) ? { source: s.source, state: 'checked' as const } : s));
+
+  return {
+    schema: REPORT_SCHEMA,
+    idea: a.idea,
+    generatedAt: a.generatedAt,
+    analyzedAt: a.coverage.analyzedAt,
+    terms: a.terms,
+    headline: { text: a.baseRateText, enough: a.baseRate.enough, known: a.baseRate.known, active: a.baseRate.active, minForRate: MIN_KNOWN_FOR_RATE },
+    exclusionsText: a.exclusionsText,
+    peers,
+    counts,
+    benchmark,
+    notes,
+    userProduct: a.userProduct,
+    coverage: {
+      analyzedAt: a.coverage.analyzedAt,
+      sources,
+      peersFound: a.coverage.peersFound,
+      peersWithProvenStatus: a.coverage.peersWithProvenStatus,
+      peersUnknown: a.coverage.peersUnknown,
+      excludedFromBaseRate: a.coverage.excludedFromBaseRate,
+      ai: { usedFor: a.ai?.usedFor ?? [], neurons: a.ai?.neurons ?? 0, costUsd: a.ai?.costUsd ?? a.coverage.aiCostUsd, capUsd: a.ai?.capUsd ?? a.coverage.aiCapUsd, notes: aiNotes },
+    },
+  };
+}
