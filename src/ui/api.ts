@@ -43,6 +43,8 @@ export interface DeckResult extends ProvidedProduct {
   label: 'your pitch deck';
   preview: string;
   rejected: Array<{ field: string; quote: string }>;
+  /** 🔮 Suggested search description, from a checked deck quote. */
+  idea?: { text: string; quote: string };
 }
 
 export async function uploadDeck(file: File): Promise<DeckResult> {

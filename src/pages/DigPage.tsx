@@ -15,7 +15,17 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
   const [edited, setEdited] = useState<string[] | null>(null);
   const [newTerm, setNewTerm] = useState('');
   const [apps, setApps] = useState(true);
-  const [product, setProduct] = useState<YourProduct>({ kind: 'none' });
+  const [product, setProductState] = useState<YourProduct>({ kind: 'none' });
+  const [ideaFromDeck, setIdeaFromDeck] = useState(false);
+  // A deck with a suggested idea fills an empty idea field; the user can still edit it.
+  const setProduct = (p: YourProduct) => {
+    setProductState(p);
+    if (p.kind === 'deck' && p.deck.idea && !idea.trim()) {
+      setIdea(p.deck.idea.text);
+      setEdited(null);
+      setIdeaFromDeck(true);
+    }
+  };
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState<Progress>();
   const [partial, setPartial] = useState<Report>();
@@ -84,9 +94,20 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         <h1>Describe your idea. We'll find who tried it and what became of them.</h1>
         <form className="row" style={{ marginTop: 16 }} onSubmit={(e) => (e.preventDefault(), dig())}>
           <label htmlFor="idea" className="sr-only">Your idea</label>
-          <input id="idea" className="input" placeholder="e.g. AI bedtime stories for kids" value={idea} disabled={running} onChange={(e) => (setIdea(e.target.value), setEdited(null))} />
+          <input id="idea" className="input" placeholder="e.g. AI bedtime stories for kids" value={idea} disabled={running} aria-describedby="idea-hint" onChange={(e) => (setIdea(e.target.value), setEdited(null), setIdeaFromDeck(false))} />
           <button className="btn primary" type="submit" disabled={running || !idea.trim() || !terms.length}>{running ? 'Digging…' : 'Dig ▸'}</button>
         </form>
+        <div id="idea-hint" className="small" style={{ marginTop: 8, minHeight: 20 }}>
+          {!running && !idea.trim() && (
+            <span style={{ color: 'var(--candle)' }}>
+              {product.kind === 'deck' ? 'Describe the idea in a few words to start the dig: what it is and who it is for.' : 'Describe the idea in a few words, or start by adding your pitch deck below.'}
+            </span>
+          )}
+          {!running && idea.trim() && !terms.length && <span style={{ color: 'var(--candle)' }}>Add at least one search term below.</span>}
+          {!running && ideaFromDeck && idea.trim() && (
+            <span style={{ color: 'var(--spectral)' }}>🔮 Suggested from your deck. Edit it if it doesn't describe your product, then press Dig.</span>
+          )}
+        </div>
         <div style={{ marginTop: 10, fontSize: 15 }} className="muted">
           Or open a finished case:{' '}
           {DEMOS.map((d, i) => (
