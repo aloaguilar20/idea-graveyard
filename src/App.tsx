@@ -3,19 +3,19 @@ import { reportWithout, type SavedAnalysis } from './core/report';
 import { DigPage } from './pages/DigPage';
 import { GraveyardPage } from './pages/GraveyardPage';
 import { MovesPage } from './pages/MovesPage';
+import { ComparePage } from './pages/ComparePage';
 import { Nav, type Tab } from './ui/components/Nav';
-import { DEMOS } from './ui/demos';
 
 const LIVE = 'live';
 const LIVE_KEY = 'idea-graveyard:live';
 const NONE: string[] = [];
 
-type Route = { tab: 'dig'; idea?: string } | { tab: 'graveyard' | 'moves'; slug: string };
+type Route = { tab: 'dig'; idea?: string } | { tab: 'graveyard' | 'compare' | 'moves'; slug: string };
 
 function parse(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#/, '').split('?');
-  const m = /^\/case\/([a-z0-9-]+)(\/moves)?$/.exec(path);
-  if (m) return { tab: m[2] ? 'moves' : 'graveyard', slug: m[1] };
+  const m = /^\/case\/([a-z0-9-]+)(?:\/(moves|compare))?$/.exec(path);
+  if (m) return { tab: (m[2] as 'moves' | 'compare' | undefined) ?? 'graveyard', slug: m[1] };
   return { tab: 'dig', idea: new URLSearchParams(query).get('idea') ?? undefined };
 }
 
@@ -55,10 +55,10 @@ export default function App() {
     if (!slug) return;
     setLastSlug(slug);
     if (cases[slug] || slug === LIVE) return;
-    if (!DEMOS.some((d) => d.slug === slug)) return setLoadError(`There is no finished case called “${slug}”.`);
     setLoadError(undefined);
+    // Listed demos and local cases (e.g. one built from a private deck with the CLI) load the same way.
     fetch(`/demo/${slug}.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status === 404 ? `there is no finished case called “${slug}”` : `HTTP ${r.status}`))))
       .then((a: SavedAnalysis) => setCases((c) => ({ ...c, [slug]: a })))
       .catch((e: Error) => setLoadError(`Couldn't load this case: ${e.message}`));
   }, [slug, cases]);
@@ -94,6 +94,8 @@ export default function App() {
         <p role="status" className="muted" style={{ marginTop: 26 }}>{slug === LIVE ? 'This live result is gone (it only lives in this tab). ' : 'Opening the case…'}{slug === LIVE && <a href="#/">Start a new dig</a>}</p>
       ) : route.tab === 'graveyard' ? (
         <GraveyardPage key={slug} report={report} slug={route.slug} precomputed={precomputed} removed={gone} onRemove={onRemove} onRestore={onRestore} />
+      ) : route.tab === 'compare' ? (
+        <ComparePage report={report} slug={route.slug} />
       ) : (
         <MovesPage report={report} precomputed={precomputed} removed={gone.length} onRestore={() => onRestore()} />
       )}

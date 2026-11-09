@@ -2,7 +2,7 @@ import { Hono, type Context } from 'hono';
 import { bindingClient, type AiClient } from '../src/ai/client';
 import { deckFacts, DECK_TYPES, MAX_DECK_BYTES } from '../src/ai/deck';
 import { CostMeter } from '../src/ai/meter';
-import { appsStep, checkStep, ghostStep, readStep, relevanceStep, reviewsStep, searchStep, userStep, type StepDeps } from '../src/analysis/steps';
+import { appsStep, chartsStep, checkStep, ghostStep, readStep, relevanceStep, reviewsStep, searchStep, userStep, type StepDeps } from '../src/analysis/steps';
 import type { PeerDraft } from '../src/core/discovery';
 import { hostOf, isProhibited } from '../src/core/hosts';
 import { makeUserAgent, type SourceCache, type SourceContext } from '../src/sources/context';
@@ -202,6 +202,13 @@ app.post('/api/step/reviews', async (c) => {
   if (!Array.isArray(ids) || ids.length > 10 || !ids.every((x) => Number.isInteger(x) && x > 0)) throw new BadInput('appIds must be up to 10 App Store ids');
   const stores = Array.isArray(b.stores) && b.stores.length <= 2 ? b.stores.map(storeCode) : ['us'];
   return c.json(await reviewsStep(ids as number[], stores, await deps(c.env)));
+});
+// At most 3 genres × 2 lists = 6 requests per call.
+app.post('/api/step/charts', async (c) => {
+  const b = await body(c);
+  const genres = b.genreIds;
+  if (!Array.isArray(genres) || genres.length > 3 || !genres.every((g) => typeof g === 'string' && /^\d{4,5}$/.test(g))) throw new BadInput('genreIds must be up to 3 App Store genre ids');
+  return c.json(await chartsStep(storeCode(b.store), genres as string[], await deps(c.env)));
 });
 app.post('/api/step/user', async (c) => {
   const b = await body(c);

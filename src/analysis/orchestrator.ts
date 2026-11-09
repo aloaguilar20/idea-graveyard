@@ -11,10 +11,12 @@ import type { SlimApp } from '../core/appNiche';
 import type { ReviewSample } from '../core/complaints';
 import type { AppSearchSummary, SavedAnalysis } from '../core/report';
 import { appPhrases, audienceTest, fold, topicStems } from '../core/terms';
+import { detectTraits, type Traits } from '../core/appTraits';
 import type { IsoDate, Peer } from '../core/types';
 import { DEFAULT_STORES, mergeStores, type AppRecord } from '../sources/itunes';
 import type { PriceFinding } from '../sources/pricing';
-import type { AppsOut, ReadOut, RelevanceOut, ReviewsOut, SearchOut, StepFailure, UserOut } from './steps';
+import type { AppsOut, ChartsOut, ReadOut, RelevanceOut, ReviewsOut, SearchOut, StepFailure, UserOut } from './steps';
+import type { ChartSnapshot } from '../sources/charts';
 import { appPeer } from './steps';
 
 export interface Steps {
@@ -26,6 +28,7 @@ export interface Steps {
   user(url: string, budgetUsd: number): Promise<UserOut>;
   apps(phrases: string[], store: string, seeds: string[]): Promise<AppsOut>;
   reviews(appIds: number[], stores: string[]): Promise<ReviewsOut>;
+  charts(store: string, genreIds: string[]): Promise<ChartsOut>;
 }
 
 export type Stage = 'search' | 'apps' | 'check' | 'relevance' | 'read' | 'ghost' | 'user' | 'reviews' | 'done';
@@ -44,6 +47,8 @@ export interface Progress {
 export interface ProvidedProduct {
   label: 'your page' | 'your pitch deck' | 'your self-reported data';
   facts?: PageFacts;
+  /** Same trait patterns as the apps (appTraits), so you are compared like for like. */
+  traits?: Traits;
   price?: { model: PriceFinding['model']; entry?: PriceFinding['entry']; source?: { url: string } };
 }
 
@@ -109,6 +114,7 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   let appSearch: AppSearchSummary | undefined;
   const appVerdicts = new Map<string, RelevanceOut['verdicts'][string]>();
   const reviews: ReviewSample[] = [];
+  const charts: ChartSnapshot[] = [];
 
   const snapshot = (): SavedAnalysis => {
     const sources: SourceReport[] = [...new Set<SourceReport['source']>(['show_hn', 'github', 'wayback', 'http', 'dns', ...(o.apps ? (['itunes'] as const) : []), 'pages', 'ai'])].map((source) => {
@@ -128,11 +134,12 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
       apps: Object.fromEntries(
         Object.entries(apps).map(([id, a]): [string, SlimApp] => [
           id,
-          { id: a.id, name: a.name, developer: a.developer, url: a.url, rating: a.rating, reviews: a.reviews, releasedAt: a.releasedAt, lastVersionAt: a.lastVersionAt, genre: a.genre, languages: a.languages, contentRating: a.contentRating, byStore: a.byStore },
+          { id: a.id, name: a.name, developer: a.developer, url: a.url, rating: a.rating, reviews: a.reviews, releasedAt: a.releasedAt, lastVersionAt: a.lastVersionAt, genre: a.genre, languages: a.languages, contentRating: a.contentRating, byStore: a.byStore, genreIds: a.genreIds, traits: detectTraits(`${a.name}. ${a.description}`, a.languages ?? []) },
         ]),
       ),
       reviews,
       appSearch,
+      charts,
     } as SavedAnalysis;
   };
   const emit = () => o.onUpdate?.(snapshot(), { ...progress, sources: { ...progress.sources } });
@@ -320,6 +327,25 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
     .sort((a, b) => (apps[b.id].reviews ?? 0) - (apps[a.id].reviews ?? 0) || a.id.localeCompare(b.id))
     .slice(0, REVIEW_APPS)
     .map((p) => apps[p.id].id);
+  // 5c. Apple's charts for the genres of the same-idea apps (top grossing = what earns most there today).
+  const sameApps = peers.filter((p) => p.kind === 'app' && p.relevance === 'same_idea' && apps[p.id]);
+  if (sameApps.length) {
+    const genreCount = new Map<string, number>();
+    for (const p of sameApps) {
+      const g = apps[p.id].genreIds?.[0];
+      if (g) genreCount.set(g, (genreCount.get(g) ?? 0) + 1);
+    }
+    const genres = [...genreCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 2).map(([g]) => g);
+    if (genres.length) {
+      for (const store of (appSearch?.stores ?? ['us']).slice(0, 4)) {
+        progress.current = `charts ${store}`;
+        const r = await steps.charts(store, genres);
+        used('itunes', r.failures.length > 0);
+        r.failures.forEach((f) => fail(f));
+        charts.push(...r.charts);
+      }
+    }
+  }
   if (reviewApps.length) {
     const stores = (appSearch?.stores ?? ['us']).slice(0, 2);
     Object.assign(progress, { stage: 'reviews', done: 0, total: reviewApps.length, current: undefined });

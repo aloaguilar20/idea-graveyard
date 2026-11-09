@@ -4,6 +4,7 @@
  * limit said wherever it appears.
  */
 import { MIN_KNOWN_FOR_RATE } from './baseRate';
+import type { Traits } from './appTraits';
 import type { IsoDate, Peer } from './types';
 
 export interface NicheApp {
@@ -59,6 +60,9 @@ export interface SlimApp {
   languages?: string[];
   contentRating?: string;
   byStore?: Record<string, { ratings?: number; rating?: number; name: string }>;
+  genreIds?: string[];
+  /** From the store description (appTraits), computed when the analysis runs. */
+  traits?: Traits;
 }
 
 export function buildAppNiche(peers: readonly Peer[], apps: Readonly<Record<string, SlimApp>>): AppNiche | undefined {

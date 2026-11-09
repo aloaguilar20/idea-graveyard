@@ -7,6 +7,7 @@ import type { PageFacts } from '../core/facts';
 import { summarizePrices } from '../core/prices';
 import type { AiClient } from './client';
 import { extractPageFacts, type RejectedQuote } from './facts';
+import { deckOwnText, detectTraits, type Traits } from '../core/appTraits';
 import { containsQuote, parseModelJson } from './json';
 import type { CostMeter } from './meter';
 import { extractPricesWithAi } from './prices';
@@ -33,6 +34,8 @@ export interface DeckFacts {
   idea?: { text: string; quote: string };
   /** Competitors the deck names, each with a checked quote: used as App Store seeds (app-niche Req 5.2). */
   competitors?: Array<{ name: string; quote: string }>;
+  /** What the deck says the product is and does, without its competition and market pages. */
+  traits: Traits;
 }
 
 const IDEA_SYSTEM =
@@ -81,6 +84,7 @@ export async function deckFacts(name: string, markdown: string, ai: { client: Ai
     price: { model: s.model, entry: s.entry, status: s.entry ? 'found' : s.model === 'free' ? 'free_only' : 'not_public', source: { url, by } },
     rejected: rejectedQuotes,
     preview: text.replace(/\s+/g, ' ').slice(0, 240),
+    traits: detectTraits(deckOwnText(text)),
     ...(ai ? await readDeckSummary(text, ai) : {}),
   };
 }

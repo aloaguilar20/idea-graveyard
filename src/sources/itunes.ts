@@ -29,6 +29,8 @@ export interface AppRecord {
   byStore?: Record<string, { ratings?: number; rating?: number; name: string }>;
   /** App Store phrases or seeds that found it. */
   matched?: string[];
+  /** Store genre ids, primary first (charts are per genre). */
+  genreIds?: string[];
 }
 
 interface ItunesResponse {
@@ -58,6 +60,7 @@ function toApp(r: Record<string, unknown>): AppRecord | null {
     contentRating: str('contentAdvisoryRating'),
     version: str('version'),
     ratingsCurrentVersion: num('userRatingCountForCurrentVersion'),
+    genreIds: [str('primaryGenreId') ?? (num('primaryGenreId') !== undefined ? String(num('primaryGenreId')) : undefined), ...(Array.isArray(r.genreIds) ? (r.genreIds as unknown[]).map(String) : [])].filter((g, i, all): g is string => Boolean(g) && all.indexOf(g) === i),
   };
 }
 

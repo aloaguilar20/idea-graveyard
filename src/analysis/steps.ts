@@ -17,6 +17,7 @@ import { searchGithubRepos } from '../sources/github';
 import { searchShowHn } from '../sources/hn';
 import { searchApps, searchNiche, type AppRecord } from '../sources/itunes';
 import { fetchReviews } from '../sources/reviews';
+import { fetchChart, type ChartList, type ChartSnapshot } from '../sources/charts';
 import type { ReviewSample } from '../core/complaints';
 import { createPageReader, isPageRead } from '../sources/page';
 import { findAppPrice, findSitePrice, type PriceFinding } from '../sources/pricing';
@@ -48,6 +49,10 @@ export interface AppsOut {
   store: string;
   totals: Record<string, number>;
   apps: AppRecord[];
+  failures: StepFailure[];
+}
+export interface ChartsOut {
+  charts: ChartSnapshot[];
   failures: StepFailure[];
 }
 export interface ReviewsOut {
@@ -146,16 +151,37 @@ export async function reviewsStep(appIds: readonly number[], stores: readonly st
       try {
         // Only the last 24 months: for a small app the 50 most recent reviews can go back to 2017.
         const since = new Date(Date.parse(ctx.today) - 730 * 86_400_000).toISOString().slice(0, 10);
-        const reviews = (await fetchReviews(appId, store, ctx)).filter((r) => r.date >= since);
+        const all = await fetchReviews(appId, store, ctx);
+        const reviews = all.filter((r) => r.date >= since);
         out.samples.push({
           appId,
           store,
           read: reviews.length,
+          // For the review pace: a full page (50) that is all inside the window means the feed, not the window, cut it.
+          feedFull: all.length >= 50 && reviews.length === all.length,
+          oldest: reviews.length ? reviews.map((r) => r.date).sort()[0] : undefined,
           low: reviews.filter((r) => r.stars <= 3).map((r) => ({ appId, store, stars: r.stars, date: r.date, title: r.title, text: r.text.slice(0, 400), url: r.url })),
         });
       } catch (e) {
         out.failures.push({ source: 'itunes', reason: reasonOf(e) });
       }
+    }
+  }
+  return out;
+}
+
+/** Top grossing and top free for a few genres in one store: up to 6 requests. */
+export async function chartsStep(store: string, genreIds: readonly string[], { ctx }: StepDeps): Promise<ChartsOut> {
+  const out: ChartsOut = { charts: [], failures: [] };
+  const lists: ChartList[] = ['topgrossingapplications', 'topfreeapplications'];
+  for (const genreId of genreIds.slice(0, 3)) {
+    for (const list of lists) {
+      try {
+        out.charts.push(await fetchChart(store, list, genreId, ctx));
+      } catch (e) {
+        out.failures.push({ source: 'itunes', reason: reasonOf(e) });
+      }
+      await ctx.sleep(800);
     }
   }
   return out;

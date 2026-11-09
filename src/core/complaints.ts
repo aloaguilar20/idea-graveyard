@@ -21,6 +21,9 @@ export interface ReviewSample {
   appId: number;
   store: string;
   read: number;
+  /** The feed page was full and all of it inside the window: the pace comes from the span, not the window. */
+  feedFull?: boolean;
+  oldest?: IsoDate;
   low: ReviewLite[];
 }
 

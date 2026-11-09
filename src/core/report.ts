@@ -4,6 +4,8 @@
  */
 import { buildAnalysis } from './analysis';
 import { buildAppNiche, type AppNiche, type SlimApp } from './appNiche';
+import type { Traits } from './appTraits';
+import { buildCompare, type Compare } from './marketCompare';
 import { buildVoice, complaintMoves, type ReviewSample, type Voice } from './complaints';
 import { exclusionReason, MIN_KNOWN_FOR_RATE, type BaseRate, type ExclusionReason } from './baseRate';
 import { buildBenchmark, type Benchmark, type BenchPrice } from './benchmark';
@@ -26,13 +28,15 @@ export interface SavedAnalysis {
   coverage: Coverage;
   prices?: Record<string, { model: PricingModel; entry?: PriceMention; status: 'found' | 'free_only' | 'not_public'; source?: { url: string; by?: 'patterns' | 'ai' } }>;
   facts?: Record<string, PageFacts>;
-  userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; source?: { url: string } }; error?: string; label?: 'your page' | 'your pitch deck' | 'your self-reported data' };
+  userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; source?: { url: string } }; error?: string; label?: 'your page' | 'your pitch deck' | 'your self-reported data'; traits?: Traits };
   ai?: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[]; rejected?: Array<{ peerId: string; url: string; field: string; quote: string }> };
   /** App records of the app peers, keyed by peer id ("app:<id>"), without descriptions (app-niche). */
   apps?: Record<string, SlimApp>;
   /** Recent customer reviews of the top same-idea apps: counts read, low ones kept (app-niche Req 4). */
   reviews?: ReviewSample[];
   appSearch?: AppSearchSummary;
+  /** Apple's top charts for the niche's genres, on the analysis date. */
+  charts?: Array<{ store: string; genreId: string; genreName?: string; list: string; date: string; url: string; ids: number[] }>;
 }
 
 export interface AppSearchSummary {
@@ -122,6 +126,8 @@ export interface Report {
   /** What users of the top same-idea apps complain about (app-niche Req 4). */
   voice?: Voice;
   appSearch?: AppSearchSummary;
+  /** Your product next to the listed apps (prices, approach, charts, review pace). */
+  compare?: Compare;
   coverage: {
     analyzedAt: IsoDate;
     sources: SourceReport[];
@@ -312,6 +318,17 @@ export function buildReport(a: SavedAnalysis): Report {
     appNiche,
     voice,
     appSearch: a.appSearch,
+    compare: appNiche
+      ? buildCompare({
+          niche: appNiche,
+          traits: Object.fromEntries(Object.entries(a.apps ?? {}).map(([id, x]) => [id, x.traits])),
+          prices: Object.fromEntries(Object.entries(prices).map(([id, x]) => [id, { model: x.model, entry: x.entry, sourceUrl: x.source?.url }])),
+          charts: a.charts ?? [],
+          reviews: a.reviews ?? [],
+          today: a.coverage.analyzedAt,
+          you: up ? { label: up.label ?? 'your page', traits: up.traits, price: up.price } : undefined,
+        })
+      : undefined,
     coverage: {
       analyzedAt: a.coverage.analyzedAt,
       sources,

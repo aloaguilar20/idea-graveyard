@@ -39,6 +39,7 @@ export const remoteSteps: Steps = {
   user: (url, budgetUsd) => postWithRetry('/api/step/user', { url, budgetUsd }),
   apps: (phrases, store, seeds) => postWithRetry('/api/step/apps', { phrases, store, seeds }),
   reviews: (appIds, stores) => postWithRetry('/api/step/reviews', { appIds, stores }),
+  charts: (store, genreIds) => postWithRetry('/api/step/charts', { store, genreIds }),
 };
 
 export interface DeckResult extends ProvidedProduct {
@@ -48,6 +49,7 @@ export interface DeckResult extends ProvidedProduct {
   /** 🔮 Suggested search description, from a checked deck quote. */
   idea?: { text: string; quote: string };
   competitors?: Array<{ name: string; quote: string }>;
+  traits?: import('../core/appTraits').Traits;
 }
 
 export async function uploadDeck(file: File): Promise<DeckResult> {

@@ -61,7 +61,7 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         paceMs: 1500,
         sleep,
         userUrl: product.kind === 'url' ? product.url : undefined,
-        provided: product.kind === 'deck' ? { label: 'your pitch deck', facts: product.deck.facts, price: product.deck.price } : undefined,
+        provided: product.kind === 'deck' ? { label: 'your pitch deck', facts: product.deck.facts, price: product.deck.price, traits: product.deck.traits } : undefined,
         seeds: product.kind === 'deck' ? product.deck.competitors?.map((c) => c.name) : undefined,
         onUpdate: (a, p) => {
           setProgress(p);

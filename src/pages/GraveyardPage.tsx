@@ -108,7 +108,8 @@ export function GraveyardPage({ report, slug, precomputed, removed, onRemove, on
       )}
       <div className="row" style={{ marginTop: 16 }}>
         <a className="btn primary" href={`#/case/${slug}/moves`}>What should I do with this? ▸</a>
-        {!report.userProduct && <a className="btn" href={`#/?idea=${encodeURIComponent(report.idea)}`}>Compare my product</a>}
+        {report.compare && <a className="btn" href={`#/case/${slug}/compare`}>{report.userProduct ? 'Compare with my app' : 'Compare the apps'}</a>}
+        {!report.userProduct && <a className="btn" href={`#/?idea=${encodeURIComponent(report.idea)}`}>Add my product</a>}
       </div>
 
       <section className="grid2" style={{ marginTop: 26, alignItems: 'start' }}>

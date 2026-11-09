@@ -54,3 +54,7 @@ Thumbs.db
 
 # Validation raw responses
 scripts/validation/out/raw/
+
+# Local cases built from private decks: never committed
+public/demo/biblicuentos*.json
+market-brief-*.md

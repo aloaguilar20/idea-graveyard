@@ -13,6 +13,10 @@ import { makeUserAgent, type SourceContext } from '../src/sources/context';
 import { runAnalysis } from '../src/analysis/orchestrator';
 import { localSteps } from '../src/analysis/local';
 import { restClient } from '../src/ai/client';
+import { deckFacts } from '../src/ai/deck';
+import { CostMeter } from '../src/ai/meter';
+import type { ProvidedProduct } from '../src/analysis/orchestrator';
+import { basename } from 'node:path';
 import { fileCache } from './file-cache';
 
 function loadEnv(): Record<string, string> {
@@ -61,13 +65,31 @@ const ai = !process.argv.includes('--no-ai') && env.CLOUDFLARE_ACCOUNT_ID && env
       fetch: (u, init) => fetch(u, { ...init, signal: AbortSignal.timeout(60_000) }),
     })
   : null;
+// --deck <file>: the same reading as /api/deck (Workers AI toMarkdown through the REST API, then deckFacts).
+let provided: ProvidedProduct | undefined;
+let deckSeeds: string[] = [];
+const deckPath = arg('deck');
+if (deckPath) {
+  if (!env.CLOUDFLARE_ACCOUNT_ID || !env.CLOUDFLARE_AI_TOKEN) throw new Error('--deck needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_AI_TOKEN in .env');
+  const form = new FormData();
+  form.append('files', new Blob([readFileSync(deckPath)]), basename(deckPath));
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/ai/tomarkdown`, { method: 'POST', headers: { Authorization: `Bearer ${env.CLOUDFLARE_AI_TOKEN}` }, body: form });
+  const data = (await res.json()) as { result?: Array<{ format: string; data?: string }> };
+  const md = data.result?.[0]?.format === 'markdown' ? data.result[0].data ?? '' : '';
+  if (!md.trim()) throw new Error('Could not read text from the deck');
+  const d = await deckFacts(basename(deckPath), md, ai ? { client: ai, meter: new CostMeter(0.05) } : null);
+  provided = { label: 'your pitch deck', facts: d.facts, price: d.price, traits: d.traits };
+  deckSeeds = d.competitors?.map((c) => c.name) ?? [];
+  console.log(`Deck: ${d.idea?.text ?? '(no idea suggested)'} · price ${d.price?.entry?.amount ?? '-'} ${d.price?.entry?.period ?? ''} · traits ${Object.keys(d.traits.has).join(', ')} · competitors ${deckSeeds.join(', ') || 'none'}`);
+}
 let lastLine = '';
 const saved = await runAnalysis(localSteps({ ctx, ai }), {
   idea,
   terms,
   apps: process.argv.includes('--apps'),
   stores: arg('stores')?.split(',').map((x) => x.trim()).filter(Boolean),
-  seeds: arg('seeds')?.split(',').map((x) => x.trim()).filter(Boolean),
+  seeds: [...(arg('seeds')?.split(',').map((x) => x.trim()).filter(Boolean) ?? []), ...deckSeeds].filter((x, i, all) => all.indexOf(x) === i).slice(0, 5),
+  provided,
   userUrl: arg('url'),
   today,
   sleep: ctx.sleep,
