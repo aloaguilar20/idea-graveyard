@@ -108,3 +108,17 @@ Caso Biblia infantil, mismos términos, con y sin IA:
 **Precios:** de 14 apps y sitios activos de la misma idea, ninguno publica precio en su descripción ni en su web; el paso con IA tampoco encontró ninguno, y no rechazó ninguno inventado. Las dos apps con precio de la corrida anterior (Minno, videos; Bible Quiz, trivia) quedaron como `adjacent`. Es un dato para el benchmark de Biblicuentos: "0 of 14 active kids Bible apps publish a price; 4 mention in-app purchases".
 
 **Pendiente:** 106 s está dentro de los 2 minutos de R6, pero la relevancia tarda 30 s de una vez; en la UI conviene mostrar los pares antes de que llegue.
+
+## 7. Hechos de página (8 nov, tarea 1.6c)
+
+AI bedtime stories con IA: 9 activos de la misma idea (8 sitios y 1 app).
+
+| Hecho | Con dato | Ejemplo (cita de la página) |
+|---|---|---|
+| Promesa | 9 de 9 | storybooks.app: "Turn your child into a remarkable reader with personalized stories" |
+| Público (🔮 opinión) | 6 de 9 | storybee.app: "Parents of children aged …" |
+| CTA | 7 de 9 | storybooks.app: "Try Free for 7 Days" · fantasaur.com: "Create a story" |
+| Prueba social | 4 de 9 | oscarstories.com: testimonials, logos, user counts |
+| Precio | 5 de 8 sitios | storybooks $4.99/mo, fantasaur $4.95/mo con prueba gratis, storybee $7/mo, oscarstories $4.08/mo, dreamtime £7/mo |
+
+Se rechazó 1 hecho de la IA porque su cita no estaba en la página. Costo total de IA del análisis: 166 neurons (USD 0,0018). Tiempo: 156 s; Wayback respondió lento esta vez (algunos pares tardaron más de un minuto), así que pasó los 2 minutos de R6.

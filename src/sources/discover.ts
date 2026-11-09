@@ -8,7 +8,9 @@ import { searchShowHn } from './hn';
 import { checkDns, checkSite } from './site';
 import { createWaybackClient } from './wayback';
 import { searchApps, type AppRecord } from './itunes';
-import { createPageReader } from './page';
+import { createPageReader, isPageRead } from './page';
+import { extractPageFacts } from '../ai/facts';
+import type { PageFacts } from '../core/facts';
 import { findAppPrice, findSitePrice, type AiDeps, type PriceFinding } from './pricing';
 import { classifyRelevance } from '../ai/relevance';
 import { CostMeter } from '../ai/meter';
@@ -32,6 +34,10 @@ export interface DiscoveryResult {
   /** R22.1b: price findings for active peers, by peer id. */
   prices: Record<string, PriceFinding>;
   apps: Record<string, AppRecord>;
+  /** R2.4: facts for same-idea active peers, by peer id. */
+  facts: Record<string, PageFacts>;
+  /** Facts of the user's own page, when a URL was given. */
+  userProduct?: { url: string; facts?: PageFacts; error?: string };
   ai: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[] };
 }
 
@@ -45,6 +51,8 @@ export interface DiscoverOptions {
   /** null = no AI: term fallback for relevance, patterns only for prices. */
   ai?: AiClient | null;
   aiCapUsd?: number;
+  /** The user's own product page (R2.1, R2.2). */
+  userUrl?: string;
 }
 
 export const MAX_APP_PEERS = 20;
@@ -102,7 +110,8 @@ export type DiscoveryProgress =
   | { stage: 'grouped'; peers: number; found: number }
   | { stage: 'checking'; index: number; total: number; id: string }
   | { stage: 'checked'; index: number; total: number; id: string; status: string; ms: number }
-  | { stage: 'pricing'; index: number; total: number; id: string };
+  | { stage: 'pricing'; index: number; total: number; id: string }
+  | { stage: 'facts'; index: number; total: number; id: string };
 
 export async function discover(
   terms: readonly string[],
@@ -198,9 +207,11 @@ export async function discover(
 
   // R22.1b: price chain for active peers (sites first, then apps), up to options.priceActive.
   const prices: Record<string, PriceFinding> = {};
+  const facts: Record<string, PageFacts> = {};
   const limit = options.priceActive ?? 12;
+  const reader = createPageReader(ctx);
+  let factsRejected = 0;
   if (limit > 0) {
-    const reader = createPageReader(ctx);
     // Only peers judged the same idea feed the benchmark (R3.7).
     const active = peers.filter((p) => p.claim.status === 'active' && p.kind !== 'repo' && p.relevance === 'same_idea');
     // Sites and apps each get their own quota; apps by review count (the visibility signal).
@@ -214,7 +225,43 @@ export async function discover(
         fail(failures, 'pages', reasonOf(e), 1);
       }
     }
+
+    // R2.4: page facts for the same peers. Home pages are already cached by the price chain.
+    for (const [index, p] of pick.entries()) {
+      onProgress({ stage: 'facts', index, total: pick.length, id: p.id });
+      try {
+        if (p.kind === 'app') {
+          const a = apps[p.id];
+          const r = await extractPageFacts({ url: a.url, via: 'app_store_description', title: a.name, text: a.description }, aiDeps);
+          facts[p.id] = r.facts;
+          factsRejected += r.rejected;
+        } else {
+          const page = await reader.read(`https://${p.id}/`);
+          if (!isPageRead(page)) continue;
+          const r = await extractPageFacts({ ...page, via: page.via }, aiDeps);
+          facts[p.id] = r.facts;
+          factsRejected += r.rejected;
+        }
+      } catch (e) {
+        fail(failures, 'pages', reasonOf(e), 1);
+      }
+    }
   }
+
+  // R2.1–R2.3: the user's own page.
+  let userProduct: DiscoveryResult['userProduct'];
+  if (options.userUrl) {
+    const page = await reader.read(options.userUrl);
+    if (isPageRead(page)) {
+      const r = await extractPageFacts({ ...page, via: page.via }, aiDeps).catch(() => null);
+      userProduct = r ? { url: options.userUrl, facts: r.facts } : { url: options.userUrl, error: 'facts could not be extracted' };
+      if (r) factsRejected += r.rejected;
+    } else {
+      userProduct = { url: options.userUrl, error: `We couldn't read that page (${page.reason}).` };
+    }
+  }
+  if (Object.values(facts).some((f) => f.promise?.by === 'ai' || f.audience)) usedFor.push('page_facts');
+  if (factsRejected) aiErrors.push(`${factsRejected} AI facts rejected: quote not found on the page`);
 
   if (Object.values(prices).some((f) => f.source?.by === 'ai')) usedFor.push('prices');
   if (meter.skipped) aiErrors.push(`${meter.skipped} AI calls skipped: budget reached`);
@@ -235,6 +282,8 @@ export async function discover(
     dropped: grouped.dropped,
     prices,
     apps,
+    facts,
+    userProduct,
     ai: { usedFor, costUsd: meter.spentUsd, neurons: meter.spentNeurons, capUsd: meter.capUsd, skipped: meter.skipped, errors: aiErrors },
   };
 }

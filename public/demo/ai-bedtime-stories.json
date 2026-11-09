@@ -45,6 +45,11 @@
           "step": "pricing_path",
           "url": "https://kidstelltales.com/pricing",
           "outcome": "no price (live)"
+        },
+        {
+          "step": "ai",
+          "url": "https://kidstelltales.com/",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
@@ -68,7 +73,8 @@
       "source": {
         "url": "https://www.storybooks.app/pricing",
         "via": "live",
-        "step": "pricing_link"
+        "step": "pricing_link",
+        "by": "patterns"
       },
       "tried": [
         {
@@ -85,23 +91,26 @@
       "status": "found"
     },
     "fantasaur.com": {
-      "model": "paid",
+      "model": "free_trial",
       "entry": {
         "amount": 4.95,
         "currency": "USD",
+        "period": "month",
         "quote": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
       },
       "mentions": [
         {
           "amount": 4.95,
           "currency": "USD",
+          "period": "month",
           "quote": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
         }
       ],
       "source": {
         "url": "https://www.fantasaur.com/",
         "via": "live",
-        "step": "home"
+        "step": "home",
+        "by": "patterns"
       },
       "tried": [
         {
@@ -149,7 +158,8 @@
       "source": {
         "url": "https://storybee.app/pricing",
         "via": "live",
-        "step": "pricing_link"
+        "step": "pricing_link",
+        "by": "patterns"
       },
       "tried": [
         {
@@ -178,6 +188,11 @@
           "step": "pricing_path",
           "url": "https://kidsbook.connelly.casa/pricing",
           "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://kidsbook.connelly.casa/",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
@@ -185,9 +200,10 @@
     "oscarstories.com": {
       "model": "free_trial",
       "entry": {
-        "amount": 0.25,
+        "amount": 4.08,
         "currency": "USD",
-        "quote": "ry Buy 30 coins Bedtime 80 coins $19.99 $0.25 / story Buy 80 coins Prices i"
+        "period": "month",
+        "quote": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
       },
       "mentions": [
         {
@@ -210,6 +226,7 @@
         {
           "amount": 0.5,
           "currency": "USD",
+          "perUnit": true,
           "quote": "ce, use anytime. Starter 10 coins $4.99 $0.50 / story Buy 10 coins Most pop"
         },
         {
@@ -220,13 +237,15 @@
         {
           "amount": 0.33,
           "currency": "USD",
+          "perUnit": true,
           "quote": "oins Most popular Family 30 coins $9.99 $0.33 / story Buy 30 coins Bedtime"
         }
       ],
       "source": {
         "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
         "via": "wayback",
-        "step": "pricing_path"
+        "step": "pricing_path",
+        "by": "patterns"
       },
       "tried": [
         {
@@ -237,27 +256,10 @@
         {
           "step": "pricing_path",
           "url": "https://oscarstories.com/pricing",
-          "outcome": "price 0.25 USD"
+          "outcome": "price 4.08 USD"
         }
       ],
       "status": "found"
-    },
-    "trystorytime.com": {
-      "model": "unknown",
-      "mentions": [],
-      "tried": [
-        {
-          "step": "home",
-          "url": "https://trystorytime.com/",
-          "outcome": "no price (live)"
-        },
-        {
-          "step": "pricing_link",
-          "url": "https://trystorytime.com/pricing",
-          "outcome": "no price (live)"
-        }
-      ],
-      "status": "not_public"
     },
     "koroworld.com": {
       "model": "unknown",
@@ -272,6 +274,11 @@
           "step": "pricing_path",
           "url": "https://koroworld.com/pricing",
           "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://koroworld.com/",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
@@ -286,9 +293,10 @@
       },
       "mentions": [
         {
-          "amount": 9,
+          "amount": 9.99,
           "currency": "GBP",
-          "quote": "uded. Cancel any time. Dreamtime Family £ 9 . 99 / month Billed through t"
+          "period": "month",
+          "quote": "uded. Cancel any time. Dreamtime Family £ 9 . 99 / month Billed through the Ap"
         },
         {
           "amount": 7,
@@ -305,7 +313,8 @@
       "source": {
         "url": "https://trydreamtime.com/",
         "via": "live",
-        "step": "home"
+        "step": "home",
+        "by": "patterns"
       },
       "tried": [
         {
@@ -316,94 +325,29 @@
       ],
       "status": "found"
     },
-    "tendollaradventure.com": {
-      "model": "paid",
-      "entry": {
-        "amount": 1,
-        "currency": "USD",
-        "quote": "hievements Daphne's Cumulative Earnings $ 1,044 Super Entrepreneur Sticke"
-      },
-      "mentions": [
-        {
-          "amount": 16,
-          "currency": "USD",
-          "quote": "s very savings-minded. He ended up with $16 - $10 at the end! He made lem"
-        },
-        {
-          "amount": 10,
-          "currency": "USD",
-          "quote": "savings-minded. He ended up with $16 - $10 at the end! He made lemonade,"
-        },
-        {
-          "amount": 1,
-          "currency": "USD",
-          "quote": "hievements Daphne's Cumulative Earnings $ 1,044 Super Entrepreneur Sticke"
-        },
-        {
-          "amount": 4,
-          "currency": "USD",
-          "quote": "sing an optional piggy bank. Daphne has $ 4 Understand the \"why\" behind c"
-        },
-        {
-          "amount": 2,
-          "currency": "USD",
-          "quote": "ic explainer. Daphne had $16. She spent $2 on animal shelter donation 16"
-        },
-        {
-          "amount": 14,
-          "currency": "USD",
-          "quote": "er donation 16 - 2 = 14 Daphne then had $14. She spent $1 on Cinnamon's h"
-        }
-      ],
-      "source": {
-        "url": "https://tendollaradventure.com/",
-        "via": "live",
-        "step": "home"
-      },
-      "tried": [
-        {
-          "step": "home",
-          "url": "https://tendollaradventure.com/",
-          "outcome": "price 1 USD"
-        }
-      ],
-      "status": "found"
-    },
-    "shkspr.mobi": {
+    "app:6757948021": {
       "model": "unknown",
       "mentions": [],
       "tried": [
         {
-          "step": "home",
-          "url": "https://shkspr.mobi/",
-          "outcome": "no price (live)"
-        },
-        {
-          "step": "pricing_path",
-          "url": "https://shkspr.mobi/pricing",
-          "outcome": "http_error 404"
-        }
-      ],
-      "status": "not_public"
-    },
-    "app:719219382": {
-      "model": "in_app_purchases",
-      "mentions": [],
-      "tried": [
-        {
           "step": "app_description",
-          "url": "https://apps.apple.com/us/app/epic-kids-books-reading/id719219382?uo=4",
+          "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4",
           "outcome": "no price"
         },
         {
           "step": "home",
-          "url": "https://www.getepic.com",
+          "url": "https://popia.app",
           "outcome": "no price (live)"
         },
         {
           "step": "pricing_path",
-          "url": "https://www.getepic.com/pricing",
+          "url": "https://popia.app/pricing",
           "outcome": "no price (live)"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4",
+          "outcome": "no plans (0 rejected)"
         }
       ],
       "status": "not_public"
@@ -710,7 +654,221 @@
       "genre": "Utilities"
     }
   },
-  "generatedAt": "2026-11-08T23:24:00.889Z",
+  "facts": {
+    "kidstelltales.com": {
+      "url": "https://kidstelltales.com/",
+      "via": "live",
+      "socialProof": [],
+      "promise": {
+        "value": "Personalized AI adventures that spark your child",
+        "quote": "Personalized AI adventures that spark your child",
+        "by": "ai"
+      }
+    },
+    "storybooks.app": {
+      "url": "https://www.storybooks.app/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Try Free for 7 Days",
+        "quote": "Try Free for 7 Days",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "testimonials",
+          "quote": "What a great tool. I have kids, it is always hard to come up with my own ideas as they like new stories all the time. Now I can make new stories fast, and your tool elevates the whole game! This is a ",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Turn your child into a remarkable reader with personalized stories.",
+        "quote": "Turn your child into a remarkable reader",
+        "by": "ai"
+      }
+    },
+    "fantasaur.com": {
+      "url": "https://www.fantasaur.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Create a story",
+        "quote": "Create a story",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Create personalized bedtime stories with original illustrations and natural narration in 36 languages.",
+        "quote": "Create AI bedtime stories with original pictures and natural audio narration in 36 languages.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "parents with children",
+        "quote": "Fantasaur is designed as a tool for parents to create amusing bedtime stories you read or listen to together with your children.",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "storybee.app": {
+      "url": "https://storybee.app/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Create",
+        "quote": "Create",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "s No ads, ever 5,000+ stories 11,000+ families Works in any phone or tablet",
+          "by": "patterns"
+        },
+        {
+          "value": "testimonials",
+          "quote": "-founder & COO @ Remote Santa Loved by all ❤️ Wall of love + Users J",
+          "by": "patterns"
+        }
+      ],
+      "promise": {
+        "value": "Create personalized, illustrated, and audio-narrated bedtime stories for children aged 2–13.",
+        "quote": "Create magical bedtime stories that adapt to ages 2–13. Personalized, illustrated, and audio-narrated stories made just for your child.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Parents of children aged 2–13.",
+        "quote": "ages 2–13",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "kidsbook.connelly.casa": {
+      "url": "https://kidsbook.connelly.casa/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Make my story ✦",
+        "quote": "Make my story ✦",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Turn a bedtime idea into an illustrated story your child can keep.",
+        "quote": "Turn a bedtime idea into a book. Describe an adventure, choose a few details, and we’ll make an illustrated story your child can keep.",
+        "by": "ai"
+      }
+    },
+    "oscarstories.com": {
+      "url": "https://oscarstories.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Download Bedtime Stories",
+        "quote": "Download Bedtime Stories",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "testimonials",
+          "quote": "ries Home About Lora Moneyfox Testimonials FAQ English Create your own B",
+          "by": "patterns"
+        },
+        {
+          "value": "logos",
+          "quote": "–14. Free now! Try free now → As seen in AI story generator for kids Y",
+          "by": "patterns"
+        },
+        {
+          "value": "user_counts",
+          "quote": "100k +",
+          "by": "ai"
+        },
+        {
+          "value": "press",
+          "quote": "As seen in AI story generator for kids",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Create personalized, educational bedtime stories for children using AI.",
+        "quote": "Create your own bedtime stories for your children using AI.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "parents",
+        "quote": "Loved by parents worldwide.",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "koroworld.com": {
+      "url": "https://koroworld.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Create a story New",
+        "quote": "Create a story New",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Bring siblings closer through personalized stories featuring unique adventures and heroes.",
+        "quote": "Bring Siblings Closer Through Personalized Stories",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "kids and siblings",
+        "quote": "Bedtime Stories for Kids",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "trydreamtime.com": {
+      "url": "https://trydreamtime.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Get the app",
+        "quote": "Get the app",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "A new, personalized, and beautifully illustrated bedtime story every night.",
+        "quote": "A new bedtime story, every night",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Children from newborns to preschool age.",
+        "quote": "Baby Under 1 Toddler 1–2 years Preschool 3–4 years",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "app:6757948021": {
+      "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4",
+      "via": "app_store_description",
+      "socialProof": [],
+      "promise": {
+        "value": "Create AI characters, interactive stories, and evolving fictional worlds.",
+        "quote": "Create AI characters, enter interactive stories, and build fictional worlds that evolve with every conversation.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "storytellers, creators, dreamers, and fiction lovers",
+        "quote": "Whether you are a storyteller, creator, dreamer, fiction lover, or someone looking for a richer AI storytelling experience",
+        "by": "ai",
+        "opinion": true
+      }
+    }
+  },
+  "ai": {
+    "usedFor": [
+      "relevance",
+      "page_facts"
+    ],
+    "costUsd": 0.001820899943232536,
+    "neurons": 165.53635847568512,
+    "capUsd": 0.25,
+    "skipped": 0,
+    "errors": [
+      "1 AI facts rejected: quote not found on the page"
+    ]
+  },
+  "generatedAt": "2026-11-09T00:02:06.768Z",
   "found": 274,
   "capped": true,
   "dropped": {
@@ -748,7 +906,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Calm stories for sleep.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1244690083",
@@ -778,7 +939,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Meditation for sleep app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1306719339",
@@ -808,7 +972,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Sleep, relax, and play app for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1412039719",
@@ -838,7 +1005,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Music and stories for sleep.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1435813450",
@@ -868,7 +1038,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Read-aloud kids' books app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1504496868",
@@ -898,7 +1071,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Audio player for kids' stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1534413894",
@@ -928,7 +1104,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Magical storytime app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:1670723178",
@@ -958,7 +1137,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "AI author tool for book creation.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:314498713",
@@ -988,7 +1170,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Relaxation and sleep app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:467067115",
@@ -1019,7 +1204,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bedtime stories for learning to read.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:474207297",
@@ -1049,7 +1237,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Reading app for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:493145008",
@@ -1079,7 +1270,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Sleep and meditation app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:571800810",
@@ -1109,7 +1303,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Meditation and sleep app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:6451038161",
@@ -1139,7 +1336,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Personal AI companion app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:6478595172",
@@ -1170,7 +1370,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "General AI story writer for novel writing.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:6757948021",
@@ -1201,7 +1404,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI stories and creators app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:719219382",
@@ -1232,7 +1438,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Digital library of kids' books and reading.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:909110675",
@@ -1262,7 +1471,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Digital collection of Dr. Seuss books.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:947235578",
@@ -1293,7 +1505,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Fairy tales and bedtime stories app.",
+      "relevanceBy": "ai"
     },
     {
       "id": "app:977016099",
@@ -1324,7 +1539,10 @@
             "note": "Latest version released"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bedtime books for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "bedtime-ai.nokk.io",
@@ -1386,7 +1604,10 @@
           "start": "2025-11-10",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI generated bedtime stories with images and audio.",
+      "relevanceBy": "ai"
     },
     {
       "id": "bedtimefable.ai",
@@ -1443,7 +1664,10 @@
           "start": "2026-04-16",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Uses AI to create bedtime stories for children.",
+      "relevanceBy": "ai"
     },
     {
       "id": "bedtimestories.ai",
@@ -1494,7 +1718,10 @@
             "note": "Responds with HTTP 200 (https://bedtimestories.ai/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI tool to make kids stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "bedtimestories.pro",
@@ -1551,7 +1778,10 @@
           "start": "2025-10-07",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "LLM wrapper for bedtime stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "beru-bedtime-stories.vercel.app",
@@ -1595,7 +1825,10 @@
             "note": "Responds with HTTP 200 (https://beru-bedtime-stories.vercel.app/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI generates and reads bedtime stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "bravekids.app",
@@ -1651,7 +1884,10 @@
           "start": "2026-06-15",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated customized bedtime stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "crazystory.xyz",
@@ -1708,7 +1944,10 @@
           "start": "2026-02-19",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-powered storybook generator for kids with audio.",
+      "relevanceBy": "ai"
     },
     {
       "id": "doggobo.com",
@@ -1764,7 +2003,10 @@
           "start": "2025-10-08",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Animated tales for kids and parents.",
+      "relevanceBy": "ai"
     },
     {
       "id": "fantasaur.com",
@@ -1815,7 +2057,10 @@
             "note": "Responds with HTTP 200 (https://www.fantasaur.com/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-driven choose-your-own-adventure bedtime stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "getsunrise.us",
@@ -1870,7 +2115,10 @@
           "start": "2020-10-20",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Platform to write stories to your kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "greatbookshomeschool.com",
@@ -1921,7 +2169,10 @@
             "note": "Responds with HTTP 404 (https://www.nautilushomeschool.com/story-multiplier)"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "AI stories used for educational multiplication purposes.",
+      "relevanceBy": "ai"
     },
     {
       "id": "hushwillow.com",
@@ -1965,7 +2216,10 @@
             "note": "Responds with HTTP 403 (https://www.hushwillow.com/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Personalized, narrated bedtime stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "justprecious.net",
@@ -2020,7 +2274,10 @@
           "start": "2023-10-30",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Platform for collecting kids' stories from everywhere.",
+      "relevanceBy": "ai"
     },
     {
       "id": "kidcast.fm",
@@ -2072,7 +2329,10 @@
             "note": "Responds with HTTP 200 (https://kidcast.fm/)"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Personalized audio stories for kids, but not AI generated.",
+      "relevanceBy": "ai"
     },
     {
       "id": "kiddiegpt.vercel.app",
@@ -2117,7 +2377,10 @@
             "note": "No response: fetch failed"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI web app generating personalized stories for children.",
+      "relevanceBy": "ai"
     },
     {
       "id": "kidsbook.connelly.casa",
@@ -2168,7 +2431,10 @@
             "note": "Responds with HTTP 200 (https://kidsbook.connelly.casa/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI kids book generator.",
+      "relevanceBy": "ai"
     },
     {
       "id": "kidstelltales.com",
@@ -2220,7 +2486,10 @@
             "note": "Responds with HTTP 200 (https://kidstelltales.com/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Interactive AI bedtime stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "kidtalesai.com",
@@ -2276,7 +2545,10 @@
           "start": "2025-04-02",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Generates children's stories with AI.",
+      "relevanceBy": "ai"
     },
     {
       "id": "koroworld.com",
@@ -2327,7 +2599,10 @@
             "note": "Responds with HTTP 200 (https://koroworld.com/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Studio-quality children stories created by AI.",
+      "relevanceBy": "ai"
     },
     {
       "id": "musings-mr.net",
@@ -2378,7 +2653,10 @@
             "note": "Responds with HTTP 200 (https://hungermountaini.com/writing/)"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Interactive GenAI experience for Little Golden Books.",
+      "relevanceBy": "ai"
     },
     {
       "id": "oscarstories.com",
@@ -2429,7 +2707,10 @@
             "note": "Responds with HTTP 200 (https://oscarstories.com/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Personalized bedtime stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:ballance/wedlib",
@@ -2463,7 +2744,10 @@
           "start": "2015-10-06",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "MadLib style story writing tool.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:glaforge/bedtimestories",
@@ -2498,7 +2782,10 @@
           "start": "2023-10-17",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Generates kid stories using PaLM API.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:markipthemudkip/in-class-project-2",
@@ -2532,7 +2819,10 @@
           "start": "2022-06-04",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Random text about bee aviation.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:qhvssonic/mommy-story-on-device",
@@ -2562,7 +2852,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "On-device AI bedtime story app for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:qixuanhou/mapping-my-break",
@@ -2596,7 +2889,10 @@
           "start": "2016-01-25",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Java files for an electronic artifact game.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:theapo/aistories",
@@ -2626,7 +2922,10 @@
             "note": "Last push"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-powered children's bedtime story generator.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:tpdorsey/rubystory",
@@ -2660,7 +2959,10 @@
           "start": "2014-02-01",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Teaches kids Ruby through interactive stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "repo:xantipo/hexxit-modpack",
@@ -2694,7 +2996,10 @@
           "start": "2015-02-13",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Minecraft modpack code snippet.",
+      "relevanceBy": "ai"
     },
     {
       "id": "shkspr.mobi",
@@ -2744,7 +3049,10 @@
             "note": "Responds with HTTP 200 (https://shkspr.mobi/blog/2012/11/python-pals-write-a-worry/)"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Short stories to teach kids Python.",
+      "relevanceBy": "ai"
     },
     {
       "id": "soozie.xyz",
@@ -2800,7 +3108,10 @@
           "start": "2024-07-16",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bespoke AI-generated bedtime stories for children.",
+      "relevanceBy": "ai"
     },
     {
       "id": "stefanom.github.io",
@@ -2849,7 +3160,10 @@
           "start": "2024-07-18",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Hardware device that tells bedtime stories.",
+      "relevanceBy": "ai"
     },
     {
       "id": "storybee.app",
@@ -2900,7 +3214,10 @@
             "note": "Responds with HTTP 200 (https://storybee.app/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Uses AI to create stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "storybooks.app",
@@ -2951,7 +3268,10 @@
             "note": "Responds with HTTP 200 (https://www.storybooks.app/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated bedtime stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "talebotai.com",
@@ -3002,7 +3322,10 @@
             "note": "Responds with HTTP 403 (https://www.lighthouseacademypenang.com/special-education)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated personalized bedtime stories for kids.",
+      "relevanceBy": "ai"
     },
     {
       "id": "tba",
@@ -3057,7 +3380,10 @@
           "start": "2013-08-09",
           "end": "2026-11-08"
         }
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Byte Night Bedtime Story site, no AI mentioned.",
+      "relevanceBy": "ai"
     },
     {
       "id": "tendollaradventure.com",
@@ -3107,7 +3433,10 @@
             "note": "Responds with HTTP 200 (https://tendollaradventure.com/)"
           }
         ]
-      }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Choose your own adventure written in Emacs Org Mode.",
+      "relevanceBy": "ai"
     },
     {
       "id": "trydreamtime.com",
@@ -3158,7 +3487,10 @@
             "note": "Responds with HTTP 200 (https://trydreamtime.com/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Fresh AI bedtime stories for children every night.",
+      "relevanceBy": "ai"
     },
     {
       "id": "trystorytime.com",
@@ -3209,7 +3541,10 @@
             "note": "Responds with HTTP 200 (https://trystorytime.com/)"
           }
         ]
-      }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Turns photos into illustrated stories, not necessarily AI bedtime.",
+      "relevanceBy": "ai"
     },
     {
       "id": "whimsyapp.com",
@@ -3260,30 +3595,38 @@
             "note": "Responds with HTTP 200 (https://www.whimsyaudio.com/)"
           }
         ]
-      }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Personalized stories for kids narrated by AI voices.",
+      "relevanceBy": "ai"
     }
   ],
   "baseRate": {
-    "known": 31,
-    "active": 13,
-    "inactive": 7,
-    "closed": 11,
+    "known": 18,
+    "active": 10,
+    "inactive": 1,
+    "closed": 7,
     "acquired": 0,
-    "medianLifespanYears": 0.7,
-    "lifespanSample": 18,
+    "medianLifespanYears": 1.1,
+    "lifespanSample": 7,
     "enough": true,
     "excluded": {
-      "unknown_status": 9,
+      "unknown_status": 6,
       "user_product": 0,
-      "not_same_idea": 0,
+      "not_same_idea": 16,
       "app_search_only": 20
     }
   },
-  "baseRateText": "Of 31 attempts with a known status, 13 are still active (42%). Median lifespan of closed or inactive attempts: 0.7 years (18 cases).",
-  "exclusionsText": "Not counted: 9 with unknown status, 20 found only through App Store search, which lists live apps only.",
+  "baseRateText": "Of 18 attempts with a known status, 10 are still active (56%). Median lifespan of closed or inactive attempts: 1.1 years (7 cases).",
+  "exclusionsText": "Not counted: 6 with unknown status, 16 not the same idea, 20 found only through App Store search, which lists live apps only.",
   "coverage": {
     "analyzedAt": "2026-11-08",
     "sources": [
+      {
+        "source": "ai",
+        "state": "failed",
+        "reason": "1 AI facts rejected: quote not found on the page"
+      },
       {
         "source": "dns",
         "state": "checked"
@@ -3316,8 +3659,8 @@
     "peersFound": 60,
     "peersWithProvenStatus": 51,
     "peersUnknown": 9,
-    "excludedFromBaseRate": 29,
-    "aiCostUsd": 0,
+    "excludedFromBaseRate": 42,
+    "aiCostUsd": 0.001820899943232536,
     "aiCapUsd": 0.25
   }
 }

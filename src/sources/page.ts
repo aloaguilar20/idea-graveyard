@@ -67,7 +67,15 @@ export function createPageReader(ctx: SourceContext) {
     }
   }
 
-  async function read(url: string, opts: { allowWayback?: boolean } = {}): Promise<PageRead | PageFailure> {
+  // One read per URL per analysis: pricing and page facts share the same home pages.
+  const cache = new Map<string, Promise<PageRead | PageFailure>>();
+  function read(url: string, opts: { allowWayback?: boolean } = {}): Promise<PageRead | PageFailure> {
+    const key = `${url}|${opts.allowWayback !== false}`;
+    if (!cache.has(key)) cache.set(key, readUncached(url, opts));
+    return cache.get(key)!;
+  }
+
+  async function readUncached(url: string, opts: { allowWayback?: boolean } = {}): Promise<PageRead | PageFailure> {
     if (!(await robotsAllowed(url))) return { requestedUrl: url, reason: 'robots_disallow' };
     const live = await fetchHtml(url);
     if (live && live.status >= 200 && live.status < 300 && live.html) {

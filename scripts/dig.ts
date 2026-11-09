@@ -55,9 +55,11 @@ const result = await discover(terms, ctx, (p) => {
   if (p.stage === 'checking') process.stdout.write(`  [${p.index + 1}/${p.total}] ${p.id} … `);
   if (p.stage === 'checked') console.log(`${p.status} (${p.ms} ms)`);
   if (p.stage === 'pricing') console.log(`  pricing [${p.index + 1}/${p.total}] ${p.id}`);
+  if (p.stage === 'facts') console.log(`  facts [${p.index + 1}/${p.total}] ${p.id}`);
 }, {
   apps: process.argv.includes('--apps'),
   idea,
+  userUrl: arg('url'),
   ai: !process.argv.includes('--no-ai') && env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_AI_TOKEN
     ? restClient({ accountId: env.CLOUDFLARE_ACCOUNT_ID, apiToken: env.CLOUDFLARE_AI_TOKEN, fetch })
     : null,
@@ -70,9 +72,11 @@ console.log(`AI: used for [${result.ai.usedFor.join(', ')}], ${result.ai.neurons
 for (const t of result.terms) if (t.tooBroad) console.log(`  ! "${t.term}" is broad: ${t.showHnTotal} Show HN results`);
 console.log(`\n${analysis.baseRateText}\n${analysis.exclusionsText ?? ''}\n${describeCoverage(analysis.coverage)}`);
 for (const [id, f] of Object.entries(result.prices)) console.log(`  $ ${id.slice(0, 40).padEnd(40)} ${f.status.padEnd(10)} ${f.model.padEnd(16)} ${f.entry ? `${f.entry.currency} ${f.entry.amount}${f.entry.period ? '/' + f.entry.period : ''} via ${f.source?.step}${f.source?.by === 'ai' ? ' (AI, quote checked)' : ''}` : ''}`);
+for (const [id, f] of Object.entries(result.facts)) console.log(`  » ${id.slice(0, 30).padEnd(30)} promise: ${(f.promise?.value ?? '—').slice(0, 50).padEnd(50)} | for: ${(f.audience?.value ?? '—').slice(0, 25).padEnd(25)} | cta: ${f.primaryCta?.value ?? '—'} | proof: ${f.socialProof.map((s) => s.value).join(',') || '—'}`);
+if (result.userProduct) console.log(`  YOUR PRODUCT ${result.userProduct.url}: ${result.userProduct.error ?? JSON.stringify(result.userProduct.facts)}`);
 console.log(`Found ${result.found} (capped: ${result.capped}), dropped ${JSON.stringify(result.dropped)}, ${Math.round((Date.now() - t0) / 1000)} s`);
 
 mkdirSync('public/demo', { recursive: true });
-const out = { schema: 'idea-graveyard/analysis@1', idea, terms: result.terms, prices: result.prices, apps: result.apps, generatedAt: new Date().toISOString(), found: result.found, capped: result.capped, dropped: result.dropped, ...analysis };
+const out = { schema: 'idea-graveyard/analysis@1', idea, terms: result.terms, prices: result.prices, apps: result.apps, facts: result.facts, userProduct: result.userProduct, ai: result.ai, generatedAt: new Date().toISOString(), found: result.found, capped: result.capped, dropped: result.dropped, ...analysis };
 writeFileSync(`public/demo/${slug}.json`, JSON.stringify(out, null, 2));
 console.log(`Saved public/demo/${slug}.json`);
