@@ -1,4 +1,4 @@
-import { findCta, findSocialProof, type Fact, type PageFacts, type SocialProofKind } from '../core/facts';
+import { findCta, findSocialProof, isMarketSize, type Fact, type PageFacts, type SocialProofKind } from '../core/facts';
 import type { AiClient } from './client';
 import { containsQuote, parseModelJson } from './json';
 import type { CostMeter } from './meter';
@@ -70,6 +70,7 @@ export async function extractPageFacts(page: PageInput, ai: { client: AiClient; 
   facts.primaryCta = facts.primaryCta ?? take(parsed.primary_cta, false, 'main button');
   for (const p of parsed.social_proof ?? []) {
     if (!p.kind || !KINDS.has(p.kind) || facts.socialProof.some((f) => f.value === p.kind)) continue;
+    if (p.quote && isMarketSize(p.quote)) continue;
     if (!p.quote || !containsQuote(source, p.quote)) {
       rejected++;
       if (p.quote) rejectedQuotes.push({ field: `social proof (${p.kind})`, quote: p.quote.slice(0, 200) });

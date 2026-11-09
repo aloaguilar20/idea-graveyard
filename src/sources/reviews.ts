@@ -1,0 +1,60 @@
+import { toIsoDate } from '../core/dates';
+import type { IsoDate } from '../core/types';
+import { getJson, type SourceContext } from './context';
+
+/**
+ * iTunes customer-reviews RSS (app-niche Req 4.1). Same host as the Search API (itunes.apple.com),
+ * public, no key. Returns up to 50 of the most recent reviews per page and storefront.
+ */
+export interface Review {
+  appId: number;
+  store: string;
+  stars: number;
+  date: IsoDate;
+  title: string;
+  text: string;
+  version?: string;
+  /** The RSS feed for this app and store: the feed has no per-review link. */
+  url: string;
+}
+
+type Label = { label?: string };
+interface RssEntry {
+  'im:rating'?: Label;
+  'im:version'?: Label;
+  updated?: Label;
+  title?: Label;
+  content?: Label;
+}
+
+export const reviewsUrl = (appId: number, store: string) => `https://itunes.apple.com/${store}/rss/customerreviews/page=1/id=${appId}/sortby=mostrecent/json`;
+
+/** Parses the feed. The feed returns one object instead of an array when there is one entry, and older feeds put the app itself first (no rating). */
+export function parseReviews(data: unknown, appId: number, store: string): Review[] {
+  const raw = (data as { feed?: { entry?: RssEntry | RssEntry[] } })?.feed?.entry;
+  const entries = Array.isArray(raw) ? raw : raw ? [raw] : [];
+  const url = reviewsUrl(appId, store);
+  const out: Review[] = [];
+  for (const e of entries) {
+    const stars = Number(e['im:rating']?.label);
+    // The feed's local date (e.g. "2026-11-03T14:54:38-07:00" → 2026-11-03): the day the reviewer saw.
+    const date = e.updated?.label ? toIsoDate(e.updated.label) : undefined;
+    if (!Number.isInteger(stars) || stars < 1 || stars > 5 || !date) continue;
+    out.push({
+      appId,
+      store,
+      stars,
+      date,
+      title: (e.title?.label ?? '').slice(0, 160),
+      text: (e.content?.label ?? '').replace(/\s+/g, ' ').trim().slice(0, 1200),
+      version: e['im:version']?.label,
+      url,
+    });
+  }
+  return out;
+}
+
+export async function fetchReviews(appId: number, store: string, ctx: SourceContext): Promise<Review[]> {
+  if (!/^[a-z]{2}$/.test(store) || !Number.isInteger(appId)) throw new Error('invalid app or store');
+  return parseReviews(await getJson<unknown>(ctx, 'itunes', reviewsUrl(appId, store)), appId, store);
+}

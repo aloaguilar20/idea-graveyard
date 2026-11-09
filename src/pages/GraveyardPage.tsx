@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ExclusionReason } from '../core/baseRate';
 import type { Report, ReportPeer } from '../core/report';
+import { AppNicheTable, nicheHeadline } from '../ui/components/AppNiche';
 import { DeathCertificate } from '../ui/components/DeathCertificate';
 import { HowWeKnow } from '../ui/components/HowWeKnow';
 import { Lifelines } from '../ui/components/Lifelines';
@@ -49,9 +50,16 @@ const firstFocus = (peers: ReportPeer[]) =>
   [...peers].sort((a, b) => Number(Boolean(b.ghost)) - Number(Boolean(a.ghost)) || b.evidenceStrength - a.evidenceStrength || b.evidence.length - a.evidence.length)[0]?.id;
 
 export function GraveyardPage({ report, slug, precomputed, removed, onRemove, onRestore }: { report: Report; slug: string; precomputed: boolean; removed: string[]; onRemove: (id: string) => void; onRestore: (ids?: string[]) => void }) {
+  const niche = report.appNiche;
+  // App-niche Req 6.2: with too few web cases, the listed apps lead.
+  // The app niche leads when it is the larger set or the web set is too small (app-niche Req 6.2).
+  const [view, setView] = useState<'apps' | 'web'>(() => (niche && (!report.headline.enough || niche.count >= report.cohort.ids.length) ? 'apps' : 'web'));
+  const nicheIds = useMemo(() => new Set(niche?.apps.slice(0, 24).map((a) => a.id) ?? []), [niche]);
+  const nichePeers = useMemo(() => report.peers.filter((p) => nicheIds.has(p.id)), [report, nicheIds]);
   const cohort = useMemo(() => report.peers.filter((p) => p.inBaseRate), [report]);
-  const others = useMemo(() => report.peers.filter((p) => !p.inBaseRate), [report]);
-  const [focusId, setFocusId] = useState<string | undefined>(() => firstFocus(cohort));
+  const others = useMemo(() => report.peers.filter((p) => !p.inBaseRate && !nicheIds.has(p.id)), [report, nicheIds]);
+  const shown = view === 'apps' ? nichePeers : cohort;
+  const [focusId, setFocusId] = useState<string | undefined>(() => (view === 'apps' ? niche?.apps[0]?.id : firstFocus(cohort)));
   const [undo, setUndo] = useState<{ id: string; name: string }>();
   const certRef = useRef<HTMLDivElement>(null);
   const focus = report.peers.find((p) => p.id === focusId) ?? report.peers.find((p) => p.id === firstFocus(cohort));
@@ -72,16 +80,32 @@ export function GraveyardPage({ report, slug, precomputed, removed, onRemove, on
     setFocusId(undefined);
     onRemove(id);
   };
-  const undated = cohort.filter((p) => !p.launchedAt);
+  const undated = shown.filter((p) => !p.launchedAt);
   const groups = (Object.keys(EXCLUDED) as ExclusionReason[]).map((r) => ({ r, peers: others.filter((p) => p.excludedBecause === r) })).filter((g) => g.peers.length);
 
   return (
     <>
       <div style={{ marginTop: 26 }} className="kicker">
-        {report.idea} · {report.cohort.active + report.cohort.gone} products with a known fate · analyzed {fmtDate(report.analyzedAt)}
+        {report.idea} · {view === 'apps' && niche ? `${niche.count} listed apps in ${niche.stores.map((s) => s.toUpperCase()).join(', ')}` : `${report.cohort.active + report.cohort.gone} products with a known fate`} · analyzed {fmtDate(report.analyzedAt)}
       </div>
-      <Headline report={report} />
-      {report.notes.length > 0 && <p className="muted small" style={{ maxWidth: 880 }}>{report.notes.filter((n) => /App Store/.test(n)).join(' ')}</p>}
+      {view === 'apps' && niche ? (
+        <>
+          <h1>{nicheHeadline(niche).h1}</h1>
+          <p className="lede">{nicheHeadline(niche).lede}</p>
+          <p className="muted small" style={{ maxWidth: 880 }}>{niche.note}</p>
+        </>
+      ) : (
+        <>
+          <Headline report={report} />
+          {report.notes.length > 0 && <p className="muted small" style={{ maxWidth: 880 }}>{report.notes.filter((n) => /App Store/.test(n)).join(' ')}</p>}
+        </>
+      )}
+      {niche && (
+        <div className="row" role="tablist" aria-label="Which products" style={{ marginTop: 10, gap: 4 }}>
+          <button role="tab" className="tab" aria-selected={view === 'apps'} aria-current={view === 'apps' ? 'page' : undefined} onClick={() => (setView('apps'), setFocusId(niche.apps[0]?.id))}>App Store · {niche.count}</button>
+          <button role="tab" className="tab" aria-selected={view === 'web'} aria-current={view === 'web' ? 'page' : undefined} onClick={() => (setView('web'), setFocusId(firstFocus(cohort)))}>Web and code · {cohort.length}</button>
+        </div>
+      )}
       <div className="row" style={{ marginTop: 16 }}>
         <a className="btn primary" href={`#/case/${slug}/moves`}>What should I do with this? ▸</a>
         {!report.userProduct && <a className="btn" href={`#/?idea=${encodeURIComponent(report.idea)}`}>Compare my product</a>}
@@ -89,8 +113,8 @@ export function GraveyardPage({ report, slug, precomputed, removed, onRemove, on
 
       <section className="grid2" style={{ marginTop: 26, alignItems: 'start' }}>
         <div className="card" style={{ padding: '16px 18px 10px' }}>
-          <h2 style={{ fontSize: 24 }}>Lifelines, from launch to last sign of life</h2>
-          <Lifelines report={report} peers={cohort} focusId={focus?.id} onFocus={open} />
+          <h2 style={{ fontSize: 24 }}>{view === 'apps' ? 'Lifelines, from launch to latest version' : 'Lifelines, from launch to last sign of life'}</h2>
+          <Lifelines report={report} peers={view === 'apps' ? [...shown].sort((a, b) => (a.launchedAt ?? '').localeCompare(b.launchedAt ?? '')) : shown} focusId={focus?.id} onFocus={open} apps={view === 'apps'} />
           {undated.length > 0 && (
             <p className="muted small">
               Without a launch date, not drawn:{' '}
@@ -120,6 +144,11 @@ export function GraveyardPage({ report, slug, precomputed, removed, onRemove, on
           {focus ? <DeathCertificate key={focus.id} report={report} peer={focus} onFocus={open} onRemove={remove} /> : <div className="card muted">Choose a product to open its record.</div>}
         </div>
       </section>
+      {view === 'apps' && niche && (
+        <section style={{ marginTop: 22 }}>
+          <AppNicheTable niche={niche} onFocus={open} focusId={focus?.id} />
+        </section>
+      )}
 
       {undo && (
         <div className="card" role="status" style={{ position: 'fixed', bottom: 20, left: '50%', transform: 'translateX(-50%)', zIndex: 10, display: 'flex', gap: 14, alignItems: 'center' }}>

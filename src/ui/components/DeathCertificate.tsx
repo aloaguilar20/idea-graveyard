@@ -93,6 +93,27 @@ export function DeathCertificate({ report, peer, onFocus, onRemove }: { report: 
         </p>
       )}
 
+      {(() => {
+        const a = peer.kind === 'app' ? report.appNiche?.apps.find((x) => x.id === peer.id) : undefined;
+        if (!a) return null;
+        const stores = Object.entries(a.byStore);
+        return (
+          <div style={{ marginTop: 14, borderTop: '1px solid var(--line)', paddingTop: 12, fontSize: 15, lineHeight: 1.6 }}>
+            <div className="kicker">In the store today</div>
+            <div className="mono small" style={{ marginTop: 4 }}>
+              {stores.map(([s, v]) => `${s.toUpperCase()} ${v.ratings?.toLocaleString('en-US') ?? 0} ratings${v.rating ? ` · ${v.rating.toFixed(2)}★` : ''}`).join('  |  ')}
+            </div>
+            {stores.some(([, v]) => v.name !== a.name) && (
+              <div className="small muted">Listed as: {[...new Set(stores.map(([s, v]) => `${v.name} (${s.toUpperCase()})`))].join(' · ')}</div>
+            )}
+            <div className="small muted">
+              {a.languages.length ? `Declares ${a.languages.length} ${a.languages.length === 1 ? 'language' : 'languages'}: ${a.languages.slice(0, 8).join(', ')}${a.languages.length > 8 ? '…' : ''}` : 'No languages declared'}
+              {a.contentRating ? ` · rated ${a.contentRating}` : ''} · source: iTunes Search API, {fmtDate(report.analyzedAt)}
+            </div>
+          </div>
+        );
+      })()}
+
       {peer.facts?.promise && (
         <div style={{ marginTop: 14, borderTop: '1px solid var(--line)', paddingTop: 12, fontSize: 15, lineHeight: 1.5 }}>
           <div className="kicker">What its page said{peer.facts.via === 'wayback' ? `, as of its last capture` : ''}</div>

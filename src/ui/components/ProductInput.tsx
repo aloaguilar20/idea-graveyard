@@ -70,6 +70,9 @@ export function ProductInput({ value, onChange, disabled }: { value: YourProduct
             {price?.entry ? <li>Planned price: {priceText(price.entry)} · {price.model.replace('_', ' ')}</li> : price && <li>Planned model: {price.model.replace('_', ' ')}</li>}
             {facts?.socialProof.map((s, i) => <li key={i}>Proof ({s.value}): “{cleanQuote(s.quote, 100)}”</li>)}
             {!facts?.promise && !price && <li className="muted">We found no promise or price we could quote from this file.</li>}
+            {value.deck.competitors?.length ? (
+              <li>Competitors named: {value.deck.competitors.map((c) => c.name).join(', ')} <span className="muted">(searched by name in the App Store)</span></li>
+            ) : null}
             {value.deck.rejected.map((r, i) => (
               <li key={`r${i}`} className="muted">
                 <del>“{cleanQuote(r.quote, 100)}”</del> offered as the {r.field}; not in your file, so left out.

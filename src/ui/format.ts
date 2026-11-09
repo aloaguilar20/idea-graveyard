@@ -31,6 +31,7 @@ export const whereRead = (url: string, analyzedAt: string) => {
   const m = /web\.archive\.org\/web\/(\d{8})/.exec(url);
   if (m) return `Wayback capture, ${fmtDate(`${m[1].slice(0, 4)}-${m[1].slice(4, 6)}-${m[1].slice(6, 8)}`)}`;
   if (url.startsWith('deck:')) return 'your pitch deck';
+  if (/\/rss\/customerreviews\//.test(url)) return 'App Store review';
   return `live page, ${fmtDate(analyzedAt)}`;
 };
 

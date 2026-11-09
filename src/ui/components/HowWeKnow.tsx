@@ -49,6 +49,14 @@ export function HowWeKnow({ report, removed, precomputed, onRestore }: { report:
               </li>
             ))}
           </ul>
+          {report.appSearch && (
+            <p className="small" style={{ marginTop: 10, lineHeight: 1.55 }}>
+              App Store: {report.appSearch.phrases.length} phrases{report.appSearch.seeds.length ? ` and ${report.appSearch.seeds.length} named competitors` : ''} in the {report.appSearch.stores.map((s) => s.toUpperCase()).join(', ')} stores found {report.appSearch.candidates} apps;{' '}
+              {report.appSearch.offTopic} never mention the topic, {report.appSearch.unrelated} were judged a different idea 🔮, {report.appSearch.kept} were kept.
+              {report.voice && ` Reviews: the ${report.voice.read} most recent of ${report.voice.apps.length} apps (iTunes RSS).`}{' '}
+              <span className="muted">Not covered: Google Play (no public API, and its pages are off limits to us).</span>
+            </p>
+          )}
           {failed.map((s) => (
             <p key={s.source} className="warn" style={{ marginTop: 8 }}>
               {SOURCE_NAME[s.source] ?? s.source}: {(s.reason ?? '').replace(/\s*\([0-9a-f-]{36}\)/g, '').replace(/(AiError: )+/g, '')}{s.peersAffected ? ` (${plural(s.peersAffected, 'product')} not fully checked)` : ''}

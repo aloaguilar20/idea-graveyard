@@ -15,7 +15,9 @@ import type { Peer, PeerSignals } from '../core/types';
 import { SourceError, type SourceContext } from '../sources/context';
 import { searchGithubRepos } from '../sources/github';
 import { searchShowHn } from '../sources/hn';
-import { searchApps, type AppRecord } from '../sources/itunes';
+import { searchApps, searchNiche, type AppRecord } from '../sources/itunes';
+import { fetchReviews } from '../sources/reviews';
+import type { ReviewSample } from '../core/complaints';
 import { createPageReader, isPageRead } from '../sources/page';
 import { findAppPrice, findSitePrice, type PriceFinding } from '../sources/pricing';
 import { checkDns, checkSite } from '../sources/site';
@@ -42,6 +44,16 @@ export interface SearchOut {
   failures: StepFailure[];
 }
 
+export interface AppsOut {
+  store: string;
+  totals: Record<string, number>;
+  apps: AppRecord[];
+  failures: StepFailure[];
+}
+export interface ReviewsOut {
+  samples: ReviewSample[];
+  failures: StepFailure[];
+}
 export interface ReadOut {
   price?: PriceFinding;
   facts?: PageFacts;
@@ -96,6 +108,56 @@ export async function searchStep(term: string, withApps: boolean, { ctx }: StepD
     out.appStoreTotal = ap.value.total;
     out.apps = ap.value.apps;
   } else if (ap.status === 'rejected') failures.push({ source: 'itunes', reason: reasonOf(ap.reason) });
+  return out;
+}
+
+/** One storefront: the niche phrases, then the seeds (competitors named by the user or the deck). About 12 requests. */
+export async function appsStep(phrases: readonly string[], store: string, seeds: readonly string[], { ctx }: StepDeps): Promise<AppsOut> {
+  const out: AppsOut = { store, totals: {}, apps: [], failures: [] };
+  try {
+    const niche = await searchNiche(phrases, store, ctx);
+    out.totals = niche.totals;
+    out.apps = niche.apps;
+    if (seeds.length) {
+      // Seeds: the top results of a name search only, so a brand name doesn't pull in the whole store.
+      const s = await searchNiche(seeds, store, ctx, { limit: 3 });
+      const known = new Set(out.apps.map((a) => a.id));
+      for (const a of s.apps) {
+        const e = out.apps.find((x) => x.id === a.id);
+        if (e) e.matched = [...new Set([...(e.matched ?? []), ...(a.matched ?? []).map((m) => `seed:${m}`)])];
+        else if (!known.has(a.id)) out.apps.push({ ...a, matched: (a.matched ?? []).map((m) => `seed:${m}`) });
+      }
+    }
+  } catch (e) {
+    out.failures.push({ source: 'itunes', reason: reasonOf(e) });
+  }
+  return out;
+}
+
+/** Recent reviews (RSS) for a few apps and stores; keeps only reviews of 3 stars or less, cut to 400 characters. */
+export async function reviewsStep(appIds: readonly number[], stores: readonly string[], { ctx }: StepDeps): Promise<ReviewsOut> {
+  const out: ReviewsOut = { samples: [], failures: [] };
+  let last = 0;
+  for (const appId of appIds) {
+    for (const store of stores) {
+      const wait = 1500 - (ctx.clock() - last);
+      if (last && wait > 0) await ctx.sleep(wait);
+      last = ctx.clock();
+      try {
+        // Only the last 24 months: for a small app the 50 most recent reviews can go back to 2017.
+        const since = new Date(Date.parse(ctx.today) - 730 * 86_400_000).toISOString().slice(0, 10);
+        const reviews = (await fetchReviews(appId, store, ctx)).filter((r) => r.date >= since);
+        out.samples.push({
+          appId,
+          store,
+          read: reviews.length,
+          low: reviews.filter((r) => r.stars <= 3).map((r) => ({ appId, store, stars: r.stars, date: r.date, title: r.title, text: r.text.slice(0, 400), url: r.url })),
+        });
+      } catch (e) {
+        out.failures.push({ source: 'itunes', reason: reasonOf(e) });
+      }
+    }
+  }
   return out;
 }
 

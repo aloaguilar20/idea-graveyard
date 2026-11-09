@@ -6,6 +6,7 @@ import { localSteps } from '../analysis/local';
 import { buildReport } from '../core/report';
 import { searchGithubRepos } from './github';
 import { searchShowHn } from './hn';
+import { parseReviews } from './reviews';
 import { checkSite } from './site';
 import { createWaybackClient, parseCdx, WAYBACK_MIN_GAP_MS } from './wayback';
 
@@ -42,6 +43,18 @@ describe('Show HN adapter', () => {
     expect(r.tooBroad).toBe(false);
     expect(r.candidates[0]).toMatchObject({ url: 'https://talebotai.com/', date: '2023-09-09', source: 'show_hn' });
     expect(r.candidates.every((c) => c.sourceUrl.startsWith('https://news.ycombinator.com/item?id='))).toBe(true);
+  });
+});
+
+describe('iTunes reviews RSS', () => {
+  it('parses rating, local date and text (recorded response, Bible for kids Bedtime stories)', () => {
+    const r = parseReviews(JSON.parse(fixture('itunes-reviews-1606903165.json')), 1606903165, 'us');
+    expect(r.length).toBe(3);
+    expect(r[0]).toMatchObject({ stars: 2, date: '2026-11-03', version: '1.44.2', store: 'us' });
+    expect(r[0].text).toContain('you have to pay');
+    expect(r[0].url).toBe('https://itunes.apple.com/us/rss/customerreviews/page=1/id=1606903165/sortby=mostrecent/json');
+    // One entry comes back as an object, not an array.
+    expect(parseReviews({ feed: { entry: JSON.parse(fixture('itunes-reviews-1606903165.json')).feed.entry[0] } }, 1, 'us')).toHaveLength(1);
   });
 });
 

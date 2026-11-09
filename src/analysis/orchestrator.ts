@@ -7,11 +7,14 @@ import { buildAnalysis } from '../core/analysis';
 import type { SourceReport } from '../core/coverage';
 import { groupCandidates, type Candidate } from '../core/discovery';
 import type { PageFacts } from '../core/facts';
-import type { SavedAnalysis } from '../core/report';
+import type { SlimApp } from '../core/appNiche';
+import type { ReviewSample } from '../core/complaints';
+import type { AppSearchSummary, SavedAnalysis } from '../core/report';
+import { appPhrases, audienceTest, fold, topicStems } from '../core/terms';
 import type { IsoDate, Peer } from '../core/types';
-import type { AppRecord } from '../sources/itunes';
+import { DEFAULT_STORES, mergeStores, type AppRecord } from '../sources/itunes';
 import type { PriceFinding } from '../sources/pricing';
-import type { ReadOut, RelevanceOut, SearchOut, StepFailure, UserOut } from './steps';
+import type { AppsOut, ReadOut, RelevanceOut, ReviewsOut, SearchOut, StepFailure, UserOut } from './steps';
 import { appPeer } from './steps';
 
 export interface Steps {
@@ -21,9 +24,11 @@ export interface Steps {
   read(target: { id: string; kind: 'site' | 'app'; app?: AppRecord }, budgetUsd: number): Promise<ReadOut>;
   ghost(target: { id: string; timestamp: string }, budgetUsd: number): Promise<ReadOut>;
   user(url: string, budgetUsd: number): Promise<UserOut>;
+  apps(phrases: string[], store: string, seeds: string[]): Promise<AppsOut>;
+  reviews(appIds: number[], stores: string[]): Promise<ReviewsOut>;
 }
 
-export type Stage = 'search' | 'check' | 'relevance' | 'read' | 'ghost' | 'user' | 'done';
+export type Stage = 'search' | 'apps' | 'check' | 'relevance' | 'read' | 'ghost' | 'user' | 'reviews' | 'done';
 
 export interface Progress {
   stage: Stage;
@@ -51,6 +56,11 @@ export interface RunOptions {
   goneLimit?: number;
   userUrl?: string;
   provided?: ProvidedProduct;
+  /** App Store storefronts (default us, mx, es, br) and phrases (default `appPhrases(idea)`). */
+  stores?: string[];
+  appPhrases?: string[];
+  /** Competitor names from the user or the deck, searched by name (app-niche Req 1.3). */
+  seeds?: string[];
   today: IsoDate;
   /** Wait between Wayback-heavy steps (NF-Fuentes: 1.5 s). The local Wayback client paces itself, so 0 is fine there. */
   paceMs?: number;
@@ -58,7 +68,10 @@ export interface RunOptions {
   onUpdate?: (partial: SavedAnalysis, progress: Progress) => void;
 }
 
-export const MAX_APP_PEERS = 20;
+export const MAX_APP_PEERS = 40;
+const RELEVANCE_BATCH = 60;
+const MAX_APP_CANDIDATES = 240;
+const REVIEW_APPS = 10;
 
 export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAnalysis> {
   const cap = o.aiCapUsd ?? 0.25;
@@ -93,6 +106,9 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   const usedFor = new Set<string>();
   const aiErrors: string[] = [];
   let userProduct: SavedAnalysis['userProduct'];
+  let appSearch: AppSearchSummary | undefined;
+  const appVerdicts = new Map<string, RelevanceOut['verdicts'][string]>();
+  const reviews: ReviewSample[] = [];
 
   const snapshot = (): SavedAnalysis => {
     const sources: SourceReport[] = [...new Set<SourceReport['source']>(['show_hn', 'github', 'wayback', 'http', 'dns', ...(o.apps ? (['itunes'] as const) : []), 'pages', 'ai'])].map((source) => {
@@ -109,6 +125,14 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
       facts,
       userProduct,
       ai: { usedFor: [...usedFor], costUsd: spentUsd, neurons, capUsd: cap, skipped: 0, errors: aiErrors, rejected },
+      apps: Object.fromEntries(
+        Object.entries(apps).map(([id, a]): [string, SlimApp] => [
+          id,
+          { id: a.id, name: a.name, developer: a.developer, url: a.url, rating: a.rating, reviews: a.reviews, releasedAt: a.releasedAt, lastVersionAt: a.lastVersionAt, genre: a.genre, languages: a.languages, contentRating: a.contentRating, byStore: a.byStore },
+        ]),
+      ),
+      reviews,
+      appSearch,
     } as SavedAnalysis;
   };
   const emit = () => o.onUpdate?.(snapshot(), { ...progress, sources: { ...progress.sources } });
@@ -116,10 +140,10 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   // 1. Search every term (Show HN, GitHub, App Store).
   for (const [i, term] of o.terms.entries()) {
     progress.current = term;
-    const r = await steps.search(term, Boolean(o.apps));
+    // App Store discovery is its own stage now (niche phrases × stores); search covers Show HN and GitHub.
+    const r = await steps.search(term, false);
     used('show_hn', r.failures.some((f) => f.source === 'show_hn'));
     used('github', r.failures.some((f) => f.source === 'github'));
-    if (o.apps) used('itunes', r.failures.some((f) => f.source === 'itunes'));
     r.failures.forEach((f) => fail(f));
     terms.push({ term, showHnTotal: r.showHnTotal, githubTotal: r.githubTotal, appStoreTotal: r.appStoreTotal, tooBroad: r.tooBroad });
     candidates.push(...r.candidates);
@@ -132,12 +156,86 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
     emit();
   }
 
+  // 1b. App Store niche (app-niche Req 1): phrases × stores, seeds, relevance BEFORE the cap.
+  if (o.apps) {
+    const stores = (o.stores?.length ? o.stores : [...DEFAULT_STORES]).slice(0, 4);
+    const phrases = (o.appPhrases?.length ? o.appPhrases : appPhrases(o.idea)).slice(0, 8);
+    const seeds = (o.seeds ?? []).slice(0, 5);
+    Object.assign(progress, { stage: 'apps', done: 0, total: stores.length });
+    const results: AppsOut[] = [];
+    for (const store of stores) {
+      progress.current = store;
+      const r = await steps.apps(phrases, store, seeds);
+      used('itunes', r.failures.length > 0);
+      r.failures.forEach((f) => fail(f));
+      results.push(r);
+      progress.done++;
+      emit();
+    }
+    const merged = mergeStores(results);
+    const maxRatings = (a: AppRecord) => Math.max(a.reviews ?? 0, ...Object.values(a.byStore ?? {}).map((x) => x.ratings ?? 0));
+    // Apps that never mention the topic are not judged (YouTube Kids, Bluey, ReelShort on Nov 9). Seeds always are.
+    const stems = topicStems(o.idea);
+    const onTopic = merged.filter((a) => a.matched?.some((m) => m.startsWith('seed:')) || !stems.length || stems.some((st) => fold(`${a.name} ${Object.values(a.byStore ?? {}).map((x) => x.name).join(' ')} ${a.description.slice(0, 600)}`).includes(st)));
+    const candidatesForAi = onTopic.sort((a, b) => maxRatings(b) - maxRatings(a) || a.id - b.id).slice(0, MAX_APP_CANDIDATES);
+    Object.assign(progress, { stage: 'apps', done: stores.length, total: stores.length, current: 'judging relevance' });
+    emit();
+    for (let i = 0; i < candidatesForAi.length; i += RELEVANCE_BATCH) {
+      const batch = candidatesForAi.slice(i, i + RELEVANCE_BATCH);
+      const rel = await steps.relevance(
+        o.idea,
+        batch.map((a) => ({ id: `app:${a.id}`, text: `${a.name} (${a.genre ?? 'app'}, by ${a.developer}): ${a.description.replace(/\s+/g, ' ').slice(0, 140)}`, matchedTerms: (a.matched ?? []).slice(0, 8) })),
+        budget(),
+      );
+      charge(rel.cost);
+      used('ai', !rel.usedAi);
+      if (rel.usedAi) usedFor.add('relevance');
+      if (rel.error) aiErrors.push(`app relevance: ${rel.error}`);
+      for (const [id, v] of Object.entries(rel.verdicts)) appVerdicts.set(id, v);
+    }
+    // Deterministic guard on top of the AI: the idea's audience must appear in the listing.
+    const forAudience = audienceTest(o.idea);
+    if (forAudience) {
+      for (const a of candidatesForAi) {
+        const id = `app:${a.id}`;
+        const v = appVerdicts.get(id);
+        // Name and the top of the description: a long description of a general app says "family" somewhere.
+        const text = `${a.name} ${Object.values(a.byStore ?? {}).map((x) => x.name).join(' ')} ${a.description.slice(0, 400)}`;
+        if (v?.relevance === 'same_idea' && !forAudience(text)) appVerdicts.set(id, { relevance: 'adjacent', reason: 'Its listing never mentions the audience of the idea', by: 'terms' });
+      }
+    }
+    const rank = (a: AppRecord) => ({ same_idea: 0, adjacent: 1, unrelated: 2 })[appVerdicts.get(`app:${a.id}`)?.relevance ?? 'adjacent'];
+    const keep = candidatesForAi
+      .filter((a) => appVerdicts.get(`app:${a.id}`)?.relevance !== 'unrelated')
+      .sort((a, b) => rank(a) - rank(b) || maxRatings(b) - maxRatings(a) || a.id - b.id)
+      .slice(0, MAX_APP_PEERS);
+    for (const app of keep) {
+      apps[`app:${app.id}`] = app;
+      const p = appPeer(app, app.matched ?? [], o.today);
+      const v = appVerdicts.get(p.id);
+      if (v) Object.assign(p, { relevance: v.relevance, relevanceReason: v.reason, relevanceBy: v.by });
+      peers.push(p);
+    }
+    appSearch = {
+      phrases,
+      stores,
+      seeds,
+      totals: Object.fromEntries(results.map((r) => [r.store, r.totals])),
+      candidates: merged.length,
+      offTopic: merged.length - onTopic.length,
+      judged: candidatesForAi.length,
+      unrelated: candidatesForAi.filter((a) => appVerdicts.get(`app:${a.id}`)?.relevance === 'unrelated').length,
+      kept: keep.length,
+    };
+  }
+
   // 2. Group and check each peer.
   const grouped = groupCandidates(candidates);
   const appEntries = [...appsById.values()]
     .sort((a, b) => b.terms.size - a.terms.size || (b.app.reviews ?? 0) - (a.app.reviews ?? 0) || a.app.id - b.app.id)
-    .slice(0, MAX_APP_PEERS);
+    .slice(0, Math.max(0, MAX_APP_PEERS - peers.length));
   for (const { app, terms: t } of appEntries) {
+    if (apps[`app:${app.id}`]) continue;
     apps[`app:${app.id}`] = app;
     peers.push(appPeer(app, [...t], o.today));
   }
@@ -160,12 +258,13 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   // 3. Relevance, one call for all peers.
   Object.assign(progress, { stage: 'relevance', done: 0, total: 1, current: undefined });
   emit();
-  const rel = await steps.relevance(o.idea, peers.map((p) => ({ id: p.id, text: p.match?.text ?? p.name, matchedTerms: [...p.matchedTerms] })), budget());
+  const toJudge = peers.filter((p) => !appVerdicts.has(p.id));
+  const rel = await steps.relevance(o.idea, toJudge.slice(0, 80).map((p) => ({ id: p.id, text: p.match?.text ?? p.name, matchedTerms: [...p.matchedTerms] })), budget());
   charge(rel.cost);
   used('ai', !rel.usedAi);
   if (rel.usedAi) usedFor.add('relevance');
   if (rel.error) aiErrors.push(`relevance: ${rel.error}`);
-  for (const p of peers) {
+  for (const p of toJudge) {
     const v = rel.verdicts[p.id];
     if (v) Object.assign(p, { relevance: v.relevance, relevanceReason: v.reason, relevanceBy: v.by });
   }
@@ -186,7 +285,8 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   const limit = o.priceLimit ?? 12;
   const active = peers.filter((p) => p.claim.status === 'active' && p.kind !== 'repo' && p.relevance === 'same_idea');
   const appsByReviews = active.filter((p) => p.kind === 'app').sort((a, b) => (apps[b.id]?.reviews ?? 0) - (apps[a.id]?.reviews ?? 0));
-  const toRead = [...active.filter((p) => p.kind === 'site').slice(0, limit), ...appsByReviews.slice(0, limit)];
+  // Apps: the 6 most-rated; their reviews (step 5b) say more than their pages, and each read takes a while.
+  const toRead = [...active.filter((p) => p.kind === 'site').slice(0, limit), ...appsByReviews.slice(0, Math.min(limit, 6))];
   Object.assign(progress, { stage: 'read', done: 0, total: toRead.length });
   for (const p of toRead) {
     progress.current = p.id;
@@ -212,6 +312,27 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
     absorb(p.id, r);
     progress.done++;
     emit();
+  }
+
+  // 5b. What users of the most-rated same-idea apps complain about (app-niche Req 4).
+  const reviewApps = peers
+    .filter((p) => p.kind === 'app' && p.relevance === 'same_idea' && apps[p.id])
+    .sort((a, b) => (apps[b.id].reviews ?? 0) - (apps[a.id].reviews ?? 0) || a.id.localeCompare(b.id))
+    .slice(0, REVIEW_APPS)
+    .map((p) => apps[p.id].id);
+  if (reviewApps.length) {
+    const stores = (appSearch?.stores ?? ['us']).slice(0, 2);
+    Object.assign(progress, { stage: 'reviews', done: 0, total: reviewApps.length, current: undefined });
+    emit();
+    // Two calls of up to 5 apps × 2 stores, so each Worker invocation stays near 20 requests.
+    for (let i = 0; i < reviewApps.length; i += 5) {
+      const r = await steps.reviews(reviewApps.slice(i, i + 5), stores);
+      used('itunes', r.failures.length > 0);
+      r.failures.forEach((f) => fail(f));
+      reviews.push(...r.samples);
+      progress.done = Math.min(reviewApps.length, i + 5);
+      emit();
+    }
   }
 
   // 6. The user's product: their page, or what they provided (deck, form, coding agent).

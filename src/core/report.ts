@@ -3,6 +3,8 @@
  * (`public/demo/*.json`, written by `npm run dig`) or, later, from the live API. Pure.
  */
 import { buildAnalysis } from './analysis';
+import { buildAppNiche, type AppNiche, type SlimApp } from './appNiche';
+import { buildVoice, complaintMoves, type ReviewSample, type Voice } from './complaints';
 import { exclusionReason, MIN_KNOWN_FOR_RATE, type BaseRate, type ExclusionReason } from './baseRate';
 import { buildBenchmark, type Benchmark, type BenchPrice } from './benchmark';
 import type { Coverage, SourceReport } from './coverage';
@@ -26,6 +28,25 @@ export interface SavedAnalysis {
   facts?: Record<string, PageFacts>;
   userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; source?: { url: string } }; error?: string; label?: 'your page' | 'your pitch deck' | 'your self-reported data' };
   ai?: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[]; rejected?: Array<{ peerId: string; url: string; field: string; quote: string }> };
+  /** App records of the app peers, keyed by peer id ("app:<id>"), without descriptions (app-niche). */
+  apps?: Record<string, SlimApp>;
+  /** Recent customer reviews of the top same-idea apps: counts read, low ones kept (app-niche Req 4). */
+  reviews?: ReviewSample[];
+  appSearch?: AppSearchSummary;
+}
+
+export interface AppSearchSummary {
+  phrases: string[];
+  stores: string[];
+  seeds: string[];
+  /** Results per store and phrase, as the Search API reported them. */
+  totals: Record<string, Record<string, number>>;
+  candidates: number;
+  /** Left before relevance because name and description never mention the topic. */
+  offTopic: number;
+  judged: number;
+  unrelated: number;
+  kept: number;
 }
 
 /** UI labels (UX_UI §2). Data words in the app, decoration words only in titles. */
@@ -96,6 +117,11 @@ export interface Report {
   /** Notes the UI must show next to the benchmark (R22.5a, R5.5). */
   notes: string[];
   userProduct?: SavedAnalysis['userProduct'];
+  /** The listed-app niche, when the App Store was searched (app-niche Req 3). */
+  appNiche?: AppNiche;
+  /** What users of the top same-idea apps complain about (app-niche Req 4). */
+  voice?: Voice;
+  appSearch?: AppSearchSummary;
   coverage: {
     analyzedAt: IsoDate;
     sources: SourceReport[];
@@ -190,6 +216,15 @@ export function buildReport(a: SavedAnalysis): Report {
     user: up?.facts || up?.price ? { facts: up.facts, price: up.price ? { model: up.price.model, entry: up.price.entry, sourceUrl: up.price.source?.url } : undefined, label: up.label ?? 'your page' } : undefined,
   });
 
+  const appNiche = buildAppNiche(a.peers, a.apps ?? {});
+  const voice = a.reviews?.length
+    ? buildVoice({ apps: (appNiche?.apps ?? []).map((x) => ({ id: Number(x.id.replace(/^app:/, '')), name: x.name, rating: x.rating, ratings: x.ratings })), samples: a.reviews })
+    : undefined;
+  if (voice) {
+    const order = { this_week: 0, next: 1, stop: 2 } as const;
+    benchmark.moves = [...complaintMoves(voice), ...benchmark.moves].sort((x, y) => order[x.horizon] - order[y.horizon]).slice(0, 5);
+  }
+
   const notes: string[] = [];
   if (benchmark.traits.some((t) => t.trait === 'launched_on_show_hn' && t.activeWithData > 0)) {
     notes.push('Most peers here were found by searching Show HN, so "launched on Show HN" describes how we found them, not what made them last.');
@@ -274,6 +309,9 @@ export function buildReport(a: SavedAnalysis): Report {
     benchmark,
     notes,
     userProduct: a.userProduct,
+    appNiche,
+    voice,
+    appSearch: a.appSearch,
     coverage: {
       analyzedAt: a.coverage.analyzedAt,
       sources,

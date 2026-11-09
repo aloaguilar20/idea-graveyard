@@ -1,5 +1,5 @@
 import type { Steps } from './orchestrator';
-import { checkStep, ghostStep, readStep, relevanceStep, searchStep, userStep, type StepDeps } from './steps';
+import { appsStep, checkStep, ghostStep, readStep, relevanceStep, reviewsStep, searchStep, userStep, type StepDeps } from './steps';
 
 /** Steps called directly, in-process (CLI, tests). The browser uses the same interface over HTTP. */
 export function localSteps(deps: StepDeps): Steps {
@@ -10,5 +10,7 @@ export function localSteps(deps: StepDeps): Steps {
     read: (target, budget) => readStep(target, budget, deps),
     ghost: (target, budget) => ghostStep(target, budget, deps),
     user: (url, budget) => userStep(url, budget, deps),
+    apps: (phrases, store, seeds) => appsStep(phrases, store, seeds, deps),
+    reviews: (appIds, stores) => reviewsStep(appIds, stores, deps),
   };
 }

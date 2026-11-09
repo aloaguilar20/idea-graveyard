@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { groupCandidates, type Candidate } from './discovery';
 import { productHost, registrableDomain } from './hosts';
-import { proposeTerms } from './terms';
+import { appPhrases, proposeTerms } from './terms';
 
 describe('proposeTerms', () => {
   it('keeps specific two-word phrases first', () => {
-    expect(proposeTerms('AI bedtime stories for kids')).toEqual(['ai bedtime', 'bedtime stories', 'bedtime', 'stories', 'kids', 'ai']);
+    expect(proposeTerms('AI bedtime stories for kids')).toEqual(['ai bedtime', 'bedtime stories', 'kids bedtime']);
+  });
+  it('no single words when there are phrases (regression: "stories", "bible", "kids" all too broad, Nov 9)', () => {
+    expect(proposeTerms('Bible stories for kids')).toEqual(['bible stories', 'kids bible']);
+    expect(appPhrases('Bible stories for kids')).toEqual(['bible stories for kids', 'kids bible stories', 'bible for kids', 'kids bible', "children's bible", 'bible stories']);
   });
   it('drops filler words', () => {
     const t = proposeTerms('A simple app to help developers monitor uptime and status pages');

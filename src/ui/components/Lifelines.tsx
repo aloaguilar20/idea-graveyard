@@ -12,7 +12,7 @@ const shortName = (p: ReportPeer) => {
   return n.length > max ? `${n.slice(0, max - 1)}…` : n;
 };
 
-export function Lifelines({ report, peers, focusId, onFocus }: { report: Report; peers: ReportPeer[]; focusId?: string; onFocus: (id: string) => void }) {
+export function Lifelines({ report, peers, focusId, onFocus, apps = false }: { report: Report; peers: ReportPeer[]; focusId?: string; onFocus: (id: string) => void; apps?: boolean }) {
   const today = report.analyzedAt;
   const rows = peers.filter((p) => p.launchedAt);
   const first = rows.reduce((m, p) => (p.launchedAt! < m ? p.launchedAt! : m), today).slice(0, 4);
@@ -71,9 +71,9 @@ export function Lifelines({ report, peers, focusId, onFocus }: { report: Report;
           })}
         </svg>
         <div className="muted small row" style={{ gap: 20, padding: '4px 0 6px' }}>
-          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--candle)" strokeWidth="4" /></svg> still running</span>
-          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--stone)" strokeWidth="4" /></svg> seen alive until its last capture</span>
-          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--stone)" strokeWidth="1.5" strokeDasharray="2 4" /></svg> closed somewhere between then and today</span>
+          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--candle)" strokeWidth="4" /></svg> {apps ? 'updated in the last 12 months' : 'still running'}</span>
+          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--stone)" strokeWidth="4" /></svg> {apps ? 'launch to its latest version' : 'seen alive until its last capture'}</span>
+          <span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--stone)" strokeWidth="1.5" strokeDasharray="2 4" /></svg> {apps ? 'still listed, no update since' : 'closed somewhere between then and today'}</span>
         </div>
       </div>
       <ol className="list only-mobile">

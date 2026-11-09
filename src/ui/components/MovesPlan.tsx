@@ -10,6 +10,7 @@ const STRENGTH: Record<Move['strength'], { text: string; color: string }> = {
   survivor_trait: { text: "Survivors' habit · no closed data to compare", color: 'var(--mist)' },
   table_stakes: { text: "Expected · don't skip", color: 'var(--mist)' },
   small_sample: { text: 'Pattern · small sample', color: 'var(--candle)' },
+  user_complaints: { text: "From competitors' reviews", color: 'var(--candle)' },
 };
 const EFFORT: Record<Move['effort'], string> = { S: 'Small effort: hours', M: 'Medium effort: days', L: 'Large effort: weeks' };
 

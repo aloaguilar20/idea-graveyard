@@ -20,6 +20,15 @@ export interface AppRecord {
   releasedAt?: IsoDate;
   lastVersionAt?: IsoDate;
   genre?: string;
+  /** Declared localizations (`languageCodesISO2A`). Under-reports: Bible App for Kids declares only EN but has a Spanish name in MX. */
+  languages?: string[];
+  contentRating?: string;
+  version?: string;
+  ratingsCurrentVersion?: number;
+  /** Per storefront: ratings and the name shown there (R23, app-niche Req 1.2). */
+  byStore?: Record<string, { ratings?: number; rating?: number; name: string }>;
+  /** App Store phrases or seeds that found it. */
+  matched?: string[];
 }
 
 interface ItunesResponse {
@@ -45,7 +54,62 @@ function toApp(r: Record<string, unknown>): AppRecord | null {
     releasedAt: str('releaseDate') ? toIsoDate(str('releaseDate')!) : undefined,
     lastVersionAt: str('currentVersionReleaseDate') ? toIsoDate(str('currentVersionReleaseDate')!) : undefined,
     genre: str('primaryGenreName'),
+    languages: Array.isArray(r.languageCodesISO2A) ? (r.languageCodesISO2A as unknown[]).map(String) : undefined,
+    contentRating: str('contentAdvisoryRating'),
+    version: str('version'),
+    ratingsCurrentVersion: num('userRatingCountForCurrentVersion'),
   };
+}
+
+export const DEFAULT_STORES = ['us', 'mx', 'es', 'br'] as const;
+const STORE_RE = /^[a-z]{2}$/;
+
+/**
+ * One storefront, several phrases (app-niche Req 1.1–1.3). Merged by app id; each app keeps the
+ * ratings and the name of this store. Paced: the Search API allows about 20 calls a minute.
+ */
+export async function searchNiche(
+  phrases: readonly string[],
+  store: string,
+  ctx: SourceContext,
+  { limit = 50, paceMs = 2500 }: { limit?: number; paceMs?: number } = {},
+): Promise<{ store: string; totals: Record<string, number>; apps: AppRecord[] }> {
+  if (!STORE_RE.test(store)) throw new Error(`invalid store ${store}`);
+  const totals: Record<string, number> = {};
+  const byId = new Map<number, AppRecord>();
+  let lastWasNetwork = false;
+  for (const phrase of phrases) {
+    // Pace only after a real request; a cache hit returns in a few milliseconds.
+    if (lastWasNetwork) await ctx.sleep(paceMs);
+    const t0 = ctx.clock();
+    const r = await searchApps(phrase, ctx, limit, store);
+    lastWasNetwork = ctx.clock() - t0 > 40;
+    totals[phrase] = r.total;
+    for (const a of r.apps) {
+      const e = byId.get(a.id) ?? { ...a, byStore: {}, matched: [] };
+      e.byStore![store] = { ratings: a.reviews, rating: a.rating, name: a.name };
+      if (!e.matched!.includes(phrase)) e.matched!.push(phrase);
+      byId.set(a.id, e);
+    }
+  }
+  return { store, totals, apps: [...byId.values()] };
+}
+
+/** Merge per-store results: one record per app, all stores, all phrases. The first store's fields win. */
+export function mergeStores(results: ReadonlyArray<{ apps: AppRecord[] }>): AppRecord[] {
+  const byId = new Map<number, AppRecord>();
+  for (const r of results) {
+    for (const a of r.apps) {
+      const e = byId.get(a.id);
+      if (!e) {
+        byId.set(a.id, { ...a, byStore: { ...a.byStore }, matched: [...(a.matched ?? [])] });
+        continue;
+      }
+      Object.assign(e.byStore!, a.byStore);
+      for (const m of a.matched ?? []) if (!e.matched!.includes(m)) e.matched!.push(m);
+    }
+  }
+  return [...byId.values()];
 }
 
 export async function searchApps(term: string, ctx: SourceContext, limit = 25, country = 'us'): Promise<{ term: string; total: number; apps: AppRecord[] }> {

@@ -32,7 +32,7 @@ function arg(name: string): string | undefined {
 
 const idea = process.argv.slice(2).find((a, i, all) => !a.startsWith('--') && !all[i - 1]?.startsWith('--'));
 if (!idea) {
-  console.error('Usage: npm run dig -- "<idea>" [--terms "a,b,c"] [--slug name] [--apps]');
+  console.error('Usage: npm run dig -- "<idea>" [--terms "a,b,c"] [--slug name] [--apps] [--stores us,mx] [--seeds "Name A,Name B"]');
   process.exit(1);
 }
 
@@ -66,6 +66,8 @@ const saved = await runAnalysis(localSteps({ ctx, ai }), {
   idea,
   terms,
   apps: process.argv.includes('--apps'),
+  stores: arg('stores')?.split(',').map((x) => x.trim()).filter(Boolean),
+  seeds: arg('seeds')?.split(',').map((x) => x.trim()).filter(Boolean),
   userUrl: arg('url'),
   today,
   sleep: ctx.sleep,
@@ -77,6 +79,9 @@ const saved = await runAnalysis(localSteps({ ctx, ai }), {
 const report = buildReport(saved);
 console.log(`\n${report.headline.text}\nfunnel ${JSON.stringify(report.funnel)} · AI ${saved.ai?.neurons.toFixed(0)} neurons, $${saved.ai?.costUsd.toFixed(4)} · ${Math.round((Date.now() - t0) / 1000)} s`);
 printBenchmark(report.benchmark);
+if (report.appSearch) console.log(`APP SEARCH: ${JSON.stringify({ ...report.appSearch, totals: undefined })}`);
+if (report.appNiche) console.log(`APP NICHE: ${report.appNiche.sentence}\n  top: ${report.appNiche.apps.slice(0, 8).map((a) => `${a.name} (${a.ratings}, ${a.status})`).join(' · ')}`);
+if (report.voice) console.log(`VOICE: ${report.voice.read} read, ${report.voice.low} low · ${report.voice.themes.slice(0, 5).map((t) => `${t.theme} ${t.lowReviews}`).join(', ')} · trend: ${report.voice.apps.filter((a) => a.trend).map((a) => a.name).join(', ') || 'none'}`);
 mkdirSync('public/demo', { recursive: true });
 writeFileSync(`public/demo/${slug}.json`, JSON.stringify({ schema: 'idea-graveyard/analysis@1', ...saved }, null, 2));
 writeFileSync(`public/demo/${slug}.report.json`, JSON.stringify(report, null, 2));

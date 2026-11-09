@@ -31,23 +31,32 @@ export interface DeckFacts {
    * the user edits, never a fact.
    */
   idea?: { text: string; quote: string };
+  /** Competitors the deck names, each with a checked quote: used as App Store seeds (app-niche Req 5.2). */
+  competitors?: Array<{ name: string; quote: string }>;
 }
 
 const IDEA_SYSTEM =
-  'You read a startup pitch deck. Describe what the product is in plain words, the way someone would search for it: ' +
+  'You read a startup pitch deck. (1) Describe what the product is in plain words, the way someone would search for it: ' +
   'product type + main feature + audience, 3 to 8 words, no brand names, no slogans (e.g. "Bible stories app for kids", ' +
-  '"AI bedtime stories for children"). Also copy one exact sentence or phrase from the deck that supports it. ' +
-  'Reply with JSON only: {"idea": "...", "quote": "..."}';
+  '"AI bedtime stories for children"). Copy one exact phrase from the deck that supports it. ' +
+  '(2) List the competitor products or apps the deck names (max 6), each with the exact phrase where it is named. ' +
+  'Only names written in the deck; none if there are none. ' +
+  'Reply with JSON only: {"idea": "...", "quote": "...", "competitors": [{"name": "...", "quote": "..."}]}';
 
-async function suggestIdea(text: string, ai: { client: AiClient; meter: CostMeter }): Promise<DeckFacts['idea']> {
+async function readDeckSummary(text: string, ai: { client: AiClient; meter: CostMeter }): Promise<Pick<DeckFacts, 'idea' | 'competitors'>> {
   try {
-    const res = await ai.meter.call(ai.client, 'deck_idea', { system: IDEA_SYSTEM, user: text.slice(0, 8000), maxTokens: 120 });
-    const r = parseModelJson<{ idea?: string; quote?: string }>(res.text);
-    const idea = r?.idea?.trim().replace(/^["“]|["”.]$/g, '');
-    if (!idea || !r?.quote || idea.split(/\s+/).length > 10 || !containsQuote(text, r.quote)) return undefined;
-    return { text: idea, quote: r.quote };
+    const res = await ai.meter.call(ai.client, 'deck_idea', { system: IDEA_SYSTEM, user: text.slice(0, 12000), maxTokens: 300 });
+    const r = parseModelJson<{ idea?: string; quote?: string; competitors?: Array<{ name?: string; quote?: string }> }>(res.text);
+    const ideaText = r?.idea?.trim().replace(/^["“]|["”.]$/g, '');
+    const idea = ideaText && r?.quote && ideaText.split(/\s+/).length <= 10 && containsQuote(text, r.quote) ? { text: ideaText, quote: r.quote } : undefined;
+    // A competitor counts only if the deck quote holds and the name is inside that quote.
+    const competitors = (r?.competitors ?? [])
+      .filter((c): c is { name: string; quote: string } => Boolean(c.name?.trim() && c.quote && containsQuote(text, c.quote) && containsQuote(c.quote, c.name)))
+      .map((c) => ({ name: c.name.trim().slice(0, 60), quote: c.quote.slice(0, 200) }))
+      .slice(0, 6);
+    return { idea, competitors: competitors.length ? competitors : undefined };
   } catch {
-    return undefined;
+    return {};
   }
 }
 
@@ -72,6 +81,6 @@ export async function deckFacts(name: string, markdown: string, ai: { client: Ai
     price: { model: s.model, entry: s.entry, status: s.entry ? 'found' : s.model === 'free' ? 'free_only' : 'not_public', source: { url, by } },
     rejected: rejectedQuotes,
     preview: text.replace(/\s+/g, ' ').slice(0, 240),
-    idea: ai ? await suggestIdea(text, ai) : undefined,
+    ...(ai ? await readDeckSummary(text, ai) : {}),
   };
 }

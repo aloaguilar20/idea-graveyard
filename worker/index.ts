@@ -2,7 +2,7 @@ import { Hono, type Context } from 'hono';
 import { bindingClient, type AiClient } from '../src/ai/client';
 import { deckFacts, DECK_TYPES, MAX_DECK_BYTES } from '../src/ai/deck';
 import { CostMeter } from '../src/ai/meter';
-import { checkStep, ghostStep, readStep, relevanceStep, searchStep, userStep, type StepDeps } from '../src/analysis/steps';
+import { appsStep, checkStep, ghostStep, readStep, relevanceStep, reviewsStep, searchStep, userStep, type StepDeps } from '../src/analysis/steps';
 import type { PeerDraft } from '../src/core/discovery';
 import { hostOf, isProhibited } from '../src/core/hosts';
 import { makeUserAgent, type SourceCache, type SourceContext } from '../src/sources/context';
@@ -180,6 +180,29 @@ app.post('/api/step/ghost', async (c) => {
   return c.json(r);
 });
 
+const storeCode = (v: unknown) => {
+  const st = str(v, 2, 'store').toLowerCase();
+  if (!/^[a-z]{2}$/.test(st)) throw new BadInput('store must be a 2-letter storefront code');
+  return st;
+};
+const strList = (v: unknown, maxItems: number, maxLen: number, name: string) => {
+  if (v === undefined) return [];
+  if (!Array.isArray(v) || v.length > maxItems) throw new BadInput(`${name} must be an array of up to ${maxItems}`);
+  return v.map((x) => str(x, maxLen, name));
+};
+// At most 8 phrases + 5 seeds = 13 requests per call (free plan: 50).
+app.post('/api/step/apps', async (c) => {
+  const b = await body(c);
+  return c.json(await appsStep(strList(b.phrases, 8, 80, 'phrases'), storeCode(b.store), strList(b.seeds, 5, 60, 'seeds'), await deps(c.env)));
+});
+// At most 10 apps × 2 stores = 20 requests per call.
+app.post('/api/step/reviews', async (c) => {
+  const b = await body(c);
+  const ids = b.appIds;
+  if (!Array.isArray(ids) || ids.length > 10 || !ids.every((x) => Number.isInteger(x) && x > 0)) throw new BadInput('appIds must be up to 10 App Store ids');
+  const stores = Array.isArray(b.stores) && b.stores.length <= 2 ? b.stores.map(storeCode) : ['us'];
+  return c.json(await reviewsStep(ids as number[], stores, await deps(c.env)));
+});
 app.post('/api/step/user', async (c) => {
   const b = await body(c);
   const d = await deps(c.env);

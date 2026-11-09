@@ -1,6 +1,7 @@
 import type { Report } from '../core/report';
 import { HowWeKnow } from '../ui/components/HowWeKnow';
 import { MovesPlan, TableStakes } from '../ui/components/MovesPlan';
+import { UserComplaints } from '../ui/components/UserComplaints';
 import { cleanQuote, priceText } from '../ui/format';
 
 const LABEL = { 'your page': 'from your page', 'your pitch deck': 'from your pitch deck', 'your self-reported data': 'self-reported' } as const;
@@ -12,7 +13,7 @@ function YourProduct({ report }: { report: Report }) {
       <div className="card hot">
         <div className="kicker" style={{ color: 'var(--candle)' }}>Make it about your product</div>
         <div style={{ fontSize: 17, lineHeight: 1.5, marginTop: 6 }}>
-          Add your page or your pitch deck. Each move then says where you stand against these {report.cohort.active + report.cohort.gone} products.
+          Add your page or your pitch deck. Each move then says where you stand against these {report.cohort.active + report.cohort.gone + (report.appNiche?.count ?? 0)} products.
         </div>
         <div className="row" style={{ marginTop: 12 }}>
           <a className="btn primary" href={`#/?idea=${encodeURIComponent(report.idea)}`}>Add my product</a>
@@ -42,20 +43,28 @@ function YourProduct({ report }: { report: Report }) {
 export function MovesPage({ report, precomputed, removed, onRestore }: { report: Report; precomputed: boolean; removed: number; onRestore: () => void }) {
   const b = report.benchmark;
   const { read } = report.cohort;
-  const h1 = b.marketNote
-    ? 'Little on these pages separates the survivors from the closed.'
-    : b.moves.length
-      ? 'Here is what the survivors did that the closed did less.'
-      : 'Not enough evidence for a move yet.';
-  const priceFirst = b.moves[0]?.id === 'price_range';
+  const v = report.voice;
+  const fromVoice = b.moves.filter((m) => m.strength === 'user_complaints').length;
+  const h1 = v && fromVoice
+    ? `${v.low} unhappy reviews of ${v.apps.length} competitors point to what to try first.`
+    : b.marketNote
+      ? 'Little on these pages separates the survivors from the closed.'
+      : b.moves.length
+        ? 'Here is what the survivors did that the closed did less.'
+        : 'Not enough evidence for a move yet.';
+  const priceFirst = !fromVoice && b.moves[0]?.id === 'price_range';
   return (
     <>
       <div style={{ marginTop: 26 }} className="kicker">
-        What to do · {report.idea} · from {report.cohort.active} survivors and {report.cohort.gone} closed products
+        What to do · {report.idea} · from {report.cohort.active} survivors and {report.cohort.gone} closed products{report.appNiche ? `, and ${report.appNiche.count} listed apps` : ''}
       </div>
       <h1>{h1}{b.marketNote && priceFirst ? ' Price is the clearest pattern.' : ''}</h1>
       <p className="lede">
-        We read the pages of {read.active} products still running and the last captures of {read.gone} that closed.
+        {[
+          read.active ? `the pages of ${read.active} products still running` : '',
+          read.gone ? `the last captures of ${read.gone} that closed` : '',
+          v ? `${v.read} App Store reviews from the last 2 years of ${v.apps.length} same-idea apps` : '',
+        ].filter(Boolean).reduce((acc, x, i, all) => acc + (i === 0 ? 'We read ' : i === all.length - 1 ? ' and ' : ', ') + x, '')}.
         {b.moves.length === 1 && ' One move is worth testing first, with a cheap test and a way to measure it.'}
         {b.moves.length > 1 && ` ${b.moves.length} moves are worth testing, each with a cheap test and a way to measure it.`}
       </p>
@@ -81,6 +90,7 @@ export function MovesPage({ report, precomputed, removed, onRestore }: { report:
           </div>
         </div>
       </section>
+      {v && <UserComplaints voice={v} />}
       <HowWeKnow report={report} removed={removed} precomputed={precomputed} onRestore={onRestore} />
     </>
   );

@@ -2,15 +2,15 @@ import type { Progress, Stage } from '../../analysis/orchestrator';
 import type { Report } from '../../core/report';
 import { displayName, fmtDate } from '../format';
 
-const ORDER: Stage[] = ['search', 'check', 'relevance', 'read', 'ghost', 'user', 'done'];
+const ORDER: Stage[] = ['search', 'apps', 'check', 'relevance', 'read', 'ghost', 'reviews', 'user', 'done'];
 const at = (p: Progress, s: Stage): 'done' | 'now' | 'waiting' => {
   const i = ORDER.indexOf(p.stage), j = ORDER.indexOf(s);
   return i > j ? 'done' : i === j ? 'now' : 'waiting';
 };
 
 /** The live dig (UX_UI §6): one row per source with real counts, then the first results as they are decided. */
-export function DigProgress({ progress, report, seconds }: { progress: Progress; report?: Report; seconds: number }) {
-  const sum = (k: 'showHnTotal' | 'githubTotal' | 'appStoreTotal') => report?.terms.reduce((n, t) => n + (t[k] ?? 0), 0) ?? 0;
+export function DigProgress({ progress, report, seconds, withApps }: { progress: Progress; report?: Report; seconds: number; withApps: boolean }) {
+  const sum = (k: 'showHnTotal' | 'githubTotal') => report?.terms.reduce((n, t) => n + (t[k] ?? 0), 0) ?? 0;
   const failed = (s: keyof Progress['sources']) => progress.sources[s]?.failed ?? 0;
   const searchState = at(progress, 'search');
   const checkState = at(progress, 'check');
@@ -26,10 +26,30 @@ export function DigProgress({ progress, report, seconds }: { progress: Progress;
   const rows: Array<{ name: string; what: string; state: 'done' | 'now' | 'waiting'; text: string; fails: number }> = [
     { name: 'Hacker News', what: 'a forum, since 2007', state: searchState, text: searchState === 'waiting' ? '' : `${sum('showHnTotal')} Show HN posts matched`, fails: failed('show_hn') },
     { name: 'GitHub', what: 'code', state: searchState, text: searchState === 'waiting' ? '' : `${sum('githubTotal').toLocaleString('en-US')} repositories matched`, fails: failed('github') },
-    ...(progress.sources.itunes ? [{ name: 'App Store', what: 'an app store', state: searchState, text: `${sum('appStoreTotal')} apps matched`, fails: failed('itunes') }] : []),
+    ...(withApps
+      ? [
+          {
+            name: 'App Store',
+            what: 'listings in several countries',
+            state: at(progress, 'apps'),
+            text:
+              progress.stage === 'apps'
+                ? progress.current === 'judging relevance'
+                  ? 'sorting the same idea from look-alikes'
+                  : `store ${progress.done + 1} of ${progress.total}${progress.current ? ` · ${progress.current.toUpperCase()}` : ''}`
+                : at(progress, 'apps') === 'done'
+                  ? `${report?.appSearch?.candidates ?? 0} apps found · ${report?.appSearch?.kept ?? 0} kept`
+                  : '',
+            fails: failed('itunes'),
+          },
+        ]
+      : []),
     { name: 'Wayback Machine', what: 'a 30-year web archive', state: checkState, text: checkState === 'now' ? `last signs of life · ${checkText}` : checkText, fails: failed('wayback') },
     { name: 'DNS + HTTP', what: 'a heartbeat, today', state: checkState, text: checkText, fails: failed('dns') },
     { name: 'Workers AI', what: 'reads, never decides', state: readState, text: readText, fails: failed('ai') },
+    ...(withApps
+      ? [{ name: 'App Store reviews', what: 'what users write', state: at(progress, 'reviews'), text: progress.stage === 'reviews' ? `${progress.done} of ${progress.total} apps read` : at(progress, 'reviews') === 'done' ? `${report?.voice?.read ?? 0} reviews read` : '', fails: 0 }]
+      : []),
   ];
   const decided = (report?.peers ?? []).filter((p) => p.inBaseRate).slice(-6).reverse();
   const color = (s: string) => (s === 'done' ? 'var(--candle)' : s === 'now' ? 'var(--bone)' : 'var(--stone)');

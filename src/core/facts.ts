@@ -42,13 +42,23 @@ const PROOF: Array<[SocialProofKind, RegExp]> = [
   ['press', /\b(?:as featured in|press|in the news)\b/i],
 ];
 
+/**
+ * Market size is not social proof: "33.3M families with children under 18 (US Census)" in a pitch
+ * deck counts people who could buy, not people who did (Biblicuentos deck, Nov 9).
+ */
+export function isMarketSize(quote: string): boolean {
+  return /\b(?:census|market size|addressable|TAM|SAM|SOM|our estimate|estimated|population|households|families with (?:children|kids)|potential (?:users|customers)|market of|billion market|growing market)\b/i.test(quote);
+}
+
 export function findSocialProof(text: string): Array<Fact<SocialProofKind>> {
   const out: Array<Fact<SocialProofKind>> = [];
   for (const [kind, re] of PROOF) {
     const m = re.exec(text);
     if (!m) continue;
     const start = Math.max(0, m.index - 30);
-    out.push({ value: kind, quote: text.slice(start, m.index + m[0].length + 30).trim(), by: 'patterns' });
+    const quote = text.slice(start, m.index + m[0].length + 30).trim();
+    if (isMarketSize(quote)) continue;
+    out.push({ value: kind, quote, by: 'patterns' });
   }
   return out;
 }

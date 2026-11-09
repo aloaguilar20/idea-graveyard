@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { runAnalysis, type Progress } from '../analysis/orchestrator';
 import { buildReport, type Report, type SavedAnalysis } from '../core/report';
-import { proposeTerms } from '../core/terms';
+import { appPhrases, proposeTerms } from '../core/terms';
+import { DEFAULT_STORES } from '../sources/itunes';
 import { ApiError, remoteSteps } from '../ui/api';
 import { DigProgress } from '../ui/components/DigProgress';
 import { ProductInput, type YourProduct } from '../ui/components/ProductInput';
@@ -61,6 +62,7 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         sleep,
         userUrl: product.kind === 'url' ? product.url : undefined,
         provided: product.kind === 'deck' ? { label: 'your pitch deck', facts: product.deck.facts, price: product.deck.price } : undefined,
+        seeds: product.kind === 'deck' ? product.deck.competitors?.map((c) => c.name) : undefined,
         onUpdate: (a, p) => {
           setProgress(p);
           setPartial(buildReport(a));
@@ -138,8 +140,14 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
               )}
             </div>
             <label className="row small muted" style={{ marginTop: 10, gap: 8 }}>
-              <input type="checkbox" checked={apps} disabled={running} onChange={(e) => setApps(e.target.checked)} /> Also search the App Store (apps found only there are shown but not counted in the rate)
+              <input type="checkbox" checked={apps} disabled={running} onChange={(e) => setApps(e.target.checked)} /> Also search the App Store (listed apps are described apart: removed apps can't be seen there)
             </label>
+            {apps && idea.trim() && (
+              <p className="small muted" style={{ margin: '6px 0 0 26px' }}>
+                App Store phrases: {appPhrases(idea).map((p) => `“${p}”`).join(' · ')}
+                {product.kind === 'deck' && product.deck.competitors?.length ? ` · plus competitors named in your deck: ${product.deck.competitors.map((c) => c.name).join(', ')}` : ''} · stores {DEFAULT_STORES.map((s) => s.toUpperCase()).join(', ')}
+              </p>
+            )}
           </div>
         )}
       </section>
@@ -150,7 +158,7 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         </section>
       )}
       {error && <p className="warn" role="alert" style={{ marginTop: 18 }}>{error}</p>}
-      {progress && <DigProgress progress={progress} report={partial} seconds={seconds} />}
+      {progress && <DigProgress progress={progress} report={partial} seconds={seconds} withApps={apps} />}
       <p className="muted small" style={{ marginTop: 26 }}>Every status is backed by a dated source. We describe what happened; we don't predict.</p>
     </>
   );
