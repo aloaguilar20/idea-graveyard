@@ -23,7 +23,7 @@ export interface SavedAnalysis {
   coverage: Coverage;
   prices?: Record<string, { model: PricingModel; entry?: PriceMention; status: 'found' | 'free_only' | 'not_public'; source?: { url: string; by?: 'patterns' | 'ai' } }>;
   facts?: Record<string, PageFacts>;
-  userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; source?: { url: string } }; error?: string };
+  userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; source?: { url: string } }; error?: string; label?: 'your page' | 'your pitch deck' | 'your self-reported data' };
   ai?: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[]; rejected?: Array<{ peerId: string; url: string; field: string; quote: string }> };
 }
 
@@ -181,7 +181,7 @@ export function buildReport(a: SavedAnalysis): Report {
     prices: benchPrices,
     facts,
     queryWords: [a.idea, ...a.terms.map((t) => t.term)],
-    user: up?.facts || up?.price ? { facts: up.facts, price: up.price ? { model: up.price.model, entry: up.price.entry, sourceUrl: up.price.source?.url } : undefined, label: 'your page' } : undefined,
+    user: up?.facts || up?.price ? { facts: up.facts, price: up.price ? { model: up.price.model, entry: up.price.entry, sourceUrl: up.price.source?.url } : undefined, label: up.label ?? 'your page' } : undefined,
   });
 
   const notes: string[] = [];

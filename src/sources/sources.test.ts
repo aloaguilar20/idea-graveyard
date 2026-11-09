@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { SourceContext } from './context';
-import { discover } from './discover';
+import { runAnalysis } from '../analysis/orchestrator';
+import { localSteps } from '../analysis/local';
+import { buildReport } from '../core/report';
 import { searchGithubRepos } from './github';
 import { searchShowHn } from './hn';
 import { checkSite } from './site';
@@ -92,21 +94,22 @@ describe('site check', () => {
   });
 });
 
-describe('discover (no network)', () => {
+describe('runAnalysis with local steps (no network)', () => {
   it('runs end to end and reports a failing source without stopping', async () => {
     const { ctx } = ctxWith((url) => {
       if (url.includes('hn.algolia.com')) return json(fixture('hn-show-bedtime-stories.json'));
       if (url.includes('api.github.com')) return json('{"message":"rate limited"}', 429);
       if (url.includes('cloudflare-dns.com')) return json('{"Status":3}');
-      if (url.includes('web.archive.org')) return json(fixture('cdx-bedtime-ai-nokk-io.json'));
+      if (url.includes('web.archive.org/cdx')) return json(fixture('cdx-bedtime-ai-nokk-io.json'));
       throw new TypeError('ENOTFOUND');
     });
-    const r = await discover(['bedtime stories'], ctx);
-    expect(r.peers.length).toBeGreaterThan(5);
-    expect(r.sources.find((s) => s.source === 'github')).toMatchObject({ state: 'failed', reason: 'rate limited' });
+    const saved = await runAnalysis(localSteps({ ctx, ai: null }), { idea: 'AI bedtime stories', terms: ['bedtime stories'], today: '2026-11-08', sleep: ctx.sleep });
+    expect(saved.peers.length).toBeGreaterThan(5);
+    expect(saved.coverage.sources.find((s) => s.source === 'github')).toMatchObject({ state: 'failed', reason: 'rate limited' });
     // Every site is down with a stale capture in this fake world → closed with evidence.
-    const sites = r.peers.filter((p) => p.kind === 'site');
+    const sites = saved.peers.filter((p) => p.kind === 'site');
     expect(sites.every((p) => p.claim.status === 'closed' && p.claim.evidence.length > 0)).toBe(true);
-    expect(r.dropped.prohibited).toBeGreaterThanOrEqual(1); // the twitter.com link in the fixture
+    const r = buildReport(saved);
+    expect(r.funnel.found).toBe(saved.peers.length);
   });
 });

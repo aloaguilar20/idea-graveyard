@@ -18,7 +18,7 @@ export interface BenchmarkInput {
   prices: Readonly<Record<string, BenchPrice>>;
   facts: Readonly<Record<string, PageFacts>>;
   /** The user's product, from their page (R2.4) or self-reported (R2.7, R2.8). */
-  user?: { facts?: PageFacts; price?: BenchPrice; label: 'your page' | 'your self-reported data' };
+  user?: { facts?: PageFacts; price?: BenchPrice; label: 'your page' | 'your pitch deck' | 'your self-reported data' };
   /** Words from the idea and search terms, left out of the promise comparison (they describe the market, not a choice). */
   queryWords?: readonly string[];
 }
