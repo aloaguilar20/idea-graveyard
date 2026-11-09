@@ -97,7 +97,8 @@ Specs de Kiro: `graveyard-mcp`, `crew-watch`, `seance-report`. Orden por valor p
 | # | Tarea | Requerimientos | Listo cuando |
 |---|---|---|---|
 | 2.1 | Endpoint `/mcp` en el Worker con `find_peers`, `check_status`, `survivor_changes`, `benchmark` y `coverage` | R16.1 | Kiro lo usa como MCP remoto desde este mismo repo |
-| 2.2 | Kiro Power `graveyard-check` (MCP + steering de evidencia) | R16.2 | Se instala en otro workspace y revisa una idea |
+| 2.1b | ✅ 9 nov: MCP local por stdio (`mcp/`, 12 herramientas con hechos citables, `dig` en segundo plano). Adelantado a F1 | R16.1 | Probado con un cliente MCP real (`scripts/mcp-smoke.ts`) |
+| 2.2 | ✅ 9 nov: Kiro Power `idea-graveyard` (`power/`: plugin.json y skills `review-against-market`, `dig-a-market`; `npm run power:build`) | R16.2 | Falta probarlo instalado en `biblicuentos-app` |
 | 2.3 | App de Kiro Crew `graveyard-watch` en repo aparte: tarea semanal, skill y página del dashboard | R10 | Un aviso real generado por un cambio |
 | 2.4 | Informe Séance de un par cerrado | R15 | Página compartible con fantasma y posteriores |
 | 2.4a | Subir pitch deck (PDF o PPTX) | R2.9 | Hechos con su diapositiva de origen. **Pasa a F1b si la página de Biblicuentos no está publicada el 22 nov** |
@@ -119,6 +120,7 @@ Specs de Kiro: `graveyard-mcp`, `crew-watch`, `seance-report`. Orden por valor p
 | E.6 | Post que empiece con `#KiroweenHackathon26` | URL publicada |
 | E.7 | Revisar la lista de reglas (REQUIREMENTS §13) | Todo marcado |
 | E.8 | Enviar antes del jueves 3 de diciembre por la noche, con un día de margen | Envío confirmado |
+| E.9 | **Pendiente, al final y solo si conviene:** publicar el MCP en npm (`idea-graveyard-mcp`, nombre libre el 9 nov) y en el registro oficial (`io.github.aloaguilar20/idea-graveyard`, con `mcpName` y `server.json`); Power instalable desde la URL de GitHub con `npx`. Hasta entonces el MCP es local y gratis para el hackathon: corre en la máquina de quien lo usa, con sus fuentes gratuitas y sus propias claves | Decisión tomada después del envío |
 
 ## F3. Expansión
 

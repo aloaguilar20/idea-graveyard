@@ -2,6 +2,7 @@
 /**
  * Idea Graveyard MCP server (stdio). The coding agent (Kiro, Claude Code, Claude Desktop) brings the
  * model and the user's subscription; this server only brings dated, cited market facts.
+ * Author: Alonso Aguilar (https://github.com/aloaguilar20). MIT license.
  * Sources: saved cases, iTunes Search/lookup/reviews/charts (allowed, cached 7 days, paced).
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';

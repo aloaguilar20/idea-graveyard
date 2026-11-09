@@ -44,4 +44,14 @@ writeFileSync(
     2,
   ),
 );
-console.log(`Power ready: ${out}\nMCP bundle: ${bundle}\nKiro: Powers → Add Custom Power → Import power from a folder → ${out}\nClaude Code: claude mcp add idea-graveyard -e IDEA_GRAVEYARD_HOME=${root} -- node ${bundle}`);
+// Desktop apps do not inherit the shell PATH, so the config uses node's absolute path.
+const node = process.execPath;
+const desktop = { mcpServers: { 'idea-graveyard': { command: node, args: [bundle], env: { IDEA_GRAVEYARD_HOME: root } } } };
+console.log(`Power ready: ${out}
+MCP bundle: ${bundle}
+
+Kiro (any repo):        Powers → Add Custom Power → Import power from a folder → ${out}
+Claude Code (all repos): claude mcp add --scope user idea-graveyard -e IDEA_GRAVEYARD_HOME=${root} -- ${node} ${bundle}
+Claude Code (one repo):  run the same line inside that repo with --scope local
+Claude Desktop: add this to ~/Library/Application Support/Claude/claude_desktop_config.json (merge with what is there), then restart it:
+${JSON.stringify(desktop, null, 2)}`);

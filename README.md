@@ -93,13 +93,28 @@ npm run power:build
 
 This writes `kiro-power/` (gitignored, it contains this machine's paths) with `plugin.json`, `mcp.json`, two skills and the bundled server.
 
-### 2. Install it
+### 2. Install it in your client
 
-**Kiro:** open the **Powers** panel → **Add Custom Power** → **Import power from a folder** → select the `kiro-power` folder inside this repository → **Install**.
+It works **in any repository**, not only this one: the server is a separate program, and your cases, cache and `.env` stay in this repository (`IDEA_GRAVEYARD_HOME`). Run `npm run power:build` once; it prints every line below with your machine's paths.
 
-**Claude Code:** run the `claude mcp add …` line that `power:build` prints.
+**Kiro** (IDE): **Powers** panel → **Add Custom Power** → **Import power from a folder** → select `kiro-power` inside this repository → **Install**. Then open your app's repository.
 
-**Any MCP client:** command `node`, args `[<repo>/kiro-power/server/idea-graveyard-mcp.mjs]`, env `IDEA_GRAVEYARD_HOME=<repo>`.
+**Claude Code** (terminal or IDE, with your Claude subscription; no API key):
+
+```bash
+# available in every repository on this machine
+claude mcp add --scope user idea-graveyard -e IDEA_GRAVEYARD_HOME=<this repo> -- <node path> <this repo>/kiro-power/server/idea-graveyard-mcp.mjs
+# or only in one repository: run it inside that repository with --scope local
+claude mcp list            # check it shows "idea-graveyard: ✓ Connected"
+```
+
+Claude Code has no Power, so tell it how to work, once per repository, e.g. in `CLAUDE.md`: *"For market questions use the idea-graveyard MCP and follow `<this repo>/power/skills/review-against-market/SKILL.md`."*
+
+**Claude Desktop** (macOS): add the block `power:build` prints to `~/Library/Application Support/Claude/claude_desktop_config.json`, merged with what is there, and restart the app. Use node's absolute path: desktop apps do not see your shell's `PATH`. Desktop has no access to your repository, so it is best for asking about the market; reviewing code needs Kiro or Claude Code.
+
+**Any MCP client** (Cursor, etc.): command `node`, args `[<this repo>/kiro-power/server/idea-graveyard-mcp.mjs]`, env `IDEA_GRAVEYARD_HOME=<this repo>`.
+
+The server is local and free to run: it calls public sources from your machine and uses your own optional Cloudflare keys. It is not published to npm yet (see the roadmap).
 
 ### 3. Ask, in your app's repository
 
@@ -119,6 +134,12 @@ The power activates on words like *competitors, market, paywall, pricing, app st
 | `dig`, `dig_status` | a new analysis as a background job (3–7 min), saved in `.cache/cases/` (never published) | all sources |
 
 Test it like a client does: `npx tsx scripts/mcp-smoke.ts` (add `--dig` for a full background analysis).
+
+### Privacy
+
+- Requests go from your machine to the iTunes endpoints, the Wayback Machine, Hacker News and GitHub, with a User-Agent that carries your `CONTACT_EMAIL`.
+- A pitch deck is read from disk and sent only to Workers AI (your own Cloudflare account) to convert it to text; it is not stored. Cases built from it stay in `.cache/cases/`, which git ignores.
+- Nothing is sent to Idea Graveyard servers; the MCP does not use the deployed Worker.
 
 ---
 
@@ -175,6 +196,10 @@ npm run typecheck:worker && npm run typecheck:mcp
 ## Docs
 
 Internal docs are in Spanish: [requirements](./docs/REQUIREMENTS.md), [UX/UI](./docs/UX_UI.md), [roadmap](./docs/ROADMAP.md), [MCP setup](./docs/MCP_SETUP.md), [Biblicuentos review](./docs/ANALISIS_BIBLICUENTOS.md), [AppKittie research](./docs/INVESTIGACION_APPKITTIE.md), [agent plan](./docs/PLAN_AGENTE.md).
+
+## Author
+
+Built by **Alonso Aguilar** ([@aloaguilar20](https://github.com/aloaguilar20)) for Kiroween 2026.
 
 ## License
 

@@ -74,9 +74,10 @@
     "vertical-framework",
     "startup-graveyard"
   ],
+  "author": { "name": "Alonso Aguilar", "url": "https://github.com/aloaguilar20" },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/idea-graveyard"
+    "url": "https://github.com/aloaguilar20/idea-graveyard"
   }
 }
