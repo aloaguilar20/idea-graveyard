@@ -1,0 +1,3858 @@
+{
+  "schema": "idea-graveyard/report@1",
+  "idea": "Bible stories for kids",
+  "generatedAt": "2026-11-09T17:07:34.371Z",
+  "analyzedAt": "2026-11-09",
+  "terms": [
+    {
+      "term": "bible stories",
+      "showHnTotal": 3,
+      "githubTotal": 524,
+      "appStoreTotal": 25,
+      "tooBroad": false
+    },
+    {
+      "term": "stories",
+      "showHnTotal": 3678,
+      "githubTotal": 150368,
+      "appStoreTotal": 23,
+      "tooBroad": true
+    },
+    {
+      "term": "bible",
+      "showHnTotal": 211,
+      "githubTotal": 39847,
+      "appStoreTotal": 23,
+      "tooBroad": true
+    },
+    {
+      "term": "kids",
+      "showHnTotal": 919,
+      "githubTotal": 98963,
+      "appStoreTotal": 21,
+      "tooBroad": true
+    }
+  ],
+  "headline": {
+    "text": "Too few cases to conclude: 3 attempts with a known status, 3 still active.",
+    "enough": false,
+    "known": 3,
+    "active": 3,
+    "minForRate": 8
+  },
+  "exclusionsText": "Not counted: 37 not the same idea, 20 found only through App Store search, which lists live apps only.",
+  "peers": [
+    {
+      "id": "biblestories.org",
+      "name": "biblestories.org",
+      "kind": "site",
+      "url": "https://biblestories.org",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2023-10-11",
+          "url": "https://github.com/leighmcculloch/biblestories.org",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-07-15",
+          "url": "https://web.archive.org/web/20260715002944/biblestories.org",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://biblestories.org/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2010-10-09",
+      "match": {
+        "text": "leighmcculloch/biblestories.org: Bible Stories presents the bible as short stories. Jump in, read a story and share it.",
+        "url": "https://github.com/leighmcculloch/biblestories.org",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible presented as short stories.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2010-10-09",
+        "url": "https://github.com/leighmcculloch/biblestories.org"
+      },
+      "visibility": {
+        "githubStars": 8
+      },
+      "price": {
+        "model": "unknown",
+        "status": "not_public",
+        "byAi": false
+      },
+      "facts": {
+        "url": "https://biblestories.org/",
+        "via": "live",
+        "socialProof": [],
+        "promise": {
+          "value": "Read the stories in the Bible",
+          "quote": "Read the stories in the Bible",
+          "by": "ai"
+        }
+      },
+      "inBaseRate": true,
+      "laterPeers": []
+    },
+    {
+      "id": "door43.org",
+      "name": "door43.org",
+      "kind": "site",
+      "url": "http://door43.org/stories",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2011-04-27",
+          "url": "https://github.com/unfoldingWord-dev/TheCompassionateFatherApp",
+          "source": "GitHub",
+          "note": "Last push; repository archived"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-03-10",
+          "url": "https://web.archive.org/web/20260310231828/door43.org",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 404 (https://door43.org/stories)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2011-04-25",
+      "match": {
+        "text": "unfoldingWord-dev/TheCompassionateFatherApp: \"The Compassionate Father\" is a story from the Bible and is part of the Open Bible Stories project. The contents of this",
+        "url": "https://github.com/unfoldingWord-dev/TheCompassionateFatherApp",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible stories project for children.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2011-04-25",
+        "url": "https://github.com/unfoldingWord-dev/TheCompassionateFatherApp"
+      },
+      "visibility": {
+        "githubStars": 4
+      },
+      "price": {
+        "model": "unknown",
+        "status": "not_public",
+        "byAi": false
+      },
+      "facts": {
+        "url": "https://door43.org/",
+        "via": "live",
+        "socialProof": [],
+        "promise": {
+          "value": "unrestricted biblical content in every language",
+          "quote": "unrestricted biblical content in every language",
+          "by": "ai"
+        },
+        "audience": {
+          "value": "people interested in furthering unrestricted biblical content",
+          "quote": "a community of people interested in furthering unrestricted biblical content in every language",
+          "by": "ai",
+          "opinion": true
+        }
+      },
+      "inBaseRate": true,
+      "laterPeers": []
+    },
+    {
+      "id": "kiku-jw.github.io",
+      "name": "kiku-jw.github.io",
+      "kind": "site",
+      "url": "https://kiku-jw.github.io/bible-quiz-kids/",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-10-18",
+          "url": "https://github.com/kiku-jw/bible-quiz-kids",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://kiku-jw.github.io/bible-quiz-kids/)"
+        }
+      ],
+      "evidenceStrength": 2,
+      "launchedAt": "2026-01-26",
+      "match": {
+        "text": "kiku-jw/bible-quiz-kids: Interactive Bible quiz for children with multilingual story screens and illustrations.",
+        "url": "https://github.com/kiku-jw/bible-quiz-kids",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Interactive Bible quiz with stories for children.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-01-26",
+        "url": "https://github.com/kiku-jw/bible-quiz-kids"
+      },
+      "visibility": {
+        "githubStars": 6
+      },
+      "price": {
+        "model": "unknown",
+        "status": "not_public",
+        "byAi": false
+      },
+      "facts": {
+        "url": "https://kiku-jw.github.io/",
+        "via": "live",
+        "socialProof": [],
+        "promise": {
+          "value": "preserves links for products moved to KikuAI Lab",
+          "quote": "This host preserves links for products moved to KikuAI Lab.",
+          "by": "ai"
+        }
+      },
+      "inBaseRate": true,
+      "laterPeers": []
+    },
+    {
+      "id": "app:378075859",
+      "name": "Bible - Audio & Video Bibles",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bible-audio-video-bibles/id378075859?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-08-25",
+          "url": "https://apps.apple.com/us/app/bible-audio-video-bibles/id378075859?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2010-06-28",
+      "match": {
+        "text": "Bible - Audio & Video Bibles by Faith Comes by Hearing",
+        "url": "https://apps.apple.com/us/app/bible-audio-video-bibles/id378075859?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible",
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Audio/video Bible for general audiences.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2010-06-28",
+        "url": "https://apps.apple.com/us/app/bible-audio-video-bibles/id378075859?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.84726,
+        "appReviews": 132318
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "jeff.io",
+      "name": "jeff.io",
+      "kind": "site",
+      "url": "http://jeff.io/posts/star-chart-app-for-kids",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2011-02-11",
+          "url": "https://news.ycombinator.com/item?id=2207413",
+          "source": "Hacker News",
+          "note": "Show HN Parents: StarChart.me — Online star chart for kids"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-07-03",
+          "url": "https://web.archive.org/web/20260703214800/jeff.io",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 404 (http://jeff.io/posts/star-chart-app-for-kids)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2011-02-11",
+      "match": {
+        "text": "Show HN Parents: StarChart.me — Online star chart for kids",
+        "url": "https://news.ycombinator.com/item?id=2207413",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Parenting tool for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2011-02-11",
+        "url": "https://news.ycombinator.com/item?id=2207413"
+      },
+      "visibility": {
+        "hnPoints": 32
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "app:435138734",
+      "name": "PBS KIDS Video",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/pbs-kids-video/id435138734?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-10-28",
+          "url": "https://apps.apple.com/us/app/pbs-kids-video/id435138734?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2011-05-12",
+      "match": {
+        "text": "PBS KIDS Video by PBS KIDS",
+        "url": "https://apps.apple.com/us/app/pbs-kids-video/id435138734?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Educational videos for kids, different subject.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2011-05-12",
+        "url": "https://apps.apple.com/us/app/pbs-kids-video/id435138734?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.26438,
+        "appReviews": 371480
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "andbible.org",
+      "name": "andbible.org",
+      "kind": "site",
+      "url": "https://andbible.org",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "snapshot",
+          "date": "2026-10-01",
+          "url": "https://web.archive.org/web/20261001031040/andbible.org",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/AndBible/and-bible",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://andbible.org/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2011-09-26",
+      "match": {
+        "text": "AndBible/and-bible: AndBible: Bible Study",
+        "url": "https://github.com/AndBible/and-bible",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible study tool for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2011-09-26",
+        "url": "https://github.com/AndBible/and-bible"
+      },
+      "visibility": {
+        "githubStars": 830
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "kytephone.com",
+      "name": "kytephone.com",
+      "kind": "site",
+      "url": "http://www.kytephone.com",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2012-03-23",
+          "url": "https://news.ycombinator.com/item?id=3745471",
+          "source": "Hacker News",
+          "note": "Show HN: KytePhone turns any Android into a kids-friendly phone"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2025-12-04",
+          "url": "https://web.archive.org/web/20251204012731/kytephone.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (http://www.kytephone.com/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2012-03-23",
+      "match": {
+        "text": "Show HN: KytePhone turns any Android into a kids-friendly phone",
+        "url": "https://news.ycombinator.com/item?id=3745471",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Kid-friendly phone hardware/software.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2012-03-23",
+        "url": "https://news.ycombinator.com/item?id=3745471"
+      },
+      "visibility": {
+        "hnPoints": 166
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "viz.bible",
+      "name": "viz.bible",
+      "kind": "site",
+      "url": "https://viz.bible",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "snapshot",
+          "date": "2026-10-16",
+          "url": "https://web.archive.org/web/20261016172345/viz.bible",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "commit",
+          "date": "2026-11-09",
+          "url": "https://github.com/robertrouse/theographic-bible-metadata",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://viz.bible/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2012-03-30",
+      "match": {
+        "text": "robertrouse/theographic-bible-metadata: A knowledge graph of biblical people, places, periods, and passages.",
+        "url": "https://github.com/robertrouse/theographic-bible-metadata",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Biblical metadata knowledge graph.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2012-03-30",
+        "url": "https://github.com/robertrouse/theographic-bible-metadata"
+      },
+      "visibility": {
+        "githubStars": 368
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "samocolors.com",
+      "name": "samocolors.com",
+      "kind": "site",
+      "url": "http://samocolors.com",
+      "status": "closed",
+      "statusLabel": "Closed",
+      "rule": "site_down_stale",
+      "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2012-06-14",
+          "url": "https://news.ycombinator.com/item?id=4110686",
+          "source": "Hacker News",
+          "note": "Show HN: A different kind of coloring book for kids (Android). Simple and clean."
+        },
+        {
+          "kind": "snapshot",
+          "date": "2016-10-21",
+          "url": "https://web.archive.org/web/20161021101655/samocolors.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain does not resolve (rcode 3)"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "No response: fetch failed"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2016-10-21",
+        "start": "2016-10-21",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2012-06-14",
+      "match": {
+        "text": "Show HN: A different kind of coloring book for kids (Android). Simple and clean.",
+        "url": "https://news.ycombinator.com/item?id=4110686",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Coloring book for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2012-06-14",
+        "url": "https://news.ycombinator.com/item?id=4110686"
+      },
+      "visibility": {
+        "hnPoints": 94
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20161021101655/samocolors.com",
+        "date": "2016-10-21",
+        "iframeUrl": "https://web.archive.org/web/20161021101655if_/samocolors.com"
+      },
+      "laterPeers": [],
+      "lifespanYears": 4.4
+    },
+    {
+      "id": "app:549750492",
+      "name": "Dino Fun - Games for kids",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/dino-fun-games-for-kids/id549750492?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-10-09",
+          "url": "https://apps.apple.com/us/app/dino-fun-games-for-kids/id549750492?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2012-08-10",
+      "match": {
+        "text": "Dino Fun - Games for kids by Avocado Mobile Inc",
+        "url": "https://apps.apple.com/us/app/dino-fun-games-for-kids/id549750492?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Kids' games, different subject.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2012-08-10",
+        "url": "https://apps.apple.com/us/app/dino-fun-games-for-kids/id549750492?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.14778,
+        "appReviews": 299153
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "alkitab.app",
+      "name": "alkitab.app",
+      "kind": "site",
+      "url": "https://alkitab.app",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "snapshot",
+          "date": "2026-09-30",
+          "url": "https://web.archive.org/web/20260930071744/alkitab.app",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "commit",
+          "date": "2026-11-05",
+          "url": "https://github.com/yukuku/androidbible",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://alkitab.app/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2012-09-03",
+      "match": {
+        "text": "yukuku/androidbible: Open Source Bible for Android",
+        "url": "https://github.com/yukuku/androidbible",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible app for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2012-09-03",
+        "url": "https://github.com/yukuku/androidbible"
+      },
+      "visibility": {
+        "githubStars": 368
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "app:657500465",
+      "name": "My Talking Tom",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/my-talking-tom/id657500465?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-10-05",
+          "url": "https://apps.apple.com/us/app/my-talking-tom/id657500465?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2013-11-13",
+      "match": {
+        "text": "My Talking Tom by Outfit7 Limited",
+        "url": "https://apps.apple.com/us/app/my-talking-tom/id657500465?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Virtual pet game for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2013-11-13",
+        "url": "https://apps.apple.com/us/app/my-talking-tom/id657500465?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.31802,
+        "appReviews": 379774
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "anvaka.github.io",
+      "name": "anvaka.github.io",
+      "kind": "site",
+      "url": "http://anvaka.github.io/atree/",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-01-01",
+          "url": "https://github.com/anvaka/atree",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (http://anvaka.github.io/atree/)"
+        }
+      ],
+      "evidenceStrength": 2,
+      "launchedAt": "2013-12-25",
+      "match": {
+        "text": "anvaka/atree: Just a simple Christmas tree, based on reddit story",
+        "url": "https://github.com/anvaka/atree",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Matched 1 search term",
+        "by": "terms"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2013-12-25",
+        "url": "https://github.com/anvaka/atree"
+      },
+      "visibility": {
+        "githubStars": 2490
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "repo:scrollmapper/bible_databases",
+      "name": "scrollmapper/bible_databases",
+      "kind": "repo",
+      "url": "https://github.com/scrollmapper/bible_databases",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "repo_recent_commit",
+      "explanation": "A commit was pushed in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-10-24",
+          "url": "https://github.com/scrollmapper/bible_databases",
+          "source": "GitHub",
+          "note": "Last push"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2014-01-09",
+      "match": {
+        "text": "scrollmapper/bible_databases: Bible versions and cross-reference databases.",
+        "url": "https://github.com/scrollmapper/bible_databases",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible databases for developers/researchers.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2014-01-09",
+        "url": "https://github.com/scrollmapper/bible_databases"
+      },
+      "visibility": {
+        "githubStars": 1727
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "camperoo.com",
+      "name": "camperoo.com",
+      "kind": "site",
+      "url": "https://www.camperoo.com/scheduler",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2014-02-11",
+          "url": "https://news.ycombinator.com/item?id=7221396",
+          "source": "Hacker News",
+          "note": "Show HN: Anyone with kids? Plan their summer schedule"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-06-10",
+          "url": "https://web.archive.org/web/20260610005551/camperoo.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 404 (https://camperoo.com/scheduler)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2014-02-11",
+      "match": {
+        "text": "Show HN: Anyone with kids? Plan their summer schedule",
+        "url": "https://news.ycombinator.com/item?id=7221396",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Matched 1 search term",
+        "by": "terms"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2014-02-11",
+        "url": "https://news.ycombinator.com/item?id=7221396"
+      },
+      "visibility": {
+        "hnPoints": 57
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "repo:unfoldingword-dev/obs-translation-app",
+      "name": "unfoldingWord-dev/OBS-Translation-App",
+      "kind": "repo",
+      "url": "https://github.com/unfoldingWord-dev/OBS-Translation-App",
+      "status": "inactive",
+      "statusLabel": "Inactive",
+      "rule": "repo_archived",
+      "explanation": "The repository is archived.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2016-08-31",
+          "url": "https://github.com/unfoldingWord-dev/OBS-Translation-App",
+          "source": "GitHub",
+          "note": "Last push; repository archived"
+        }
+      ],
+      "evidenceStrength": 1,
+      "closure": {
+        "lastAlive": "2016-08-31",
+        "start": "2016-08-31",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2014-03-03",
+      "match": {
+        "text": "unfoldingWord-dev/OBS-Translation-App: This is the translation mobile app for Open Bible Stories",
+        "url": "https://github.com/unfoldingWord-dev/OBS-Translation-App",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Translation app for Bible stories.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2014-03-03",
+        "url": "https://github.com/unfoldingWord-dev/OBS-Translation-App"
+      },
+      "visibility": {
+        "githubStars": 7
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "bibletime.info",
+      "name": "bibletime.info",
+      "kind": "site",
+      "url": "https://bibletime.info/",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-06-29",
+          "url": "https://github.com/bibletime/bibletime",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-07-12",
+          "url": "https://web.archive.org/web/20260712211510/bibletime.info",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://bibletime.info/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2014-07-02",
+      "match": {
+        "text": "bibletime/bibletime: :book: BibleTime is a powerful cross platform Bible study tool.",
+        "url": "https://github.com/bibletime/bibletime",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible study tool for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2014-07-02",
+        "url": "https://github.com/bibletime/bibletime"
+      },
+      "visibility": {
+        "githubStars": 418
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "bible-api.com",
+      "name": "bible-api.com",
+      "kind": "site",
+      "url": "https://bible-api.com",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "snapshot",
+          "date": "2026-09-15",
+          "url": "https://web.archive.org/web/20260915145756/bible-api.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "commit",
+          "date": "2026-11-08",
+          "url": "https://github.com/seven1m/bible_api",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://bible-api.com/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2014-07-07",
+      "match": {
+        "text": "seven1m/bible_api: Ruby web app that serves JSON API for open and public domain bibles",
+        "url": "https://github.com/seven1m/bible_api",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible API for developers.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2014-07-07",
+        "url": "https://github.com/seven1m/bible_api"
+      },
+      "visibility": {
+        "githubStars": 847
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "app:936971630",
+      "name": "YouTube Kids",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/youtube-kids/id936971630?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-02",
+          "url": "https://apps.apple.com/us/app/youtube-kids/id936971630?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2015-02-23",
+      "match": {
+        "text": "YouTube Kids by Google",
+        "url": "https://apps.apple.com/us/app/youtube-kids/id936971630?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Video platform for kids, not specifically Bible stories.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2015-02-23",
+        "url": "https://apps.apple.com/us/app/youtube-kids/id936971630?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.64619,
+        "appReviews": 2699790
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:1050773989",
+      "name": "PBS KIDS Games",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/pbs-kids-games/id1050773989?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-04",
+          "url": "https://apps.apple.com/us/app/pbs-kids-games/id1050773989?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2016-04-27",
+      "match": {
+        "text": "PBS KIDS Games by PBS KIDS",
+        "url": "https://apps.apple.com/us/app/pbs-kids-games/id1050773989?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Educational games for kids, different subject.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2016-04-27",
+        "url": "https://apps.apple.com/us/app/pbs-kids-games/id1050773989?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.35189,
+        "appReviews": 372528
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:1176053552",
+      "name": "Preschool Games for Toddler 2+",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/preschool-games-for-toddler-2/id1176053552?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-10-22",
+          "url": "https://apps.apple.com/us/app/preschool-games-for-toddler-2/id1176053552?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2016-12-09",
+      "match": {
+        "text": "Preschool Games for Toddler 2+ by Bimi Boo Kids Learning Games for Toddlers FZ LLC",
+        "url": "https://apps.apple.com/us/app/preschool-games-for-toddler-2/id1176053552?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Educational games for toddlers, different subject.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2016-12-09",
+        "url": "https://apps.apple.com/us/app/preschool-games-for-toddler-2/id1176053552?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.19144,
+        "appReviews": 410268
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:1255711035",
+      "name": "#Bible - Verse of the Day",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bible-verse-of-the-day/id1255711035?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-09",
+          "url": "https://apps.apple.com/us/app/bible-verse-of-the-day/id1255711035?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2017-10-21",
+      "match": {
+        "text": "#Bible - Verse of the Day by Godward LLC",
+        "url": "https://apps.apple.com/us/app/bible-verse-of-the-day/id1255711035?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible verse app for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2017-10-21",
+        "url": "https://apps.apple.com/us/app/bible-verse-of-the-day/id1255711035?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.88204,
+        "appReviews": 392874
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:1357464684",
+      "name": "Bible - Daily Bible Verse KJV",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bible-daily-bible-verse-kjv/id1357464684?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-04",
+          "url": "https://apps.apple.com/us/app/bible-daily-bible-verse-kjv/id1357464684?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2018-04-22",
+      "match": {
+        "text": "Bible - Daily Bible Verse KJV by Ozion",
+        "url": "https://apps.apple.com/us/app/bible-daily-bible-verse-kjv/id1357464684?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible",
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible verse app for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2018-04-22",
+        "url": "https://apps.apple.com/us/app/bible-daily-bible-verse-kjv/id1357464684?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.86855,
+        "appReviews": 498822
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:1343917374",
+      "name": "Dwell: Audio Bible",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/dwell-audio-bible/id1343917374?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-10-15",
+          "url": "https://apps.apple.com/us/app/dwell-audio-bible/id1343917374?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2018-08-02",
+      "match": {
+        "text": "Dwell: Audio Bible by Dwell App, LLC",
+        "url": "https://apps.apple.com/us/app/dwell-audio-bible/id1343917374?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible",
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Audio Bible for general audiences.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2018-08-02",
+        "url": "https://apps.apple.com/us/app/dwell-audio-bible/id1343917374?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.89281,
+        "appReviews": 88068
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:282935706",
+      "name": "Bible",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bible/id282935706?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-10-30",
+          "url": "https://apps.apple.com/us/app/bible/id282935706?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2019-02-12",
+      "match": {
+        "text": "Bible by Life.Church",
+        "url": "https://apps.apple.com/us/app/bible/id282935706?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible",
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible reading app, but not specifically for kids' stories.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2019-02-12",
+        "url": "https://apps.apple.com/us/app/bible/id282935706?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.91422,
+        "appReviews": 13876553
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:1523687027",
+      "name": "BibleProject",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bibleproject/id1523687027?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-10-13",
+          "url": "https://apps.apple.com/us/app/bibleproject/id1523687027?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2021-12-15",
+      "match": {
+        "text": "BibleProject by BibleProject",
+        "url": "https://apps.apple.com/us/app/bibleproject/id1523687027?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible",
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible study/visual tools for general audiences.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2021-12-15",
+        "url": "https://apps.apple.com/us/app/bibleproject/id1523687027?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.88884,
+        "appReviews": 2789
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:1636235979",
+      "name": "ReelShort - Stream Drama & TV",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/reelshort-stream-drama-tv/id1636235979?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-09-28",
+          "url": "https://apps.apple.com/us/app/reelshort-stream-drama-tv/id1636235979?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2022-08-24",
+      "match": {
+        "text": "ReelShort - Stream Drama & TV by NewLeaf Publishing",
+        "url": "https://apps.apple.com/us/app/reelshort-stream-drama-tv/id1636235979?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Matched 1 search term",
+        "by": "terms"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2022-08-24",
+        "url": "https://apps.apple.com/us/app/reelshort-stream-drama-tv/id1636235979?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.69381,
+        "appReviews": 524597
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:6448849666",
+      "name": "Bible Chat: Daily Devotional",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-10-27",
+          "url": "https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2023-05-11",
+      "match": {
+        "text": "Bible Chat: Daily Devotional by Book Vitals Inc.",
+        "url": "https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible devotional app for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2023-05-11",
+        "url": "https://apps.apple.com/us/app/bible-chat-daily-devotional/id6448849666?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.92185,
+        "appReviews": 372694
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:1669091583",
+      "name": "Bluey: Let's Play!",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bluey-lets-play/id1669091583?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-02",
+          "url": "https://apps.apple.com/us/app/bluey-lets-play/id1669091583?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2023-08-13",
+      "match": {
+        "text": "Bluey: Let's Play! by Budge Studios",
+        "url": "https://apps.apple.com/us/app/bluey-lets-play/id1669091583?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Kids' game, but unrelated subject matter.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2023-08-13",
+        "url": "https://apps.apple.com/us/app/bluey-lets-play/id1669091583?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.29777,
+        "appReviews": 1117330
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "bibelanalys.se",
+      "name": "bibelanalys.se",
+      "kind": "site",
+      "url": "https://bibelanalys.se",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "snapshot",
+          "date": "2026-03-16",
+          "url": "https://web.archive.org/web/20260316171615/bibelanalys.se",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "post",
+          "date": "2026-03-16",
+          "url": "https://news.ycombinator.com/item?id=47401293",
+          "source": "Hacker News",
+          "note": "Show HN: I built an interactive Bible explorer with timelines, popups and maps"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://bibelanalys.se/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2026-03-16",
+      "match": {
+        "text": "Show HN: I built an interactive Bible explorer with timelines, popups and maps",
+        "url": "https://news.ycombinator.com/item?id=47401293",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "bible",
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Interactive Bible tool for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-03-16",
+        "url": "https://news.ycombinator.com/item?id=47401293"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "vvitae.com",
+      "name": "vvitae.com",
+      "kind": "site",
+      "url": "https://vvitae.com",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2026-05-28",
+          "url": "https://news.ycombinator.com/item?id=48303095",
+          "source": "Hacker News",
+          "note": "Show HN: Verbum Vitae – Bible memorization [pt]"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-09-30",
+          "url": "https://web.archive.org/web/20260930133242/vvitae.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://vvitae.com/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2026-05-28",
+      "match": {
+        "text": "Show HN: Verbum Vitae – Bible memorization with spaced repetition",
+        "url": "https://news.ycombinator.com/item?id=48776651",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Bible memorization tool for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-05-28",
+        "url": "https://news.ycombinator.com/item?id=48303095"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "zebra.rodeo",
+      "name": "zebra.rodeo",
+      "kind": "site",
+      "url": "https://zebra.rodeo/en/blog/marelleo/",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "snapshot",
+          "date": "2026-10-27",
+          "url": "https://web.archive.org/web/20261027152603/zebra.rodeo",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "post",
+          "date": "2026-10-27",
+          "url": "https://news.ycombinator.com/item?id=50260753",
+          "source": "Hacker News",
+          "note": "Show HN: Marelleo, an open-source story box I built for my kids using ESP32"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://zebra.rodeo/en/blog/marelleo/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2026-10-27",
+      "match": {
+        "text": "Show HN: Marelleo, an open-source story box I built for my kids using ESP32",
+        "url": "https://news.ycombinator.com/item?id=50260753",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids",
+        "stories"
+      ],
+      "relevance": {
+        "value": "adjacent",
+        "reason": "Story box for kids, but not Bible stories.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-10-27",
+        "url": "https://news.ycombinator.com/item?id=50260753"
+      },
+      "visibility": {
+        "hnPoints": 195
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "app:306310789",
+      "name": "Wattpad - Read & Write Stories",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/wattpad-read-write-stories/id306310789?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-06",
+          "url": "https://apps.apple.com/us/app/wattpad-read-write-stories/id306310789?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2009-03-08",
+      "match": {
+        "text": "Wattpad - Read & Write Stories by Wattpad Corp",
+        "url": "https://apps.apple.com/us/app/wattpad-read-write-stories/id306310789?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Story writing platform for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2009-03-08",
+        "url": "https://apps.apple.com/us/app/wattpad-read-write-stories/id306310789?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.66181,
+        "appReviews": 706077
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "kidsruby.com",
+      "name": "kidsruby.com",
+      "kind": "site",
+      "url": "http://kidsruby.com",
+      "status": "closed",
+      "statusLabel": "Closed",
+      "rule": "site_down_stale",
+      "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2015-05-11",
+          "url": "https://github.com/hybridgroup/kidsruby",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2025-02-12",
+          "url": "https://web.archive.org/web/20250212144626/kidsruby.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain does not resolve (rcode 2)"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "No response: fetch failed"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2025-02-12",
+        "start": "2025-02-12",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2011-01-22",
+      "match": {
+        "text": "hybridgroup/kidsruby: KidsRuby is a Ruby programming environment meant for kids to learn and have fun!",
+        "url": "https://github.com/hybridgroup/kidsruby",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Coding environment for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2011-01-22",
+        "url": "https://github.com/hybridgroup/kidsruby"
+      },
+      "visibility": {
+        "githubStars": 335
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20250212144626/kidsruby.com",
+        "date": "2025-02-12",
+        "iframeUrl": "https://web.archive.org/web/20250212144626if_/kidsruby.com"
+      },
+      "laterPeers": [],
+      "lifespanYears": 14.1
+    },
+    {
+      "id": "repo:raphink/geneve_1564",
+      "name": "raphink/geneve_1564",
+      "kind": "repo",
+      "url": "https://github.com/raphink/geneve_1564",
+      "status": "inactive",
+      "statusLabel": "Inactive",
+      "rule": "repo_stale",
+      "explanation": "No commit in more than 24 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2023-02-17",
+          "url": "https://github.com/raphink/geneve_1564",
+          "source": "GitHub",
+          "note": "Last push"
+        }
+      ],
+      "evidenceStrength": 1,
+      "closure": {
+        "lastAlive": "2023-02-17",
+        "start": "2023-02-17",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2011-07-29",
+      "match": {
+        "text": "raphink/geneve_1564: LaTeX facsimile of a Bible de Genève, 1564",
+        "url": "https://github.com/raphink/geneve_1564",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "bible"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Historical Bible facsimile.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2011-07-29",
+        "url": "https://github.com/raphink/geneve_1564"
+      },
+      "visibility": {
+        "githubStars": 461
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "twosides.co",
+      "name": "twosides.co",
+      "kind": "site",
+      "url": "http://www.twosides.co/issues/48-should-abortion-be-allowed",
+      "status": "unknown",
+      "statusLabel": "Unknown",
+      "rule": "no_rule",
+      "explanation": "The site responds, but no dated change in the last 12 months was found.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2011-08-22",
+          "url": "https://news.ycombinator.com/item?id=2912916",
+          "source": "Hacker News",
+          "note": "Show HN: TwoSides.co, because there's at least two sides to every story"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2025-05-23",
+          "url": "https://web.archive.org/web/20250523213711/twosides.co",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (http://www.twosides.co/issues/48-should-abortion-be-allowed)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2011-08-22",
+      "match": {
+        "text": "Show HN: TwoSides.co, because there's at least two sides to every story",
+        "url": "https://news.ycombinator.com/item?id=2912916",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "General story platform.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2011-08-22",
+        "url": "https://news.ycombinator.com/item?id=2912916"
+      },
+      "visibility": {
+        "hnPoints": 23
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "netlogo.org",
+      "name": "netlogo.org",
+      "kind": "site",
+      "url": "https://netlogo.org",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "snapshot",
+          "date": "2026-10-11",
+          "url": "https://web.archive.org/web/20261011095851/netlogo.org",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "commit",
+          "date": "2026-11-09",
+          "url": "https://github.com/NetLogo/NetLogo",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://www.netlogo.org/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2011-10-17",
+      "match": {
+        "text": "NetLogo/NetLogo: turtles, patches, and links for kids, teachers, and scientists",
+        "url": "https://github.com/NetLogo/NetLogo",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Simulation software for kids/scientists.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2011-10-17",
+        "url": "https://github.com/NetLogo/NetLogo"
+      },
+      "visibility": {
+        "githubStars": 1194
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "love.hackerzhou.me",
+      "name": "love.hackerzhou.me",
+      "kind": "site",
+      "url": "https://love.hackerzhou.me",
+      "status": "closed",
+      "statusLabel": "Closed",
+      "rule": "site_down_stale",
+      "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+      "evidence": [
+        {
+          "kind": "snapshot",
+          "date": "2019-08-24",
+          "url": "https://web.archive.org/web/20190824092220/love.hackerzhou.me",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "commit",
+          "date": "2024-04-14",
+          "url": "https://github.com/hackerzhou/Love",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain does not resolve (rcode 0)"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "No response: fetch failed"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2024-04-14",
+        "start": "2024-04-14",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2011-11-01",
+      "match": {
+        "text": "hackerzhou/Love: My love story with MaryNee",
+        "url": "https://github.com/hackerzhou/Love",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Personal love story.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2011-11-01",
+        "url": "https://github.com/hackerzhou/Love"
+      },
+      "visibility": {
+        "githubStars": 2242
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20190824092220/love.hackerzhou.me",
+        "date": "2019-08-24",
+        "iframeUrl": "https://web.archive.org/web/20190824092220if_/love.hackerzhou.me"
+      },
+      "laterPeers": [],
+      "lifespanYears": 12.5
+    },
+    {
+      "id": "hnpickup.appspot.com",
+      "name": "hnpickup.appspot.com",
+      "kind": "site",
+      "url": "http://hnpickup.appspot.com/",
+      "status": "inactive",
+      "statusLabel": "Inactive",
+      "rule": "site_stale",
+      "explanation": "The site responds, but nothing changed in more than 24 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2011-11-18",
+          "url": "https://news.ycombinator.com/item?id=3251877",
+          "source": "Hacker News",
+          "note": "Show HN: When is good time to submit a story on HN?"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2014-12-18",
+          "url": "https://web.archive.org/web/20141218161045/hnpickup.appspot.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 404 (http://hnpickup.appspot.com/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2014-12-18",
+        "start": "2014-12-18",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2011-11-18",
+      "match": {
+        "text": "Show HN: When is good time to submit a story on HN?",
+        "url": "https://news.ycombinator.com/item?id=3251877",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Discussion about story submission.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2011-11-18",
+        "url": "https://news.ycombinator.com/item?id=3251877"
+      },
+      "visibility": {
+        "hnPoints": 269
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20141218161045/hnpickup.appspot.com",
+        "date": "2014-12-18",
+        "iframeUrl": "https://web.archive.org/web/20141218161045if_/hnpickup.appspot.com"
+      },
+      "laterPeers": [],
+      "lifespanYears": 3.1
+    },
+    {
+      "id": "skimling.com",
+      "name": "skimling.com",
+      "kind": "site",
+      "url": "http://skimling.com/",
+      "status": "unknown",
+      "statusLabel": "Unknown",
+      "rule": "site_down_recent",
+      "explanation": "The site does not respond today, but it was captured live in the last 90 days or never.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2012-01-20",
+          "url": "https://news.ycombinator.com/item?id=3490192",
+          "source": "Hacker News",
+          "note": "Show HN: Skimling - A Platform to Help Kids Improve Their Writing"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain does not resolve (rcode 3)"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "No response: fetch failed"
+        }
+      ],
+      "evidenceStrength": 2,
+      "launchedAt": "2012-01-20",
+      "match": {
+        "text": "Show HN: Skimling - A Platform to Help Kids Improve Their Writing",
+        "url": "https://news.ycombinator.com/item?id=3490192",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Writing improvement for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2012-01-20",
+        "url": "https://news.ycombinator.com/item?id=3490192"
+      },
+      "visibility": {
+        "hnPoints": 44
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "devsigh.com",
+      "name": "devsigh.com",
+      "kind": "site",
+      "url": "http://www.devsigh.com",
+      "status": "closed",
+      "statusLabel": "Closed",
+      "rule": "site_down_stale",
+      "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2012-02-19",
+          "url": "https://news.ycombinator.com/item?id=3609878",
+          "source": "Hacker News",
+          "note": "Show HN: devsigh.com - post all your stories of developer sigh"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2024-12-13",
+          "url": "https://web.archive.org/web/20241213151210/devsigh.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain does not resolve (rcode 0)"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "No response: fetch failed"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2024-12-13",
+        "start": "2024-12-13",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2012-02-19",
+      "match": {
+        "text": "Show HN: devsigh.com - post all your stories of developer sigh",
+        "url": "https://news.ycombinator.com/item?id=3609878",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Developer stories.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2012-02-19",
+        "url": "https://news.ycombinator.com/item?id=3609878"
+      },
+      "visibility": {
+        "hnPoints": 73
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20241213151210/devsigh.com",
+        "date": "2024-12-13",
+        "iframeUrl": "https://web.archive.org/web/20241213151210if_/devsigh.com"
+      },
+      "laterPeers": [],
+      "lifespanYears": 12.8
+    },
+    {
+      "id": "repo:antirez/load81",
+      "name": "antirez/load81",
+      "kind": "repo",
+      "url": "https://github.com/antirez/load81",
+      "status": "inactive",
+      "statusLabel": "Inactive",
+      "rule": "repo_stale",
+      "explanation": "No commit in more than 24 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2022-10-07",
+          "url": "https://github.com/antirez/load81",
+          "source": "GitHub",
+          "note": "Last push"
+        }
+      ],
+      "evidenceStrength": 1,
+      "closure": {
+        "lastAlive": "2022-10-07",
+        "start": "2022-10-07",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2012-03-03",
+      "match": {
+        "text": "antirez/load81: SDL based Lua programming environment for kids similar to Codea",
+        "url": "https://github.com/antirez/load81",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Coding environment for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2012-03-03",
+        "url": "https://github.com/antirez/load81"
+      },
+      "visibility": {
+        "githubStars": 743
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "thecityswig.com",
+      "name": "thecityswig.com",
+      "kind": "site",
+      "url": "http://thecityswig.com",
+      "status": "unknown",
+      "statusLabel": "Unknown",
+      "rule": "site_cross_domain_redirect",
+      "explanation": "The site redirects to another domain.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2012-07-03",
+          "url": "https://news.ycombinator.com/item?id=4191756",
+          "source": "Hacker News",
+          "note": "Show HN: VA kids love drinking, hate paying. Step 1. Thoughts?"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2025-09-17",
+          "url": "https://web.archive.org/web/20250917121245/thecityswig.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://unstoppabledomains.com/d/thecityswig.com)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2012-07-03",
+      "match": {
+        "text": "Show HN: VA kids love drinking, hate paying. Step 1. Thoughts?",
+        "url": "https://news.ycombinator.com/item?id=4191756",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Local news/lifestyle content.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2012-07-03",
+        "url": "https://news.ycombinator.com/item?id=4191756"
+      },
+      "visibility": {
+        "hnPoints": 60
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "swapped.cc",
+      "name": "swapped.cc",
+      "kind": "site",
+      "url": "http://swapped.cc/iip",
+      "status": "unknown",
+      "statusLabel": "Unknown",
+      "rule": "no_rule",
+      "explanation": "The site responds, but no dated change in the last 12 months was found.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2012-08-12",
+          "url": "https://news.ycombinator.com/item?id=4373959",
+          "source": "Hacker News",
+          "note": "Show HN: Prune Unwanted Stories from HN Front Page"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2025-09-14",
+          "url": "https://web.archive.org/web/20250914061014/swapped.cc",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (http://swapped.cc/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2012-08-12",
+      "match": {
+        "text": "Show HN: Prune Unwanted Stories from HN Front Page",
+        "url": "https://news.ycombinator.com/item?id=4373959",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Content filtering for stories.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2012-08-12",
+        "url": "https://news.ycombinator.com/item?id=4373959"
+      },
+      "visibility": {
+        "hnPoints": 49
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "quotepress.com",
+      "name": "quotepress.com",
+      "kind": "site",
+      "url": "http://quotepress.com",
+      "status": "inactive",
+      "statusLabel": "Inactive",
+      "rule": "site_parked",
+      "explanation": "The domain shows a parked-domain page.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2012-11-09",
+          "url": "https://news.ycombinator.com/item?id=4762979",
+          "source": "Hacker News",
+          "note": "Show HN: QuotePress - Easily share customer success stories"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2014-03-07",
+          "url": "https://web.archive.org/web/20140307161410/quotepress.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (http://quotepress.com/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2014-03-07",
+        "start": "2014-03-07",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2012-11-09",
+      "match": {
+        "text": "Show HN: QuotePress - Easily share customer success stories",
+        "url": "https://news.ycombinator.com/item?id=4762979",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Customer success story tool.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2012-11-09",
+        "url": "https://news.ycombinator.com/item?id=4762979"
+      },
+      "visibility": {
+        "hnPoints": 23
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20140307161410/quotepress.com",
+        "date": "2014-03-07",
+        "iframeUrl": "https://web.archive.org/web/20140307161410if_/quotepress.com"
+      },
+      "laterPeers": [],
+      "lifespanYears": 1.3
+    },
+    {
+      "id": "filp.github.io",
+      "name": "filp.github.io",
+      "kind": "site",
+      "url": "http://filp.github.io/whoops/",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-11-03",
+          "url": "https://github.com/filp/whoops",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (http://filp.github.io/whoops/)"
+        }
+      ],
+      "evidenceStrength": 2,
+      "launchedAt": "2013-03-11",
+      "match": {
+        "text": "filp/whoops: PHP errors for cool kids ",
+        "url": "https://github.com/filp/whoops",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "PHP error tool for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2013-03-11",
+        "url": "https://github.com/filp/whoops"
+      },
+      "visibility": {
+        "githubStars": 13226
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "app:656971078",
+      "name": "Episode - Choose Your Story",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/episode-choose-your-story/id656971078?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-04",
+          "url": "https://apps.apple.com/us/app/episode-choose-your-story/id656971078?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2013-12-18",
+      "match": {
+        "text": "Episode - Choose Your Story by Episode Interactive",
+        "url": "https://apps.apple.com/us/app/episode-choose-your-story/id656971078?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Interactive fiction for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2013-12-18",
+        "url": "https://apps.apple.com/us/app/episode-choose-your-story/id656971078?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.65235,
+        "appReviews": 2818341
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "codekingdoms.com",
+      "name": "codekingdoms.com",
+      "kind": "site",
+      "url": "http://codekingdoms.com",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2014-02-24",
+          "url": "https://news.ycombinator.com/item?id=7292243",
+          "source": "Hacker News",
+          "note": "Show HN: Code Kingdoms – a game that teaches kids to code"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-10-04",
+          "url": "https://web.archive.org/web/20261004131829/codekingdoms.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://codekingdoms.com/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2014-02-24",
+      "match": {
+        "text": "Show HN: Code Kingdoms – a game that teaches kids to code",
+        "url": "https://news.ycombinator.com/item?id=7292243",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Coding games for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2014-02-24",
+        "url": "https://news.ycombinator.com/item?id=7292243"
+      },
+      "visibility": {
+        "hnPoints": 34
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "danluu.com",
+      "name": "danluu.com",
+      "kind": "site",
+      "url": "http://danluu.com/teach-debugging/",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-02-02",
+          "url": "https://github.com/danluu/debugging-stories",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (http://danluu.com/teach-debugging/)"
+        }
+      ],
+      "evidenceStrength": 2,
+      "launchedAt": "2014-04-26",
+      "match": {
+        "text": "danluu/debugging-stories: A collection of debugging stories. PRs welcome (sorry for the backlog) :-)",
+        "url": "https://github.com/danluu/debugging-stories",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Debugging stories for developers.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2014-04-26",
+        "url": "https://github.com/danluu/debugging-stories"
+      },
+      "visibility": {
+        "githubStars": 3851
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "bookses.com",
+      "name": "bookses.com",
+      "kind": "site",
+      "url": "http://bookses.com",
+      "status": "closed",
+      "statusLabel": "Closed",
+      "rule": "site_down_stale",
+      "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2014-06-05",
+          "url": "https://news.ycombinator.com/item?id=7853732",
+          "source": "Hacker News",
+          "note": "Show HN: I built a platform for artists to collaboratively illustrate stories"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2025-12-23",
+          "url": "https://web.archive.org/web/20251223142056/bookses.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain does not resolve (rcode 3)"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "No response: fetch failed"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2025-12-23",
+        "start": "2025-12-23",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2014-06-05",
+      "match": {
+        "text": "Show HN: I built a platform for artists to collaboratively illustrate stories",
+        "url": "https://news.ycombinator.com/item?id=7853732",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Illustration platform for artists.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2014-06-05",
+        "url": "https://news.ycombinator.com/item?id=7853732"
+      },
+      "visibility": {
+        "hnPoints": 32
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20251223142056/bookses.com",
+        "date": "2025-12-23",
+        "iframeUrl": "https://web.archive.org/web/20251223142056if_/bookses.com"
+      },
+      "laterPeers": [],
+      "lifespanYears": 11.6
+    },
+    {
+      "id": "beset.me",
+      "name": "beset.me",
+      "kind": "site",
+      "url": "http://beset.me/",
+      "status": "closed",
+      "statusLabel": "Closed",
+      "rule": "site_down_stale",
+      "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2014-07-03",
+          "url": "https://news.ycombinator.com/item?id=7985187",
+          "source": "Hacker News",
+          "note": "Show HN: Obsessively follow a news story"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2025-12-17",
+          "url": "https://web.archive.org/web/20251217104143/beset.me",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain does not resolve (rcode 3)"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "No response: fetch failed"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2025-12-17",
+        "start": "2025-12-17",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2014-07-03",
+      "match": {
+        "text": "Show HN: Obsessively follow a news story",
+        "url": "https://news.ycombinator.com/item?id=7985187",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "News story tracking tool.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2014-07-03",
+        "url": "https://news.ycombinator.com/item?id=7985187"
+      },
+      "visibility": {
+        "hnPoints": 27
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20251217104143/beset.me",
+        "date": "2025-12-17",
+        "iframeUrl": "https://web.archive.org/web/20251217104143if_/beset.me"
+      },
+      "laterPeers": [],
+      "lifespanYears": 11.5
+    },
+    {
+      "id": "app:894546091",
+      "name": "WEBTOON: Manga, Comics, Manhwa",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/webtoon-manga-comics-manhwa/id894546091?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-02",
+          "url": "https://apps.apple.com/us/app/webtoon-manga-comics-manhwa/id894546091?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2014-07-13",
+      "match": {
+        "text": "WEBTOON: Manga, Comics, Manhwa by NAVER WEBTOON Ltd.",
+        "url": "https://apps.apple.com/us/app/webtoon-manga-comics-manhwa/id894546091?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Manga/comics platform for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2014-07-13",
+        "url": "https://apps.apple.com/us/app/webtoon-manga-comics-manhwa/id894546091?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.76586,
+        "appReviews": 517429
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "goroost.com",
+      "name": "goroost.com",
+      "kind": "site",
+      "url": "https://goroost.com/hackernews",
+      "status": "closed",
+      "statusLabel": "Closed",
+      "rule": "site_down_stale",
+      "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2014-07-17",
+          "url": "https://news.ycombinator.com/item?id=8050457",
+          "source": "Hacker News",
+          "note": "Show HN: HackerNews web push for stories with 100+ upvotes by Roost (YC S14)"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2018-10-23",
+          "url": "https://web.archive.org/web/20181023144506/goroost.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain does not resolve (rcode 0)"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "No response: fetch failed"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2018-10-23",
+        "start": "2018-10-23",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2014-07-17",
+      "match": {
+        "text": "Show HN: HackerNews web push for stories with 100+ upvotes by Roost (YC S14)",
+        "url": "https://news.ycombinator.com/item?id=8050457",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Story upvote tool.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2014-07-17",
+        "url": "https://news.ycombinator.com/item?id=8050457"
+      },
+      "visibility": {
+        "hnPoints": 32
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20181023144506/goroost.com",
+        "date": "2018-10-23",
+        "iframeUrl": "https://web.archive.org/web/20181023144506if_/goroost.com"
+      },
+      "laterPeers": [],
+      "lifespanYears": 4.3
+    },
+    {
+      "id": "sweattheproduct.com",
+      "name": "sweattheproduct.com",
+      "kind": "site",
+      "url": "http://www.sweattheproduct.com/",
+      "status": "inactive",
+      "statusLabel": "Inactive",
+      "rule": "site_stale",
+      "explanation": "The site responds, but nothing changed in more than 24 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2014-08-26",
+          "url": "https://news.ycombinator.com/item?id=8227116",
+          "source": "Hacker News",
+          "note": "Show HN: A collection of stories from people who build products"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2021-10-22",
+          "url": "https://web.archive.org/web/20211022133136/sweattheproduct.com",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 503 (http://www.sweattheproduct.com/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "closure": {
+        "lastAlive": "2021-10-22",
+        "start": "2021-10-22",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2014-08-26",
+      "match": {
+        "text": "Show HN: A collection of stories from people who build products",
+        "url": "https://news.ycombinator.com/item?id=8227116",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Product builder stories.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2014-08-26",
+        "url": "https://news.ycombinator.com/item?id=8227116"
+      },
+      "visibility": {
+        "hnPoints": 38
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "ghost": {
+        "url": "https://web.archive.org/web/20211022133136/sweattheproduct.com",
+        "date": "2021-10-22",
+        "iframeUrl": "https://web.archive.org/web/20211022133136if_/sweattheproduct.com"
+      },
+      "laterPeers": [],
+      "lifespanYears": 7.2
+    },
+    {
+      "id": "knowabout.it",
+      "name": "knowabout.it",
+      "kind": "site",
+      "url": "http://knowabout.it",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2014-08-29",
+          "url": "https://news.ycombinator.com/item?id=8242396",
+          "source": "Hacker News",
+          "note": "Show HN: Tech stories with lots of conversation in past 24 hours"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-07-01",
+          "url": "https://web.archive.org/web/20260701234650/knowabout.it",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (http://knowabout.it/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2014-08-29",
+      "match": {
+        "text": "Show HN: Tech stories with lots of conversation in past 24 hours",
+        "url": "https://news.ycombinator.com/item?id=8242396",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Tech news stories.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2014-08-29",
+        "url": "https://news.ycombinator.com/item?id=8242396"
+      },
+      "visibility": {
+        "hnPoints": 51
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "app:1380362212",
+      "name": "Inkitt Galatea: Audio & eBooks",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/inkitt-galatea-audio-ebooks/id1380362212?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-02",
+          "url": "https://apps.apple.com/us/app/inkitt-galatea-audio-ebooks/id1380362212?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2018-05-14",
+      "match": {
+        "text": "Inkitt Galatea: Audio & eBooks by Inkitt",
+        "url": "https://apps.apple.com/us/app/inkitt-galatea-audio-ebooks/id1380362212?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Audiobooks and eBooks for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2018-05-14",
+        "url": "https://apps.apple.com/us/app/inkitt-galatea-audio-ebooks/id1380362212?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.62864,
+        "appReviews": 303649
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "punkx.org",
+      "name": "punkx.org",
+      "kind": "site",
+      "url": "https://punkx.org/4917/",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2022-04-15",
+          "url": "https://news.ycombinator.com/item?id=31039229",
+          "source": "Hacker News",
+          "note": "Show HN: 4917 Machine Code for Kids – Card Game"
+        },
+        {
+          "kind": "commit",
+          "date": "2025-08-30",
+          "url": "https://github.com/jackdoe/programming-for-kids",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-10-13",
+          "url": "https://web.archive.org/web/20261013215907/punkx.org",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://punkx.org/4917/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2021-07-07",
+      "match": {
+        "text": "Show HN: The Unix Pipe Card Game – teach kids basic Unix commands",
+        "url": "https://news.ycombinator.com/item?id=33222687",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Unix teaching tool for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2022-04-15",
+        "url": "https://news.ycombinator.com/item?id=31039229"
+      },
+      "visibility": {
+        "hnPoints": 216,
+        "githubStars": 664
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "pickcode.io",
+      "name": "pickcode.io",
+      "kind": "site",
+      "url": "https://app.pickcode.io/course/hoc-ad-libs-chatbot",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "post",
+          "date": "2022-11-11",
+          "url": "https://news.ycombinator.com/item?id=33562193",
+          "source": "Hacker News",
+          "note": "Show HN: Pickcode – A new way to introduce programming to kids"
+        },
+        {
+          "kind": "snapshot",
+          "date": "2026-11-01",
+          "url": "https://web.archive.org/web/20261101001426/pickcode.io",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://app.pickcode.io/course/hoc-ad-libs-chatbot)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2022-11-11",
+      "match": {
+        "text": "Show HN: New visual language for teaching kids to code",
+        "url": "https://news.ycombinator.com/item?id=38365638",
+        "source": "Hacker News"
+      },
+      "matchedTerms": [
+        "kids"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Coding tool for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2022-11-11",
+        "url": "https://news.ycombinator.com/item?id=33562193"
+      },
+      "visibility": {
+        "hnPoints": 420
+      },
+      "inBaseRate": false,
+      "excludedBecause": "not_same_idea",
+      "laterPeers": []
+    },
+    {
+      "id": "app:6445905219",
+      "name": "DramaBox - Stream Drama Shorts",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/dramabox-stream-drama-shorts/id6445905219?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-11-07",
+          "url": "https://apps.apple.com/us/app/dramabox-stream-drama-shorts/id6445905219?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2023-04-18",
+      "match": {
+        "text": "DramaBox - Stream Drama Shorts by STORYMATRIX PTE. LTD.",
+        "url": "https://apps.apple.com/us/app/dramabox-stream-drama-shorts/id6445905219?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "stories"
+      ],
+      "relevance": {
+        "value": "unrelated",
+        "reason": "Short drama streaming for general users.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2023-04-18",
+        "url": "https://apps.apple.com/us/app/dramabox-stream-drama-shorts/id6445905219?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.75244,
+        "appReviews": 894221
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    }
+  ],
+  "counts": {
+    "active": 3,
+    "inactive": 0,
+    "closed": 0,
+    "acquired": 0,
+    "unknown": 0,
+    "sameIdea": 3,
+    "adjacent": 30,
+    "unrelated": 27
+  },
+  "cohort": {
+    "active": 3,
+    "gone": 0,
+    "ids": [
+      "biblestories.org",
+      "door43.org",
+      "kiku-jw.github.io"
+    ],
+    "read": {
+      "active": 3,
+      "gone": 0
+    }
+  },
+  "funnel": {
+    "found": 60,
+    "shown": 3,
+    "notSameIdea": 37,
+    "unknownFate": 0,
+    "appSearchOnly": 20,
+    "yourProduct": 0
+  },
+  "lifelines": {
+    "goneMonths": [],
+    "byLaunchYear": [
+      {
+        "year": "2010",
+        "launched": 1,
+        "stillRunning": 1
+      },
+      {
+        "year": "2011",
+        "launched": 1,
+        "stillRunning": 1
+      },
+      {
+        "year": "2026",
+        "launched": 1,
+        "stillRunning": 1
+      }
+    ]
+  },
+  "benchmark": {
+    "activeCount": 3,
+    "closedCount": 0,
+    "traits": [
+      {
+        "trait": "public_price",
+        "activeWithData": 3,
+        "activeHave": 0,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": []
+      },
+      {
+        "trait": "free_entry",
+        "activeWithData": 0,
+        "activeHave": 0,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": []
+      },
+      {
+        "trait": "free_trial",
+        "activeWithData": 0,
+        "activeHave": 0,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": []
+      },
+      {
+        "trait": "social_proof",
+        "activeWithData": 3,
+        "activeHave": 0,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": []
+      },
+      {
+        "trait": "try_free_cta",
+        "activeWithData": 0,
+        "activeHave": 0,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": []
+      },
+      {
+        "trait": "launched_on_show_hn",
+        "activeWithData": 3,
+        "activeHave": 0,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": []
+      },
+      {
+        "trait": "hn_traction",
+        "activeWithData": 0,
+        "activeHave": 0,
+        "closedWithData": 0,
+        "closedHave": 0,
+        "supporters": []
+      }
+    ],
+    "launchChannels": [
+      {
+        "channel": "github",
+        "active": 3,
+        "closed": 0
+      }
+    ],
+    "gaps": [],
+    "playbook": [],
+    "moves": [],
+    "tableStakes": [],
+    "mode": "launch"
+  },
+  "notes": [
+    "Most peers here were found by searching Show HN, so \"launched on Show HN\" describes how we found them, not what made them last.",
+    "Apps found only through App Store search are left out of the rate: the App Store lists live apps only."
+  ],
+  "coverage": {
+    "analyzedAt": "2026-11-09",
+    "sources": [
+      {
+        "source": "ai",
+        "state": "checked"
+      },
+      {
+        "source": "dns",
+        "state": "checked"
+      },
+      {
+        "source": "github",
+        "state": "checked"
+      },
+      {
+        "source": "http",
+        "state": "checked"
+      },
+      {
+        "source": "itunes",
+        "state": "checked"
+      },
+      {
+        "source": "pages",
+        "state": "checked"
+      },
+      {
+        "source": "show_hn",
+        "state": "checked"
+      },
+      {
+        "source": "wayback",
+        "state": "failed",
+        "reason": "HTTP 403",
+        "peersAffected": 1
+      }
+    ],
+    "peersFound": 60,
+    "peersWithProvenStatus": 56,
+    "peersUnknown": 4,
+    "excludedFromBaseRate": 57,
+    "ai": {
+      "usedFor": [
+        "relevance",
+        "page_facts"
+      ],
+      "neurons": 104.98181426525116,
+      "costUsd": 0.0011547999569177627,
+      "capUsd": 0.25,
+      "notes": [],
+      "rejected": []
+    }
+  }
+}
