@@ -150,10 +150,10 @@ Cada respuesta trae `facts` con `id`, `source`, `date` y `url`; el skill del Pow
 ### Instalar
 
 ```bash
-npm run power:build        # genera .cache/power-idea-graveyard/ con rutas de esta máquina
+npm run power:build        # genera kiro-power/ (gitignored) con rutas de esta máquina
 ```
 
-- **Kiro:** panel Powers → Add Custom Power → Import power from a folder → `.cache/power-idea-graveyard`. Se activa con palabras como "competitors", "paywall", "pricing", "app store", "market brief".
+- **Kiro:** panel Powers → Add Custom Power → Import power from a folder → `kiro-power` (carpeta visible en la raíz del repo). Se activa con palabras como "competitors", "paywall", "pricing", "app store", "market brief".
 - **Claude Code:** el comando que imprime `power:build` (`claude mcp add idea-graveyard -e IDEA_GRAVEYARD_HOME=… -- node …/idea-graveyard-mcp.mjs`).
 - **Sin Power:** en `.kiro/settings/mcp.json` del repo de la app, `"command": "node", "args": ["…/idea-graveyard-mcp.mjs"], "env": {"IDEA_GRAVEYARD_HOME": "…/idea-graveyard"}`.
 

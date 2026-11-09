@@ -58,3 +58,6 @@ scripts/validation/out/raw/
 # Local cases built from private decks: never committed
 public/demo/biblicuentos*.json
 market-brief-*.md
+
+# Installable Kiro Power built by npm run power:build (absolute paths of this machine)
+kiro-power/

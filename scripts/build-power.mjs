@@ -7,7 +7,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve('.');
-const out = resolve('.cache/power-idea-graveyard');
+const out = resolve('kiro-power');
 const bundle = resolve(out, 'server/idea-graveyard-mcp.mjs');
 
 rmSync(out, { recursive: true, force: true });

@@ -1,261 +1,181 @@
-# 🪦 Idea Graveyard
+# Idea Graveyard
 
-**Evidence-based product lifecycle analyzer with vertical packs framework**
+**Who tried your idea before, and what happened to them?**
 
-> Kiroween Hackathon 2026 • Category: Frankenstein  
-> Built with Kiro IDE • Powered by Claude via AWS Bedrock
+Describe an idea (or upload your pitch deck). Idea Graveyard finds the products that tried it, decides from dated evidence which are still alive and which closed, compares the survivors with the dead, and puts your product next to the apps that already do it, with what they charge, what they say they offer and what their users complain about. Then it hands that evidence to the coding agent in your app's repository.
 
----
+Every status, date, price and quote links to its source. No predictions: only what can be seen.
 
-## 🎯 Concept
-
-Write an idea or paste a product URL, and Idea Graveyard finds similar attempts (alive and dead), shows you what survivors changed, how they launched, and where the dead ones diverged — all backed by dated evidence from Wayback, GitHub, Hacker News, and more.
-
-**No predictions. Only patterns observed in the wild.**
+> Kiroween Hackathon 2026 · Category: **Frankenstein** · Built with Kiro
 
 ---
 
-## ✨ Key Features
+## Why Frankenstein
 
-### 🤖 Agentic MVP Evaluator
-- **Multistep reasoning**: Inspects your page, finds peers, analyzes patterns
-- **Multiple modes**: Report (auto), Coaching (conversational), Quick, Deep
-- **Tool calling**: 9+ specialized tools for screenshots, scraping, app store analysis
-- **Evidence-first**: Every claim cites its source with dates
+One product's record is stitched from sources that were never meant to work together:
 
-### 📦 Vertical Packs Framework
-Not just for software — analyze **any product with a lifecycle**:
-- 💻 **Software/Startups** (default)
-- 🎮 **Gaming Consoles**
-- 📱 **Mobile Phones**
-- ⚡ **Electric Vehicles**
-- 🔓 **Open Source Projects**
+| Source | What it gives | How |
+|---|---|---|
+| Hacker News (Show HN, Algolia API) | launches, dates, points | search |
+| GitHub | repos, last commit, archived | search API |
+| Wayback Machine | first and last live capture, changes, the "ghost" of a dead site | CDX API, paced at 1 request per 1.5 s |
+| DNS + HTTP | whether the site is alive today | own checks |
+| App Store (iTunes Search, lookup, reviews RSS, top charts RSS) | listed apps in several countries, ratings, versions, reviews, Apple's rankings | public endpoints on `itunes.apple.com` |
+| Your pitch deck | your promise, prices, traits | Workers AI `toMarkdown`, not stored |
+| Workers AI (Gemma 4) | reads pages and sorts look-alikes; never decides a status | every AI quote is checked against the page |
 
-Each vertical has custom data sources, agents, and terminology.
-
-### 🎨 Innovative UI
-- **3D Graveyard**: Navigate tombstones and buildings (Three.js)
-- **Before/After Slider**: See how survivors pivoted over time
-- **Evidence Strength**: 💎💎💎 → 🔮 indicators
-- **App Store Comparison**: Compare with top performers in your category
-- **Coaching Canvas**: Split-screen chat + live evidence
-
-### 🔬 Kiro-Powered Development
-- **Property-Based Testing**: Ensures no claim lacks evidence
-- **Hooks**: Block prohibited sources, validate evidence on save
-- **Custom Agents**: forensic, idea-amplifier, devils-advocate, etc.
-- **MCP Servers**: Wayback, Puppeteer, GitHub, Hacker News
-- **Steering**: Product principles always in context
+Statuses are decided by written rules (`src/core/status.ts`), and the comparison of survivors with the dead is a case-control reading, the method epidemiologists use.
 
 ---
 
-## 🏗️ Architecture
+## What you see
 
-```
-Frontend (React + Vite + Three.js)
-    ↓
-API Layer (Cloudflare Workers)
-    ↓
-Agentic Orchestration (Claude via Bedrock)
-    ├─ mvp-evaluator (central agent)
-    ├─ Phase 1: Discovery (forensic, peer-discovery)
-    ├─ Phase 2: Analysis (market-context, survivor-patterns)
-    └─ Phase 3: Synthesis (idea-amplifier, playbook-generator)
-    ↓
-Data & Tools (MCP Servers)
-    ├─ Wayback Machine
-    ├─ Puppeteer (screenshots)
-    ├─ Hacker News
-    ├─ GitHub
-    ├─ App Store (iTunes Search API)
-    └─ Memory
-    ↓
-Storage (D1 + R2 + KV)
-```
+| Screen | What it answers |
+|---|---|
+| **Dig** | Your idea, editable search terms, optional pitch deck or URL; live progress per source |
+| **Graveyard** | How many are gone and how fast; lifelines from launch to last sign of life; a death certificate per product (evidence rows, source seams, ghost capture); the App Store niche when it is the larger set |
+| **Compare** | Your app first, then every listed app: ratings per store, prices with where they were seen, model, format, ages, unhappy reviews and top complaint, Apple charts; what the most-rated say they do vs the rest; the market (launches per year, charts, review pace); **download a market brief** for your coding agent |
+| **What to do** | Up to 5 moves with their evidence, a cheap test (labeled "our suggestion") and a measure; what competitors' users complain about; what did not separate the living from the dead |
+| **How we know** | Sources checked and failed, what was left out and why, what the AI was caught misquoting, the cost |
+
+Finished cases open instantly: `AI bedtime stories` and `Bible stories for kids (apps)`.
 
 ---
 
-## 🚀 Getting Started
+## Quick start
 
-### Prerequisites
-- Node.js 20+
-- uv/uvx for Python MCP servers
-- GitHub token (for GitHub MCP)
-
-### Installation
+Requirements: Node.js 20+, a Cloudflare account (free plan) for Workers AI and KV.
 
 ```bash
-# Clone repo
-git clone https://github.com/yourusername/idea-graveyard
-cd idea-graveyard
-
-# Install dependencies
 npm install
-
-# Configure MCP servers (see docs/MCP_SETUP.md)
-# Edit .kiro/settings/mcp.json or use Kiro UI
-
-# Set environment variables
-echo "GITHUB_TOKEN=your_token_here" > .env
-
-# Run dev server
-npm run dev
+cp .env.example .env          # or create it: see "Environment" below
+npm run build
+npx wrangler dev --port 8787  # serves the SPA and the API on http://localhost:8787
 ```
 
-### Testing MCP Setup
+Open http://localhost:8787 and pick a finished case, or dig a new idea (3 to 7 minutes; keep the tab in front).
+
+### Environment
+
+`.env` (never committed):
+
+```
+GITHUB_TOKEN=...              # read-only, raises GitHub search limits
+CONTACT_EMAIL=you@example.com # sent in the User-Agent of every request
+CLOUDFLARE_ACCOUNT_ID=...     # optional: Workers AI from the CLI and the MCP
+CLOUDFLARE_AI_TOKEN=...       # optional: token with Workers AI permission
+```
+
+For `wrangler dev`, put `GITHUB_TOKEN` in `.dev.vars`. In production use `wrangler secret put`.
+
+### From the command line
 
 ```bash
-# Test Wayback
-npx @modelcontextprotocol/inspector npx mcp-wayback-machine
-
-# Test Puppeteer
-npx @modelcontextprotocol/inspector npx @executeautomation/mcp-server-puppeteer
+npm run dig -- "Bible stories for kids" --apps --slug my-case          # full analysis → public/demo/my-case.json
+npm run dig -- "Bible stories for kids" --apps --slug my-app --deck path/to/deck.pdf
+npm run brief -- my-case                                               # market brief → market-brief-my-case.md
+npm run report -- my-case                                              # report JSON for the UI
 ```
+
+Cases built from a private deck: name them `biblicuentos*` or add them to `.gitignore`; `npm run deploy` strips every gitignored demo from the build (`scripts/strip-private.mjs`).
 
 ---
 
-## 📋 Project Structure
+## Use it from your coding agent (MCP + Kiro Power)
 
-```
-idea-graveyard/
-├── .kiro/
-│   ├── agents/          # Custom agents (forensic, idea-amplifier, etc.)
-│   ├── hooks/           # Evidence validation, blocked domains
-│   ├── steering/        # Product principles, evidence rules
-│   └── settings/        # MCP configuration (manual edit)
-├── src/
-│   ├── agents/          # Agent orchestration logic
-│   ├── verticals/       # Vertical packs (software, gaming, etc.)
-│   ├── ui/
-│   │   ├── components/  # React components
-│   │   └── layouts/     # Page layouts
-│   ├── tools/           # Agent tools (screenshot, scraper, etc.)
-│   └── types/           # TypeScript types
-├── tests/
-│   └── pbt/             # Property-based tests
-├── docs/
-│   ├── REQUIREMENTS.md  # Full spec
-│   └── MCP_SETUP.md     # MCP configuration guide
-└── package.json
-```
+Idea Graveyard ships its own MCP server, so Kiro or Claude Code can review **your app's repository** against its market. The agent brings the model and your subscription; the server brings dated facts. No model API key is needed.
 
----
-
-## 🧪 Property-Based Testing
-
-Runs automatically on `Stop` hook to ensure:
-
-1. ✅ Every `StatusClaim` (except unknown) has evidence
-2. ✅ No percentages shown if < 8 known peers
-3. ✅ Changes have before.date < after.date
-4. ✅ No "copy" terminology used
-5. ✅ Analysis is idempotent
+### 1. Build the power
 
 ```bash
-npm run test:pbt
+npm run power:build
 ```
 
+This writes `kiro-power/` (gitignored, it contains this machine's paths) with `plugin.json`, `mcp.json`, two skills and the bundled server.
+
+### 2. Install it
+
+**Kiro:** open the **Powers** panel → **Add Custom Power** → **Import power from a folder** → select the `kiro-power` folder inside this repository → **Install**.
+
+**Claude Code:** run the `claude mcp add …` line that `power:build` prints.
+
+**Any MCP client:** command `node`, args `[<repo>/kiro-power/server/idea-graveyard-mcp.mjs]`, env `IDEA_GRAVEYARD_HOME=<repo>`.
+
+### 3. Ask, in your app's repository
+
+> Review the paywall and the store listing against the competition, using the case bible-stories-kids.
+
+The power activates on words like *competitors, market, paywall, pricing, app store, store listing, reviews, market brief*. Its skill `review-against-market` makes the agent read your repo first, cite every market fact as `[id]`, propose at most 5 small changes (files, test, metric, decision date), mark its own readings with 🔮, and ask before touching prices.
+
+### Tools
+
+| Tool | Returns | Network |
+|---|---|---|
+| `list_cases`, `get_case` | saved cases: headline, niche, your product, moves, gaps and edges | no |
+| `compare_apps`, `trait_quotes` | the comparison table; the exact words behind a trait | no |
+| `complaints`, `market_brief` | review themes with quotes; the brief in markdown | no |
+| `search_app_store`, `get_app` | apps for a phrase in a country; one app's ratings, version, languages, traits and stated prices | iTunes, cached 7 days |
+| `get_reviews`, `get_chart` | up to 250 recent reviews with a count per version; Apple's top charts | iTunes, paced |
+| `dig`, `dig_status` | a new analysis as a background job (3–7 min), saved in `.cache/cases/` (never published) | all sources |
+
+Test it like a client does: `npx tsx scripts/mcp-smoke.ts` (add `--dig` for a full background analysis).
+
 ---
 
-## 🎮 Vertical Packs Example
+## How it is built
 
-### Software (Default)
-```typescript
-{
-  dataSources: ['wayback', 'hackernews', 'github'],
-  successMetrics: ['users', 'revenue', 'stars'],
-  agents: {
-    forensic: 'Check last commit, Wayback, HN posts',
-    patterns: 'Analyze pricing, messaging, channels'
-  }
-}
+```
+Browser (React SPA)                 CLI / MCP server (Node)
+   └─ runAnalysis(remoteSteps)         └─ runAnalysis(localSteps)
+          │  one small step per call          │  same steps, in-process
+          ▼                                   ▼
+Cloudflare Worker (Hono) /api/step/{search,apps,check,relevance,read,ghost,reviews,charts,user}, /api/deck
+          │  input validation, KV cache (7 days), daily AI cap, rate limit
+          ▼
+src/sources (injected fetch)  →  src/core (pure: status rules, base rate, report, compare, complaints, brief)
 ```
 
-### Gaming Consoles
-```typescript
-{
-  dataSources: ['wikipedia', 'wayback', 'vgchartz'],
-  successMetrics: ['units_sold', 'exclusive_titles'],
-  agents: {
-    forensic: 'Last game release, manufacturer announcements',
-    patterns: 'Launch lineup, price drops, exclusive strategy'
-  }
-}
+- The analysis runs as small steps so each Worker invocation stays under the free plan's 50 outbound requests.
+- `src/core/` is pure: no `fetch`, no clock, no environment. The UI only reads the report (`src/core/report.ts`).
+- Initial JS ~90 KB gzipped.
+
+## Kiro in this repository
+
+| Kiro feature | Where |
+|---|---|
+| Specs (requirements → design → tasks) | `.kiro/specs/evidence-core`, `peer-discovery`, `app-niche` |
+| Steering | `.kiro/steering/` (product rules, evidence rules, tech, structure, UX, working agreement) |
+| Hooks | `.kiro/hooks/` (block prohibited domains before any tool call; run tests on save) |
+| Custom agents | `.kiro/agents/` (forensic, devils-advocate, idea-amplifier, mvp-evaluator) |
+| MCP (development) | `.kiro/settings/mcp.json`: Wayback, Hacker News, Chrome DevTools, a11y, Cloudflare docs |
+| MCP (product) + Power | `mcp/` and `power/` (see above) |
+| Property-based tests | `tests/pbt/`, `src/core/*.test.ts` (fast-check) |
+
+## Rules the code enforces
+
+- A known status needs dated evidence (the type system rejects it otherwise); fewer than 8 known cases means counts only, no percentages.
+- The AI must quote its source; the code checks the quote before using anything (rejected quotes are shown struck through).
+- Prohibited sources are blocked by a hook and by the Worker: devpost.com, producthunt.com (web), reddit.com, twitter.com / x.com, apps.apple.com, play.google.com.
+- Every request has an identifiable User-Agent; page reads respect `robots.txt`; Wayback is paced.
+
+## Tests
+
+```bash
+npx vitest run src tests/pbt     # 66 tests: rules, properties, recorded real responses
+npm run typecheck:worker && npm run typecheck:mcp
 ```
 
----
+## Limits
 
-## 🎯 Hackathon Criteria
+- Google Play is not covered (no public API; its pages are off limits).
+- No download or revenue figures: there is no public source. Apple's top-grossing rank is the only revenue signal shown.
+- The App Store only lists live apps, so the app niche is not a death rate ("Fading" = listed, no update in 2 years).
+- In-app prices are on App Store web pages, which Apple's terms do not let us read; we show prices the apps publish elsewhere.
 
-### ✅ Frankenstein Category
-- Multiple data sources: Wayback, HN, GitHub, Wikipedia
-- GitHub repo analysis (commits, stars, archived status)
-- Hacker News (launches, Show HN, discussions)
-- Wayback Machine (evolution timeline)
-- AI synthesis (Claude via Bedrock)
+## Docs
 
-### ✅ Kiro Usage
-- **IDE**: Specs, PBT, custom agents
-- **Hooks**: Evidence validation, blocked domains
-- **Steering**: Product principles always active
-- **MCP**: 6 servers (Wayback, Puppeteer, GitHub, HN, App Store, Memory)
-- **Agents**: 8 custom agents with tool calling
-- **Crew**: Surveillance agent (separate repo)
+Internal docs are in Spanish: [requirements](./docs/REQUIREMENTS.md), [UX/UI](./docs/UX_UI.md), [roadmap](./docs/ROADMAP.md), [MCP setup](./docs/MCP_SETUP.md), [Biblicuentos review](./docs/ANALISIS_BIBLICUENTOS.md), [AppKittie research](./docs/INVESTIGACION_APPKITTIE.md), [agent plan](./docs/PLAN_AGENTE.md).
 
-### ✅ Best Practices
-- All code new since Oct 30, 2026
-- Public repo with MIT license
-- `.kiro/` included
-- Evidence-first approach
-- Cost controls ($0.50 max per analysis)
-- Respects data source ToS
+## License
 
----
-
-## 🏆 Pitch: Framework, Not Just a Tool
-
-**"Idea Graveyard isn't just a product analyzer — it's a framework for evidence-based lifecycle analysis of ANY product in ANY industry."**
-
-- **Today**: Software startups & gaming consoles
-- **Tomorrow**: Add your own vertical pack in 1 hour
-- **Future**: Marketplace of vertical packs (EVs, pharmaceuticals, restaurants, fashion brands...)
-
-Each vertical = data sources + agents + UI customization  
-**Zero changes to core code.**
-
----
-
-## 📚 Documentation
-
-- [Requirements v0.2](./docs/REQUIREMENTS.md) (Spanish; phased scope)
-- [UX/UI north star](./docs/UX_UI.md)
-- [Roadmap](./docs/ROADMAP.md)
-- [Assessment, Nov 7 2026](./docs/ASSESSMENT_2026-11-07.md)
-- [MCP setup](./docs/MCP_SETUP.md)
-
-> This README still describes the v0.1 concept. It will be rewritten for submission once phase 1 ships.
-
----
-
-## 📜 License
-
-MIT License - see [LICENSE](./LICENSE)
-
----
-
-## 🙏 Acknowledgments
-
-Built for Kiroween Hackathon 2026  
-Powered by:
-- Kiro IDE & Kiro Crew
-- Claude Sonnet 4.5 via AWS Bedrock
-- Model Context Protocol (MCP)
-- React Three Fiber
-- Internet Archive Wayback Machine
-
----
-
-**Start analyzing:** `npm run dev`  
-**Questions?** Open an issue or check the docs.
-
-🪦 *May your ideas rest in peace... or rise from the grave stronger.*
+MIT, see [LICENSE](./LICENSE).

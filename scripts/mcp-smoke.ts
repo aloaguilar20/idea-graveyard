@@ -7,7 +7,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 
 const DIG = process.argv.includes('--dig');
 const rest = process.argv.slice(2).filter((a) => a !== '--dig');
-const [command, ...args] = rest.length ? rest : ['node', `${process.cwd()}/.cache/power-idea-graveyard/server/idea-graveyard-mcp.mjs`];
+const [command, ...args] = rest.length ? rest : ['node', `${process.cwd()}/kiro-power/server/idea-graveyard-mcp.mjs`];
 const client = new Client({ name: 'smoke', version: '0.0.1' });
 await client.connect(new StdioClientTransport({ command, args, cwd: '/tmp', env: { ...process.env, IDEA_GRAVEYARD_HOME: process.cwd() } as Record<string, string> }));
 
