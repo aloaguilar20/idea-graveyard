@@ -455,7 +455,7 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 - [ ] Una categoría y los premios extra elegidos
 - [ ] Write-up del uso de Kiro: IDE, CLI, Web y Crew; agentes; hooks; specs; steering; MCP; PBT; powers
 - [ ] Repo aparte para la app de Crew, con la misma cuenta de GitHub
-- [ ] Pedir créditos de Kiro antes del martes 1 de diciembre a las 12:00 p. m. (PT) y canjearlos antes del viernes 4
+- [x] Pedir créditos de Kiro antes del martes 1 de diciembre a las 12:00 p. m. (PT) y canjearlos antes del viernes 4 (pedidos, 9 nov)
 - [ ] Solo fuentes autorizadas (§8)
 
 ---

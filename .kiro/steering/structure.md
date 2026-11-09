@@ -35,4 +35,4 @@ power/           Kiro Power templates (plugin.json, skills); `npm run power:buil
 Conventions:
 - One concept per file in `src/core/`, each with a sibling `*.test.ts`.
 - Component files are PascalCase; everything else is kebab-case or camelCase matching existing files.
-- User-facing text is English. Internal docs in `docs/` are Spanish.
+- User-facing text is English. **All docs are always written in English** (`docs/`, specs, steering, README, code comments). Conversation with the user stays in Spanish. Older Spanish docs are translated or removed in the cleanup before the repo goes public.
