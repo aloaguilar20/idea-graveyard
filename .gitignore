@@ -61,3 +61,4 @@ market-brief-*.md
 
 # Installable Kiro Power built by npm run power:build (absolute paths of this machine)
 kiro-power/
+idea-graveyard-power/

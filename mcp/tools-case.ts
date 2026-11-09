@@ -12,7 +12,7 @@ export function listCasesTool(): ToolAnswer {
     const r = reportOf(slug);
     return {
       id: `case:${slug}`,
-      source: dir.endsWith('demo') ? 'Idea Graveyard demo' : 'Idea Graveyard local case',
+      source: dir.endsWith('demo') || dir.endsWith('cases') && dir.includes('server') ? 'Idea Graveyard demo' : 'Idea Graveyard local case',
       date: r.analyzedAt,
       idea: r.idea,
       hasYourProduct: Boolean(r.userProduct),

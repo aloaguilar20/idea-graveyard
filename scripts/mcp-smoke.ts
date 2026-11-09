@@ -6,10 +6,18 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
 const DIG = process.argv.includes('--dig');
-const rest = process.argv.slice(2).filter((a) => a !== '--dig');
-const [command, ...args] = rest.length ? rest : ['node', `${process.cwd()}/kiro-power/server/idea-graveyard-mcp.mjs`];
+// --portable <installed power folder>: run it the way Kiro does (cwd = power, PLUGIN_ROOT, PLUGIN_DATA, no repo).
+const pi = process.argv.indexOf('--portable');
+const portable = pi > 0 ? process.argv[pi + 1] : undefined;
+const rest = process.argv.slice(2).filter((a, i, all) => a !== '--dig' && a !== '--portable' && all[i - 1] !== '--portable');
 const client = new Client({ name: 'smoke', version: '0.0.1' });
-await client.connect(new StdioClientTransport({ command, args, cwd: '/tmp', env: { ...process.env, IDEA_GRAVEYARD_HOME: process.cwd() } as Record<string, string> }));
+if (portable) {
+  const env: Record<string, string> = { PATH: process.env.PATH ?? '', HOME: process.env.HOME ?? '', PLUGIN_ROOT: portable, PLUGIN_DATA: `${portable}-data` };
+  await client.connect(new StdioClientTransport({ command: 'node', args: [`${portable}/server/idea-graveyard-mcp.mjs`], cwd: portable, env }));
+} else {
+  const [command, ...args] = rest.length ? rest : ['node', `${process.cwd()}/idea-graveyard-power/server/idea-graveyard-mcp.mjs`];
+  await client.connect(new StdioClientTransport({ command, args, cwd: '/tmp', env: { ...process.env, IDEA_GRAVEYARD_HOME: process.cwd() } as Record<string, string> }));
+}
 
 const { tools } = await client.listTools();
 console.log(`tools (${tools.length}): ${tools.map((t) => t.name).join(', ')}`);

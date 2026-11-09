@@ -14,13 +14,22 @@ import type { SavedAnalysis } from '../src/core/report';
 import { makeUserAgent, type SourceContext } from '../src/sources/context';
 import { fileCache } from '../scripts/file-cache';
 
-/** The Idea Graveyard folder: IDEA_GRAVEYARD_HOME, or the folder above this file (bundled or not). */
+/**
+ * Where cases, cache and .env live:
+ *  1. IDEA_GRAVEYARD_HOME: a clone of the repo (dev, or to use private cases built from a deck);
+ *  2. PLUGIN_DATA: the data folder Kiro gives each installed power (portable install);
+ *  3. the repo above this file (running from source with tsx).
+ */
 export function home(): string {
   if (process.env.IDEA_GRAVEYARD_HOME) return resolve(process.env.IDEA_GRAVEYARD_HOME);
+  if (process.env.PLUGIN_DATA) return resolve(process.env.PLUGIN_DATA);
   let dir = dirname(fileURLToPath(import.meta.url));
   for (let i = 0; i < 4 && !existsSync(join(dir, 'package.json')); i++) dir = dirname(dir);
   return dir;
 }
+
+/** Public demo cases shipped next to the bundle (server/cases), so a portable install has cases to open. */
+export const bundledCases = () => join(dirname(fileURLToPath(import.meta.url)), 'cases');
 
 export function loadEnv(root = home()): Record<string, string> {
   const file = join(root, '.env');
@@ -76,7 +85,7 @@ export async function readDeck(path: string, env: Record<string, string>, ai: Ai
 
 // ---------------------------------------------------------------- saved cases
 /** Public demos (committed) and private cases (gitignored: built from a deck, or from the MCP). */
-export const caseDirs = (root = home()) => [join(root, 'public/demo'), join(root, '.cache/cases')];
+export const caseDirs = (root = home()) => [join(root, 'public/demo'), join(root, '.cache/cases'), bundledCases()];
 
 export function listCases(root = home()): Array<{ slug: string; dir: string }> {
   const seen = new Set<string>();

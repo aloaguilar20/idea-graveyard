@@ -91,19 +91,21 @@ Idea Graveyard ships its own MCP server, so Kiro or Claude Code can review **you
 npm run power:build
 ```
 
-This writes `kiro-power/` (gitignored, it contains this machine's paths) with `plugin.json`, `mcp.json`, two skills and the bundled server.
+This writes `idea-graveyard-power/` (gitignored) with `plugin.json`, `mcp.json`, two skills, the bundled server and the public demo cases. It is **portable**: the server path is `${PLUGIN_ROOT}/server/…` and cases and cache go to the data folder Kiro gives the power, so the folder can be moved or shared.
+
+Use `npm run power:build -- --link` instead to also read this repository: your private cases (built from a deck) and the `.env` with the optional Cloudflare keys for reading decks and judging relevance.
 
 ### 2. Install it in your client
 
 It works **in any repository**, not only this one: the server is a separate program, and your cases, cache and `.env` stay in this repository (`IDEA_GRAVEYARD_HOME`). Run `npm run power:build` once; it prints every line below with your machine's paths.
 
-**Kiro** (IDE): **Powers** panel → **Add Custom Power** → **Import power from a folder** → select `kiro-power` inside this repository → **Install**. Then open your app's repository.
+**Kiro** (IDE): **Powers** panel → **Add Custom Power** → **Import power from a folder** → select `idea-graveyard-power` inside this repository → **Install**. Kiro names the power after the folder. Then open your app's repository. Kiro asks before each tool call; choose to trust the server if you don't want to approve every call.
 
 **Claude Code** (terminal or IDE, with your Claude subscription; no API key):
 
 ```bash
 # available in every repository on this machine
-claude mcp add --scope user idea-graveyard -e IDEA_GRAVEYARD_HOME=<this repo> -- <node path> <this repo>/kiro-power/server/idea-graveyard-mcp.mjs
+claude mcp add --scope user idea-graveyard -e IDEA_GRAVEYARD_HOME=<this repo> -- <node path> <this repo>/idea-graveyard-power/server/idea-graveyard-mcp.mjs
 # or only in one repository: run it inside that repository with --scope local
 claude mcp list            # check it shows "idea-graveyard: ✓ Connected"
 ```
@@ -112,7 +114,7 @@ Claude Code has no Power, so tell it how to work, once per repository, e.g. in `
 
 **Claude Desktop** (macOS): add the block `power:build` prints to `~/Library/Application Support/Claude/claude_desktop_config.json`, merged with what is there, and restart the app. Use node's absolute path: desktop apps do not see your shell's `PATH`. Desktop has no access to your repository, so it is best for asking about the market; reviewing code needs Kiro or Claude Code.
 
-**Any MCP client** (Cursor, etc.): command `node`, args `[<this repo>/kiro-power/server/idea-graveyard-mcp.mjs]`, env `IDEA_GRAVEYARD_HOME=<this repo>`.
+**Any MCP client** (Cursor, etc.): command `node`, args `[<this repo>/idea-graveyard-power/server/idea-graveyard-mcp.mjs]`, env `IDEA_GRAVEYARD_HOME=<this repo>`.
 
 The server is local and free to run: it calls public sources from your machine and uses your own optional Cloudflare keys. It is not published to npm yet (see the roadmap).
 

@@ -150,10 +150,10 @@ Cada respuesta trae `facts` con `id`, `source`, `date` y `url`; el skill del Pow
 ### Instalar
 
 ```bash
-npm run power:build        # genera kiro-power/ (gitignored) con rutas de esta máquina
+npm run power:build        # genera idea-graveyard-power/ (gitignored), portable; con -- --link también lee este repo (casos privados y .env)
 ```
 
-- **Kiro:** panel Powers → Add Custom Power → Import power from a folder → `kiro-power` (carpeta visible en la raíz del repo). Se activa con palabras como "competitors", "paywall", "pricing", "app store", "market brief".
+- **Kiro:** panel Powers → Add Custom Power → Import power from a folder → `idea-graveyard-power` (carpeta visible en la raíz del repo; Kiro nombra el Power como la carpeta). Se activa con palabras como "competitors", "paywall", "pricing", "app store", "market brief".
 - **Claude Code:** el comando que imprime `power:build` (`claude mcp add idea-graveyard -e IDEA_GRAVEYARD_HOME=… -- node …/idea-graveyard-mcp.mjs`).
 - **Sin Power:** en `.kiro/settings/mcp.json` del repo de la app, `"command": "node", "args": ["…/idea-graveyard-mcp.mjs"], "env": {"IDEA_GRAVEYARD_HOME": "…/idea-graveyard"}`.
 
@@ -167,3 +167,13 @@ npx tsx scripts/mcp-smoke.ts --dig    # además, un dig completo como trabajo de
 ```
 
 Resultado del 9 nov 2026: 12 herramientas; los casos responden en menos de 15 ms; `get_reviews` 1,5 s; un `dig` sin App Store terminó y su caso se abrió con `get_case`.
+
+### Lo que aprendimos al instalarlo en Kiro (9 nov 2026)
+
+El cargador de Agent Plugins de Kiro (leído en la extensión `kiro.kiro-agent`) es estricto con el `mcp.json` del Power:
+- **Por servidor solo acepta `type`, `command`, `args`, `env` y `cwd`.** Cualquier otro campo, como `autoApprove`, hace que **descarte el servidor sin avisar**. Por eso el Power se instaló con sus skills pero sin herramientas.
+- `command` debe ser un nombre simple (`node`) o empezar con `./`. En `args` y `cwd` expande `${PLUGIN_ROOT}`, la carpeta instalada.
+- Arranca el servidor con `cwd` en la carpeta del Power y le pasa `PLUGIN_ROOT` y `PLUGIN_DATA` (una carpeta de datos propia). `env` no puede redefinirlas. No hay `${workspaceFolder}`.
+- El nombre del Power es el de la carpeta importada.
+
+`scripts/build-power.mjs` falla si el servidor lleva un campo no permitido, para que no vuelva a pasar.
