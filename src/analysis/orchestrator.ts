@@ -12,6 +12,7 @@ import type { ReviewSample } from '../core/complaints';
 import type { AppSearchSummary, SavedAnalysis } from '../core/report';
 import { appPhrases, audienceTest, fold, topicStems } from '../core/terms';
 import { detectTraits, type Traits } from '../core/appTraits';
+import { extractPrices } from '../core/prices';
 import type { IsoDate, Peer } from '../core/types';
 import { DEFAULT_STORES, mergeStores, type AppRecord } from '../sources/itunes';
 import type { PriceFinding } from '../sources/pricing';
@@ -49,7 +50,7 @@ export interface ProvidedProduct {
   facts?: PageFacts;
   /** Same trait patterns as the apps (appTraits), so you are compared like for like. */
   traits?: Traits;
-  price?: { model: PriceFinding['model']; entry?: PriceFinding['entry']; source?: { url: string } };
+  price?: { model: PriceFinding['model']; entry?: PriceFinding['entry']; mentions?: PriceFinding['entry'][]; source?: { url: string } };
 }
 
 export interface RunOptions {
@@ -134,7 +135,7 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
       apps: Object.fromEntries(
         Object.entries(apps).map(([id, a]): [string, SlimApp] => [
           id,
-          { id: a.id, name: a.name, developer: a.developer, url: a.url, rating: a.rating, reviews: a.reviews, releasedAt: a.releasedAt, lastVersionAt: a.lastVersionAt, genre: a.genre, languages: a.languages, contentRating: a.contentRating, byStore: a.byStore, genreIds: a.genreIds, traits: detectTraits(`${a.name}. ${a.description}`, a.languages ?? []) },
+          { id: a.id, name: a.name, developer: a.developer, url: a.url, rating: a.rating, reviews: a.reviews, releasedAt: a.releasedAt, lastVersionAt: a.lastVersionAt, genre: a.genre, languages: a.languages, contentRating: a.contentRating, byStore: a.byStore, genreIds: a.genreIds, traits: detectTraits(`${a.name}. ${a.description}`, a.languages ?? []), downloadPrice: a.downloadPrice, currency: a.currency, descPrices: extractPrices(a.description, 4), description: a.description.slice(0, 2000) },
         ]),
       ),
       reviews,

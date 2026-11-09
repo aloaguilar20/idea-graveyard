@@ -5,6 +5,7 @@
  */
 import { MIN_KNOWN_FOR_RATE } from './baseRate';
 import type { Traits } from './appTraits';
+import type { PriceMention } from './prices';
 import type { IsoDate, Peer } from './types';
 
 export interface NicheApp {
@@ -63,6 +64,13 @@ export interface SlimApp {
   genreIds?: string[];
   /** From the store description (appTraits), computed when the analysis runs. */
   traits?: Traits;
+  /** First 2,000 characters of the store description, so trait patterns can improve without re-running. */
+  description?: string;
+  /** Download price in the main store (0 = free download). */
+  downloadPrice?: number;
+  currency?: string;
+  /** Prices the app's own description states, with their quotes. */
+  descPrices?: PriceMention[];
 }
 
 export function buildAppNiche(peers: readonly Peer[], apps: Readonly<Record<string, SlimApp>>): AppNiche | undefined {

@@ -4,6 +4,7 @@ import { TRAIT_LABEL, type TraitKey } from '../core/appTraits';
 import type { Compare, TraitRow } from '../core/marketCompare';
 import type { Report } from '../core/report';
 import { fmtDate } from '../ui/format';
+import { AppsTable } from '../ui/components/AppsTable';
 
 const yes = (v?: boolean) => (v === undefined ? <span className="muted">?</span> : v ? <span style={{ color: 'var(--candle)' }} aria-label="yes">✓</span> : <span className="muted" aria-label="no">—</span>);
 const list = (keys: TraitKey[]) => keys.map((k) => TRAIT_LABEL[k]).join(', ') || '—';
@@ -39,9 +40,10 @@ function SideBySide({ c }: { c: Compare }) {
   const rows: Array<{ label: string; you: string; app: (r: Compare['rows'][number]) => string }> = [
     { label: `Ratings (${c.mainStore.toUpperCase()})`, you: 'not launched', app: (r) => `${r.ratings.toLocaleString('en-US')}${r.rating ? ` · ${r.rating.toFixed(1)}★` : ''}` },
     { label: 'Last update', you: '—', app: (r) => `${fmtDate(r.lastVersionAt, 'month')}${r.status === 'inactive' ? ' · Fading' : ''}` },
-    { label: 'Price we saw', you: c.you?.price ? `${c.you.price}${c.you.model ? ` · ${c.you.model.replace(/_/g, ' ')}` : ''}` : '—', app: (r) => r.price?.text ?? '—' },
+    { label: 'Price', you: c.you?.price ?? '—', app: (r) => r.prices.filter((p) => p.from !== 'users in reviews').map((p) => p.text).join(' · ') || (r.prices.length ? `users say ${r.prices[0].text}` : 'not public') },
+    { label: 'Model', you: c.you?.modelText ?? '—', app: (r) => r.model },
+    { label: 'Unhappy reviews', you: '—', app: (r) => (r.lowReviews ? `${r.lowReviews.low} of ${r.lowReviews.read}${r.topComplaint ? ` · most: ${r.topComplaint.label}` : ''}` : 'not read') },
     { label: 'Format', you: list(c.you?.formats ?? []), app: (r) => list(r.formats) },
-    { label: 'Charges by', you: list((c.you?.traits ?? []).filter((k) => ['subscription', 'free_trial', 'lifetime'].includes(k))), app: (r) => list(r.traits.filter((k) => ['subscription', 'free_trial', 'lifetime'].includes(k))) },
     { label: 'Experience', you: list((c.you?.traits ?? []).filter((k) => ['no_ads', 'offline', 'parental', 'discussion', 'ai'].includes(k))), app: (r) => list(r.traits.filter((k) => ['no_ads', 'offline', 'parental', 'discussion', 'ai'].includes(k))) },
     { label: 'Languages', you: c.you?.traits.includes('bilingual') ? '2 or more' : '—', app: (r) => (r.languages ? `${r.languages} declared` : '—') },
     { label: 'Ages', you: c.you?.ages ? `${c.you.ages.min}–${c.you.ages.max}` : '—', app: (r) => (r.ages ? `${r.ages.min}–${r.ages.max}` : '—') },
@@ -183,6 +185,7 @@ export function ComparePage({ report, slug }: { report: Report; slug: string }) 
       <h1>{h.h1}</h1>
       <p className="lede">{h.lede}</p>
       <section style={{ marginTop: 22 }}><SideBySide c={c} /></section>
+      <section style={{ marginTop: 22 }}><AppsTable c={c} limit={25} /></section>
       <section className="grid2" style={{ marginTop: 22, alignItems: 'start' }}>
         <TraitTable c={c} />
         <div className="stack">

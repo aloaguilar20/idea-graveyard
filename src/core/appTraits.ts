@@ -5,7 +5,7 @@
  */
 export type TraitKey =
   | 'stories' | 'video' | 'audio' | 'games' | 'coloring' | 'devotional'
-  | 'subscription' | 'free_trial' | 'lifetime' | 'no_ads' | 'offline' | 'parental' | 'discussion' | 'bilingual' | 'ai';
+  | 'subscription' | 'free_trial' | 'lifetime' | 'free_forever' | 'no_ads' | 'offline' | 'parental' | 'discussion' | 'bilingual' | 'ai';
 
 export const TRAIT_LABEL: Record<TraitKey, string> = {
   stories: 'Stories to read',
@@ -17,6 +17,7 @@ export const TRAIT_LABEL: Record<TraitKey, string> = {
   subscription: 'Subscription',
   free_trial: 'Free trial',
   lifetime: 'Lifetime or one-time purchase',
+  free_forever: 'Free forever, or a free tier',
   no_ads: 'Says "no ads"',
   offline: 'Works offline',
   parental: 'Parental lock or controls',
@@ -37,7 +38,9 @@ const PATTERNS: Record<TraitKey, RegExp> = {
   devotional: /\b(?:devotion\w*|prayers?|verse of the day|daily verses?|oraci[oó]n\w*)\b/i,
   subscription: /\b(?:subscri\w*|premium|membership|auto-?renew\w*|per (?:month|year)|monthly plan|annual plan|suscrip\w*)\b/i,
   free_trial: /\b(?:free trial|\d+[- ]days? free|free for \d+ days?|\d+-day (?:free )?trial)\b/i,
-  lifetime: /\b(?:lifetime|one[- ]time (?:purchase|payment)|pay once|one payment)\b/i,
+  // "Lifetime" as a plan, not "a lifetime of faith" (Superbook, Nov 9).
+  lifetime: /\b(?:lifetime (?:access|purchase|plan|subscription|membership|unlock|option|deal)|lifetime\s*\$|\$\s?\d+[.,]?\d*\s*(?:for )?lifetime|one[- ]time (?:purchase|payment)|pay once|one payment)\b|^lifetime\b/im,
+  free_forever: /\b(?:100% free|completely free|totally free|free forever|always free|entirely free|free of charge|no in-app purchases|no subscriptions?|gratis para siempre|totalmente gratis)\b/i,
   no_ads: /\b(?:no ads|ad[- ]free|without ads|no advertis\w*|sin anuncios|sem an[uú]ncios)\b/i,
   offline: /\b(?:offline|without (?:internet|wi-?fi|a connection)|sin conexi[oó]n)\b/i,
   parental: /\b(?:parent(?:al)? (?:lock|controls?|gate|dashboard)|parents? (?:lock|gate)|lock to exit|kid[- ]safe|coppa)\b/i,

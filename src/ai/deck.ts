@@ -22,7 +22,7 @@ export const MAX_DECK_BYTES = 10 * 1024 * 1024;
 export interface DeckFacts {
   label: 'your pitch deck';
   facts: PageFacts;
-  price?: { model: ReturnType<typeof summarizePrices>['model']; entry?: ReturnType<typeof summarizePrices>['entry']; status: 'found' | 'free_only' | 'not_public'; source: { url: string; by: 'patterns' | 'ai' } };
+  price?: { model: ReturnType<typeof summarizePrices>['model']; entry?: ReturnType<typeof summarizePrices>['entry']; mentions?: ReturnType<typeof summarizePrices>['mentions']; status: 'found' | 'free_only' | 'not_public'; source: { url: string; by: 'patterns' | 'ai' } };
   rejected: RejectedQuote[];
   /** First words of the deck, so the user can confirm we read the right file. */
   preview: string;
@@ -81,7 +81,11 @@ export async function deckFacts(name: string, markdown: string, ai: { client: Ai
   return {
     label: 'your pitch deck',
     facts,
-    price: { model: s.model, entry: s.entry, status: s.entry ? 'found' : s.model === 'free' ? 'free_only' : 'not_public', source: { url, by } },
+    // Plans from the deck's own pages only (its competition page lists other apps' prices).
+    price: { model: s.model, entry: s.entry, mentions: summarizePrices(deckOwnText(text))
+      .mentions.filter((m) => !m.perUnit && m.amount > 0 && (m.period || /lifetime|one[- ]time|one payment/i.test(m.quote)))
+      .map((m) => (m.period ? m : { ...m, period: 'one_time' as const }))
+      .slice(0, 4), status: s.entry ? 'found' : s.model === 'free' ? 'free_only' : 'not_public', source: { url, by } },
     rejected: rejectedQuotes,
     preview: text.replace(/\s+/g, ' ').slice(0, 240),
     traits: detectTraits(deckOwnText(text)),

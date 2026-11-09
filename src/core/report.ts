@@ -4,7 +4,7 @@
  */
 import { buildAnalysis } from './analysis';
 import { buildAppNiche, type AppNiche, type SlimApp } from './appNiche';
-import type { Traits } from './appTraits';
+import { detectTraits, type Traits } from './appTraits';
 import { buildCompare, type Compare } from './marketCompare';
 import { buildVoice, complaintMoves, type ReviewSample, type Voice } from './complaints';
 import { exclusionReason, MIN_KNOWN_FOR_RATE, type BaseRate, type ExclusionReason } from './baseRate';
@@ -28,7 +28,7 @@ export interface SavedAnalysis {
   coverage: Coverage;
   prices?: Record<string, { model: PricingModel; entry?: PriceMention; status: 'found' | 'free_only' | 'not_public'; source?: { url: string; by?: 'patterns' | 'ai' } }>;
   facts?: Record<string, PageFacts>;
-  userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; source?: { url: string } }; error?: string; label?: 'your page' | 'your pitch deck' | 'your self-reported data'; traits?: Traits };
+  userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; mentions?: Array<PriceMention | undefined>; source?: { url: string } }; error?: string; label?: 'your page' | 'your pitch deck' | 'your self-reported data'; traits?: Traits };
   ai?: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[]; rejected?: Array<{ peerId: string; url: string; field: string; quote: string }> };
   /** App records of the app peers, keyed by peer id ("app:<id>"), without descriptions (app-niche). */
   apps?: Record<string, SlimApp>;
@@ -321,11 +321,14 @@ export function buildReport(a: SavedAnalysis): Report {
     compare: appNiche
       ? buildCompare({
           niche: appNiche,
-          traits: Object.fromEntries(Object.entries(a.apps ?? {}).map(([id, x]) => [id, x.traits])),
+          // Traits come from the full description at analysis time; the saved 2,000 characters are only a fallback.
+          traits: Object.fromEntries(Object.entries(a.apps ?? {}).map(([id, x]) => [id, x.traits ?? (x.description ? detectTraits(`${x.name}. ${x.description}`, x.languages ?? []) : undefined)])),
           prices: Object.fromEntries(Object.entries(prices).map(([id, x]) => [id, { model: x.model, entry: x.entry, sourceUrl: x.source?.url }])),
           charts: a.charts ?? [],
           reviews: a.reviews ?? [],
           today: a.coverage.analyzedAt,
+          apps: a.apps,
+          voice,
           you: up ? { label: up.label ?? 'your page', traits: up.traits, price: up.price } : undefined,
         })
       : undefined,

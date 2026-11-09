@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ExclusionReason } from '../core/baseRate';
 import type { Report, ReportPeer } from '../core/report';
 import { AppNicheTable, nicheHeadline } from '../ui/components/AppNiche';
+import { AppsTable } from '../ui/components/AppsTable';
 import { DeathCertificate } from '../ui/components/DeathCertificate';
 import { HowWeKnow } from '../ui/components/HowWeKnow';
 import { Lifelines } from '../ui/components/Lifelines';
@@ -147,7 +148,7 @@ export function GraveyardPage({ report, slug, precomputed, removed, onRemove, on
       </section>
       {view === 'apps' && niche && (
         <section style={{ marginTop: 22 }}>
-          <AppNicheTable niche={niche} onFocus={open} focusId={focus?.id} />
+          {report.compare ? <AppsTable c={report.compare} onFocus={open} focusId={focus?.id} /> : <AppNicheTable niche={niche} onFocus={open} focusId={focus?.id} />}
         </section>
       )}
 

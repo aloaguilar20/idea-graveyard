@@ -6,8 +6,9 @@
 import { MIN_KNOWN_FOR_RATE } from './baseRate';
 import type { AppNiche } from './appNiche';
 import { FORMAT_TRAITS, TRAIT_LABEL, type TraitKey, type Traits } from './appTraits';
-import type { ReviewSample } from './complaints';
-import type { PriceMention, PricingModel } from './prices';
+import type { ReviewSample, Voice } from './complaints';
+import { extractPrices, type PriceMention, type PricingModel } from './prices';
+import type { SlimApp } from './appNiche';
 import type { IsoDate } from './types';
 
 export const TOP_TIER_RATINGS = 1000;
@@ -27,6 +28,16 @@ export interface CompareRow {
   languages: number;
   ages?: { min: number; max: number };
   price?: { text: string; model: PricingModel; sourceUrl?: string };
+  /** Every price we saw, each with where it comes from. "users" prices are what reviewers wrote, not verified. */
+  prices: Array<{ text: string; from: 'seller page' | 'store description' | 'store listing' | 'users in reviews'; quote?: string; url?: string }>;
+  /** How it charges, from its own words and prices. */
+  model: string;
+  contentRating?: string;
+  launchedYear?: string;
+  byStore: Record<string, number>;
+  /** Share of its recent reviews with 3 stars or less, and the theme most of them mention. */
+  lowReviews?: { low: number; read: number };
+  topComplaint?: { label: string; count: number };
   charts: Array<{ store: string; list: string; genreName?: string; rank: number; url: string }>;
   /** Reviews per month in the main store over the reviews read (last 24 months at most). */
   reviewsPerMonth?: number;
@@ -44,7 +55,7 @@ export interface Compare {
   mainStore: string;
   threshold: string;
   rows: CompareRow[];
-  you?: { label: string; formats: TraitKey[]; traits: TraitKey[]; quotes: Partial<Record<TraitKey, string>>; ages?: { min: number; max: number }; price?: string; model?: PricingModel };
+  you?: { label: string; formats: TraitKey[]; traits: TraitKey[]; quotes: Partial<Record<TraitKey, string>>; ages?: { min: number; max: number }; price?: string; model?: PricingModel; modelText: string };
   traits: TraitRow[];
   /** The most-rated mostly say it, you don't (at least 3 and at least 60% of them). */
   gaps: TraitRow[];
@@ -76,7 +87,9 @@ export interface CompareInput {
   charts: ReadonlyArray<{ store: string; genreName?: string; list: string; date: string; url: string; ids: number[] }>;
   reviews: readonly ReviewSample[];
   today: IsoDate;
-  you?: { label: string; traits?: Traits; price?: { model: PricingModel; entry?: PriceMention } };
+  apps?: Readonly<Record<string, SlimApp>>;
+  voice?: Voice;
+  you?: { label: string; traits?: Traits; price?: { model: PricingModel; entry?: PriceMention; mentions?: Array<PriceMention | undefined> } };
 }
 
 function paceOf(samples: readonly ReviewSample[], appId: number, store: string, today: IsoDate): number | undefined {
@@ -85,6 +98,44 @@ function paceOf(samples: readonly ReviewSample[], appId: number, store: string, 
   if (s.read === 0) return 0;
   const months = s.feedFull && s.oldest ? monthsBetween(s.oldest, today) : 24;
   return Math.round((s.read / months) * 10) / 10;
+}
+
+const uniq = <T,>(xs: T[], key: (x: T) => string) => xs.filter((x, i) => xs.findIndex((y) => key(y) === key(x)) === i);
+
+function pricing(id: string, appId: number, t: Traits | undefined, pr: CompareInput['prices'][string], input: CompareInput): Pick<CompareRow, 'prices' | 'model'> {
+  const slim = input.apps?.[id];
+  const prices: CompareRow['prices'] = [];
+  if (slim?.downloadPrice) prices.push({ text: `${slim.currency === 'USD' ? '$' : `${slim.currency ?? ''} `}${slim.downloadPrice} to download`, from: 'store listing' });
+  if (pr?.entry) prices.push({ text: priceText(pr.entry), from: 'seller page', quote: pr.entry.quote, url: pr.sourceUrl });
+  for (const m of slim?.descPrices ?? []) if (m.period && !m.perUnit) prices.push({ text: priceText(m), from: 'store description', quote: m.quote });
+  // What reviewers say they pay: only amounts with a period ("$10 a month"), never a bare charge ("charged $50").
+  for (const s of input.reviews.filter((x) => x.appId === appId)) {
+    for (const r of s.low) for (const m of extractPrices(r.text, 3)) if (m.period && m.period !== 'one_time') prices.push({ text: priceText(m), from: 'users in reviews', quote: m.quote, url: r.url });
+  }
+  const has = (k: TraitKey) => Boolean(t?.has[k]);
+  const periodic = prices.some((p) => p.from !== 'users in reviews' && /\/ (?:month|year|week)/.test(p.text));
+  const parts: string[] = [];
+  if (has('free_forever') && !has('subscription') && !periodic) parts.push(pr?.model === 'in_app_purchases' ? 'Free download · in-app purchases' : 'Free');
+  else if (slim?.downloadPrice) parts.push('Paid download');
+  else if (has('subscription') || periodic) parts.push('Subscription');
+  else if (pr?.model === 'in_app_purchases') parts.push('In-app purchases');
+  else parts.push('Free download, model not stated');
+  if (has('free_trial')) parts.push('free trial');
+  if (has('lifetime')) parts.push('lifetime');
+  // Not stated by the app, but its users write about paying: say so, as what users write.
+  const paywallTheme = input.voice?.themes.find((t) => t.theme === 'paywall')?.apps.find((x) => x.appId === appId);
+  if (parts[0].startsWith('Free download') && paywallTheme && paywallTheme.count >= 3) parts[0] = `Free download · ${paywallTheme.count} unhappy reviews mention paying`;
+  return { prices: uniq(prices, (p) => `${p.from}:${p.text}`).slice(0, 5), model: parts.join(' · ') };
+}
+
+function complaintsOf(appId: number, voice: Voice | undefined): Pick<CompareRow, 'lowReviews' | 'topComplaint'> {
+  const a = voice?.apps.find((x) => x.appId === appId);
+  if (!a || !voice) return {};
+  const top = voice.themes
+    .map((t) => ({ label: t.label, count: t.apps.find((x) => x.appId === appId)?.count ?? 0 }))
+    .filter((t) => t.count > 0)
+    .sort((x, y) => y.count - x.count || x.label.localeCompare(y.label))[0];
+  return { lowReviews: { low: a.low, read: a.read }, topComplaint: top && top.count >= 2 ? top : undefined };
 }
 
 export function buildCompare(input: CompareInput): Compare {
@@ -122,6 +173,11 @@ export function buildCompare(input: CompareInput): Compare {
       languages: a.languages.length,
       ages: t?.ages ? { min: t.ages.min, max: t.ages.max } : undefined,
       price: pr && (pr.entry || pr.model !== 'unknown') ? { text: pr.entry ? priceText(pr.entry) : pr.model.replace(/_/g, ' '), model: pr.model, sourceUrl: pr.sourceUrl } : undefined,
+      ...pricing(a.id, num, t, pr, input),
+      contentRating: a.contentRating,
+      launchedYear: a.launchedAt?.slice(0, 4),
+      byStore: Object.fromEntries(Object.entries(a.byStore).map(([st, v]) => [st, v.ratings ?? 0])),
+      ...complaintsOf(num, input.voice),
       charts: chartHits(num),
       reviewsPerMonth: paceOf(input.reviews, num, main, input.today),
     };
@@ -156,8 +212,16 @@ export function buildCompare(input: CompareInput): Compare {
         traits: [...youKeys].sort(),
         quotes: Object.fromEntries([...youKeys].map((k) => [k, input.you!.traits!.has[k]!.quote])),
         ages: input.you.traits?.ages ? { min: input.you.traits.ages.min, max: input.you.traits.ages.max } : undefined,
-        price: input.you.price?.entry ? priceText(input.you.price.entry) : undefined,
+        price: input.you.price?.mentions?.length
+          ? uniq(input.you.price.mentions.filter((m): m is PriceMention => Boolean(m)).map(priceText), (x) => x).join(' · ')
+          : input.you.price?.entry ? priceText(input.you.price.entry) : undefined,
         model: input.you.price?.model,
+        modelText: [
+          youKeys.has('subscription') || input.you.price?.model === 'subscription' ? 'Subscription' : input.you.price?.model === 'free' ? 'Free' : 'Model not stated',
+          ...(youKeys.has('free_forever') ? ['free tier'] : []),
+          ...(youKeys.has('free_trial') ? ['free trial'] : []),
+          ...(youKeys.has('lifetime') ? ['lifetime'] : []),
+        ].join(' · '),
       }
     : undefined;
 
