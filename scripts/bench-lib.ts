@@ -17,6 +17,9 @@ export function benchmarkFromAnalysis(a: {
 }
 
 export function printBenchmark(b: Benchmark) {
+  console.log('\nYOUR NEXT MOVES:');
+  b.moves.forEach((m, i) => console.log(`  ${i + 1}. [${m.strength}] ${m.title}\n     why: ${m.why}\n     test: ${m.howToTest}\n     sources: ${m.supporters.map((s) => s.peerId).join(', ')}`));
+  if (b.priceComparison) console.log(`  price comparison (${b.priceComparison.currency}, monthly): alive ${b.priceComparison.alive.map((x) => x.monthly).join(', ')} | closed ${b.priceComparison.closed.map((x) => x.monthly).join(', ')} | left out ${b.priceComparison.leftOut.map((x) => `${x.peerId} (${x.reason})`).join('; ')} | enough=${b.priceComparison.enough}`);
   console.log(`\nBENCHMARK (${b.activeCount} active, ${b.closedCount} closed or inactive, same idea)`);
   for (const t of b.traits) console.log(`  ${t.trait.padEnd(20)} active ${t.activeHave}/${t.activeWithData}   closed ${t.closedHave}/${t.closedWithData}`);
   if (b.entryPrice) console.log(`  entry price: median ${b.entryPrice.currency} ${b.entryPrice.median} (range ${b.entryPrice.min}–${b.entryPrice.max}, ${b.entryPrice.count} peers${b.entryPrice.period ? `, per ${b.entryPrice.period}` : ''})`);

@@ -18,7 +18,8 @@
     "deploy": "npm run build && wrangler deploy",
     "deploy:dry": "npm run build && wrangler deploy --dry-run --outdir .wrangler/dry",
     "dig": "tsx scripts/dig.ts",
-    "bench": "tsx scripts/bench.ts"
+    "bench": "tsx scripts/bench.ts",
+    "report": "tsx scripts/export-report.ts"
   },
   "dependencies": {
     "@react-three/drei": "^9.96.0",

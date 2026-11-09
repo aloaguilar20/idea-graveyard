@@ -31,6 +31,10 @@ describe('summarizePrices on real-world formats', () => {
     expect([s.entry?.amount, s.entry?.period, s.model]).toEqual([amount, period, model]);
   });
 
+  it('kidtalesai.com (last capture): a trial in front of a non-recurring price is still a free trial', () => {
+    expect(summarizePrices('Pricing Yearly Monthly $89 3 day free trial 40 stories per month').model).toBe('free_trial');
+  });
+
   it('tendollaradventure.com: money in a story is not a price', () => {
     const s = summarizePrices('He ended up with $16 - $10 at the end! Daphne\'s Cumulative Earnings $ 1,044 Super Entrepreneur');
     expect(s.entry).toBeUndefined();

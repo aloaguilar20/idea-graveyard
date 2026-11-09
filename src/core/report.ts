@@ -3,7 +3,7 @@
  * (`public/demo/*.json`, written by `npm run dig`) or, later, from the live API. Pure.
  */
 import { exclusionReason, MIN_KNOWN_FOR_RATE, type BaseRate, type ExclusionReason } from './baseRate';
-import { buildBenchmark, type Benchmark, type BenchPrice } from './benchmark';
+import { buildBenchmark, inCohort, type Benchmark, type BenchPrice } from './benchmark';
 import type { Coverage, SourceReport } from './coverage';
 import type { PageFacts } from './facts';
 import type { PriceMention, PricingModel } from './prices';
@@ -79,6 +79,8 @@ export interface Report {
   /** Peers in display order: same idea first, then by launch date (UX_UI §4.3). */
   peers: ReportPeer[];
   counts: Record<Status, number> & { sameIdea: number; adjacent: number; unrelated: number };
+  /** The one set every screen counts (benchmark.inCohort): living vs closed or inactive. */
+  cohort: { active: number; gone: number; ids: string[] };
   benchmark: Benchmark;
   /** Notes the UI must show next to the benchmark (R22.5a, R5.5). */
   notes: string[];
@@ -173,6 +175,7 @@ export function buildReport(a: SavedAnalysis): Report {
     peers: a.peers,
     prices: benchPrices,
     facts,
+    queryWords: [a.idea, ...a.terms.map((t) => t.term)],
     user: up?.facts || up?.price ? { facts: up.facts, price: up.price ? { model: up.price.model, entry: up.price.entry, sourceUrl: up.price.source?.url } : undefined, label: 'your page' } : undefined,
   });
 
@@ -198,6 +201,11 @@ export function buildReport(a: SavedAnalysis): Report {
     exclusionsText: a.exclusionsText,
     peers,
     counts,
+    cohort: {
+      active: benchmark.activeCount,
+      gone: benchmark.closedCount,
+      ids: a.peers.filter((p) => inCohort(p) && p.claim.status !== 'unknown').map((p) => p.id).sort(),
+    },
     benchmark,
     notes,
     userProduct: a.userProduct,

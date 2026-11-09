@@ -80,11 +80,35 @@ describe('benchmark properties', () => {
     );
   });
 
+  it('P9b: every next move is backed by active cohort peers with a link, and there are at most 3', () => {
+    fc.assert(
+      fc.property(fc.oneof(inputArb, withUser), (input) => {
+        const b = buildBenchmark(input);
+        const byId = new Map(input.peers.map((p) => [p.id, p]));
+        expect(b.moves.length).toBeLessThanOrEqual(3);
+        for (const m of b.moves) {
+          expect(m.supporters.length).toBeGreaterThan(0);
+          for (const s of m.supporters) {
+            const p = byId.get(s.peerId)!;
+            expect(p.claim.status).toBe('active');
+            expect(p.appSearchOnly).not.toBe(true);
+            expect(s.url).toMatch(/^https:\/\//);
+          }
+        }
+      }),
+      { numRuns: 300 },
+    );
+  });
+
   it('P10: no playbook or gap text uses predictive language', () => {
     fc.assert(
       fc.property(withUser, (input) => {
         const b = buildBenchmark(input);
-        return [...b.playbook.flatMap((r) => [r.observation, r.contrast ?? '', r.gap ?? '', r.action]), ...b.gaps.map((g) => g.text)].every(passesTone);
+        return [
+          ...b.playbook.flatMap((r) => [r.observation, r.contrast ?? '', r.gap ?? '', r.action]),
+          ...b.gaps.map((g) => g.text),
+          ...b.moves.flatMap((m) => [m.title, m.why, m.howToTest]),
+        ].every(passesTone);
       }),
       { numRuns: 300 },
     );

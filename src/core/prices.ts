@@ -118,7 +118,8 @@ export function summarizePrices(text: string, opts: { appDownloadPrice?: number;
   if (opts.appDownloadPrice === 0 && paid.length === 0) model = opts.inAppMentioned || /\bin-app (?:purchase|subscription)s?\b|\bsubscription\b/i.test(text) ? 'in_app_purchases' : 'unknown';
   else if (opts.appDownloadPrice !== undefined && opts.appDownloadPrice > 0 && paid.length === 0) model = 'paid';
   else if (paid.length === 0 && freeSignal) model = 'free';
-  else if (trialSignal && recurring) model = 'free_trial';
+  // A trial in front of any paid plan is a free trial, recurring or not (kidtalesai.com: "$89 3 day free trial").
+  else if (trialSignal && paid.length) model = 'free_trial';
   else if (freeSignal && paid.length) model = 'freemium';
   else if (recurring) model = 'subscription';
   else if (paid.length) model = 'paid';

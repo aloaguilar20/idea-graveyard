@@ -325,6 +325,76 @@
       ],
       "status": "found"
     },
+    "app:1534413894": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 4.99,
+        "currency": "USD",
+        "period": "month",
+        "quote": "ed monthly. Cancel anytime. Annual Plan $4.99/mo $59.99 billed annually. An"
+      },
+      "mentions": [
+        {
+          "amount": 9.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "ck the entire library with Monthly Plan $9.99/mo Billed monthly. Cancel any"
+        },
+        {
+          "amount": 4.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "ed monthly. Cancel anytime. Annual Plan $4.99/mo $59.99 billed annually. An"
+        },
+        {
+          "amount": 59.99,
+          "currency": "USD",
+          "period": "year",
+          "quote": "y. Cancel anytime. Annual Plan $4.99/mo $59.99 billed annually. Annual Famil"
+        },
+        {
+          "amount": 7.49,
+          "currency": "USD",
+          "period": "month",
+          "quote": ".99 billed annually. Annual Family Plan $7.49/mo $89.99 billed annually. Mo"
+        },
+        {
+          "amount": 89.99,
+          "currency": "USD",
+          "period": "year",
+          "quote": "d annually. Annual Family Plan $7.49/mo $89.99 billed annually. Monthly Plan"
+        },
+        {
+          "amount": 9,
+          "currency": "USD",
+          "quote": "mo $89.99 billed annually. Monthly Plan $9 99 /mo Billed monthly. Cancel"
+        }
+      ],
+      "source": {
+        "url": "https://getzoog.com/pricing/",
+        "via": "live",
+        "step": "pricing_link",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://www.getzoog.com/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://getzoog.com/pricing/",
+          "outcome": "price 4.99 USD"
+        }
+      ],
+      "status": "found"
+    },
     "app:6757948021": {
       "model": "unknown",
       "mentions": [],
@@ -459,8 +529,25 @@
       ],
       "status": "found"
     },
+    "soozie.xyz": {
+      "model": "unknown",
+      "mentions": [],
+      "source": {
+        "url": "https://web.archive.org/web/20240716162026/https://soozie.xyz/",
+        "via": "wayback",
+        "step": "last_capture"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20240716162026/https://soozie.xyz/",
+          "outcome": "no price"
+        }
+      ],
+      "status": "not_public"
+    },
     "kidtalesai.com": {
-      "model": "paid",
+      "model": "free_trial",
       "entry": {
         "amount": 89,
         "currency": "USD",
@@ -898,12 +985,12 @@
         }
       ],
       "promise": {
-        "value": "Create personalized, illustrated, and audio-narrated bedtime stories that adapt to ages 2–13.",
-        "quote": "Create magical bedtime stories that adapt to ages 2–13. Personalized, illustrated, and audio-narrated stories made just for your child.",
+        "value": "Create personalized, illustrated, and audio-narrated bedtime stories for children in about a minute.",
+        "quote": "Make an illustrated bedtime story starring your child in about a minute.",
         "by": "ai"
       },
       "audience": {
-        "value": "Parents of children aged 2–13",
+        "value": "Kids aged 2–13 and their parents.",
         "quote": "Create magical bedtime stories that adapt to ages 2–13.",
         "by": "ai",
         "opinion": true
@@ -955,7 +1042,7 @@
         }
       ],
       "promise": {
-        "value": "Create personalized bedtime stories for children using AI to teach valuable lessons.",
+        "value": "Create personalized, educational bedtime stories for children using AI.",
         "quote": "Create your own bedtime stories for your children using AI.",
         "by": "ai"
       },
@@ -1008,6 +1095,33 @@
         "opinion": true
       }
     },
+    "app:1534413894": {
+      "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4",
+      "via": "app_store_description",
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "Rated 4.9 stars by more than 300,000 parents, grandparents, and educators,",
+          "by": "patterns"
+        },
+        {
+          "value": "ratings",
+          "quote": "ay everyone looks forward to. Rated 4.9 stars by more than 300,000 pa",
+          "by": "patterns"
+        }
+      ],
+      "promise": {
+        "value": "Star in your child's favorite bedtime story using automatic animated visual effects.",
+        "quote": "Record yourself reading - playful visual effects applied automatically turn you into the animated hero your child will ask for again and again.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Parents, grandparents, and educators.",
+        "quote": "parents, grandparents, and educators",
+        "by": "ai",
+        "opinion": true
+      }
+    },
     "app:6757948021": {
       "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4",
       "via": "app_store_description",
@@ -1019,7 +1133,7 @@
       },
       "audience": {
         "value": "storytellers, creators, dreamers, and fiction lovers",
-        "quote": "Whether you are a storyteller, creator, dreamer, fiction lover, or someone looking for a richer AI storytelling experience",
+        "quote": "Whether you are a storyteller, creator, dreamer, fiction lover",
         "by": "ai",
         "opinion": true
       }
@@ -1035,7 +1149,7 @@
       "socialProof": [
         {
           "value": "user_counts",
-          "quote": "Built by parents, for parents by 137 + people like you!",
+          "quote": "137 + people like you!",
           "by": "ai"
         },
         {
@@ -1045,7 +1159,7 @@
         }
       ],
       "promise": {
-        "value": "Co-create personalized bedtime stories to boost imagination and strengthen bonds with your kids.",
+        "value": "Co-create personalized bedtime stories to boost imagination and strengthen bonds with your child.",
         "quote": "Create, share adventures, and bond with your child through Bedtime Stories.",
         "by": "ai"
       },
@@ -1087,7 +1201,7 @@
         "by": "ai"
       },
       "audience": {
-        "value": "Children and families seeking engaging stories",
+        "value": "Children and families seeking fun stories",
         "quote": "Create Fun Stories for Children with AI",
         "by": "ai",
         "opinion": true
@@ -1114,7 +1228,7 @@
         }
       ],
       "promise": {
-        "value": "AI-powered personalized bedtime stories that spark wonder and teach life lessons.",
+        "value": "AI-powered bedtime stories that spark wonder and teach life lessons.",
         "quote": "AI-powered bedtime stories that spark wonder and teach life lessons.",
         "by": "ai"
       },
@@ -1124,6 +1238,11 @@
         "by": "ai",
         "opinion": true
       }
+    },
+    "soozie.xyz": {
+      "url": "https://web.archive.org/web/20240716162026/https://soozie.xyz/",
+      "via": "wayback",
+      "socialProof": []
     },
     "kidtalesai.com": {
       "url": "https://web.archive.org/web/20250402201830/https://kidtalesai.com/",
@@ -1154,13 +1273,7 @@
         "quote": "See More Themes",
         "by": "patterns"
       },
-      "socialProof": [
-        {
-          "value": "user_counts",
-          "quote": "Made with for children worldwide",
-          "by": "ai"
-        }
-      ],
+      "socialProof": [],
       "promise": {
         "value": "Transform your child into the hero of every story through personalized AI narratives.",
         "quote": "Transform Your Child Into The Hero of Every Story",
@@ -1200,8 +1313,8 @@
       "relevance",
       "page_facts"
     ],
-    "costUsd": 0.002605199904680252,
-    "neurons": 236.836354970932,
+    "costUsd": 0.0027436998919248582,
+    "neurons": 249.42726290225983,
     "capUsd": 0.25,
     "skipped": 0,
     "errors": [
@@ -1209,14 +1322,14 @@
     ]
   },
   "benchmark": {
-    "activeCount": 11,
+    "activeCount": 10,
     "closedCount": 8,
     "traits": [
       {
         "trait": "public_price",
-        "activeWithData": 9,
+        "activeWithData": 8,
         "activeHave": 5,
-        "closedWithData": 6,
+        "closedWithData": 7,
         "closedHave": 4,
         "supporters": [
           {
@@ -1251,7 +1364,7 @@
         "activeWithData": 5,
         "activeHave": 3,
         "closedWithData": 4,
-        "closedHave": 3,
+        "closedHave": 4,
         "supporters": [
           {
             "peerId": "fantasaur.com",
@@ -1272,10 +1385,10 @@
       },
       {
         "trait": "free_trial",
-        "activeWithData": 9,
+        "activeWithData": 8,
         "activeHave": 3,
-        "closedWithData": 6,
-        "closedHave": 1,
+        "closedWithData": 7,
+        "closedHave": 2,
         "supporters": [
           {
             "peerId": "fantasaur.com",
@@ -1296,10 +1409,10 @@
       },
       {
         "trait": "social_proof",
-        "activeWithData": 9,
+        "activeWithData": 8,
         "activeHave": 3,
-        "closedWithData": 6,
-        "closedHave": 4,
+        "closedWithData": 7,
+        "closedHave": 3,
         "supporters": [
           {
             "peerId": "oscarstories.com",
@@ -1419,20 +1532,16 @@
         "channel": "github",
         "active": 2,
         "closed": 2
-      },
-      {
-        "channel": "app_store",
-        "active": 1,
-        "closed": 0
       }
     ],
     "gaps": [],
     "playbook": [
       {
         "trait": "public_price",
-        "observation": "5 of 9 active peers show a price on their site or store listing.",
-        "contrast": "4 of 6 closed or inactive peers did.",
-        "action": "Consider testing a public price.",
+        "kind": "table_stakes",
+        "observation": "5 of 8 active peers show a price on their site or store listing.",
+        "contrast": "4 of 7 closed or inactive peers did too, so it does not separate them.",
+        "action": "Expected in this market: consider testing a public price.",
         "supporters": [
           {
             "peerId": "fantasaur.com",
@@ -1461,13 +1570,14 @@
           }
         ],
         "activeHave": 5,
-        "activeWithData": 9
+        "activeWithData": 8
       },
       {
         "trait": "free_entry",
+        "kind": "table_stakes",
         "observation": "3 of 5 active peers offer a free way in (free plan, freemium or free trial).",
-        "contrast": "3 of 4 closed or inactive peers did.",
-        "action": "Consider testing a free way in.",
+        "contrast": "4 of 4 closed or inactive peers did too, so it does not separate them.",
+        "action": "Expected in this market: consider testing a free way in.",
         "supporters": [
           {
             "peerId": "fantasaur.com",
@@ -1489,9 +1599,152 @@
         "activeWithData": 5
       }
     ],
+    "priceComparison": {
+      "currency": "USD",
+      "alive": [
+        {
+          "peerId": "oscarstories.com",
+          "monthly": 4.08,
+          "original": {
+            "amount": 4.08,
+            "currency": "USD",
+            "period": "month",
+            "quote": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
+          },
+          "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/"
+        },
+        {
+          "peerId": "fantasaur.com",
+          "monthly": 4.95,
+          "original": {
+            "amount": 4.95,
+            "currency": "USD",
+            "period": "month",
+            "quote": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
+          },
+          "url": "https://www.fantasaur.com/"
+        },
+        {
+          "peerId": "storybooks.app",
+          "monthly": 4.99,
+          "original": {
+            "amount": 4.99,
+            "currency": "USD",
+            "period": "month",
+            "quote": "ary Daily reading reminders Storyteller $4.99 / month Inspire a love for re"
+          },
+          "url": "https://www.storybooks.app/pricing"
+        },
+        {
+          "peerId": "storybee.app",
+          "monthly": 7,
+          "original": {
+            "amount": 7,
+            "currency": "USD",
+            "period": "month",
+            "quote": ". Bee Lite Starter for curious families $ 7 / month Billed monthly 40 sto"
+          },
+          "url": "https://storybee.app/pricing"
+        }
+      ],
+      "closed": [
+        {
+          "peerId": "bedtimestories.pro",
+          "monthly": 9.95,
+          "original": {
+            "amount": 9.95,
+            "currency": "USD",
+            "period": "month",
+            "quote": "rration Start Free Most Popular Premium $9.95 per month 30 stories per mont"
+          },
+          "url": "https://web.archive.org/web/20251007220330/https://bedtimestories.pro/"
+        },
+        {
+          "peerId": "crazystory.xyz",
+          "monthly": 14.99,
+          "original": {
+            "amount": 14.99,
+            "currency": "USD",
+            "period": "month",
+            "quote": "ity sharing Coming Soon Popular Creator $14.99 / month Ideal for regular cre"
+          },
+          "url": "https://web.archive.org/web/20260219101641/https://crazystory.xyz/"
+        }
+      ],
+      "leftOut": [
+        {
+          "peerId": "bedtimefable.ai",
+          "reason": "no billing period"
+        },
+        {
+          "peerId": "kidtalesai.com",
+          "reason": "no billing period"
+        },
+        {
+          "peerId": "trydreamtime.com",
+          "reason": "priced in GBP"
+        }
+      ],
+      "enough": false
+    },
+    "moves": [
+      {
+        "id": "price_range",
+        "title": "Start your entry plan between $4.08 and $7 a month",
+        "why": "That is where all 4 survivors with a public monthly price in USD start. The 2 closed ones with a monthly price started at $9.95 and $14.99. Small sample: a pattern to test, not a rule.",
+        "howToTest": "Launch at the low end, $4.08, and offer a yearly plan; check after a month how many pick each.",
+        "strength": "small_sample",
+        "supporters": [
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+            "note": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
+          },
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://www.fantasaur.com/",
+            "note": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/pricing",
+            "note": "ary Daily reading reminders Storyteller $4.99 / month Inspire a love for re"
+          },
+          {
+            "peerId": "storybee.app",
+            "url": "https://storybee.app/pricing",
+            "note": ". Bee Lite Starter for curious families $ 7 / month Billed monthly 40 sto"
+          }
+        ]
+      },
+      {
+        "id": "free_entry",
+        "title": "Don't skip: give people a free way in",
+        "why": "3 of 5 active peers offer a free way in (free plan, freemium or free trial). 4 of 4 closed or inactive peers did too, so it does not separate them.",
+        "howToTest": "Let a first-time visitor finish one story for free before asking for payment, and count how many come back.",
+        "strength": "table_stakes",
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://www.fantasaur.com/",
+            "note": "Pricing model: free_trial"
+          },
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+            "note": "Pricing model: free_trial"
+          },
+          {
+            "peerId": "trydreamtime.com",
+            "url": "https://trydreamtime.com/",
+            "note": "Pricing model: free_trial"
+          }
+        ]
+      }
+    ],
     "mode": "launch"
   },
-  "generatedAt": "2026-11-09T03:50:40.479Z",
+  "generatedAt": "2026-11-09T14:18:47.376Z",
   "found": 274,
   "capped": true,
   "dropped": {
@@ -1582,7 +1835,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "Meditation for sleep.",
+      "relevanceReason": "Meditation for sleep app.",
       "relevanceBy": "ai"
     },
     {
@@ -1624,7 +1877,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Sleep and relaxation for kids.",
+      "relevanceReason": "Sleep and play app for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -1666,7 +1919,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Audio player for music and stories.",
+      "relevanceReason": "Audio stories and music for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -1708,7 +1961,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Read-aloud kids' books.",
+      "relevanceReason": "Read-aloud digital kids' books.",
       "relevanceBy": "ai"
     },
     {
@@ -1750,7 +2003,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Audio player for children's stories.",
+      "relevanceReason": "Audio player for kids' stories.",
       "relevanceBy": "ai"
     },
     {
@@ -1791,8 +2044,8 @@
           }
         ]
       },
-      "relevance": "adjacent",
-      "relevanceReason": "Magical storytime app.",
+      "relevance": "same_idea",
+      "relevanceReason": "Magical AI storytime for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -1876,7 +2129,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "Relaxation and sleep app.",
+      "relevanceReason": "Sleep and relaxation app.",
       "relevanceBy": "ai"
     },
     {
@@ -2130,7 +2383,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "General AI story writer for novel writing.",
+      "relevanceReason": "General AI novel writing tool.",
       "relevanceBy": "ai"
     },
     {
@@ -2258,8 +2511,8 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Collection of Dr. Seuss books.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 1 search term",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:947235578",
@@ -2301,7 +2554,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Fairy tales and bedtime stories.",
+      "relevanceReason": "Fairy tales for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -3619,7 +3872,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Interactive GenAI experience for Little Golden Books.",
+      "relevanceReason": "Interactive GenAI experience for books.",
       "relevanceBy": "ai"
     },
     {
@@ -3817,7 +4070,7 @@
         }
       },
       "relevance": "unrelated",
-      "relevanceReason": "Text about bee aviation laws.",
+      "relevanceReason": "Random text about bee aviation.",
       "relevanceBy": "ai"
     },
     {
@@ -3988,8 +4241,8 @@
           "end": "2026-11-09"
         }
       },
-      "relevance": "adjacent",
-      "relevanceReason": "Interactive story to teach Ruby programming.",
+      "relevance": "unrelated",
+      "relevanceReason": "Teaches kids Ruby through interactive stories.",
       "relevanceBy": "ai"
     },
     {
@@ -4094,7 +4347,7 @@
           }
         ]
       },
-      "relevance": "adjacent",
+      "relevance": "unrelated",
       "relevanceReason": "Short stories to teach kids Python.",
       "relevanceBy": "ai"
     },
@@ -4403,7 +4656,7 @@
             "date": "2026-11-09",
             "url": "idea-graveyard:check",
             "source": "Idea Graveyard check",
-            "note": "Responds with HTTP 403 (https://www.lighthouseacademypenang.com/special-education)"
+            "note": "Responds with HTTP 403 (https://www.giardino-d-italia.com/over-ons)"
           }
         ]
       },
@@ -4535,7 +4788,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "Choose-your-own-adventure written in Emacs Org Mode.",
+      "relevanceReason": "Choose your own adventure written in Emacs Org Mode.",
       "relevanceBy": "ai"
     },
     {
@@ -4597,7 +4850,7 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Fresh bedtime stories for children every night.",
+      "relevanceReason": "Fresh AI bedtime stories for children every night.",
       "relevanceBy": "ai"
     },
     {
@@ -4659,7 +4912,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Turns photos into illustrated stories, likely not purely AI bedtime.",
+      "relevanceReason": "Turns photos into illustrated stories, not necessarily AI bedtime.",
       "relevanceBy": "ai"
     },
     {
@@ -4784,7 +5037,7 @@
     "peersWithProvenStatus": 51,
     "peersUnknown": 9,
     "excludedFromBaseRate": 42,
-    "aiCostUsd": 0.002605199904680252,
+    "aiCostUsd": 0.0027436998919248582,
     "aiCapUsd": 0.25
   }
 }
