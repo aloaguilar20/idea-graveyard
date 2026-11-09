@@ -432,7 +432,8 @@ function buildPlan(traits: TraitCount[], pc: PriceComparison | undefined, user: 
     if (gShare !== null && aShare - gShare >= MIN_DIFFERENCE && c.activeHave >= MIN_SUPPORT && copy) {
       differentiators++;
       moves.push({ id: t.id, horizon: copy.effort === 'S' ? 'this_week' : 'next', title: copy.title, why: observation, howToTest: copy.how(c.supporters, pc), measure: copy.measure, effort: copy.effort, strength: 'differentiator', you, supporters: c.supporters });
-    } else if (gShare !== null && gShare - aShare >= MIN_DIFFERENCE && aShare < 0.5 && c.closedHave >= MIN_SUPPORT && copy) {
+    } else if (gShare !== null && gShare - aShare >= 0.3 && aShare < 0.5 && c.closedHave >= 4 && copy) {
+      // "Stop" is strong advice: only when clearly more common among the dead (3 vs 3 was not enough, Nov 9).
       // More common among the dead, and rare among survivors: worth questioning, not copying.
       const deadSupporters = c.supporters; // survivors that did it, for balance
       moves.push({ id: `stop_${t.id}`, horizon: 'stop', title: `Don't count on: ${copy.title.toLowerCase()}`, why: observation, howToTest: 'If you already do this, keep it only if your own numbers show it working.', measure: copy.measure, effort: 'S', strength: 'survivor_trait', you, supporters: deadSupporters.length ? deadSupporters : [] });
@@ -474,7 +475,8 @@ export function buildBenchmark(input: BenchmarkInput): Benchmark {
   });
 
   // Entry price: most common currency among active peers with a price.
-  const priced = active.map((p) => input.prices[p.id]?.entry).filter((e): e is PriceMention => Boolean(e));
+  // Only listed monthly plans: mixing a $49 yearly plan into a monthly median misleads (live run, Nov 9).
+  const priced = active.map((p) => input.prices[p.id]?.entry).filter((e): e is PriceMention => Boolean(e) && e!.period === 'month');
   const byCur = new Map<string, PriceMention[]>();
   for (const e of priced) byCur.set(e.currency, [...(byCur.get(e.currency) ?? []), e]);
   const top = [...byCur.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))[0];

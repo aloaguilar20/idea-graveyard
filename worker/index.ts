@@ -1,9 +1,17 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
+import { bindingClient, type AiClient } from '../src/ai/client';
+import { deckFacts, DECK_TYPES, MAX_DECK_BYTES } from '../src/ai/deck';
+import { CostMeter } from '../src/ai/meter';
+import { checkStep, ghostStep, readStep, relevanceStep, searchStep, userStep, type StepDeps } from '../src/analysis/steps';
+import type { PeerDraft } from '../src/core/discovery';
+import { hostOf, isProhibited } from '../src/core/hosts';
+import { makeUserAgent, type SourceCache, type SourceContext } from '../src/sources/context';
+import type { AppRecord } from '../src/sources/itunes';
 
 /**
- * Cloudflare Worker entry. Serves the API under /api/*; every other path is
- * served from the built SPA (dist/) by the assets binding configured in
- * wrangler.jsonc.
+ * Worker: static SPA (dist/) plus one small endpoint per analysis step. The browser runs the
+ * orchestrator and calls these one by one, so no single invocation needs more than a few dozen
+ * outbound requests (free plan: 50 external subrequests per invocation).
  */
 export interface Env {
   ASSETS: Fetcher;
@@ -14,36 +22,205 @@ export interface Env {
   CONTACT_EMAIL?: string;
 }
 
+/** Global daily AI budget (R13.2a): Workers AI free allocation is 10,000 neurons per day. */
+const DAILY_NEURONS = 9000;
+const MAX_STEP_BUDGET_USD = 0.25;
+
 const app = new Hono<{ Bindings: Env }>();
 
-// Per-IP limit on the API (REQUIREMENTS §6, "Abuso").
 app.use('/api/*', async (c, next) => {
   if (c.env.RATE_LIMITER) {
     const ip = c.req.header('cf-connecting-ip') ?? 'unknown';
     const { success } = await c.env.RATE_LIMITER.limit({ key: ip });
-    if (!success) {
-      return c.json({ error: 'rate_limited', message: 'Live digs are paused for now. Try a finished case.' }, 429);
-    }
+    if (!success) return c.json({ error: 'rate_limited', message: 'Live digs are paused for a minute. Try a finished case meanwhile.' }, 429);
   }
   await next();
 });
 
-app.get('/api/health', (c) =>
+function kvCache(kv: KVNamespace | undefined): SourceCache | undefined {
+  if (!kv) return undefined;
+  return {
+    get: (key) => kv.get(key.length > 480 ? `h:${key.slice(0, 200)}:${key.length}:${key.slice(-200)}` : key),
+    put: (key, value, ttl) => kv.put(key.length > 480 ? `h:${key.slice(0, 200)}:${key.length}:${key.slice(-200)}` : key, value.slice(0, 20_000_000), { expirationTtl: Math.max(60, ttl) }),
+  };
+}
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+function context(env: Env): SourceContext {
+  return {
+    fetch: (u, init) => fetch(u, { ...init, signal: AbortSignal.timeout(12_000) }),
+    userAgent: makeUserAgent(env.CONTACT_EMAIL),
+    sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+    clock: () => Date.now(),
+    today: today(),
+    githubToken: env.GITHUB_TOKEN,
+    cache: kvCache(env.CACHE),
+  };
+}
+
+async function aiForToday(env: Env): Promise<AiClient | null> {
+  if (!env.AI) return null;
+  const used = Number((await env.CACHE?.get(`ai:neurons:${today()}`)) ?? 0);
+  return used >= DAILY_NEURONS ? null : bindingClient(env.AI as never);
+}
+
+async function chargeToday(env: Env, neurons: number) {
+  if (!env.CACHE || !neurons) return;
+  const key = `ai:neurons:${today()}`;
+  const used = Number((await env.CACHE.get(key)) ?? 0);
+  await env.CACHE.put(key, String(Math.round(used + neurons)), { expirationTtl: 3 * 86400 });
+}
+
+async function deps(env: Env): Promise<StepDeps> {
+  return { ctx: context(env), ai: await aiForToday(env) };
+}
+
+// ---------------------------------------------------------------- input validation (trust boundary)
+
+class BadInput extends Error {}
+const str = (v: unknown, max: number, name: string): string => {
+  if (typeof v !== 'string' || !v.trim() || v.length > max) throw new BadInput(`${name} must be a string of 1–${max} characters`);
+  return v.trim();
+};
+const budget = (v: unknown): number => (typeof v === 'number' && v >= 0 ? Math.min(v, MAX_STEP_BUDGET_USD) : MAX_STEP_BUDGET_USD);
+
+/** Only public http(s) hosts; no IP literals, no localhost, no prohibited sources (R3.1b, R22.1c). */
+function publicHost(raw: unknown, name: string): string {
+  const h = str(raw, 253, name).toLowerCase();
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(h) || /^\d+(\.\d+){3}$/.test(h) || h === 'localhost' || h.endsWith('.local') || h.endsWith('.internal')) throw new BadInput(`${name} is not a public host`);
+  if (isProhibited(h)) throw new BadInput(`${name} is a prohibited source`);
+  return h;
+}
+function publicUrl(raw: unknown, name: string): string {
+  const u = str(raw, 2048, name);
+  if (!/^https?:\/\//i.test(u)) throw new BadInput(`${name} must start with http:// or https://`);
+  publicHost(hostOf(u), `${name} host`);
+  return u;
+}
+
+function draftFrom(v: unknown): PeerDraft {
+  const d = v as PeerDraft;
+  if (!d || typeof d !== 'object' || (d.kind !== 'site' && d.kind !== 'repo') || !Array.isArray(d.candidates) || d.candidates.length > 60) throw new BadInput('draft is invalid');
+  str(d.id, 300, 'draft.id');
+  if (d.kind === 'site') {
+    d.host = publicHost(d.host, 'draft.host');
+    d.url = publicUrl(d.url, 'draft.url');
+  }
+  return d;
+}
+
+function appFrom(v: unknown): AppRecord | undefined {
+  if (v === undefined) return undefined;
+  const a = v as AppRecord;
+  if (!a || typeof a.id !== 'number' || typeof a.name !== 'string') throw new BadInput('app is invalid');
+  if (a.sellerUrl) a.sellerUrl = publicUrl(a.sellerUrl, 'app.sellerUrl');
+  a.description = String(a.description ?? '').slice(0, 6000);
+  return a;
+}
+
+async function body(c: Context<{ Bindings: Env }>): Promise<Record<string, unknown>> {
+  const len = Number(c.req.header('content-length') ?? 0);
+  if (len > 200_000) throw new BadInput('request too large');
+  try {
+    return (await c.req.json()) as Record<string, unknown>;
+  } catch {
+    throw new BadInput('body must be JSON');
+  }
+}
+
+app.onError((err, c) => {
+  if (err instanceof BadInput) return c.json({ error: 'bad_input', message: err.message }, 400);
+  console.error(err);
+  return c.json({ error: 'internal', message: 'Something broke on our side. The analysis keeps what it already has.' }, 500);
+});
+
+// ---------------------------------------------------------------- steps
+
+app.post('/api/step/search', async (c) => {
+  const b = await body(c);
+  return c.json(await searchStep(str(b.term, 80, 'term'), b.apps === true, await deps(c.env)));
+});
+
+app.post('/api/step/check', async (c) => {
+  const b = await body(c);
+  return c.json(await checkStep(draftFrom(b.draft), await deps(c.env)));
+});
+
+app.post('/api/step/relevance', async (c) => {
+  const b = await body(c);
+  const items = b.items;
+  if (!Array.isArray(items) || items.length > 80) throw new BadInput('items must be an array of up to 80');
+  const clean = items.map((i) => ({ id: str((i as { id: unknown }).id, 300, 'item.id'), text: String((i as { text: unknown }).text ?? '').slice(0, 200), matchedTerms: Array.isArray((i as { matchedTerms: unknown }).matchedTerms) ? ((i as { matchedTerms: unknown[] }).matchedTerms.slice(0, 8).map(String)) : [] }));
+  const d = await deps(c.env);
+  const r = await relevanceStep(str(b.idea, 300, 'idea'), clean, budget(b.budgetUsd), d);
+  await chargeToday(c.env, r.cost.neurons);
+  return c.json(r);
+});
+
+app.post('/api/step/read', async (c) => {
+  const b = await body(c);
+  const t = b.target as { id: unknown; kind: unknown; app?: unknown };
+  const kind = t?.kind === 'app' ? 'app' : 'site';
+  const target = kind === 'app' ? { id: str(t.id, 40, 'target.id'), kind, app: appFrom(t.app) } : { id: publicHost(t?.id, 'target.id'), kind };
+  const d = await deps(c.env);
+  const r = await readStep(target as never, budget(b.budgetUsd), d);
+  await chargeToday(c.env, r.cost.neurons);
+  return c.json(r);
+});
+
+app.post('/api/step/ghost', async (c) => {
+  const b = await body(c);
+  const t = b.target as { id: unknown; timestamp: unknown };
+  const ts = str(t?.timestamp, 14, 'target.timestamp');
+  if (!/^\d{8,14}$/.test(ts)) throw new BadInput('target.timestamp must be a Wayback timestamp');
+  const d = await deps(c.env);
+  const r = await ghostStep({ id: publicHost(t?.id, 'target.id'), timestamp: ts }, budget(b.budgetUsd), d);
+  await chargeToday(c.env, r.cost.neurons);
+  return c.json(r);
+});
+
+app.post('/api/step/user', async (c) => {
+  const b = await body(c);
+  const d = await deps(c.env);
+  const r = await userStep(publicUrl(b.url, 'url'), budget(b.budgetUsd), d);
+  await chargeToday(c.env, r.cost.neurons);
+  return c.json(r);
+});
+
+/** R2.9: pitch deck (PDF, PPTX or DOCX, up to 10 MB). Converted, read, discarded. */
+app.post('/api/deck', async (c) => {
+  if (!c.env.AI) return c.json({ error: 'unavailable', message: 'Reading decks needs Workers AI, which is not configured here.' }, 503);
+  const len = Number(c.req.header('content-length') ?? 0);
+  if (len > MAX_DECK_BYTES + 100_000) throw new BadInput('The deck is larger than 10 MB.');
+  const form = await c.req.formData().catch(() => null);
+  const file = form?.get('deck');
+  if (!file || typeof file === 'string') throw new BadInput('Send the deck as a "deck" file field.');
+  const ext = (file.name.split('.').pop() ?? '').toLowerCase();
+  if (!DECK_TYPES[ext]) throw new BadInput('Use a PDF, PPTX or DOCX file.');
+  if (file.size > MAX_DECK_BYTES) throw new BadInput('The deck is larger than 10 MB.');
+  const ai = c.env.AI as unknown as { toMarkdown: (docs: Array<{ name: string; blob: Blob }>) => Promise<Array<{ format: string; data?: string; error?: string }>> };
+  const [converted] = await ai.toMarkdown([{ name: file.name, blob: new Blob([await file.arrayBuffer()], { type: DECK_TYPES[ext] }) }]);
+  if (!converted || converted.format !== 'markdown' || !converted.data?.trim()) {
+    return c.json({ error: 'unreadable', message: `We couldn't read text in that file${converted?.error ? ` (${converted.error})` : ''}. Is it made of images only?` }, 422);
+  }
+  const client = await aiForToday(c.env);
+  const meter = new CostMeter(MAX_STEP_BUDGET_USD);
+  const r = await deckFacts(file.name, converted.data, client ? { client, meter } : null);
+  await chargeToday(c.env, meter.spentNeurons);
+  return c.json({ ...r, cost: { neurons: meter.spentNeurons, usd: meter.spentUsd } });
+});
+
+app.get('/api/health', async (c) =>
   c.json({
     ok: true,
     service: 'idea-graveyard',
-    bindings: {
-      cache: Boolean(c.env.CACHE),
-      rateLimiter: Boolean(c.env.RATE_LIMITER),
-      ai: Boolean(c.env.AI),
-      githubToken: Boolean(c.env.GITHUB_TOKEN),
-    },
+    bindings: { cache: Boolean(c.env.CACHE), ai: Boolean(c.env.AI), rateLimiter: Boolean(c.env.RATE_LIMITER), githubToken: Boolean(c.env.GITHUB_TOKEN) },
+    aiNeuronsToday: Number((await c.env.CACHE?.get(`ai:neurons:${today()}`)) ?? 0),
   }),
 );
 
 app.all('/api/*', (c) => c.json({ error: 'not_found' }, 404));
-
-// Anything else falls through to the static SPA.
 app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw));
 
 export default app;

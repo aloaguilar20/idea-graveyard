@@ -16,7 +16,7 @@ export interface Fact<T = string> {
 
 export interface PageFacts {
   url: string;
-  via: 'live' | 'wayback' | 'app_store_description';
+  via: 'live' | 'wayback' | 'app_store_description' | 'pitch_deck';
   promise?: Fact;
   audience?: Fact;
   primaryCta?: Fact;
