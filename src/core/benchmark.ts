@@ -298,7 +298,9 @@ const PROMISE_STOP = new Set('a an the and or for of to in on with your you that
 export function promiseWord(active: Peer[], gone: Peer[], input: BenchmarkInput) {
   const skip = new Set((input.queryWords ?? []).flatMap((w) => w.toLowerCase().split(/[^a-z]+/)).filter(Boolean));
   const wordsOf = (p: Peer) => {
-    const v = input.facts[p.id]?.promise?.value;
+    // The verbatim quote, never the AI's paraphrase: the word must be on the page (bug found Nov 9:
+    // the paraphrase said "personalized" where the page did not).
+    const v = input.facts[p.id]?.promise?.quote;
     return v ? new Set(v.toLowerCase().match(/[a-z]+/g)?.filter((w) => w.length > 3 && !PROMISE_STOP.has(w) && !skip.has(w) && !skip.has(w.replace(/s$/, ''))) ?? []) : null;
   };
   const a = active.map((p) => ({ p, w: wordsOf(p) })).filter((x) => x.w);
@@ -306,7 +308,8 @@ export function promiseWord(active: Peer[], gone: Peer[], input: BenchmarkInput)
   const freq = new Map<string, number>();
   for (const x of a) for (const w of x.w!) freq.set(w, (freq.get(w) ?? 0) + 1);
   const top = [...freq.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0];
-  if (!top || top[1] < MIN_SUPPORT) return undefined;
+  // A shared word only means something if a clear majority of survivors use it (live run: "child", 4 of 8).
+  if (!top || top[1] < MIN_SUPPORT || top[1] / a.length < 0.6) return undefined;
   const [word, activeHave] = top;
   const closedHave = g.filter((x) => x.w!.has(word)).length;
   const supporters = a.filter((x) => x.w!.has(word)).map((x) => ({ peerId: x.p.id, url: input.facts[x.p.id].url, note: input.facts[x.p.id].promise!.quote }));
@@ -321,10 +324,10 @@ function buildMoves(playbook: Recommendation[], gaps: Gap[], pc: PriceComparison
     const separates = gShare !== null && aShare - gShare >= MIN_DIFFERENCE;
     moves.push({
       id: 'promise_word',
-      title: separates ? `Say what makes it "${pw.word}" in your headline` : `"${pw.word}" is what everyone promises`,
+      title: separates ? `Survivors put "${pw.word}" in their promise` : `"${pw.word}" is what everyone promises`,
       why: `${pw.activeHave} of ${pw.activeWithData} survivors use "${pw.word}" in their main promise${gShare !== null ? `; ${pw.closedHave} of ${pw.closedWithData} closed products did` : ''}.`,
       howToTest: separates
-        ? `Write two headlines, one that explains concretely how your product is ${pw.word} and one without the word, and send half your visitors to each for two weeks.`
+        ? `Write two headlines, one that says concretely what "${pw.word}" means in your product and one without it, and send half your visitors to each for two weeks.`
         : `Most of the market already says "${pw.word}". Write a headline around what only you do and compare it with a "${pw.word}" headline for two weeks.`,
       strength: separates ? 'differentiator' : 'survivor_trait',
       supporters: pw.supporters,

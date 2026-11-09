@@ -100,6 +100,18 @@ describe('benchmark properties', () => {
     );
   });
 
+  it('regression: the messaging move only counts words that appear in the quoted promise', () => {
+    const peer = (id: string, status: 'active' | 'closed'): Peer => ({ id, name: id, kind: 'site', url: `https://${id}/`, matchedTerms: ['t'], relevance: 'same_idea', claim: claim(status) });
+    const fact = (id: string, value: string, quote: string): PageFacts => ({ url: `https://${id}/`, via: 'live', promise: { value, quote, by: 'ai' }, socialProof: [] });
+    const ids = ['a.com', 'b.com', 'c.com', 'd.com'];
+    const b = buildBenchmark({
+      peers: ids.map((i) => peer(i, 'active')),
+      prices: {},
+      facts: Object.fromEntries(ids.map((i) => [i, fact(i, 'Personalized stories for kids', 'Stories your child will love')])),
+    });
+    expect(b.moves.find((m) => m.id === 'promise_word')?.title ?? '').not.toContain('personalized');
+  });
+
   it('P10: no playbook or gap text uses predictive language', () => {
     fc.assert(
       fc.property(withUser, (input) => {

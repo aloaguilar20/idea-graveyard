@@ -4614,45 +4614,6 @@
     },
     "moves": [
       {
-        "id": "promise_word",
-        "title": "Say what makes it \"personalized\" in your headline",
-        "why": "6 of 8 survivors use \"personalized\" in their main promise; 2 of 6 closed products did.",
-        "howToTest": "Write two headlines, one that explains concretely how your product is personalized and one without the word, and send half your visitors to each for two weeks.",
-        "strength": "differentiator",
-        "supporters": [
-          {
-            "peerId": "fantasaur.com",
-            "url": "https://www.fantasaur.com/",
-            "note": "Create AI bedtime stories with original pictures and natural audio narration in 36 languages."
-          },
-          {
-            "peerId": "kidstelltales.com",
-            "url": "https://kidstelltales.com/",
-            "note": "Personalized AI adventures that spark your child"
-          },
-          {
-            "peerId": "oscarstories.com",
-            "url": "https://oscarstories.com/",
-            "note": "Create your own bedtime stories for your children using AI."
-          },
-          {
-            "peerId": "storybee.app",
-            "url": "https://storybee.app/",
-            "note": "Make an illustrated bedtime story starring your child in about a minute."
-          },
-          {
-            "peerId": "storybooks.app",
-            "url": "https://www.storybooks.app/",
-            "note": "Turn your child into a remarkable reader"
-          },
-          {
-            "peerId": "trydreamtime.com",
-            "url": "https://trydreamtime.com/",
-            "note": "A new bedtime story, every night"
-          }
-        ]
-      },
-      {
         "id": "price_range",
         "title": "Start your entry plan between $4.08 and $7 a month",
         "why": "That is where all 4 survivors with a public monthly price in USD start. The 2 closed ones with a monthly price started at $9.95 and $14.99. Small sample: a pattern to test, not a rule.",
