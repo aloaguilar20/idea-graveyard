@@ -1,7 +1,7 @@
 {
   "schema": "idea-graveyard/analysis@1",
   "idea": "Bible stories for kids",
-  "generatedAt": "2026-11-09T18:20:06.301Z",
+  "generatedAt": "2026-11-09T20:00:44.769Z",
   "terms": [
     {
       "term": "bible stories",
@@ -75,7 +75,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "AI tool for writing and publishing books.",
+      "relevanceReason": "AI tool for writing books.",
       "relevanceBy": "ai"
     },
     {
@@ -167,8 +167,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Child-centered Bible exploration app.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 5 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:1066773907",
@@ -215,8 +215,8 @@
         }
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible story-based game for children.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 2 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:1139430785",
@@ -262,8 +262,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible stories for parents and kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 6 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:1441711044",
@@ -305,8 +305,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bedtime Christian audio stories for families.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 2 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:1457013395",
@@ -353,8 +353,56 @@
         }
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible coloring book stories for children.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 2 search terms",
+      "relevanceBy": "terms"
+    },
+    {
+      "id": "app:1498631662",
+      "name": "Short Bible Stories",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4",
+      "launchedAt": "2020-02-12",
+      "matchedTerms": [
+        "bible stories",
+        "bible stories for kids"
+      ],
+      "match": {
+        "text": "Short Bible Stories by Axeraan Technologies",
+        "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2020-02-12",
+        "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.2,
+        "appReviews": 5
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "inactive",
+        "rule": "app_stale_version",
+        "explanation": "No new App Store version in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2020-02-12",
+            "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2020-02-12",
+          "start": "2020-02-12",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Matched 2 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:1508607899",
@@ -400,8 +448,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible videos for children.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 6 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:1545991582",
@@ -450,8 +498,8 @@
         }
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible-themed jigsaw puzzles for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 4 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:1566202290",
@@ -498,8 +546,8 @@
         }
       },
       "relevance": "same_idea",
-      "relevanceReason": "Educational Bible game for babies and toddlers.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 2 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:1606903165",
@@ -545,8 +593,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Audio Bible bedtime stories specifically for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 6 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:1607393637",
@@ -593,7 +641,101 @@
         }
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible stories app for little ones.",
+      "relevanceReason": "Matched 2 search terms",
+      "relevanceBy": "terms"
+    },
+    {
+      "id": "app:1616787654",
+      "name": "Short Bible Stories.",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4",
+      "launchedAt": "2022-03-30",
+      "matchedTerms": [
+        "bible stories"
+      ],
+      "match": {
+        "text": "Short Bible Stories. by Deisy Renteria",
+        "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2022-03-30",
+        "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4"
+      },
+      "visibility": {
+        "appRating": 5,
+        "appReviews": 1
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "inactive",
+        "rule": "app_stale_version",
+        "explanation": "No new App Store version in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2022-03-30",
+            "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2022-03-30",
+          "start": "2022-03-30",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Short Bible stories for learning/discovery.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:1622805915",
+      "name": "Bible Stories (English)",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4",
+      "launchedAt": "2022-07-11",
+      "matchedTerms": [
+        "bible stories"
+      ],
+      "match": {
+        "text": "Bible Stories (English) by Bible Society of South Africa",
+        "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2022-07-11",
+        "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4"
+      },
+      "visibility": {
+        "appRating": 5,
+        "appReviews": 1
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "inactive",
+        "rule": "app_stale_version",
+        "explanation": "No new App Store version in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2022-07-11",
+            "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2022-07-11",
+          "start": "2022-07-11",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Popular Bible stories with images for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -639,8 +781,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible reading app specifically for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 5 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:405851497",
@@ -683,8 +825,57 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Interactive Bible story book for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 3 search terms",
+      "relevanceBy": "terms"
+    },
+    {
+      "id": "app:603523083",
+      "name": "Noah’s Ark Storybook",
+      "kind": "app",
+      "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4",
+      "launchedAt": "2013-04-03",
+      "matchedTerms": [
+        "bible for kids",
+        "bible stories for kids",
+        "kids bible stories"
+      ],
+      "match": {
+        "text": "Noah’s Ark Storybook by TabTale LTD",
+        "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2013-04-03",
+        "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4"
+      },
+      "visibility": {
+        "appRating": 0,
+        "appReviews": 0
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "inactive",
+        "rule": "app_stale_version",
+        "explanation": "No new App Store version in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2018-07-16",
+            "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2018-07-16",
+          "start": "2018-07-16",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Matched 3 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:606378030",
@@ -698,7 +889,9 @@
         "bible stories for kids",
         "children's bible",
         "kids bible",
-        "kids bible stories"
+        "kids bible stories",
+        "seed:Minno",
+        "seed:Superbook"
       ],
       "match": {
         "text": "Superbook Kids Bible by The Christian Broadcasting Network, Inc",
@@ -780,8 +973,8 @@
         }
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible stories to introduce children to Christianity.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 4 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:6449032504",
@@ -826,8 +1019,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Entertainment app helping children experience Jesus.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 5 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:6451037832",
@@ -872,50 +1065,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible stories for children's ears.",
-      "relevanceBy": "ai"
-    },
-    {
-      "id": "app:6478859053",
-      "name": "WindowSeat: Kids Bible Stories",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4",
-      "launchedAt": "2024-09-10",
-      "matchedTerms": [
-        "kids bible stories"
-      ],
-      "match": {
-        "text": "WindowSeat: Kids Bible Stories by These Things, LLC",
-        "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4",
-        "source": "App Store"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2024-09-10",
-        "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4"
-      },
-      "visibility": {
-        "appRating": 4.86066,
-        "appReviews": 122
-      },
-      "appSearchOnly": true,
-      "claim": {
-        "status": "active",
-        "rule": "app_recent_version",
-        "explanation": "A new App Store version was released in the last 12 months.",
-        "evidence": [
-          {
-            "kind": "app_store",
-            "date": "2026-10-09",
-            "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4",
-            "source": "App Store",
-            "note": "Latest version released"
-          }
-        ]
-      },
-      "relevance": "same_idea",
-      "relevanceReason": "Christian audio stories for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 5 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:6599496010",
@@ -960,8 +1111,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible stories app for children.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 5 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:668692393",
@@ -975,7 +1126,9 @@
         "bible stories for kids",
         "children's bible",
         "kids bible",
-        "kids bible stories"
+        "kids bible stories",
+        "seed:Minno",
+        "seed:Superbook"
       ],
       "match": {
         "text": "Bible App for Kids by Life.Church",
@@ -1007,7 +1160,7 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible stories and interactive content for kids.",
+      "relevanceReason": "Bible stories and games specifically for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -1052,31 +1205,31 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible learning app for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 4 search terms",
+      "relevanceBy": "terms"
     },
     {
-      "id": "app:6738385114",
-      "name": "Bible Bedtime Stories - Joseph",
+      "id": "app:6743523135",
+      "name": "EduPlay Kids ELJ: Bible Story",
       "kind": "app",
-      "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4",
-      "launchedAt": "2025-07-15",
+      "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4",
+      "launchedAt": "2025-04-03",
       "matchedTerms": [
-        "bible stories"
+        "bible stories for kids"
       ],
       "match": {
-        "text": "Bible Bedtime Stories - Joseph by Khawnan Management Solutions LLC",
-        "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4",
+        "text": "EduPlay Kids ELJ: Bible Story by Canh Luan",
+        "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4",
         "source": "App Store"
       },
       "launch": {
         "channel": "app_store",
-        "date": "2025-07-15",
-        "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4"
+        "date": "2025-04-03",
+        "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4"
       },
       "visibility": {
-        "appRating": 5,
-        "appReviews": 3
+        "appRating": 2,
+        "appReviews": 1
       },
       "appSearchOnly": true,
       "claim": {
@@ -1086,15 +1239,15 @@
         "evidence": [
           {
             "kind": "app_store",
-            "date": "2025-10-17",
-            "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4",
+            "date": "2025-04-22",
+            "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4",
             "source": "App Store",
             "note": "Latest version released"
           }
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bedtime Bible stories for families and children.",
+      "relevanceReason": "Interactive and educational Bible stories for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -1138,92 +1291,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bringing Bible stories to families and kids.",
-      "relevanceBy": "ai"
-    },
-    {
-      "id": "app:6751123005",
-      "name": "Jesus Kidz",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4",
-      "launchedAt": "2025-08-20",
-      "matchedTerms": [
-        "bible for kids"
-      ],
-      "match": {
-        "text": "Jesus Kidz by Stones of Fire",
-        "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4",
-        "source": "App Store"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2025-08-20",
-        "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4"
-      },
-      "visibility": {
-        "appRating": 4.4,
-        "appReviews": 5
-      },
-      "appSearchOnly": true,
-      "claim": {
-        "status": "active",
-        "rule": "app_recent_version",
-        "explanation": "A new App Store version was released in the last 12 months.",
-        "evidence": [
-          {
-            "kind": "app_store",
-            "date": "2026-11-05",
-            "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4",
-            "source": "App Store",
-            "note": "Latest version released"
-          }
-        ]
-      },
-      "relevance": "same_idea",
-      "relevanceReason": "Bible games and exploration for kids.",
-      "relevanceBy": "ai"
-    },
-    {
-      "id": "app:6755610808",
-      "name": "Prophetic Stories",
-      "kind": "app",
-      "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4",
-      "launchedAt": "2025-12-19",
-      "matchedTerms": [
-        "kids bible stories"
-      ],
-      "match": {
-        "text": "Prophetic Stories by Guilherme Assis",
-        "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4",
-        "source": "App Store"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2025-12-19",
-        "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4"
-      },
-      "visibility": {
-        "appRating": 4.59999,
-        "appReviews": 5
-      },
-      "appSearchOnly": true,
-      "claim": {
-        "status": "active",
-        "rule": "app_recent_version",
-        "explanation": "A new App Store version was released in the last 12 months.",
-        "evidence": [
-          {
-            "kind": "app_store",
-            "date": "2026-04-03",
-            "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4",
-            "source": "App Store",
-            "note": "Latest version released"
-          }
-        ]
-      },
-      "relevance": "same_idea",
-      "relevanceReason": "Daily prophetic Bible stories for children.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 3 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:6755739837",
@@ -1266,8 +1335,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Daily Bible stories for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 3 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:6757396487",
@@ -1313,8 +1382,52 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bedtime Bible stories specifically for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 6 search terms",
+      "relevanceBy": "terms"
+    },
+    {
+      "id": "app:6758524424",
+      "name": "Kids Corner Bible Devotions",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/kids-corner-bible-devotions/id6758524424?uo=4",
+      "launchedAt": "2026-03-11",
+      "matchedTerms": [
+        "bible for kids",
+        "kids bible",
+        "kids bible stories"
+      ],
+      "match": {
+        "text": "Kids Corner Bible Devotions by ReFrame Ministries (Apps)",
+        "url": "https://apps.apple.com/us/app/kids-corner-bible-devotions/id6758524424?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2026-03-11",
+        "url": "https://apps.apple.com/us/app/kids-corner-bible-devotions/id6758524424?uo=4"
+      },
+      "visibility": {
+        "appRating": 5,
+        "appReviews": 3
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-11-04",
+            "url": "https://apps.apple.com/us/app/kids-corner-bible-devotions/id6758524424?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Matched 3 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:6759003412",
@@ -1358,8 +1471,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible exploration tool for kids and families.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 4 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:6761875106",
@@ -1405,48 +1518,6 @@
       "relevanceBy": "terms"
     },
     {
-      "id": "app:6767584623",
-      "name": "Bible Wonders: Kids Stories",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/bible-wonders-kids-stories/id6767584623?uo=4",
-      "launchedAt": "2026-06-09",
-      "matchedTerms": [
-        "kids bible"
-      ],
-      "match": {
-        "text": "Bible Wonders: Kids Stories by MVP (NL)",
-        "url": "https://apps.apple.com/us/app/bible-wonders-kids-stories/id6767584623?uo=4",
-        "source": "App Store"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2026-06-09",
-        "url": "https://apps.apple.com/us/app/bible-wonders-kids-stories/id6767584623?uo=4"
-      },
-      "visibility": {
-        "appRating": 5,
-        "appReviews": 2
-      },
-      "appSearchOnly": true,
-      "claim": {
-        "status": "active",
-        "rule": "app_recent_version",
-        "explanation": "A new App Store version was released in the last 12 months.",
-        "evidence": [
-          {
-            "kind": "app_store",
-            "date": "2026-08-19",
-            "url": "https://apps.apple.com/us/app/bible-wonders-kids-stories/id6767584623?uo=4",
-            "source": "App Store",
-            "note": "Latest version released"
-          }
-        ]
-      },
-      "relevance": "same_idea",
-      "relevanceReason": "Bedtime Bible adventures for kids.",
-      "relevanceBy": "ai"
-    },
-    {
       "id": "app:6772452539",
       "name": "Bible Stories for Kids - Talez",
       "kind": "app",
@@ -1487,50 +1558,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Engaging visual Bible stories for kids.",
-      "relevanceBy": "ai"
-    },
-    {
-      "id": "app:6778984366",
-      "name": "FireFly: Bible Bedtime Stories",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4",
-      "launchedAt": "2026-06-16",
-      "matchedTerms": [
-        "bible stories"
-      ],
-      "match": {
-        "text": "FireFly: Bible Bedtime Stories by Lane Sinclair",
-        "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4",
-        "source": "App Store"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2026-06-16",
-        "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4"
-      },
-      "visibility": {
-        "appRating": 4.88889,
-        "appReviews": 18
-      },
-      "appSearchOnly": true,
-      "claim": {
-        "status": "active",
-        "rule": "app_recent_version",
-        "explanation": "A new App Store version was released in the last 12 months.",
-        "evidence": [
-          {
-            "kind": "app_store",
-            "date": "2026-07-30",
-            "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4",
-            "source": "App Store",
-            "note": "Latest version released"
-          }
-        ]
-      },
-      "relevance": "same_idea",
-      "relevanceReason": "Bedtime Bible stories for children.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 3 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:6781078256",
@@ -1574,8 +1603,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Narrated Bible stories for children in Spanish.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 4 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:6790445150",
@@ -1589,7 +1618,8 @@
         "bible stories for kids",
         "children's bible",
         "kids bible",
-        "kids bible stories"
+        "kids bible stories",
+        "seed:Superbook"
       ],
       "match": {
         "text": "Bible for Kids・Stories & Games by KALLUM DANIEL BROOKS",
@@ -1621,92 +1651,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Read-aloud Bible stories and games for kids.",
-      "relevanceBy": "ai"
-    },
-    {
-      "id": "app:6793730133",
-      "name": "Hide & Keep",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4",
-      "launchedAt": "2026-08-07",
-      "matchedTerms": [
-        "kids bible stories"
-      ],
-      "match": {
-        "text": "Hide & Keep by DAVONNE LEE",
-        "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4",
-        "source": "App Store"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2026-08-07",
-        "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4"
-      },
-      "visibility": {
-        "appRating": 5,
-        "appReviews": 5
-      },
-      "appSearchOnly": true,
-      "claim": {
-        "status": "active",
-        "rule": "app_recent_version",
-        "explanation": "A new App Store version was released in the last 12 months.",
-        "evidence": [
-          {
-            "kind": "app_store",
-            "date": "2026-10-30",
-            "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4",
-            "source": "App Store",
-            "note": "Latest version released"
-          }
-        ]
-      },
-      "relevance": "same_idea",
-      "relevanceReason": "Interactive Bible discipleship for kids.",
-      "relevanceBy": "ai"
-    },
-    {
-      "id": "app:6794007114",
-      "name": "U-Nite Kids",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4",
-      "launchedAt": "2026-09-30",
-      "matchedTerms": [
-        "bible for kids"
-      ],
-      "match": {
-        "text": "U-Nite Kids by CHILD EVANGELISM FELLOWSHIP INCORPORATED",
-        "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4",
-        "source": "App Store"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2026-09-30",
-        "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4"
-      },
-      "visibility": {
-        "appRating": 4,
-        "appReviews": 4
-      },
-      "appSearchOnly": true,
-      "claim": {
-        "status": "active",
-        "rule": "app_recent_version",
-        "explanation": "A new App Store version was released in the last 12 months.",
-        "evidence": [
-          {
-            "kind": "app_store",
-            "date": "2026-09-30",
-            "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4",
-            "source": "App Store",
-            "note": "Latest version released"
-          }
-        ]
-      },
-      "relevance": "same_idea",
-      "relevanceReason": "Engaging Bible content for children.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 7 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:680249350",
@@ -1749,8 +1695,51 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible coloring book with stories for kids and families.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 3 search terms",
+      "relevanceBy": "terms"
+    },
+    {
+      "id": "app:6809949590",
+      "name": "Bible Stories: Quiz & Verses",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4",
+      "launchedAt": "2026-09-18",
+      "matchedTerms": [
+        "bible stories",
+        "bible stories for kids"
+      ],
+      "match": {
+        "text": "Bible Stories: Quiz & Verses by Lucas Cabral",
+        "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2026-09-18",
+        "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4"
+      },
+      "visibility": {
+        "appRating": 0,
+        "appReviews": 0
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-11-08",
+            "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Matched 2 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:705286113",
@@ -1763,7 +1752,8 @@
         "bible stories for kids",
         "children's bible",
         "kids bible",
-        "kids bible stories"
+        "kids bible stories",
+        "seed:Minno"
       ],
       "match": {
         "text": "Minno - Kids Bible Videos by Winsome Truth INC",
@@ -1795,8 +1785,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Christian video content specifically for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 6 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:763218550",
@@ -1843,8 +1833,53 @@
         }
       },
       "relevance": "same_idea",
-      "relevanceReason": "Modern Bible storytelling specifically for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 2 search terms",
+      "relevanceBy": "terms"
+    },
+    {
+      "id": "app:892976626",
+      "name": "Bible ABCs for Kids!",
+      "kind": "app",
+      "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4",
+      "launchedAt": "2014-07-10",
+      "matchedTerms": [
+        "bible for kids",
+        "bible stories for kids",
+        "kids bible",
+        "kids bible stories"
+      ],
+      "match": {
+        "text": "Bible ABCs for Kids! by Joel Carlson",
+        "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2014-07-10",
+        "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4"
+      },
+      "visibility": {
+        "appRating": 0,
+        "appReviews": 0
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-10-25",
+            "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Matched 4 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "app:959883048",
@@ -1888,8 +1923,8 @@
         ]
       },
       "relevance": "same_idea",
-      "relevanceReason": "Bible learning app specifically for kids.",
-      "relevanceBy": "ai"
+      "relevanceReason": "Matched 4 search terms",
+      "relevanceBy": "terms"
     },
     {
       "id": "autostockfootage.com",
@@ -1949,7 +1984,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "AI tool for generating stock footage.",
+      "relevanceReason": "AI tool for stock footage.",
       "relevanceBy": "ai"
     },
     {
@@ -2010,7 +2045,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Interactive Bible explorer with maps and timelines.",
+      "relevanceReason": "Interactive Bible explorer with maps/timelines.",
       "relevanceBy": "ai"
     },
     {
@@ -2240,7 +2275,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Visualized Dead Sea Scrolls.",
+      "relevanceReason": "Visualizing Dead Sea Scrolls.",
       "relevanceBy": "ai"
     },
     {
@@ -2426,7 +2461,7 @@
         }
       },
       "relevance": "unrelated",
-      "relevanceReason": "Explainer tool for academic papers.",
+      "relevanceReason": "Explaining academic papers simply.",
       "relevanceBy": "ai"
     },
     {
@@ -2919,7 +2954,7 @@
         ]
       },
       "relevance": "unrelated",
-      "relevanceReason": "AI-assisted book and manuscript writing tool.",
+      "relevanceReason": "AI-assisted manuscript writing tool.",
       "relevanceBy": "ai"
     },
     {
@@ -2959,7 +2994,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Blog with a kid-friendly Bible theme.",
+      "relevanceReason": "Bible-based blog with kid-friendly theme.",
       "relevanceBy": "ai"
     },
     {
@@ -3044,7 +3079,7 @@
         }
       },
       "relevance": "unrelated",
-      "relevanceReason": "Video category management tool.",
+      "relevanceReason": "Video/movie category application.",
       "relevanceBy": "ai"
     },
     {
@@ -3259,7 +3294,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Parental control Bible teaching app.",
+      "relevanceReason": "AI parental control for Bible teaching.",
       "relevanceBy": "ai"
     },
     {
@@ -3299,7 +3334,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Bible quiz shorts for kids and adults.",
+      "relevanceReason": "Bible quiz for kids and adults.",
       "relevanceBy": "ai"
     },
     {
@@ -3504,7 +3539,7 @@
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "Flash card application for learning Bible for kids.",
+      "relevanceReason": "Flash cards for learning Bible, aimed at kids.",
       "relevanceBy": "ai"
     },
     {
@@ -3544,7 +3579,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Bible app focused on trip stories and maps.",
+      "relevanceReason": "Bible app using maps for stories.",
       "relevanceBy": "ai"
     },
     {
@@ -3634,7 +3669,7 @@
         }
       },
       "relevance": "adjacent",
-      "relevanceReason": "Translation tool for Bible stories, not the stories themselves.",
+      "relevanceReason": "Translation tool for Bible stories, not for kids directly.",
       "relevanceBy": "ai"
     },
     {
@@ -3714,7 +3749,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Interactive mobile game teaching Bible books.",
+      "relevanceReason": "Interactive Bible game for kids.",
       "relevanceBy": "ai"
     },
     {
@@ -3768,7 +3803,7 @@
         ]
       },
       "relevance": "adjacent",
-      "relevanceReason": "Tool to translate Bible stories into other languages.",
+      "relevanceReason": "Translation tool for Bible stories.",
       "relevanceBy": "ai"
     }
   ],
@@ -3830,7 +3865,7 @@
     "peersWithProvenStatus": 71,
     "peersUnknown": 9,
     "excludedFromBaseRate": 73,
-    "aiCostUsd": 0.005679099764943122,
+    "aiCostUsd": 0.0038530998698472966,
     "aiCapUsd": 0.25
   },
   "prices": {
@@ -4074,8 +4109,8 @@
       "via": "live",
       "socialProof": [],
       "promise": {
-        "value": "preserves links for products moved to KikuAI Lab",
-        "quote": "This host preserves links for products moved to KikuAI Lab.",
+        "value": "Preserves links for products moved to KikuAI Lab",
+        "quote": "This host preserves links for products moved to KikuAI Lab",
         "by": "ai"
       }
     },
@@ -4191,7 +4226,7 @@
         }
       ],
       "promise": {
-        "value": "Safely stream endless hours of popular, faith-filled shows and devotionals.",
+        "value": "Safely stream endless hours of popular, faith-filled shows and devotionals that put Jesus first.",
         "quote": "With Minno Kids, you can safely stream endless hours of popular, faith-filled shows and devotionals that put Jesus and the Bible first.",
         "by": "ai"
       },
@@ -4213,7 +4248,7 @@
         }
       ],
       "promise": {
-        "value": "Explore God’s character through 31 fun, child-centred devotions.",
+        "value": "Explore God’s character through 31 fun, thought-provoking, child-centred devotions.",
         "quote": "Explore God’s character, as revealed in the Bible, in 31 fun, thought-provoking, child-centred devotions.",
         "by": "ai"
       },
@@ -4230,11 +4265,14 @@
       "relevance",
       "page_facts"
     ],
-    "costUsd": 0.005679099764943122,
-    "neurons": 516.2817968130112,
+    "costUsd": 0.0038530998698472966,
+    "neurons": 350.28180634975433,
     "capUsd": 0.25,
     "skipped": 0,
-    "errors": [],
+    "errors": [
+      "app relevance: The operation was aborted due to timeout",
+      "app relevance: The operation was aborted due to timeout"
+    ],
     "rejected": []
   },
   "apps": {
@@ -4273,6 +4311,34 @@
           "ratings": 152,
           "rating": 4.61842,
           "name": "Bíblia Colorir Infantil"
+        }
+      },
+      "genreIds": [
+        "6014",
+        "7012",
+        "7009",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…Games and solve Jigsaw Puzzles while discovering stories about God, Jesus and the Bible! The app includes…"
+          },
+          "games": {
+            "quote": "…Kids is a truly free Christian Coloring and Bible Games app made especially for children. Kids can Color…"
+          },
+          "coloring": {
+            "quote": "Bible Coloring Book for Kids. Bible Coloring Book for Kids is a…"
+          },
+          "devotional": {
+            "quote": "…s and teachers about God, Jesus, faith, kindness, prayer and the Word of God. The app is a great choice f…"
+          },
+          "no_ads": {
+            "quote": "…kground music * Simple child-friendly interface * No ads * No in-app purchases * Works on iPhone, iPad and…"
+          },
+          "bilingual": {
+            "quote": "Declares 2 languages: EN, RU"
+          }
         }
       }
     },
@@ -4333,6 +4399,35 @@
           "rating": 4.82798,
           "name": "Superlivro Bíblia Infantil"
         }
+      },
+      "genreIds": [
+        "6018",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…he Lions’ Den, The First Christmas and more Bible stories! Some of the episodes included in the Superbook…"
+          },
+          "video": {
+            "quote": "…to life for the entire family with a full Bible, videos, images and engaging interactive games. Featuring…"
+          },
+          "audio": {
+            "quote": "…s Bible App includes multiple Bible versions plus audio for the New Living Translation. • A search functi…"
+          },
+          "games": {
+            "quote": "…ll Bible, videos, images and engaging interactive games. Featuring sixty eight (68) full-length, FREE EPI…"
+          },
+          "devotional": {
+            "quote": "…as anxiety, shyness, friends, self-image, wisdom, prayer, and more. ENGAGING VISUALS • 68 full-length, f…"
+          },
+          "lifetime": {
+            "quote": "…ble app and get ready to start the adventure of a lifetime!"
+          },
+          "bilingual": {
+            "quote": "Declares 23 languages: SQ, AR, BN, BG, EN, FR"
+          }
+        }
       }
     },
     "app:668692393": {
@@ -4369,6 +4464,17 @@
           "ratings": 1394,
           "rating": 4.75466,
           "name": "App da Bíblia para Crianças"
+        }
+      },
+      "genreIds": [
+        "6017",
+        "6018"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…es and beautiful animations, kids explore the big stories of the Bible. The Bible App for Kids is a delight…"
+          }
         }
       }
     },
@@ -4410,6 +4516,35 @@
           "rating": 4.43011,
           "name": "Bíblia infantil para crianças"
         }
+      },
+      "genreIds": [
+        "6018",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible for kids Bedtime stories. Bible for Kids Bedtime Stories – Offline Audiobo…"
+          },
+          "audio": {
+            "quote": "…stories. Bible for Kids Bedtime Stories – Offline Audiobook Bible for Kids Bedtime Stories is an offline aud…"
+          },
+          "devotional": {
+            "quote": "…lection of diverse texts — historical narratives, prayers, and prophecies. Because many biblical concepts n…"
+          },
+          "no_ads": {
+            "quote": "…in mind, the app is 100% kid-safe and completely ad-free. THE BEST BIBLE STORIES FOR KIDS Our Bible for K…"
+          },
+          "offline": {
+            "quote": "…Bedtime stories. Bible for Kids Bedtime Stories – Offline Audiobook Bible for Kids Bedtime Stories is an o…"
+          },
+          "parental": {
+            "quote": "…n. Designed with parents in mind, the app is 100% kid-safe and completely ad-free. THE BEST BIBLE STORIES F…"
+          },
+          "bilingual": {
+            "quote": "Declares 4 languages: EN, PT, RU, ES"
+          }
+        }
       }
     },
     "app:705286113": {
@@ -4446,6 +4581,35 @@
           "ratings": 6,
           "rating": 3.66667,
           "name": "Minno - Kids Bible Videos"
+        }
+      },
+      "genreIds": [
+        "6016",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…d, and they’ll enjoy the excitement of fun-filled stories as they watch and listen to shows like VeggieTale…"
+          },
+          "video": {
+            "quote": "Minno - Kids Bible Videos. Minno is a trusted source of Christian content f…"
+          },
+          "audio": {
+            "quote": "…xcitement of fun-filled stories as they watch and listen to shows like VeggieTales, Young David, and Minno…"
+          },
+          "devotional": {
+            "quote": "…endless hours of popular, faith-filled shows and devotionals that put Jesus and the Bible first. Kids can sea…"
+          },
+          "subscription": {
+            "quote": "…aming Christian kids shows! WHAT ARE MINNO KIDS SUBSCRIBERS SAYING? “Thanks for the great content! We streame…"
+          },
+          "free_trial": {
+            "quote": "…d hundreds more! Start streaming now with a FREE 7-day trial! SHOWS KIDS LOVE AND SO MUCH MORE! - Uplifting,…"
+          },
+          "offline": {
+            "quote": "…ists - Watch in real-time or download content for offline viewing on iPhones and iPads - Stream on multiple…"
+          }
         }
       }
     },
@@ -4489,6 +4653,37 @@
           "rating": 5,
           "name": "God for Kids: Family Bible App"
         }
+      },
+      "genreIds": [
+        "6017",
+        "7002",
+        "6014",
+        "7009"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…ore' where you'll find a treasure trove of music, stories and action song music videos to enjoy! This App…"
+          },
+          "video": {
+            "quote": "…ure trove of music, stories and action song music videos to enjoy! This App is 100% free and donations t…"
+          },
+          "audio": {
+            "quote": "…magineministries.co.uk) • STORIES: Unique stories read aloud to soothe and encourage your child • FACEBOOK COM…"
+          },
+          "games": {
+            "quote": "…ry devotion has a Bible verse, a prayer and a fun game to reward your learning! You'll collect diamonds…"
+          },
+          "devotional": {
+            "quote": "…ible, in 31 fun, thought-provoking, child-centred devotions. Great for pre-schoolers and children under 10. E…"
+          },
+          "subscription": {
+            "quote": "…of God follow the blog at Godforkidsapp.com • OR SUBSCRIBE: http://eepurl.com/bPrlRD If you like the app,…"
+          },
+          "bilingual": {
+            "quote": "Declares 6 languages: EN, DE, PT, RU, SR, UK"
+          }
+        }
       }
     },
     "app:1139430785": {
@@ -4527,6 +4722,20 @@
           "ratings": 66,
           "rating": 4.80302,
           "name": "Histórias da Bíblia Português"
+        }
+      },
+      "genreIds": [
+        "6018",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories in English New. Bible stories for parents, kids a…"
+          },
+          "bilingual": {
+            "quote": "Declares 3 languages: EN, PT, ES"
+          }
         }
       }
     },
@@ -4585,6 +4794,25 @@
           "rating": 4.95181,
           "name": "SunScool - Escola Dominical"
         }
+      },
+      "genreIds": [
+        "6017",
+        "7019",
+        "7009",
+        "6014"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…lled activity worksheets, covering the main Bible stories from Creation through to the early Church. Today…"
+          },
+          "games": {
+            "quote": "…at course in a new format of exciting stories and puzzles. Story-based games help you understand and rememb…"
+          },
+          "bilingual": {
+            "quote": "Declares 21 languages: HR, CS, EN, FR, DE, ID"
+          }
+        }
       }
     },
     "app:640501665": {
@@ -4622,6 +4850,20 @@
           "rating": 5,
           "name": "Bible Stories Collection"
         }
+      },
+      "genreIds": [
+        "6017",
+        "6018"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories Collection. If you’re looking for a way to introd…"
+          },
+          "audio": {
+            "quote": "…catholic values. You can choose either to have a narrator reading or just read it yourself. You can even re…"
+          }
+        }
       }
     },
     "app:1508607899": {
@@ -4658,6 +4900,23 @@
           "ratings": 0,
           "rating": 0,
           "name": "Bible Stories for the Young"
+        }
+      },
+      "genreIds": [
+        "6008",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories for the Young. Your Children are the Future of th…"
+          },
+          "video": {
+            "quote": "…ur Children are the Future of this world! These videos are not a “children’s bible” or a “children’s tra…"
+          },
+          "devotional": {
+            "quote": "…together with our children. THAT is our hope and prayer in this offering to the little ones in all of our…"
+          }
         }
       }
     },
@@ -4713,6 +4972,29 @@
           "rating": 4.65625,
           "name": "Eu Leio: Bíblia para crianças"
         }
+      },
+      "genreIds": [
+        "6017",
+        "6016"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…ey through the Biblical account by means of short stories, no wifi necessary. After reading each passage o…"
+          },
+          "games": {
+            "quote": "…n app can help teach your child that reading is a game! == THIS APP IS KIDS FRIENDLY! == - Short storie…"
+          },
+          "no_ads": {
+            "quote": "…ies from the Bible your kids will love to read! - No advertisements - No wifi needed (offline) - No personal informat…"
+          },
+          "offline": {
+            "quote": "…ve to read! - No advertisements - No wifi needed (offline) - No personal information requested - Security f…"
+          },
+          "bilingual": {
+            "quote": "Declares 18 languages: DA, NL, EN, FI, FR, DE"
+          }
+        }
       }
     },
     "app:6451037832": {
@@ -4749,6 +5031,40 @@
           "ratings": 0,
           "rating": 0,
           "name": "Bible Stories For Kids!"
+        }
+      },
+      "genreIds": [
+        "6017",
+        "6016"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories For Kids!. Faith comes through hearing so let the…"
+          },
+          "audio": {
+            "quote": "…ears hear the Good News of Jesus Christ with our read-aloud Bible Stories For Kids app! The Bible Stories F…"
+          },
+          "games": {
+            "quote": "…e without the need of them holding the phone is a game changer!” -Julie​​ \"I might’ve cried the first t…"
+          },
+          "devotional": {
+            "quote": "…izable playlists - New content added regularly - Prayer & mediations - Offline listening SAMPLE STORY &…"
+          },
+          "subscription": {
+            "quote": "…s their imagination for a ride!\" - Rachel A paid subscription is required for this app: Monthly Membership is…"
+          },
+          "offline": {
+            "quote": "…content added regularly - Prayer & mediations - Offline listening SAMPLE STORY & PREVIEWS https://bibles…"
+          },
+          "discussion": {
+            "quote": "…- Printable color-along sheets - Word search - Discussion questions to continue the conversation and solidify your ch…"
+          }
+        },
+        "ages": {
+          "min": 3,
+          "max": 10,
+          "quote": "…d age-appropriate stories for children 3-10 years of age. - All stories a…"
         }
       }
     },
@@ -4787,6 +5103,29 @@
           "rating": 5,
           "name": "Bedtime bible stories for kids"
         }
+      },
+      "genreIds": [
+        "6006",
+        "6016"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Kids Bible Stories | Grace. Unlock the Wonders of the Bible for Your…"
+          },
+          "audio": {
+            "quote": "…New Testaments. Children can explore foundational narratives from the book of Genesis, journey through the liv…"
+          },
+          "games": {
+            "quote": "…ting New Features Coming Soon! Interactive Bible Games for Kids: Fun and educational games designed to r…"
+          },
+          "coloring": {
+            "quote": "…aking learning interactive and measurable. Bible Coloring Activities: Unleash artistic talent with bible co…"
+          },
+          "no_ads": {
+            "quote": "…nwards. Safe & Focused: Grace provides a secure, ad-free space for children to learn and explore their fai…"
+          }
+        }
       }
     },
     "app:6755739837": {
@@ -4815,27 +5154,42 @@
           "rating": 0,
           "name": "BibleBuddy Kids"
         }
-      }
-    },
-    "app:6478859053": {
-      "id": 6478859053,
-      "name": "WindowSeat: Kids Bible Stories",
-      "developer": "These Things, LLC",
-      "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4",
-      "rating": 4.86066,
-      "reviews": 122,
-      "releasedAt": "2024-09-10",
-      "lastVersionAt": "2026-10-09",
-      "genre": "Entertainment",
-      "languages": [
-        "EN"
+      },
+      "genreIds": [
+        "6017",
+        "6018"
       ],
-      "contentRating": "4+",
-      "byStore": {
-        "us": {
-          "ratings": 122,
-          "rating": 4.86066,
-          "name": "WindowSeat: Kids Bible Stories"
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "BibleBuddy Kids. A Bible story a day — for kids ages 6–8. BibleBuddy Kids turns…"
+          },
+          "audio": {
+            "quote": "…mode • Every story also in Spanish, with Spanish narration FREE • Start reading right away — the opening st…"
+          },
+          "games": {
+            "quote": "…stories rewritten for young readers • 3-question quizzes after every story • Streak, XP, and daily goal •…"
+          },
+          "subscription": {
+            "quote": "…ories are free • Daily goal, streak, and quizzes PREMIUM (1-month free trial) • All 82 stories — including…"
+          },
+          "free_trial": {
+            "quote": "…Daily goal, streak, and quizzes PREMIUM (1-month free trial) • All 82 stories — including David & Goliath, th…"
+          },
+          "no_ads": {
+            "quote": "…so you always know what your child is learning. No ads. No third-party tracking. No in-app chat. Safe fo…"
+          },
+          "parental": {
+            "quote": "…A gentle streak system, a daily-goal timer, and a parent dashboard so you always know what your child is learning.…"
+          },
+          "bilingual": {
+            "quote": "Declares 2 languages: EN, ES"
+          }
+        },
+        "ages": {
+          "min": 6,
+          "max": 8,
+          "quote": "…Bible story a day — for kids ages 6–8. BibleBuddy Kids turns daily…"
         }
       }
     },
@@ -4869,6 +5223,23 @@
           "rating": 0,
           "name": "Evergrace: Kids Bible Stories"
         }
+      },
+      "genreIds": [
+        "6017",
+        "6018"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Evergrace: Kids Bible Stories. Peaceful Christian audio stories for bedtime, qu…"
+          },
+          "audio": {
+            "quote": "Evergrace: Kids Bible Stories. Peaceful Christian audio stories for bedtime, quiet time and family listen…"
+          },
+          "subscription": {
+            "quote": "…g • Buy once and enjoy your collections without a subscription # Made by Christian parents Evergrace began bec…"
+          }
+        }
       }
     },
     "app:6737245412": {
@@ -4891,6 +5262,40 @@
           "ratings": 83,
           "rating": 4.71084,
           "name": "Godly Kids: Bible app for kids"
+        }
+      },
+      "genreIds": [
+        "6017",
+        "6018"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…n families a ready-made daily faith routine—Bible stories, games, music, and guided prayer designed to help…"
+          },
+          "audio": {
+            "quote": "…, guided sequence: Illustrated Bible stories with read-aloud narration Scripture memory and comprehension acti…"
+          },
+          "games": {
+            "quote": "…s a ready-made daily faith routine—Bible stories, games, music, and guided prayer designed to help childr…"
+          },
+          "devotional": {
+            "quote": "…h routine—Bible stories, games, music, and guided prayer designed to help children grow in God’s Word whil…"
+          },
+          "subscription": {
+            "quote": "…s Godly Kids fits naturally into any routine. One Subscription for the Whole Family Create multiple profiles—eac…"
+          },
+          "no_ads": {
+            "quote": "…nowing every moment inside the app is faith-safe, ad-free, and intentionally designed. A Daily Faith Routin…"
+          },
+          "bilingual": {
+            "quote": "Declares 2 languages: EN, DE"
+          }
+        },
+        "ages": {
+          "min": 5,
+          "max": 12,
+          "quote": "…g faith-safe screen time Kids ages 5–12 who love stories, games & mus…"
         }
       }
     },
@@ -4929,6 +5334,31 @@
           "rating": 4.80645,
           "name": "Bíblia: Histórias de Ninar"
         }
+      },
+      "genreIds": [
+        "6016",
+        "6018"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories for Kids Bedtime. Welcome to Bible Stories: Bedti…"
+          },
+          "audio": {
+            "quote": "…. Each story features stunning artwork and gentle audio narration designed specifically for young listene…"
+          },
+          "devotional": {
+            "quote": "…dren can understand and enjoy. Perfect as a daily devotional or bedtime lullaby alternative. IDEAL FOR: • Bed…"
+          },
+          "subscription": {
+            "quote": "…re always adding new stories to our library. Your subscription gives you access to our entire collection, with f…"
+          }
+        },
+        "ages": {
+          "min": 2,
+          "max": 8,
+          "quote": "…and early readers. Great for ages 2-8. STORIES INSPIRED BY FAITH F…"
+        }
       }
     },
     "app:405851497": {
@@ -4961,6 +5391,22 @@
           "rating": 5,
           "name": "Biblia Infantil: Creación"
         }
+      },
+      "genreIds": [
+        "6018"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories: The Creation. ***READ, LISTEN, INTERACT…AND BE I…"
+          },
+          "audio": {
+            "quote": "Bible Stories: The Creation. ***READ, LISTEN, INTERACT…AND BE INSPIRED BY THE GRACE OF GOD’S C…"
+          },
+          "bilingual": {
+            "quote": "Declares 6 languages: EN, FR, DE, PT, RU, ES"
+          }
+        }
       }
     },
     "app:1066773907": {
@@ -4982,6 +5428,17 @@
           "ratings": 37,
           "rating": 4.13514,
           "name": "Bible Run"
+        }
+      },
+      "genreIds": [
+        "6014",
+        "7002"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…ible Run. No jogo, a criança conhece uma parte da história do personagem escolhido, com o qual ela participa…"
+          }
         }
       }
     },
@@ -5024,6 +5481,29 @@
           "rating": 4.59375,
           "name": "Bíblia para Colorir"
         }
+      },
+      "genreIds": [
+        "6017",
+        "6018"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Mi Biblia para Colorear. Historias de la Biblia, colores y recuerdos para compartir…"
+          },
+          "audio": {
+            "quote": "…también se pueden escuchar por separado. Texto y audio en español, inglés, portugués, francés, italiano,…"
+          },
+          "coloring": {
+            "quote": "Mi Biblia para Colorear. Historias de la Biblia, colores y recuerdos para…"
+          },
+          "no_ads": {
+            "quote": "…aciones en mandarín. PARA FAMILIAS CRISTIANAS • Sin anuncios y sin cuentas • Compras y opciones para compartir…"
+          },
+          "bilingual": {
+            "quote": "Declares 10 languages: EN, FR, DE, IT, KO, PL"
+          }
+        }
       }
     },
     "app:6749278656": {
@@ -5052,27 +5532,30 @@
           "rating": 0,
           "name": "Bless: Prayer & Meditation"
         }
-      }
-    },
-    "app:6778984366": {
-      "id": 6778984366,
-      "name": "FireFly: Bible Bedtime Stories",
-      "developer": "Lane Sinclair",
-      "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4",
-      "rating": 4.88889,
-      "reviews": 18,
-      "releasedAt": "2026-06-16",
-      "lastVersionAt": "2026-07-30",
-      "genre": "Education",
-      "languages": [
-        "EN"
+      },
+      "genreIds": [
+        "6006",
+        "6012"
       ],
-      "contentRating": "4+",
-      "byStore": {
-        "us": {
-          "ratings": 18,
-          "rating": 4.88889,
-          "name": "FireFly: Bible Bedtime Stories"
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bless: Bible Stories & Prayers. GROW IN FAITH TOGETHER – EVERY DAY Ble…"
+          },
+          "audio": {
+            "quote": "…ery activity is beautifully illustrated, lovingly narrated, and perfectly matched to your child’s age – from…"
+          },
+          "devotional": {
+            "quote": "Bless: Bible Stories & Prayers. GROW IN FAITH TOGETHER – EVERY DAY Bless is a fr…"
+          },
+          "bilingual": {
+            "quote": "Declares 2 languages: EN, ES"
+          }
+        },
+        "ages": {
+          "min": 0,
+          "max": 3,
+          "quote": "…ild: Tailored experiences for ages 0–3, 3–5, 5–8, 9–12, and 13+. • B…"
         }
       }
     },
@@ -5111,6 +5594,23 @@
           "rating": 0,
           "name": "Bible Kids"
         }
+      },
+      "genreIds": [
+        "6016",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…animation series “Bible Heroes of Faith”, “Bible Stories with Simon & Sarah” and many other captivating an…"
+          },
+          "video": {
+            "quote": "…arah” and many other captivating and faith-filled videos your kids will love."
+          },
+          "no_ads": {
+            "quote": "…the Bible Kids app, you will get free, unlimited, ad-free access to the trending Bible Kids animation serie…"
+          }
+        }
       }
     },
     "app:6772452539": {
@@ -5147,6 +5647,23 @@
           "ratings": 0,
           "rating": 0,
           "name": "Bible Stories for Kids - Talez"
+        }
+      },
+      "genreIds": [
+        "6017",
+        "6018"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories for Kids - Talez. Talez brings Bible stories for…"
+          },
+          "devotional": {
+            "quote": "…priate learning. From inspiring Bible lessons to daily verses, Talez helps children build faith, values, and po…"
+          },
+          "subscription": {
+            "quote": "…ur kid’s Bible learning fun every day. About PRO Subscription: The free version of Talez includes limited feat…"
+          }
         }
       }
     },
@@ -5185,6 +5702,37 @@
           "rating": 0,
           "name": "Kids Bible by PRAY.COM"
         }
+      },
+      "genreIds": [
+        "6017",
+        "6006"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…Word together through beautifully animated Bible stories, a fun daily learning journey, guided prayers, ca…"
+          },
+          "audio": {
+            "quote": "…to Revelation, made for ages 3-12 - Kid-friendly narration that makes Scripture easy to understand - New sto…"
+          },
+          "devotional": {
+            "quote": "…ble stories, a fun daily learning journey, guided prayers, calming bedtime stories, and kids worship music…"
+          },
+          "subscription": {
+            "quote": "…e today and start your family's Bible journey. A premium subscription unlocks the full library of stories,…"
+          },
+          "no_ads": {
+            "quote": "…tories, and kids worship music — all in one safe, ad-free app trusted by families worldwide. A DAILY FAITH…"
+          },
+          "parental": {
+            "quote": "…tiple child profiles under one family account - A parental gate keeps settings and purchases safe - No ads and fa…"
+          }
+        },
+        "ages": {
+          "min": 3,
+          "max": 12,
+          "quote": "…nesis to Revelation, made for ages 3-12 - Kid-friendly narration that…"
+        }
       }
     },
     "app:1566202290": {
@@ -5212,6 +5760,14 @@
           "rating": 4.66667,
           "name": "Bíblia do bebê"
         }
+      },
+      "genreIds": [
+        "6017",
+        "7009",
+        "6014"
+      ],
+      "traits": {
+        "has": {}
       }
     },
     "app:1457013395": {
@@ -5249,18 +5805,35 @@
           "rating": 5,
           "name": "Histórias de livros de colorir"
         }
+      },
+      "genreIds": [
+        "6017",
+        "6016"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible coloring book stories. For kids, it helps develop children’s recognitio…"
+          },
+          "games": {
+            "quote": "…ring - Color By Number is the best Bible coloring game for any age to spend some private or family hours…"
+          },
+          "coloring": {
+            "quote": "Bible coloring book stories. For kids, it helps develop children…"
+          }
+        }
       }
     },
-    "app:6751123005": {
-      "id": 6751123005,
-      "name": "Jesus Kidz",
-      "developer": "Stones of Fire",
-      "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4",
-      "rating": 4.4,
+    "app:1498631662": {
+      "id": 1498631662,
+      "name": "Short Bible Stories",
+      "developer": "Axeraan Technologies",
+      "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4",
+      "rating": 4.2,
       "reviews": 5,
-      "releasedAt": "2025-08-20",
-      "lastVersionAt": "2026-11-05",
-      "genre": "Games",
+      "releasedAt": "2020-02-12",
+      "lastVersionAt": "2020-02-12",
+      "genre": "Reference",
       "languages": [
         "EN"
       ],
@@ -5268,52 +5841,37 @@
       "byStore": {
         "us": {
           "ratings": 5,
-          "rating": 4.4,
-          "name": "Jesus Kidz"
-        }
-      }
-    },
-    "app:6755610808": {
-      "id": 6755610808,
-      "name": "Prophetic Stories",
-      "developer": "Guilherme Assis",
-      "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4",
-      "rating": 4.59999,
-      "reviews": 5,
-      "releasedAt": "2025-12-19",
-      "lastVersionAt": "2026-04-03",
-      "genre": "Education",
-      "languages": [
-        "EN"
-      ],
-      "contentRating": "+4",
-      "byStore": {
+          "rating": 4.2,
+          "name": "Short Bible Stories"
+        },
+        "mx": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Short Bible Stories"
+        },
+        "es": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Short Bible Stories"
+        },
         "br": {
-          "ratings": 5,
-          "rating": 4.59999,
-          "name": "Prophetic Stories"
+          "ratings": 0,
+          "rating": 0,
+          "name": "Short Bible Stories"
         }
-      }
-    },
-    "app:6793730133": {
-      "id": 6793730133,
-      "name": "Hide & Keep",
-      "developer": "DAVONNE LEE",
-      "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4",
-      "rating": 5,
-      "reviews": 5,
-      "releasedAt": "2026-08-07",
-      "lastVersionAt": "2026-10-30",
-      "genre": "Education",
-      "languages": [
-        "EN"
+      },
+      "genreIds": [
+        "6006",
+        "6018"
       ],
-      "contentRating": "4+",
-      "byStore": {
-        "us": {
-          "ratings": 5,
-          "rating": 5,
-          "name": "Hide & Keep"
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Short Bible Stories. Bible Stories is a free application that help us…"
+          },
+          "offline": {
+            "quote": "…is the best place to share and find bible stories offline, interpreting the bible, inspirational bible stor…"
+          }
         }
       }
     },
@@ -5347,53 +5905,25 @@
           "rating": 0,
           "name": "Ovejita: Biblia para Niños"
         }
-      }
-    },
-    "app:6794007114": {
-      "id": 6794007114,
-      "name": "U-Nite Kids",
-      "developer": "CHILD EVANGELISM FELLOWSHIP INCORPORATED",
-      "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4",
-      "rating": 4,
-      "reviews": 4,
-      "releasedAt": "2026-09-30",
-      "lastVersionAt": "2026-09-30",
-      "genre": "Education",
-      "languages": [
-        "AR",
-        "CS",
-        "DA",
-        "NL",
-        "EN",
-        "FI",
-        "FR",
-        "DE",
-        "EL",
-        "HE",
-        "HU",
-        "ID",
-        "IT",
-        "JA",
-        "KO",
-        "LT",
-        "NB",
-        "PL",
-        "PT",
-        "RU",
-        "ES",
-        "SV",
-        "TH",
-        "ZH",
-        "TR",
-        "UK",
-        "VI"
+      },
+      "genreIds": [
+        "6017",
+        "6016"
       ],
-      "contentRating": "4+",
-      "byStore": {
-        "us": {
-          "ratings": 4,
-          "rating": 4,
-          "name": "U-Nite Kids"
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…es la Biblia para niños que tu familia va a amar: cuentos bíblicos narrados en español, oraciones para cada…"
+          },
+          "audio": {
+            "quote": "…r, para comer, para dormir y para agradecer • Con audio narrado y texto para rezar en familia HECHO PARA…"
+          },
+          "devotional": {
+            "quote": "…va a amar: cuentos bíblicos narrados en español, oraciones para cada momento y un modo para dormir en paz. P…"
+          },
+          "subscription": {
+            "quote": "…idad de terceros, sin chats, sin compras ocultas SUSCRIPCIÓN PREMIUM Después del cuestionario inicial, se re…"
+          }
         }
       }
     },
@@ -5427,6 +5957,22 @@
           "rating": 5,
           "name": "David vs Goliath - Bible Story"
         }
+      },
+      "genreIds": [
+        "6017",
+        "7009",
+        "6014",
+        "7002"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "David vs Goliath - Bible Story. MODERN STORYTELLING FOR TODAY'S KIDS! The epic s…"
+          },
+          "games": {
+            "quote": "…avid in this interactive story combined with mini-games! Dozens of immersive story chapters including ove…"
+          }
+        }
       }
     },
     "app:1545991582": {
@@ -5454,18 +6000,34 @@
           "rating": 5,
           "name": "Bible Jigsaw Puzzles for Kids"
         }
+      },
+      "genreIds": [
+        "6014",
+        "7018",
+        "6017",
+        "7004"
+      ],
+      "traits": {
+        "has": {
+          "audio": {
+            "quote": "…better mood - Separate music and sound controls: listen your own music if you would like - Universal app…"
+          },
+          "games": {
+            "quote": "Jesus Preschool Jigsaw Puzzles. Bible Jigsaw Puzzles - is fully free addictive a…"
+          }
+        }
       }
     },
-    "app:6738385114": {
-      "id": 6738385114,
-      "name": "Bible Bedtime Stories - Joseph",
-      "developer": "Khawnan Management Solutions LLC",
-      "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4",
+    "app:6758524424": {
+      "id": 6758524424,
+      "name": "Kids Corner Bible Devotions",
+      "developer": "ReFrame Ministries (Apps)",
+      "url": "https://apps.apple.com/us/app/kids-corner-bible-devotions/id6758524424?uo=4",
       "rating": 5,
       "reviews": 3,
-      "releasedAt": "2025-07-15",
-      "lastVersionAt": "2025-10-17",
-      "genre": "Education",
+      "releasedAt": "2026-03-11",
+      "lastVersionAt": "2026-11-04",
+      "genre": "Lifestyle",
       "languages": [
         "EN"
       ],
@@ -5474,7 +6036,21 @@
         "us": {
           "ratings": 3,
           "rating": 5,
-          "name": "Bible Bedtime Stories - Joseph"
+          "name": "Kids Corner Bible Devotions"
+        }
+      },
+      "genreIds": [
+        "6012",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "games": {
+            "quote": "…htful reflections, simple guided prayers, and fun puzzles — daily faith time becomes both achievable and en…"
+          },
+          "devotional": {
+            "quote": "Kids Corner Bible Devotions. How do we help our kids build lifelong habits of…"
+          }
         }
       }
     },
@@ -5498,6 +6074,89 @@
           "rating": 5,
           "name": "Faithful Kids"
         }
+      },
+      "genreIds": [
+        "6017",
+        "6006"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "…00+ Bible video lessons • Fun quizzes after every story • Guided reflections to think about what they lea…"
+          },
+          "video": {
+            "quote": "…e for kids ages 5 and up with 400+ short animated video lessons, quizzes, and reflections. Genesis to Rev…"
+          },
+          "games": {
+            "quote": "…5 and up with 400+ short animated video lessons, quizzes, and reflections. Genesis to Revelation. Zero ads…"
+          },
+          "subscription": {
+            "quote": "…ications for milestones • Full progress tracking SUBSCRIPTION: Faithful Kids requires a subscription: $8.99/mon…"
+          },
+          "free_trial": {
+            "quote": "…subscription: $8.99/month, or $79.99/year with a 3-day free trial. Payment is charged to your Apple ID accoun…"
+          },
+          "parental": {
+            "quote": "…s, and rewards WHAT PARENTS GET: • PIN-protected Parent Dashboard • Up to 5 kid profiles per family • Email notific…"
+          }
+        }
+      }
+    },
+    "app:6809949590": {
+      "id": 6809949590,
+      "name": "Bible Stories: Quiz & Verses",
+      "developer": "Lucas Cabral",
+      "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4",
+      "rating": 0,
+      "reviews": 0,
+      "releasedAt": "2026-09-18",
+      "lastVersionAt": "2026-11-08",
+      "genre": "Education",
+      "languages": [
+        "EN"
+      ],
+      "contentRating": "4+",
+      "byStore": {
+        "us": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Bible Stories: Quiz & Verses"
+        },
+        "mx": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Bible Stories: Quiz & Verses"
+        },
+        "es": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Bible Stories: Quiz & Verses"
+        },
+        "br": {
+          "ratings": 3,
+          "rating": 5,
+          "name": "Bible Stories: Quiz & Verses"
+        }
+      },
+      "genreIds": [
+        "6017",
+        "6012"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories: Quiz & Verses. Immerse yourself in God's Word in…"
+          },
+          "audio": {
+            "quote": "…lies closer to Sacred Scripture through immersive audio stories, soothing peace reflections, engaging qui…"
+          },
+          "games": {
+            "quote": "Bible Stories: Quiz & Verses. Immerse yourself in God's Word in an in…"
+          },
+          "devotional": {
+            "quote": "…d comfort in God's promises with calming narrated prayers and soothing audio pads. INTERACTIVE BIBLE QUIZ…"
+          }
+        }
       }
     },
     "app:1607393637": {
@@ -5520,27 +6179,22 @@
           "rating": 5,
           "name": "Bible Stories App"
         }
-      }
-    },
-    "app:6767584623": {
-      "id": 6767584623,
-      "name": "Bible Wonders: Kids Stories",
-      "developer": "MVP (NL)",
-      "url": "https://apps.apple.com/us/app/bible-wonders-kids-stories/id6767584623?uo=4",
-      "rating": 5,
-      "reviews": 2,
-      "releasedAt": "2026-06-09",
-      "lastVersionAt": "2026-08-19",
-      "genre": "Education",
-      "languages": [
-        "EN"
+      },
+      "genreIds": [
+        "6016",
+        "6012"
       ],
-      "contentRating": "9+",
-      "byStore": {
-        "us": {
-          "ratings": 2,
-          "rating": 5,
-          "name": "Bible Wonders: Kids Stories"
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories App. Biblical Stories is a free application that…"
+          },
+          "video": {
+            "quote": "…h Sacred History, they need a work that makes the episodes of the Bible understandable and familiarizes them…"
+          },
+          "audio": {
+            "quote": "…s that you will find in the Bible for Children in Audio The creation of the world The first couple - Ada…"
+          }
         }
       }
     },
@@ -5579,6 +6233,282 @@
           "rating": 0,
           "name": "Bíblia Infantil・Histórias"
         }
+      },
+      "genreIds": [
+        "6018",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible for Kids・Stories & Games. Bible・Stories & Games: Beloved Bible Sto…"
+          },
+          "audio": {
+            "quote": "…es. Bible・Stories & Games: Beloved Bible Stories, Read Aloud Bible・Stories & Games turns the greatest stories…"
+          },
+          "games": {
+            "quote": "Bible for Kids・Stories & Games. Bible・Stories & Games: Beloved Bible Stories, Re…"
+          },
+          "subscription": {
+            "quote": "…ays know where they are and what comes next. (Pro subscription required) - Read-Aloud Storytelling: A friendly…"
+          },
+          "no_ads": {
+            "quote": "…subscription required) - Family-Safe by Design: No advertising, no chat, and no links a child could wander off t…"
+          },
+          "parental": {
+            "quote": "…one. Every link that leaves the app sits behind a parental gate. (Pro subscription required) This is far more th…"
+          }
+        },
+        "ages": {
+          "min": 4,
+          "max": 7,
+          "quote": "…and friendly voice. Made for ages 4 to 7, it opens sideways on a table…"
+        }
+      }
+    },
+    "app:603523083": {
+      "id": 603523083,
+      "name": "Noah’s Ark Storybook",
+      "developer": "TabTale LTD",
+      "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4",
+      "rating": 0,
+      "reviews": 0,
+      "releasedAt": "2013-04-03",
+      "lastVersionAt": "2018-07-16",
+      "genre": "Book",
+      "languages": [
+        "EN"
+      ],
+      "contentRating": "4+",
+      "byStore": {
+        "mx": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Noah’s Ark Storybook"
+        },
+        "es": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Noah’s Ark Storybook"
+        },
+        "br": {
+          "ratings": 1,
+          "rating": 4,
+          "name": "Noah’s Ark Storybook"
+        }
+      },
+      "genreIds": [
+        "6018",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Noah’s Ark Storybook. This is the classical biblical story of Noah and…"
+          },
+          "audio": {
+            "quote": "…Features: > Beautiful HD illustrations and a rich narrative on every page > Help Noah and his family build th…"
+          },
+          "games": {
+            "quote": "…nd interactive way. NEW exciting and educational games on each book page! > Jigsaw puzzles - Awesome puz…"
+          },
+          "coloring": {
+            "quote": "…cal thinking skills > Paint-a-Picture - Dozens of coloring pages and paints > Get crafty with your kids and…"
+          }
+        }
+      }
+    },
+    "app:892976626": {
+      "id": 892976626,
+      "name": "Bible ABCs for Kids!",
+      "developer": "Joel Carlson",
+      "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4",
+      "rating": 0,
+      "reviews": 0,
+      "releasedAt": "2014-07-10",
+      "lastVersionAt": "2026-10-25",
+      "genre": "Education",
+      "languages": [
+        "EN"
+      ],
+      "contentRating": "4+",
+      "byStore": {
+        "mx": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Bible ABCs for Kids!"
+        },
+        "es": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Bible ABCs for Kids!"
+        },
+        "br": {
+          "ratings": 1,
+          "rating": 3,
+          "name": "Bible ABCs for Kids!"
+        }
+      },
+      "genreIds": [
+        "6017",
+        "7009",
+        "6014",
+        "7019"
+      ],
+      "traits": {
+        "has": {
+          "audio": {
+            "quote": "…and themes to life with original songs, friendly narration, and colorful hand-drawn artwork. Designed for pr…"
+          },
+          "coloring": {
+            "quote": "…uraging sounds celebrate each match. EXPLORE THE COLORING BOOK Paint Bible-character pictures with pencils,…"
+          },
+          "no_ads": {
+            "quote": "…d play • Designed for iPhone and iPad FREE, WITH NO ADS No account is required, and the activities, songs…"
+          },
+          "offline": {
+            "quote": "…ed, and the activities, songs, and narration work offline after installation. All learning content and audi…"
+          }
+        },
+        "ages": {
+          "min": 3,
+          "max": 5,
+          "quote": "…rk. Designed for preschoolers ages 3–5, it invites little learners t…"
+        }
+      }
+    },
+    "app:1616787654": {
+      "id": 1616787654,
+      "name": "Short Bible Stories.",
+      "developer": "Deisy Renteria",
+      "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4",
+      "rating": 5,
+      "reviews": 1,
+      "releasedAt": "2022-03-30",
+      "lastVersionAt": "2022-03-30",
+      "genre": "Education",
+      "languages": [
+        "EN"
+      ],
+      "contentRating": "4+",
+      "byStore": {
+        "us": {
+          "ratings": 1,
+          "rating": 5,
+          "name": "Short Bible Stories."
+        }
+      },
+      "genreIds": [
+        "6017",
+        "6012"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Short Bible Stories.. Welcome to Shorts bible Stories, where you can…"
+          },
+          "audio": {
+            "quote": "…ries app which include a Bedtime bible stories in audio and readings ,These audio stories entertain and h…"
+          }
+        }
+      }
+    },
+    "app:1622805915": {
+      "id": 1622805915,
+      "name": "Bible Stories (English)",
+      "developer": "Bible Society of South Africa",
+      "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4",
+      "rating": 5,
+      "reviews": 1,
+      "releasedAt": "2022-07-11",
+      "lastVersionAt": "2022-07-11",
+      "genre": "Book",
+      "languages": [
+        "EN"
+      ],
+      "contentRating": "4+",
+      "byStore": {
+        "us": {
+          "ratings": 1,
+          "rating": 5,
+          "name": "Bible Stories (English)"
+        },
+        "mx": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Bible Stories (English)"
+        },
+        "es": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Bible Stories (English)"
+        },
+        "br": {
+          "ratings": 0,
+          "rating": 0,
+          "name": "Bible Stories (English)"
+        }
+      },
+      "genreIds": [
+        "6018",
+        "6017"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "Bible Stories (English). Six popular Bible stories in English w…"
+          },
+          "games": {
+            "quote": "…r Bible stories in English with colour images and quizzes. BIBLE STORIES INCLUDED: • Jesus is born • Jesus…"
+          },
+          "offline": {
+            "quote": "…Zacchaeus • Jesus is alive Download free to read offline. Ideal for children with colour images and quizze…"
+          }
+        }
+      }
+    },
+    "app:6743523135": {
+      "id": 6743523135,
+      "name": "EduPlay Kids ELJ: Bible Story",
+      "developer": "Canh Luan",
+      "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4",
+      "rating": 2,
+      "reviews": 1,
+      "releasedAt": "2025-04-03",
+      "lastVersionAt": "2025-04-22",
+      "genre": "Education",
+      "languages": [
+        "EN"
+      ],
+      "contentRating": "4+",
+      "byStore": {
+        "us": {
+          "ratings": 1,
+          "rating": 2,
+          "name": "EduPlay Kids ELJ: Bible Story"
+        }
+      },
+      "genreIds": [
+        "6017",
+        "7011",
+        "7009",
+        "6014"
+      ],
+      "traits": {
+        "has": {
+          "stories": {
+            "quote": "EduPlay Kids ELJ: Bible Story. EduPlay Kids ELJ: Fun and Educational Learning f…"
+          },
+          "video": {
+            "quote": "…a variety of activities, including Bible Stories Videos, Interactive Games, and Kids Storybooks, all aime…"
+          },
+          "games": {
+            "quote": "…ties, including Bible Stories Videos, Interactive Games, and Kids Storybooks, all aimed at promoting earl…"
+          },
+          "subscription": {
+            "quote": "…Animated Characters + Safe Learning Environment Subscription Plans: + Monthly Subscription: $6.99 + Annual…"
+          }
+        }
       }
     }
   },
@@ -5587,6 +6517,8 @@
       "appId": 1055647135,
       "store": "us",
       "read": 50,
+      "feedFull": true,
+      "oldest": "2026-08-22",
       "low": [
         {
           "appId": 1055647135,
@@ -5612,12 +6544,16 @@
       "appId": 1055647135,
       "store": "mx",
       "read": 4,
+      "feedFull": false,
+      "oldest": "2025-09-04",
       "low": []
     },
     {
       "appId": 606378030,
       "store": "us",
       "read": 50,
+      "feedFull": true,
+      "oldest": "2025-11-28",
       "low": [
         {
           "appId": 606378030,
@@ -5787,6 +6723,8 @@
       "appId": 606378030,
       "store": "mx",
       "read": 24,
+      "feedFull": false,
+      "oldest": "2024-11-11",
       "low": [
         {
           "appId": 606378030,
@@ -5803,6 +6741,8 @@
       "appId": 668692393,
       "store": "us",
       "read": 50,
+      "feedFull": true,
+      "oldest": "2026-05-23",
       "low": [
         {
           "appId": 668692393,
@@ -5909,6 +6849,8 @@
       "appId": 668692393,
       "store": "mx",
       "read": 14,
+      "feedFull": false,
+      "oldest": "2024-11-09",
       "low": [
         {
           "appId": 668692393,
@@ -5943,6 +6885,8 @@
       "appId": 1606903165,
       "store": "us",
       "read": 50,
+      "feedFull": true,
+      "oldest": "2024-11-12",
       "low": [
         {
           "appId": 1606903165,
@@ -6112,6 +7056,8 @@
       "appId": 1606903165,
       "store": "mx",
       "read": 2,
+      "feedFull": false,
+      "oldest": "2025-04-17",
       "low": [
         {
           "appId": 1606903165,
@@ -6128,6 +7074,8 @@
       "appId": 705286113,
       "store": "us",
       "read": 50,
+      "feedFull": true,
+      "oldest": "2026-01-30",
       "low": [
         {
           "appId": 705286113,
@@ -6207,12 +7155,15 @@
       "appId": 705286113,
       "store": "mx",
       "read": 0,
+      "feedFull": false,
       "low": []
     },
     {
       "appId": 1063358442,
       "store": "us",
       "read": 10,
+      "feedFull": false,
+      "oldest": "2024-11-16",
       "low": [
         {
           "appId": 1063358442,
@@ -6256,24 +7207,31 @@
       "appId": 1063358442,
       "store": "mx",
       "read": 0,
+      "feedFull": false,
       "low": []
     },
     {
       "appId": 1139430785,
       "store": "us",
       "read": 5,
+      "feedFull": false,
+      "oldest": "2025-03-16",
       "low": []
     },
     {
       "appId": 1139430785,
       "store": "mx",
       "read": 1,
+      "feedFull": false,
+      "oldest": "2026-07-19",
       "low": []
     },
     {
       "appId": 959883048,
       "store": "us",
       "read": 15,
+      "feedFull": false,
+      "oldest": "2024-12-30",
       "low": [
         {
           "appId": 959883048,
@@ -6290,12 +7248,16 @@
       "appId": 959883048,
       "store": "mx",
       "read": 1,
+      "feedFull": false,
+      "oldest": "2026-02-27",
       "low": []
     },
     {
       "appId": 640501665,
       "store": "us",
       "read": 2,
+      "feedFull": false,
+      "oldest": "2024-12-17",
       "low": [
         {
           "appId": 640501665,
@@ -6312,12 +7274,15 @@
       "appId": 640501665,
       "store": "mx",
       "read": 0,
+      "feedFull": false,
       "low": []
     },
     {
       "appId": 1508607899,
       "store": "us",
       "read": 12,
+      "feedFull": false,
+      "oldest": "2024-11-14",
       "low": [
         {
           "appId": 1508607899,
@@ -6343,6 +7308,7 @@
       "appId": 1508607899,
       "store": "mx",
       "read": 0,
+      "feedFull": false,
       "low": []
     }
   ],
@@ -6362,7 +7328,9 @@
       "br"
     ],
     "seeds": [
-      "Hallow"
+      "Hallow",
+      "Minno",
+      "Superbook"
     ],
     "totals": {
       "us": {
@@ -6398,10 +7366,1772 @@
         "bible stories": 48
       }
     },
-    "candidates": 264,
+    "candidates": 266,
     "offTopic": 28,
-    "judged": 236,
-    "unrelated": 4,
+    "judged": 238,
+    "unrelated": 11,
     "kept": 40
-  }
+  },
+  "charts": [
+    {
+      "store": "us",
+      "genreId": "6017",
+      "genreName": "Education",
+      "list": "topgrossingapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/us/rss/topgrossingapplications/limit=200/genre=6017/json",
+      "ids": [
+        570060128,
+        6478287397,
+        1252497129,
+        546473125,
+        552602056,
+        1405735469,
+        1002043426,
+        1019442026,
+        6744358897,
+        1286609883,
+        1208138685,
+        1542571008,
+        829587759,
+        1451295827,
+        1527399597,
+        1534938305,
+        1625234008,
+        1394069110,
+        568839295,
+        1639875485,
+        1084540807,
+        6446930976,
+        736535961,
+        1223397201,
+        6670422243,
+        1547252782,
+        1610516671,
+        875063456,
+        1508098273,
+        1273867416,
+        6743074605,
+        1564189151,
+        557130558,
+        719219382,
+        1457185832,
+        1546796934,
+        1239522573,
+        513850893,
+        919087726,
+        1557446434,
+        1476695335,
+        1445023295,
+        1624701477,
+        6736654449,
+        6449486871,
+        1474248135,
+        959883039,
+        6740192624,
+        373493387,
+        1550204730,
+        1605965391,
+        1596971856,
+        6505012222,
+        1456102145,
+        451719402,
+        6781227577,
+        943869618,
+        385758163,
+        6755378185,
+        1116032929,
+        1403783779,
+        1588071312,
+        741277284,
+        1131203560,
+        1476047194,
+        672658828,
+        6761459934,
+        6444201819,
+        874425722,
+        913335252,
+        6475717895,
+        588868907,
+        1020357408,
+        1553283646,
+        379968583,
+        1474578078,
+        1461694973,
+        6762030901,
+        1482780647,
+        1595795215,
+        6737224695,
+        1108786610,
+        6479320349,
+        1490577892,
+        726696040,
+        1577739358,
+        6444046612,
+        1667996582,
+        1255783056,
+        6494988466,
+        6736955121,
+        1514709368,
+        1552708303,
+        1661920286,
+        1017813651,
+        577232024,
+        6761978211,
+        6503952069,
+        745089947,
+        1500143611
+      ]
+    },
+    {
+      "store": "us",
+      "genreId": "6017",
+      "genreName": "Education",
+      "list": "topfreeapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/us/rss/topfreeapplications/limit=200/genre=6017/json",
+      "ids": [
+        570060128,
+        6462904878,
+        6478287397,
+        1445023295,
+        1482780647,
+        6744358897,
+        924620788,
+        1542571008,
+        908126679,
+        6743074605,
+        480883488,
+        1484296272,
+        1208138685,
+        1252497129,
+        546473125,
+        6781227577,
+        1002043426,
+        1394069110,
+        1610516671,
+        875063456,
+        1639875485,
+        1625234008,
+        1286609883,
+        6736654449,
+        6761459934,
+        552602056,
+        973741088,
+        1131203560,
+        6446930976,
+        6460300848,
+        6670422243,
+        902823296,
+        1084540807,
+        1670913076,
+        522826277,
+        451719402,
+        1019442026,
+        557130558,
+        829587759,
+        1309822135,
+        943869618,
+        1547252782,
+        1631587710,
+        1451295827,
+        6670786037,
+        6754610094,
+        1384542200,
+        6755205355,
+        1624701477,
+        1405735469,
+        1474248135,
+        413936865,
+        6738882620,
+        6511242367,
+        6762030901,
+        1352790442,
+        469863705,
+        1458716890,
+        1476695335,
+        6809608874,
+        6504305881,
+        1564189151,
+        6758148536,
+        1533688509,
+        1050773989,
+        6736955121,
+        1564657118,
+        6738996117,
+        568839295,
+        6795429779,
+        6472036852,
+        1581979387,
+        6761978211,
+        1553283646,
+        1134186971,
+        6739630070,
+        6477827030,
+        699534935,
+        6618112702,
+        693689912,
+        1101536521,
+        502635374,
+        1418579583,
+        435138734,
+        1196524622,
+        950433229,
+        411766326,
+        6749408774,
+        959883039,
+        6755150818,
+        1534938305,
+        1223397201,
+        6751494810,
+        6475737561,
+        6806852882,
+        1255783056,
+        1378467217,
+        6737568144,
+        6762561621,
+        1160398526
+      ]
+    },
+    {
+      "store": "us",
+      "genreId": "6018",
+      "genreName": "Books",
+      "list": "topgrossingapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/us/rss/topgrossingapplications/limit=200/genre=6018/json",
+      "ids": [
+        379693831,
+        1503128132,
+        594237344,
+        1500217654,
+        6756558351,
+        1421091911,
+        542557212,
+        306310789,
+        1560926379,
+        1536116642,
+        1600844711,
+        1234939196,
+        6744907251,
+        1551079603,
+        6746514946,
+        1547565419,
+        521227008,
+        1495582649,
+        6692609366,
+        6761736440,
+        1380362212,
+        1291247971,
+        985615352,
+        664973122,
+        1568149521,
+        6762613708,
+        1085047737,
+        952059546,
+        1488170618,
+        1508942129,
+        1434242889,
+        1057374139,
+        6453157225,
+        444553118,
+        1627205148,
+        1442476536,
+        1337550955,
+        6448085430,
+        1585933612,
+        6760353881,
+        421486286,
+        438441429,
+        1615344447,
+        6755626127,
+        1391009396,
+        6754365181,
+        534174796,
+        1458083055,
+        1522443519,
+        338813698,
+        6763293288,
+        963152777,
+        1637040002,
+        6748543926,
+        433592412,
+        6447497607,
+        6444957733,
+        876336838,
+        1623721894,
+        1524592877,
+        6772875404,
+        6744311637,
+        6747986444,
+        1213788923,
+        1436687796,
+        453213960,
+        6450409461,
+        6502702338,
+        6783672289,
+        6756460808,
+        6446470442,
+        1306719339,
+        363526415,
+        348177651,
+        1615542845,
+        6754559689,
+        1275493456,
+        1491157984,
+        6754626612,
+        1471258643,
+        6744429534,
+        1564066347,
+        1660054787,
+        6755107081,
+        6743933151,
+        6738940313,
+        6801435496,
+        1628300409,
+        1492422313,
+        6773306508,
+        6468623700,
+        6465748012,
+        1503356244,
+        1435813450,
+        529094166,
+        6802304499,
+        6443462029,
+        1471259009,
+        1559233786,
+        6783594986
+      ]
+    },
+    {
+      "store": "us",
+      "genreId": "6018",
+      "genreName": "Books",
+      "list": "topfreeapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/us/rss/topfreeapplications/limit=200/genre=6018/json",
+      "ids": [
+        6756558351,
+        379693831,
+        1076402606,
+        302584613,
+        580643740,
+        6761736440,
+        355833469,
+        306310789,
+        6479348235,
+        1503128132,
+        6692609366,
+        1477515079,
+        1488170618,
+        1600844711,
+        1547565419,
+        6801094167,
+        6744907251,
+        1085047737,
+        1380362212,
+        6813355635,
+        6795818725,
+        6447543328,
+        1472850697,
+        594237344,
+        1421091911,
+        1201902601,
+        542557212,
+        6763293288,
+        6754365181,
+        1442476536,
+        6762613708,
+        1570489264,
+        1628300409,
+        1615344447,
+        521227008,
+        6776603076,
+        1192753879,
+        6479576634,
+        6801435496,
+        1164088669,
+        1500217654,
+        6767045551,
+        373582546,
+        400989007,
+        1551079603,
+        466446054,
+        6744045288,
+        6737528718,
+        1438652819,
+        1234939196,
+        1624497481,
+        1391009396,
+        301259483,
+        6760353881,
+        421486286,
+        1132540381,
+        6443988199,
+        6773306508,
+        6755626127,
+        1560926379,
+        1118663303,
+        1447879414,
+        6783672289,
+        6465748012,
+        1479475087,
+        6464310229,
+        1473021827,
+        1324825712,
+        6698896097,
+        1138219998,
+        1546752104,
+        952059546,
+        6802304499,
+        6743933151,
+        1030894438,
+        6762603004,
+        1337550955,
+        6447497607,
+        876336838,
+        6446470442,
+        1555760218,
+        6479892998,
+        1237370775,
+        6747986444,
+        1296870631,
+        6783594986,
+        1530149551,
+        6755107081,
+        6747099831,
+        1568149521,
+        1033598731,
+        6444957733,
+        6756460808,
+        1637040002,
+        1057776523,
+        1499478323,
+        1669188337,
+        6745823845,
+        596159212,
+        6807256091
+      ]
+    },
+    {
+      "store": "mx",
+      "genreId": "6017",
+      "genreName": "Educación",
+      "list": "topgrossingapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/mx/rss/topgrossingapplications/limit=200/genre=6017/json",
+      "ids": [
+        570060128,
+        6478287397,
+        1552708303,
+        1002043426,
+        6743074605,
+        1208138685,
+        1627501632,
+        6751030141,
+        1508098273,
+        1624701477,
+        1457185832,
+        1484296272,
+        1488835405,
+        1445023295,
+        568839295,
+        1252497129,
+        1543401574,
+        1550593137,
+        1601635471,
+        1451295827,
+        1639875485,
+        741277284,
+        1083804886,
+        6475717895,
+        379968583,
+        6612027371,
+        1599756543,
+        6740255326,
+        1084540807,
+        1527399597,
+        1131203560,
+        1019442026,
+        557130558,
+        829587759,
+        6448807714,
+        1200778841,
+        1223397201,
+        373493387,
+        1286609883,
+        6480512244,
+        1565113819,
+        562413829,
+        736535961,
+        6739803239,
+        6740192624,
+        577232024,
+        546473125,
+        6738996117,
+        6738038008,
+        1239522573,
+        1160668178,
+        6747023517,
+        1557446434,
+        959001619,
+        959883039,
+        1670913076,
+        6760919622,
+        1255783056,
+        6444398254,
+        6759285666,
+        6479320349,
+        1610516671,
+        1567076603,
+        806223188,
+        552602056,
+        1273867416,
+        6756851875,
+        1535324205,
+        451719402,
+        1564189151,
+        1474248135,
+        1133960732,
+        1460782849,
+        6683289805,
+        1476695335,
+        1177343870,
+        6450780939,
+        913335252,
+        1225056371,
+        1460766549,
+        1482780647,
+        1546796934,
+        1595795215,
+        6478230990,
+        1550204730,
+        6670422243,
+        6762030901,
+        6444046612,
+        6447359628,
+        1671930660,
+        1542571008,
+        1607808923,
+        6475691697,
+        1490577892,
+        6472036852,
+        6781227577,
+        919087726,
+        1460579936,
+        1138436619,
+        875063456
+      ]
+    },
+    {
+      "store": "mx",
+      "genreId": "6017",
+      "genreName": "Educación",
+      "list": "topfreeapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/mx/rss/topfreeapplications/limit=200/genre=6017/json",
+      "ids": [
+        570060128,
+        1484296272,
+        1670913076,
+        6478287397,
+        924620788,
+        1601635471,
+        6743074605,
+        6751030141,
+        1208138685,
+        1627501632,
+        1131203560,
+        1002043426,
+        6612027371,
+        1542571008,
+        557130558,
+        1146717204,
+        6446930976,
+        1183017908,
+        6736654449,
+        1084540807,
+        1624701477,
+        6756851875,
+        1457185832,
+        633359593,
+        6775767149,
+        6782132090,
+        6760919622,
+        1639875485,
+        6472703434,
+        6472036852,
+        1527768897,
+        1527399597,
+        1352790442,
+        1476035637,
+        1474248135,
+        1550593137,
+        1458716890,
+        451719402,
+        6751424121,
+        1066849827,
+        959883039,
+        1508098273,
+        1460766549,
+        1223397201,
+        1565113819,
+        6738996117,
+        6444398254,
+        1552708303,
+        919087726,
+        6743705352,
+        1607808923,
+        546473125,
+        1504416652,
+        6803028658,
+        6747023517,
+        1434101832,
+        1019442026,
+        6756153978,
+        1451295827,
+        1133960732,
+        6825007068,
+        959001619,
+        379968583,
+        6742800289,
+        1196524622,
+        6748599950,
+        6744783834,
+        1239522573,
+        6798184983,
+        6765472498,
+        1063062393,
+        1445023295,
+        1523831478,
+        1234987135,
+        1564657118,
+        469863705,
+        1347045754,
+        1123194881,
+        1476695335,
+        6744166674,
+        943869618,
+        6746756746,
+        6748836948,
+        1610516671,
+        6738882620,
+        1225056371,
+        6450780939,
+        1083804886,
+        6813753400,
+        6476086679,
+        1477257337,
+        6475717895,
+        6805159087,
+        6818722626,
+        6758428604,
+        925165630,
+        1252497129,
+        741277284,
+        6478423257,
+        6757897210
+      ]
+    },
+    {
+      "store": "mx",
+      "genreId": "6018",
+      "genreName": "Libros",
+      "list": "topgrossingapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/mx/rss/topgrossingapplications/limit=200/genre=6018/json",
+      "ids": [
+        379693831,
+        348177651,
+        1547565419,
+        306310789,
+        542557212,
+        1380362212,
+        1503128132,
+        1421091911,
+        1234939196,
+        1585933612,
+        6692609366,
+        1500217654,
+        1436687796,
+        1473021827,
+        664973122,
+        6754559689,
+        1536116642,
+        6448085430,
+        1564066347,
+        1568149521,
+        6744907251,
+        1529082270,
+        6761161349,
+        1551079603,
+        6453157225,
+        1476943033,
+        1584915003,
+        386177450,
+        1442476536,
+        1539881762,
+        6746514946,
+        977016099,
+        1529860201,
+        1517946671,
+        1492422313,
+        1291247971,
+        6762946357,
+        1434242889,
+        1085047737,
+        438441429,
+        1615344447,
+        6744811723,
+        1198071602,
+        1524592877,
+        1337550955,
+        1560926379,
+        6787462448,
+        6748367449,
+        6744645984,
+        1501665743,
+        6763293288,
+        1472850697,
+        1621443204,
+        6747105786,
+        1600844711,
+        6819061110,
+        985615352,
+        1515533482,
+        453213960,
+        1471259009,
+        1435813450,
+        1471258643,
+        6667102594,
+        1508942129,
+        6755991544,
+        6748422857,
+        952059546,
+        6444957733,
+        1614891654,
+        1627205148,
+        1495582649,
+        1488170618,
+        1601348237,
+        1434892958,
+        338813698,
+        6744915208,
+        6737126992,
+        1576064715,
+        1275493456,
+        6761270006,
+        6759336810,
+        6740196760,
+        963152777,
+        1586508277,
+        1584777343,
+        6477200043,
+        6772875404,
+        6465748012,
+        6737174171,
+        6511240337,
+        1491660771,
+        529094166,
+        6446772145,
+        1443177200,
+        1213788923,
+        1041858138,
+        6748543926,
+        6466985306,
+        1420411884,
+        6501975783
+      ]
+    },
+    {
+      "store": "mx",
+      "genreId": "6018",
+      "genreName": "Libros",
+      "list": "topfreeapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/mx/rss/topfreeapplications/limit=200/genre=6018/json",
+      "ids": [
+        306310789,
+        302584613,
+        379693831,
+        1472850697,
+        6692609366,
+        1547565419,
+        1546654160,
+        1458043221,
+        6795818725,
+        1584915003,
+        348177651,
+        400989007,
+        1503128132,
+        355833469,
+        1442476536,
+        6447543328,
+        1132540381,
+        1447879414,
+        506508166,
+        1380362212,
+        1029925317,
+        1391422141,
+        1473021827,
+        1421091911,
+        1011116985,
+        1033598731,
+        6667102594,
+        6745823845,
+        1076402606,
+        301259483,
+        1669188337,
+        1198071602,
+        1298628446,
+        6443961816,
+        1192248337,
+        1488170618,
+        1296870631,
+        1385287093,
+        6479348235,
+        1337550955,
+        954001499,
+        6763293288,
+        6761161349,
+        6785269880,
+        1552127129,
+        1529082270,
+        1585933612,
+        1615344447,
+        6787462448,
+        1623721894,
+        596159212,
+        1030379009,
+        1030739155,
+        1551079603,
+        1567947073,
+        1489172068,
+        1515533482,
+        578836126,
+        6757971912,
+        6744811723,
+        1234939196,
+        386177450,
+        6761967817,
+        6460254425,
+        1192753879,
+        6754826387,
+        6444669612,
+        6569225353,
+        1492422313,
+        1568149521,
+        1241470450,
+        984097090,
+        542557212,
+        1500217654,
+        1466967240,
+        1435552823,
+        1233961624,
+        1628300409,
+        1543546501,
+        977016099,
+        6737006780,
+        1236567663,
+        6781104908,
+        1166291877,
+        1237370775,
+        1536116642,
+        6760130169,
+        1436687796,
+        6737528718,
+        1471258643,
+        6754559689,
+        6799933524,
+        1570489264,
+        985615352,
+        993578896,
+        1034807605,
+        6469683435,
+        6445927450,
+        6501975783,
+        672017144
+      ]
+    },
+    {
+      "store": "es",
+      "genreId": "6017",
+      "genreName": "Educación",
+      "list": "topgrossingapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/es/rss/topgrossingapplications/limit=200/genre=6017/json",
+      "ids": [
+        570060128,
+        1484296272,
+        6478287397,
+        1252497129,
+        1552708303,
+        1624701477,
+        488225258,
+        568839295,
+        6760804449,
+        1019442026,
+        829587759,
+        6751030141,
+        6743074605,
+        1182367247,
+        1002043426,
+        1286609883,
+        379968583,
+        959883039,
+        1020357408,
+        1457185832,
+        1474578078,
+        1639875485,
+        959001619,
+        1084540807,
+        736535961,
+        373493387,
+        741277284,
+        1476695335,
+        1200778841,
+        552602056,
+        1208138685,
+        1508098273,
+        557130558,
+        1083804886,
+        6737520234,
+        1627501632,
+        1445023295,
+        6758896125,
+        1451295827,
+        1479835577,
+        6683289805,
+        6444046612,
+        1273867416,
+        1527399597,
+        6448807714,
+        546473125,
+        1489472007,
+        6760919622,
+        6468219825,
+        562413829,
+        6737851059,
+        6747023517,
+        6748599950,
+        379385811,
+        6740255326,
+        1001507516,
+        6754794413,
+        332510494,
+        1605131257,
+        6738882620,
+        1131203560,
+        1609224420,
+        1565113819,
+        1176125504,
+        6804442121,
+        1405735469,
+        477120941,
+        6737224695,
+        6742774337,
+        1599756543,
+        1444399346,
+        1534737981,
+        496177674,
+        6490006680,
+        1546796934,
+        1462500984,
+        1456102145,
+        1585618286,
+        6739271539,
+        1558659494,
+        6475717895,
+        1403783779,
+        1564189151,
+        6752873344,
+        1460579936,
+        1543401574,
+        6759285666,
+        1258621855,
+        1261193709,
+        6771355744,
+        806223188,
+        6747811022,
+        6738996117,
+        1210079064,
+        1460782849,
+        6740192624,
+        1457532562,
+        6444042347,
+        1601635471,
+        6450780939
+      ]
+    },
+    {
+      "store": "es",
+      "genreId": "6017",
+      "genreName": "Educación",
+      "list": "topfreeapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/es/rss/topfreeapplications/limit=200/genre=6017/json",
+      "ids": [
+        570060128,
+        1484296272,
+        6781970565,
+        6759554484,
+        924620788,
+        6751030141,
+        633359593,
+        1057632699,
+        6746121007,
+        6759555326,
+        488225258,
+        1352790442,
+        6743074605,
+        1131203560,
+        6478287397,
+        511127024,
+        1527768897,
+        1670913076,
+        6761752187,
+        6748599950,
+        1624701477,
+        1461069757,
+        1552708303,
+        6470820638,
+        1208138685,
+        1240782595,
+        1599475530,
+        6760804449,
+        6760919622,
+        1252497129,
+        6737851059,
+        1639875485,
+        6752873344,
+        557130558,
+        1451295827,
+        1445023295,
+        379968583,
+        1601635471,
+        1527399597,
+        6761835578,
+        546473125,
+        1002043426,
+        552602056,
+        1476035637,
+        6798220034,
+        6830168723,
+        919087726,
+        1450808647,
+        1523819447,
+        1331931771,
+        1066849827,
+        6775619724,
+        1458472789,
+        1474578078,
+        6468219825,
+        1205478668,
+        6758896125,
+        6472036852,
+        480883488,
+        6742800289,
+        6447751720,
+        1084540807,
+        6446930976,
+        1082664178,
+        959001619,
+        1151736792,
+        6747023517,
+        6743446889,
+        1458716890,
+        600547573,
+        691984809,
+        577189421,
+        1631305261,
+        6762355219,
+        6502512698,
+        1508098273,
+        1457185832,
+        950424861,
+        1093460065,
+        451719402,
+        6490006680,
+        568839295,
+        563603575,
+        6742774337,
+        6463744184,
+        829587759,
+        6808381748,
+        1549653486,
+        1042221580,
+        6738882620,
+        1331012932,
+        1019442026,
+        1057051981,
+        6451379804,
+        6496204335,
+        6754582936,
+        1326742598,
+        6811946669,
+        1627501632,
+        1278843352
+      ]
+    },
+    {
+      "store": "es",
+      "genreId": "6018",
+      "genreName": "Libros",
+      "list": "topgrossingapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/es/rss/topgrossingapplications/limit=200/genre=6018/json",
+      "ids": [
+        379693831,
+        348177651,
+        1547565419,
+        1380362212,
+        438441429,
+        6787462448,
+        306310789,
+        6692609366,
+        1503128132,
+        1568149521,
+        6450744491,
+        542557212,
+        1500217654,
+        529094166,
+        1421091911,
+        1551079603,
+        1473021827,
+        1529082270,
+        805488884,
+        556540446,
+        963152777,
+        1436687796,
+        1291247971,
+        1585933612,
+        6761161349,
+        1107917398,
+        1442476536,
+        1234939196,
+        952059546,
+        1515533482,
+        393492858,
+        6744907251,
+        1627205148,
+        1438736819,
+        1539881762,
+        1495582649,
+        1517570623,
+        6762946357,
+        1536116642,
+        6744645984,
+        521227008,
+        6802304499,
+        1584915003,
+        6738348238,
+        534174796,
+        6746514946,
+        1615344447,
+        1491157984,
+        1391009396,
+        6754559689,
+        6446772457,
+        386177450,
+        1600844711,
+        451481707,
+        1471258643,
+        1559233786,
+        977016099,
+        6743958037,
+        949680889,
+        1501665743,
+        966807283,
+        6744811723,
+        1524592877,
+        1031002863,
+        1558352848,
+        6511240337,
+        6736648910,
+        6753179517,
+        1623721894,
+        487608658,
+        6468623700,
+        6738622779,
+        1138219998,
+        6450409461,
+        6811807346,
+        6744915208,
+        6443991717,
+        563888611,
+        1488170618,
+        6453157225,
+        6759336810,
+        571770619,
+        445290463,
+        6443462029,
+        6759176533,
+        1492422313,
+        338813698,
+        489924752,
+        6453293156,
+        1592798867,
+        6446470442,
+        1469372414,
+        733689509,
+        1560926379,
+        1236567663,
+        430330715,
+        1291830373,
+        1552376092,
+        429901773,
+        1661411414
+      ]
+    },
+    {
+      "store": "es",
+      "genreId": "6018",
+      "genreName": "Libros",
+      "list": "topfreeapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/es/rss/topfreeapplications/limit=200/genre=6018/json",
+      "ids": [
+        302584613,
+        379693831,
+        6475713373,
+        355833469,
+        6787462448,
+        306310789,
+        1541822581,
+        954001499,
+        1380362212,
+        1011116985,
+        6692609366,
+        993578896,
+        400989007,
+        1547565419,
+        1421091911,
+        1503128132,
+        1669188337,
+        1442476536,
+        1624497481,
+        1296870631,
+        6763293288,
+        348177651,
+        1472850697,
+        301259483,
+        6445927450,
+        6745823845,
+        1488170618,
+        1615344447,
+        6667102594,
+        1138219998,
+        6450744491,
+        1473021827,
+        915006656,
+        805488884,
+        1076402606,
+        1164088669,
+        6761967817,
+        1515533482,
+        1528941726,
+        1584915003,
+        1568149521,
+        6761161349,
+        1585933612,
+        1546654160,
+        596159212,
+        6743958037,
+        1623721894,
+        1551079603,
+        1298628446,
+        1033598731,
+        6782794483,
+        1337550955,
+        1628300409,
+        1132540381,
+        1489172068,
+        6761719008,
+        1198071602,
+        1590482099,
+        1570489264,
+        1529082270,
+        1385287093,
+        1234939196,
+        1500217654,
+        1236567663,
+        6801094167,
+        1567947073,
+        1491660771,
+        1552127129,
+        6800025586,
+        952977781,
+        1118663303,
+        6503983793,
+        1447879414,
+        6479348235,
+        386177450,
+        1391009396,
+        6760947543,
+        1436687796,
+        984097090,
+        6746346171,
+        1029925317,
+        6785269880,
+        6744811723,
+        6800459830,
+        542557212,
+        1578662198,
+        1192753879,
+        438441429,
+        6748543926,
+        1464032274,
+        6759336810,
+        1601992631,
+        6826502392,
+        1471258643,
+        6771598259,
+        952059546,
+        852497554,
+        1192248337,
+        1614891654,
+        1669712591
+      ]
+    },
+    {
+      "store": "br",
+      "genreId": "6017",
+      "genreName": "Educação",
+      "list": "topgrossingapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/br/rss/topgrossingapplications/limit=200/genre=6017/json",
+      "ids": [
+        570060128,
+        6478287397,
+        1624701477,
+        1552708303,
+        1470271696,
+        1639875485,
+        1177343870,
+        1252497129,
+        741277284,
+        1002043426,
+        1019442026,
+        6748371039,
+        734497233,
+        6743074605,
+        6747023517,
+        1565113819,
+        745089947,
+        379968583,
+        1460579936,
+        1451295827,
+        1208138685,
+        568839295,
+        1200778841,
+        1527457821,
+        829587759,
+        6468505840,
+        1286609883,
+        1084540807,
+        1484296272,
+        1083804886,
+        6738996117,
+        373493387,
+        6450780939,
+        6751030141,
+        6446605092,
+        6448807714,
+        6475717895,
+        1592642932,
+        613398383,
+        1223397201,
+        6612027371,
+        562413829,
+        1527544903,
+        1255783056,
+        557130558,
+        1599756543,
+        1595795215,
+        6472036852,
+        1527399597,
+        6503043086,
+        1543401574,
+        1474248135,
+        6786621754,
+        6468219825,
+        1131203560,
+        1490577892,
+        6683289805,
+        6630391133,
+        959883039,
+        1508098273,
+        6464555526,
+        1670913076,
+        1476695335,
+        6738882620,
+        6744358897,
+        874425722,
+        1573585542,
+        6739803239,
+        1402455400,
+        6757110335,
+        6740192624,
+        736535961,
+        959001619,
+        6472417561,
+        1550204730,
+        1184237977,
+        1004562049,
+        6737224695,
+        6752254183,
+        1669223306,
+        6742813819,
+        6740255326,
+        379385811,
+        1635552708,
+        1575280028,
+        577232024,
+        913335252,
+        1405735469,
+        1582624832,
+        1567076603,
+        1445023295,
+        1457185832,
+        1601635471,
+        1509073519,
+        6739453623,
+        1623570895,
+        6444559661,
+        1239522573,
+        1586113521,
+        6760919622
+      ]
+    },
+    {
+      "store": "br",
+      "genreId": "6017",
+      "genreName": "Educação",
+      "list": "topfreeapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/br/rss/topfreeapplications/limit=200/genre=6017/json",
+      "ids": [
+        570060128,
+        1484296272,
+        6747131349,
+        1624701477,
+        1066849827,
+        6747023517,
+        6752903158,
+        1002043426,
+        1084540807,
+        6478287397,
+        6786621754,
+        6748371039,
+        1208138685,
+        6806009425,
+        1622441145,
+        924620788,
+        6612027371,
+        557130558,
+        6761011350,
+        1541727719,
+        6472036852,
+        6751030141,
+        6744176199,
+        6748639698,
+        1470271696,
+        1177343870,
+        1639875485,
+        6450780939,
+        6445995720,
+        6741362724,
+        1552708303,
+        6446317584,
+        1592642932,
+        1474248135,
+        1402345294,
+        1131203560,
+        6825426593,
+        6738996117,
+        6740682044,
+        1532641572,
+        6472044680,
+        741277284,
+        6472703434,
+        1527544903,
+        1198315819,
+        6749247611,
+        1473121289,
+        1510033515,
+        633359593,
+        1352790442,
+        1475661233,
+        6468603224,
+        684203767,
+        442227661,
+        1451295827,
+        1460579936,
+        1287059492,
+        1623570895,
+        1509073519,
+        451719402,
+        1196524622,
+        1635552708,
+        6816311117,
+        1601635471,
+        6443685180,
+        6827868878,
+        6800159943,
+        1565113819,
+        1527399597,
+        1178957336,
+        6446930976,
+        6737000419,
+        1205482604,
+        6447835025,
+        1480696573,
+        6801124979,
+        6763797423,
+        6751494810,
+        6742791996,
+        379968583,
+        6818980436,
+        6569225445,
+        1252497129,
+        1019442026,
+        6829189691,
+        1458716890,
+        1607808923,
+        1068977518,
+        943869618,
+        959001619,
+        6821028314,
+        1476035637,
+        6451416655,
+        1223397201,
+        1527457821,
+        6472039857,
+        6449359928,
+        6737738904,
+        546473125,
+        1635153294
+      ]
+    },
+    {
+      "store": "br",
+      "genreId": "6018",
+      "genreName": "Livros",
+      "list": "topgrossingapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/br/rss/topgrossingapplications/limit=200/genre=6018/json",
+      "ids": [
+        1380362212,
+        1547565419,
+        6781567351,
+        379693831,
+        1421091911,
+        306310789,
+        1503128132,
+        1501665743,
+        1500217654,
+        1473021827,
+        1444460287,
+        796476765,
+        1551079603,
+        348177651,
+        542557212,
+        6761161349,
+        1585933612,
+        1234939196,
+        1568149521,
+        1436687796,
+        6762946357,
+        1601348237,
+        1517570623,
+        6754559689,
+        1458043221,
+        1337550955,
+        1581446523,
+        1442476536,
+        6744907251,
+        1471258643,
+        6743233755,
+        1536116642,
+        1291247971,
+        6692609366,
+        1621443204,
+        1615344447,
+        1599325797,
+        6744811723,
+        1488170618,
+        1476943033,
+        6737174171,
+        6756482660,
+        6760080292,
+        985615352,
+        6746514946,
+        1500149743,
+        1576064715,
+        1491660771,
+        1472148728,
+        1508942129,
+        438441429,
+        1085047737,
+        977016099,
+        1621926254,
+        1572366554,
+        1529860312,
+        1572316386,
+        1628300409,
+        1560926379,
+        1565939741,
+        1623721894,
+        1626889842,
+        919766261,
+        664973122,
+        6504696133,
+        6755090001,
+        1387260145,
+        6446273235,
+        1599579568,
+        6484162858,
+        1434892958,
+        1052321804,
+        6766454097,
+        395150347,
+        1573018380,
+        6744645984,
+        6569253151,
+        1515533482,
+        1501381849,
+        6502999158,
+        534174796,
+        6796197302,
+        1458083055,
+        1627205148,
+        1637040002,
+        6760590704,
+        543005909,
+        6511240337,
+        6469683435,
+        6479348235,
+        1609713170,
+        1472850697,
+        993037000,
+        6747273681,
+        6759336810,
+        6502894256,
+        1236567663,
+        6810418379,
+        6738940313,
+        1543546501
+      ]
+    },
+    {
+      "store": "br",
+      "genreId": "6018",
+      "genreName": "Livros",
+      "list": "topfreeapplications",
+      "date": "2026-11-09",
+      "url": "https://itunes.apple.com/br/rss/topfreeapplications/limit=200/genre=6018/json",
+      "ids": [
+        302584613,
+        379693831,
+        306310789,
+        1458043221,
+        6781567351,
+        1581446523,
+        1380362212,
+        1387260145,
+        904670263,
+        1421091911,
+        6479348235,
+        1447879414,
+        6749781147,
+        1472850697,
+        1473021827,
+        6692609366,
+        6447543328,
+        1442476536,
+        6743233755,
+        1503128132,
+        1501381849,
+        1052321804,
+        1500217654,
+        1385287093,
+        400989007,
+        1572366554,
+        1669188337,
+        6745823845,
+        1547565419,
+        993037000,
+        976084396,
+        990217358,
+        355833469,
+        6737174171,
+        564325629,
+        1296870631,
+        1619215208,
+        6756482660,
+        796476765,
+        1628300409,
+        1337550955,
+        1585933612,
+        6741879870,
+        348177651,
+        6795818725,
+        1660972567,
+        1123871578,
+        6747053765,
+        6810655254,
+        6772395730,
+        1599325797,
+        1572316386,
+        6760080292,
+        1568149521,
+        924734245,
+        1579203943,
+        1555302040,
+        1033598731,
+        1501665743,
+        1601348237,
+        1234939196,
+        995812915,
+        6760130169,
+        6761161349,
+        1626889842,
+        1481633011,
+        1536116642,
+        1472148728,
+        6550928165,
+        1575863422,
+        1623721894,
+        6469683435,
+        1551079603,
+        6752669647,
+        6757163764,
+        6787462448,
+        1076402606,
+        6504291938,
+        1153759087,
+        1515533482,
+        937298666,
+        1626890037,
+        1166291877,
+        6754559689,
+        301259483,
+        1236567663,
+        1489172068,
+        6449039559,
+        6569253151,
+        6785269880,
+        1198071602,
+        1488170618,
+        6755090001,
+        6667102594,
+        6800459830,
+        6453361438,
+        1570489264,
+        1582214447,
+        1615344447,
+        596159212
+      ]
+    }
+  ]
 }
