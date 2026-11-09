@@ -1,7 +1,7 @@
 {
   "schema": "idea-graveyard/report@1",
   "idea": "Bible stories for kids",
-  "generatedAt": "2026-11-09T20:00:44.769Z",
+  "generatedAt": "2026-11-09T20:36:46.492Z",
   "analyzedAt": "2026-11-09",
   "terms": [
     {
@@ -18,13 +18,13 @@
     }
   ],
   "headline": {
-    "text": "Too few cases to conclude: 7 attempts with a known status, 5 still active.",
-    "enough": false,
-    "known": 7,
-    "active": 5,
+    "text": "Of 13 attempts with a known status, 11 are still active (85%).",
+    "enough": true,
+    "known": 13,
+    "active": 11,
     "minForRate": 8
   },
-  "exclusionsText": "Not counted: 1 with unknown status, 32 not the same idea, 40 found only through App Store search, which lists live apps only.",
+  "exclusionsText": "Not counted: 1 with unknown status, 26 not the same idea, 40 found only through App Store search, which lists live apps only.",
   "peers": [
     {
       "id": "biblestories.org",
@@ -138,8 +138,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 3 search terms",
-        "by": "terms"
+        "reason": "Interactive Bible story book for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -299,7 +299,7 @@
         "via": "app_store_description",
         "socialProof": [],
         "promise": {
-          "value": "Brings the Bible to life for the entire family with videos, images, and games.",
+          "value": "Brings the Bible to life for the entire family with videos, images and games.",
           "quote": "brings the Bible to life for the entire family with a full Bible, videos, images and engaging interactive games.",
           "by": "ai"
         },
@@ -313,91 +313,6 @@
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
       "laterPeers": []
-    },
-    {
-      "id": "app:603523083",
-      "name": "Noah’s Ark Storybook",
-      "kind": "app",
-      "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4",
-      "status": "inactive",
-      "statusLabel": "Inactive",
-      "rule": "app_stale_version",
-      "explanation": "No new App Store version in more than 24 months.",
-      "evidence": [
-        {
-          "kind": "app_store",
-          "date": "2018-07-16",
-          "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4",
-          "source": "App Store",
-          "note": "Latest version released"
-        }
-      ],
-      "evidenceStrength": 1,
-      "closure": {
-        "lastAlive": "2018-07-16",
-        "start": "2018-07-16",
-        "end": "2026-11-09"
-      },
-      "launchedAt": "2013-04-03",
-      "match": {
-        "text": "Noah’s Ark Storybook by TabTale LTD",
-        "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4",
-        "source": "App Store"
-      },
-      "matchedTerms": [
-        "bible for kids",
-        "bible stories for kids",
-        "kids bible stories"
-      ],
-      "relevance": {
-        "value": "same_idea",
-        "reason": "Matched 3 search terms",
-        "by": "terms"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2013-04-03",
-        "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4"
-      },
-      "visibility": {
-        "appRating": 0,
-        "appReviews": 0
-      },
-      "inBaseRate": false,
-      "excludedBecause": "app_search_only",
-      "laterPeers": [
-        "app:1441711044",
-        "app:1457013395",
-        "app:1498631662",
-        "app:1508607899",
-        "app:1545991582",
-        "app:1566202290",
-        "app:1606903165",
-        "app:1607393637",
-        "app:1616787654",
-        "app:1622805915",
-        "app:1632203665",
-        "app:6449032504",
-        "app:6451037832",
-        "app:6599496010",
-        "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
-        "app:6755739837",
-        "app:6757396487",
-        "app:6758524424",
-        "app:6759003412",
-        "app:6761875106",
-        "app:6772452539",
-        "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
-        "kiku-jw.github.io",
-        "repo:authenticpaulmeyers/bible-ai-chat",
-        "repo:kudatech01/kidsbiblemobileapp",
-        "repo:yabtob/ethiopian-bible-kids"
-      ],
-      "lifespanYears": 5.3
     },
     {
       "id": "app:640501665",
@@ -437,8 +352,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 4 search terms",
-        "by": "terms"
+        "reason": "App to introduce children to Christianity.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -453,30 +368,38 @@
       "excludedBecause": "app_search_only",
       "laterPeers": [
         "app:1545991582",
+        "app:1552230589",
         "app:1566202290",
         "app:1606903165",
-        "app:1607393637",
-        "app:1616787654",
-        "app:1622805915",
         "app:1632203665",
         "app:6449032504",
         "app:6451037832",
+        "app:6478859053",
         "app:6599496010",
         "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
         "app:6755739837",
+        "app:6755939269",
         "app:6757396487",
         "app:6758524424",
         "app:6759003412",
         "app:6761875106",
         "app:6772452539",
+        "app:6778984366",
         "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
         "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
         "repo:authenticpaulmeyers/bible-ai-chat",
         "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
         "repo:yabtob/ethiopian-bible-kids"
       ],
       "lifespanYears": 6.7
@@ -516,8 +439,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 6 search terms",
-        "by": "terms"
+        "reason": "Christian video content specifically for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -608,7 +531,7 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Bible stories and games specifically for kids.",
+        "reason": "Bible stories specifically designed for kids.",
         "by": "ai"
       },
       "launch": {
@@ -677,8 +600,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 3 search terms",
-        "by": "terms"
+        "reason": "Bible coloring book for kids and families.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -729,8 +652,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 2 search terms",
-        "by": "terms"
+        "reason": "Modern Bible storytelling specifically for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -744,74 +667,35 @@
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
       "laterPeers": [
+        "app:6478859053",
         "app:6599496010",
         "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
         "app:6755739837",
+        "app:6755939269",
         "app:6757396487",
         "app:6758524424",
         "app:6759003412",
         "app:6761875106",
         "app:6772452539",
+        "app:6778984366",
         "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
         "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
         "repo:authenticpaulmeyers/bible-ai-chat",
         "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
         "repo:yabtob/ethiopian-bible-kids"
       ],
       "lifespanYears": 10.1
-    },
-    {
-      "id": "app:892976626",
-      "name": "Bible ABCs for Kids!",
-      "kind": "app",
-      "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4",
-      "status": "active",
-      "statusLabel": "Active",
-      "rule": "app_recent_version",
-      "explanation": "A new App Store version was released in the last 12 months.",
-      "evidence": [
-        {
-          "kind": "app_store",
-          "date": "2026-10-25",
-          "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4",
-          "source": "App Store",
-          "note": "Latest version released"
-        }
-      ],
-      "evidenceStrength": 1,
-      "launchedAt": "2014-07-10",
-      "match": {
-        "text": "Bible ABCs for Kids! by Joel Carlson",
-        "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4",
-        "source": "App Store"
-      },
-      "matchedTerms": [
-        "bible for kids",
-        "bible stories for kids",
-        "kids bible",
-        "kids bible stories"
-      ],
-      "relevance": {
-        "value": "same_idea",
-        "reason": "Matched 4 search terms",
-        "by": "terms"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2014-07-10",
-        "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4"
-      },
-      "visibility": {
-        "appRating": 0,
-        "appReviews": 0
-      },
-      "inBaseRate": false,
-      "excludedBecause": "app_search_only",
-      "laterPeers": []
     },
     {
       "id": "app:959883048",
@@ -846,8 +730,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 4 search terms",
-        "by": "terms"
+        "reason": "Bible learning app for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -973,8 +857,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 5 search terms",
-        "by": "terms"
+        "reason": "Child-centered Bible exploration app.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -1017,6 +901,100 @@
       "laterPeers": []
     },
     {
+      "id": "app:1080201514",
+      "name": "Bible Study for Kids FREE! Inspirational Verse of the Day App With Daily Devotionals & Inspirations!",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bible-study-for-kids-free-inspirational-verse-of-the/id1080201514?uo=4",
+      "status": "inactive",
+      "statusLabel": "Inactive",
+      "rule": "app_stale_version",
+      "explanation": "No new App Store version in more than 24 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2016-02-15",
+          "url": "https://apps.apple.com/us/app/bible-study-for-kids-free-inspirational-verse-of-the/id1080201514?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "closure": {
+        "lastAlive": "2016-02-15",
+        "start": "2016-02-15",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2016-02-15",
+      "match": {
+        "text": "Bible Study for Kids FREE! Inspirational Verse of the Day App With Daily Devotionals & Inspirations! by Michael Quach",
+        "url": "https://apps.apple.com/us/app/bible-study-for-kids-free-inspirational-verse-of-the/id1080201514?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible for kids"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible app specifically designed for kids with devotionals.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2016-02-15",
+        "url": "https://apps.apple.com/us/app/bible-study-for-kids-free-inspirational-verse-of-the/id1080201514?uo=4"
+      },
+      "visibility": {
+        "appRating": 4,
+        "appReviews": 66
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": [
+        "app:1066773907",
+        "app:1139430785",
+        "app:1441711044",
+        "app:1457013395",
+        "app:1508607899",
+        "app:1545991582",
+        "app:1552230589",
+        "app:1566202290",
+        "app:1606903165",
+        "app:1632203665",
+        "app:6449032504",
+        "app:6451037832",
+        "app:6478859053",
+        "app:6599496010",
+        "app:6737245412",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
+        "app:6755739837",
+        "app:6755939269",
+        "app:6757396487",
+        "app:6758524424",
+        "app:6759003412",
+        "app:6761875106",
+        "app:6772452539",
+        "app:6778984366",
+        "app:6781078256",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
+        "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
+        "repo:authenticpaulmeyers/bible-ai-chat",
+        "repo:bibleworld/bibleworld",
+        "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
+        "repo:rom1212/rbwk",
+        "repo:yabtob/ethiopian-bible-kids"
+      ],
+      "lifespanYears": 0
+    },
+    {
       "id": "app:1139430785",
       "name": "Bible Stories in English New",
       "kind": "app",
@@ -1051,8 +1029,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 6 search terms",
-        "by": "terms"
+        "reason": "Bible stories for parents and kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -1118,33 +1096,40 @@
         "app:1066773907",
         "app:1441711044",
         "app:1457013395",
-        "app:1498631662",
         "app:1508607899",
         "app:1545991582",
+        "app:1552230589",
         "app:1566202290",
         "app:1606903165",
-        "app:1607393637",
-        "app:1616787654",
-        "app:1622805915",
         "app:1632203665",
         "app:6449032504",
         "app:6451037832",
+        "app:6478859053",
         "app:6599496010",
         "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
         "app:6755739837",
+        "app:6755939269",
         "app:6757396487",
         "app:6758524424",
         "app:6759003412",
         "app:6761875106",
         "app:6772452539",
+        "app:6778984366",
         "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
         "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
         "repo:authenticpaulmeyers/bible-ai-chat",
         "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
         "repo:rom1212/rbwk",
         "repo:yabtob/ethiopian-bible-kids"
       ]
@@ -1185,8 +1170,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 2 search terms",
-        "by": "terms"
+        "reason": "Bible game where children learn through character stories.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -1202,33 +1187,40 @@
       "laterPeers": [
         "app:1441711044",
         "app:1457013395",
-        "app:1498631662",
         "app:1508607899",
         "app:1545991582",
+        "app:1552230589",
         "app:1566202290",
         "app:1606903165",
-        "app:1607393637",
-        "app:1616787654",
-        "app:1622805915",
         "app:1632203665",
         "app:6449032504",
         "app:6451037832",
+        "app:6478859053",
         "app:6599496010",
         "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
         "app:6755739837",
+        "app:6755939269",
         "app:6757396487",
         "app:6758524424",
         "app:6759003412",
         "app:6761875106",
         "app:6772452539",
+        "app:6778984366",
         "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
         "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
         "repo:authenticpaulmeyers/bible-ai-chat",
         "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
         "repo:rom1212/rbwk",
         "repo:yabtob/ethiopian-bible-kids"
       ],
@@ -1284,33 +1276,40 @@
       "laterPeers": [
         "app:1441711044",
         "app:1457013395",
-        "app:1498631662",
         "app:1508607899",
         "app:1545991582",
+        "app:1552230589",
         "app:1566202290",
         "app:1606903165",
-        "app:1607393637",
-        "app:1616787654",
-        "app:1622805915",
         "app:1632203665",
         "app:6449032504",
         "app:6451037832",
+        "app:6478859053",
         "app:6599496010",
         "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
         "app:6755739837",
+        "app:6755939269",
         "app:6757396487",
         "app:6758524424",
         "app:6759003412",
         "app:6761875106",
         "app:6772452539",
+        "app:6778984366",
         "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
         "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
         "repo:authenticpaulmeyers/bible-ai-chat",
         "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
         "repo:yabtob/ethiopian-bible-kids"
       ]
     },
@@ -1350,8 +1349,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 2 search terms",
-        "by": "terms"
+        "reason": "Bible coloring book stories for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -1365,27 +1364,35 @@
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
       "laterPeers": [
-        "app:1616787654",
-        "app:1622805915",
         "app:1632203665",
         "app:6449032504",
         "app:6451037832",
+        "app:6478859053",
         "app:6599496010",
         "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
         "app:6755739837",
+        "app:6755939269",
         "app:6757396487",
         "app:6758524424",
         "app:6759003412",
         "app:6761875106",
         "app:6772452539",
+        "app:6778984366",
         "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
         "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
         "repo:authenticpaulmeyers/bible-ai-chat",
         "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
         "repo:yabtob/ethiopian-bible-kids"
       ],
       "lifespanYears": 2.9
@@ -1421,8 +1428,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 2 search terms",
-        "by": "terms"
+        "reason": "Bedtime Christian audio stories for families.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -1436,87 +1443,6 @@
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
       "laterPeers": []
-    },
-    {
-      "id": "app:1498631662",
-      "name": "Short Bible Stories",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4",
-      "status": "inactive",
-      "statusLabel": "Inactive",
-      "rule": "app_stale_version",
-      "explanation": "No new App Store version in more than 24 months.",
-      "evidence": [
-        {
-          "kind": "app_store",
-          "date": "2020-02-12",
-          "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4",
-          "source": "App Store",
-          "note": "Latest version released"
-        }
-      ],
-      "evidenceStrength": 1,
-      "closure": {
-        "lastAlive": "2020-02-12",
-        "start": "2020-02-12",
-        "end": "2026-11-09"
-      },
-      "launchedAt": "2020-02-12",
-      "match": {
-        "text": "Short Bible Stories by Axeraan Technologies",
-        "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4",
-        "source": "App Store"
-      },
-      "matchedTerms": [
-        "bible stories",
-        "bible stories for kids"
-      ],
-      "relevance": {
-        "value": "same_idea",
-        "reason": "Matched 2 search terms",
-        "by": "terms"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2020-02-12",
-        "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4"
-      },
-      "visibility": {
-        "appRating": 4.2,
-        "appReviews": 5
-      },
-      "inBaseRate": false,
-      "excludedBecause": "app_search_only",
-      "laterPeers": [
-        "app:1508607899",
-        "app:1545991582",
-        "app:1566202290",
-        "app:1606903165",
-        "app:1607393637",
-        "app:1616787654",
-        "app:1622805915",
-        "app:1632203665",
-        "app:6449032504",
-        "app:6451037832",
-        "app:6599496010",
-        "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
-        "app:6755739837",
-        "app:6757396487",
-        "app:6758524424",
-        "app:6759003412",
-        "app:6761875106",
-        "app:6772452539",
-        "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
-        "kiku-jw.github.io",
-        "repo:authenticpaulmeyers/bible-ai-chat",
-        "repo:kudatech01/kidsbiblemobileapp",
-        "repo:yabtob/ethiopian-bible-kids"
-      ],
-      "lifespanYears": 0
     },
     {
       "id": "app:1508607899",
@@ -1553,8 +1479,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 6 search terms",
-        "by": "terms"
+        "reason": "Bible videos for children.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -1607,8 +1533,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 4 search terms",
-        "by": "terms"
+        "reason": "Bible jigsaw puzzles for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -1622,30 +1548,123 @@
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
       "laterPeers": [
+        "app:1552230589",
         "app:1566202290",
         "app:1606903165",
-        "app:1607393637",
-        "app:1616787654",
-        "app:1622805915",
         "app:1632203665",
         "app:6449032504",
         "app:6451037832",
+        "app:6478859053",
         "app:6599496010",
         "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
         "app:6755739837",
+        "app:6755939269",
         "app:6757396487",
         "app:6758524424",
         "app:6759003412",
         "app:6761875106",
         "app:6772452539",
+        "app:6778984366",
         "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
         "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
         "repo:authenticpaulmeyers/bible-ai-chat",
         "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
+        "repo:yabtob/ethiopian-bible-kids"
+      ],
+      "lifespanYears": 0
+    },
+    {
+      "id": "app:1552230589",
+      "name": "Kids Not So Boring Bible",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/kids-not-so-boring-bible/id1552230589?uo=4",
+      "status": "inactive",
+      "statusLabel": "Inactive",
+      "rule": "app_stale_version",
+      "explanation": "No new App Store version in more than 24 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2021-02-19",
+          "url": "https://apps.apple.com/us/app/kids-not-so-boring-bible/id1552230589?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "closure": {
+        "lastAlive": "2021-02-19",
+        "start": "2021-02-19",
+        "end": "2026-11-09"
+      },
+      "launchedAt": "2021-02-19",
+      "match": {
+        "text": "Kids Not So Boring Bible by Not So Boring Bible",
+        "url": "https://apps.apple.com/us/app/kids-not-so-boring-bible/id1552230589?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids bible"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible trivia and quizzes for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2021-02-19",
+        "url": "https://apps.apple.com/us/app/kids-not-so-boring-bible/id1552230589?uo=4"
+      },
+      "visibility": {
+        "appRating": 5,
+        "appReviews": 2
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": [
+        "app:1566202290",
+        "app:1606903165",
+        "app:1632203665",
+        "app:6449032504",
+        "app:6451037832",
+        "app:6478859053",
+        "app:6599496010",
+        "app:6737245412",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
+        "app:6755739837",
+        "app:6755939269",
+        "app:6757396487",
+        "app:6758524424",
+        "app:6759003412",
+        "app:6761875106",
+        "app:6772452539",
+        "app:6778984366",
+        "app:6781078256",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
+        "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
+        "repo:authenticpaulmeyers/bible-ai-chat",
+        "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
         "repo:yabtob/ethiopian-bible-kids"
       ],
       "lifespanYears": 0
@@ -1686,8 +1705,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 2 search terms",
-        "by": "terms"
+        "reason": "Educational Bible game for babies and young children.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -1702,108 +1721,38 @@
       "excludedBecause": "app_search_only",
       "laterPeers": [
         "app:1606903165",
-        "app:1607393637",
-        "app:1616787654",
-        "app:1622805915",
         "app:1632203665",
         "app:6449032504",
         "app:6451037832",
+        "app:6478859053",
         "app:6599496010",
         "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
+        "app:6738385114",
+        "app:6751123005",
+        "app:6755610808",
         "app:6755739837",
+        "app:6755939269",
         "app:6757396487",
         "app:6758524424",
         "app:6759003412",
         "app:6761875106",
         "app:6772452539",
+        "app:6778984366",
         "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
+        "app:6793730133",
+        "app:6794007114",
+        "bible-buddies-smoky.vercel.app",
         "kiku-jw.github.io",
+        "kingdom-kids-bible-quiz.vercel.app",
+        "repo:ahadinabagingipromise-ops/ahadi",
+        "repo:ahadinabagingipromise-ops/ahadi-",
         "repo:authenticpaulmeyers/bible-ai-chat",
         "repo:kudatech01/kidsbiblemobileapp",
+        "repo:nathankonomroba/kidsenternal",
+        "repo:nathankonomroba/kidsforthelord",
         "repo:yabtob/ethiopian-bible-kids"
       ],
       "lifespanYears": 0.3
-    },
-    {
-      "id": "app:1607393637",
-      "name": "Bible Stories App",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/bible-stories-app/id1607393637?uo=4",
-      "status": "inactive",
-      "statusLabel": "Inactive",
-      "rule": "app_stale_version",
-      "explanation": "No new App Store version in more than 24 months.",
-      "evidence": [
-        {
-          "kind": "app_store",
-          "date": "2022-01-27",
-          "url": "https://apps.apple.com/us/app/bible-stories-app/id1607393637?uo=4",
-          "source": "App Store",
-          "note": "Latest version released"
-        }
-      ],
-      "evidenceStrength": 1,
-      "closure": {
-        "lastAlive": "2022-01-27",
-        "start": "2022-01-27",
-        "end": "2026-11-09"
-      },
-      "launchedAt": "2022-01-27",
-      "match": {
-        "text": "Bible Stories App by Luz Ochoa",
-        "url": "https://apps.apple.com/us/app/bible-stories-app/id1607393637?uo=4",
-        "source": "App Store"
-      },
-      "matchedTerms": [
-        "bible stories",
-        "kids bible stories"
-      ],
-      "relevance": {
-        "value": "same_idea",
-        "reason": "Matched 2 search terms",
-        "by": "terms"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2022-01-27",
-        "url": "https://apps.apple.com/us/app/bible-stories-app/id1607393637?uo=4"
-      },
-      "visibility": {
-        "appRating": 5,
-        "appReviews": 2
-      },
-      "inBaseRate": false,
-      "excludedBecause": "app_search_only",
-      "laterPeers": [
-        "app:1606903165",
-        "app:1616787654",
-        "app:1622805915",
-        "app:1632203665",
-        "app:6449032504",
-        "app:6451037832",
-        "app:6599496010",
-        "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
-        "app:6755739837",
-        "app:6757396487",
-        "app:6758524424",
-        "app:6759003412",
-        "app:6761875106",
-        "app:6772452539",
-        "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
-        "kiku-jw.github.io",
-        "repo:authenticpaulmeyers/bible-ai-chat",
-        "repo:kudatech01/kidsbiblemobileapp",
-        "repo:yabtob/ethiopian-bible-kids"
-      ],
-      "lifespanYears": 0
     },
     {
       "id": "app:1606903165",
@@ -1840,8 +1789,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 6 search terms",
-        "by": "terms"
+        "reason": "Offline Bible bedtime stories for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -1862,7 +1811,7 @@
         "via": "app_store_description",
         "socialProof": [],
         "promise": {
-          "value": "Offline Bible stories for children with professional narration and calming music.",
+          "value": "Offline Bible stories for children to help them understand faith and relax before bedtime.",
           "quote": "The gentle storytelling and calming background music help children understand these ancient, timeless stories and relax before bedtime.",
           "by": "ai"
         },
@@ -1876,153 +1825,6 @@
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
       "laterPeers": []
-    },
-    {
-      "id": "app:1616787654",
-      "name": "Short Bible Stories.",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4",
-      "status": "inactive",
-      "statusLabel": "Inactive",
-      "rule": "app_stale_version",
-      "explanation": "No new App Store version in more than 24 months.",
-      "evidence": [
-        {
-          "kind": "app_store",
-          "date": "2022-03-30",
-          "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4",
-          "source": "App Store",
-          "note": "Latest version released"
-        }
-      ],
-      "evidenceStrength": 1,
-      "closure": {
-        "lastAlive": "2022-03-30",
-        "start": "2022-03-30",
-        "end": "2026-11-09"
-      },
-      "launchedAt": "2022-03-30",
-      "match": {
-        "text": "Short Bible Stories. by Deisy Renteria",
-        "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4",
-        "source": "App Store"
-      },
-      "matchedTerms": [
-        "bible stories"
-      ],
-      "relevance": {
-        "value": "same_idea",
-        "reason": "Short Bible stories for learning/discovery.",
-        "by": "ai"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2022-03-30",
-        "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4"
-      },
-      "visibility": {
-        "appRating": 5,
-        "appReviews": 1
-      },
-      "inBaseRate": false,
-      "excludedBecause": "app_search_only",
-      "laterPeers": [
-        "app:1622805915",
-        "app:1632203665",
-        "app:6449032504",
-        "app:6451037832",
-        "app:6599496010",
-        "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
-        "app:6755739837",
-        "app:6757396487",
-        "app:6758524424",
-        "app:6759003412",
-        "app:6761875106",
-        "app:6772452539",
-        "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
-        "kiku-jw.github.io",
-        "repo:authenticpaulmeyers/bible-ai-chat",
-        "repo:kudatech01/kidsbiblemobileapp",
-        "repo:yabtob/ethiopian-bible-kids"
-      ],
-      "lifespanYears": 0
-    },
-    {
-      "id": "app:1622805915",
-      "name": "Bible Stories (English)",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4",
-      "status": "inactive",
-      "statusLabel": "Inactive",
-      "rule": "app_stale_version",
-      "explanation": "No new App Store version in more than 24 months.",
-      "evidence": [
-        {
-          "kind": "app_store",
-          "date": "2022-07-11",
-          "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4",
-          "source": "App Store",
-          "note": "Latest version released"
-        }
-      ],
-      "evidenceStrength": 1,
-      "closure": {
-        "lastAlive": "2022-07-11",
-        "start": "2022-07-11",
-        "end": "2026-11-09"
-      },
-      "launchedAt": "2022-07-11",
-      "match": {
-        "text": "Bible Stories (English) by Bible Society of South Africa",
-        "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4",
-        "source": "App Store"
-      },
-      "matchedTerms": [
-        "bible stories"
-      ],
-      "relevance": {
-        "value": "same_idea",
-        "reason": "Popular Bible stories with images for kids.",
-        "by": "ai"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2022-07-11",
-        "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4"
-      },
-      "visibility": {
-        "appRating": 5,
-        "appReviews": 1
-      },
-      "inBaseRate": false,
-      "excludedBecause": "app_search_only",
-      "laterPeers": [
-        "app:1632203665",
-        "app:6449032504",
-        "app:6451037832",
-        "app:6599496010",
-        "app:6737245412",
-        "app:6743523135",
-        "app:6749278656",
-        "app:6755739837",
-        "app:6757396487",
-        "app:6758524424",
-        "app:6759003412",
-        "app:6761875106",
-        "app:6772452539",
-        "app:6781078256",
-        "app:6790445150",
-        "app:6809949590",
-        "kiku-jw.github.io",
-        "repo:authenticpaulmeyers/bible-ai-chat",
-        "repo:kudatech01/kidsbiblemobileapp",
-        "repo:yabtob/ethiopian-bible-kids"
-      ],
-      "lifespanYears": 0
     },
     {
       "id": "app:1632203665",
@@ -2058,8 +1860,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 5 search terms",
-        "by": "terms"
+        "reason": "Bible app specifically for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2108,8 +1910,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 5 search terms",
-        "by": "terms"
+        "reason": "Entertainment app helping children experience Jesus.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2158,8 +1960,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 5 search terms",
-        "by": "terms"
+        "reason": "Bible stories for children's ears.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2208,8 +2010,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 5 search terms",
-        "by": "terms"
+        "reason": "Bible app for children.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2219,6 +2021,52 @@
       "visibility": {
         "appRating": 4.83077,
         "appReviews": 130
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:6478859053",
+      "name": "WindowSeat: Kids Bible Stories",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-10-09",
+          "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2024-09-10",
+      "match": {
+        "text": "WindowSeat: Kids Bible Stories by These Things, LLC",
+        "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids bible stories"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Christian audio stories for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2024-09-10",
+        "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.86066,
+        "appReviews": 122
       },
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
@@ -2257,8 +2105,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 4 search terms",
-        "by": "terms"
+        "reason": "Bible learning app for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2268,52 +2116,6 @@
       "visibility": {
         "appRating": 4.71084,
         "appReviews": 83
-      },
-      "inBaseRate": false,
-      "excludedBecause": "app_search_only",
-      "laterPeers": []
-    },
-    {
-      "id": "app:6743523135",
-      "name": "EduPlay Kids ELJ: Bible Story",
-      "kind": "app",
-      "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4",
-      "status": "unknown",
-      "statusLabel": "Unknown",
-      "rule": "app_no_rule",
-      "explanation": "The latest App Store version is between 12 and 24 months old.",
-      "evidence": [
-        {
-          "kind": "app_store",
-          "date": "2025-04-22",
-          "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4",
-          "source": "App Store",
-          "note": "Latest version released"
-        }
-      ],
-      "evidenceStrength": 1,
-      "launchedAt": "2025-04-03",
-      "match": {
-        "text": "EduPlay Kids ELJ: Bible Story by Canh Luan",
-        "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4",
-        "source": "App Store"
-      },
-      "matchedTerms": [
-        "bible stories for kids"
-      ],
-      "relevance": {
-        "value": "same_idea",
-        "reason": "Interactive and educational Bible stories for kids.",
-        "by": "ai"
-      },
-      "launch": {
-        "channel": "app_store",
-        "date": "2025-04-03",
-        "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4"
-      },
-      "visibility": {
-        "appRating": 2,
-        "appReviews": 1
       },
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
@@ -2364,6 +2166,52 @@
       "laterPeers": []
     },
     {
+      "id": "app:6738385114",
+      "name": "Bible Bedtime Stories - Joseph",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4",
+      "status": "unknown",
+      "statusLabel": "Unknown",
+      "rule": "app_no_rule",
+      "explanation": "The latest App Store version is between 12 and 24 months old.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2025-10-17",
+          "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2025-07-15",
+      "match": {
+        "text": "Bible Bedtime Stories - Joseph by Khawnan Management Solutions LLC",
+        "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible bedtime stories for families and children.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2025-07-15",
+        "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4"
+      },
+      "visibility": {
+        "appRating": 5,
+        "appReviews": 3
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
       "id": "repo:kudatech01/kidsbiblemobileapp",
       "name": "Kudatech01/Kidsbiblemobileapp",
       "kind": "repo",
@@ -2409,10 +2257,10 @@
       "laterPeers": []
     },
     {
-      "id": "app:6749278656",
-      "name": "Bless: Bible Stories & Prayers",
+      "id": "app:6751123005",
+      "name": "Jesus Kidz",
       "kind": "app",
-      "url": "https://apps.apple.com/us/app/bless-bible-stories-prayers/id6749278656?uo=4",
+      "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4",
       "status": "active",
       "statusLabel": "Active",
       "rule": "app_recent_version",
@@ -2420,37 +2268,81 @@
       "evidence": [
         {
           "kind": "app_store",
-          "date": "2026-06-09",
-          "url": "https://apps.apple.com/us/app/bless-bible-stories-prayers/id6749278656?uo=4",
+          "date": "2026-11-05",
+          "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4",
           "source": "App Store",
           "note": "Latest version released"
         }
       ],
       "evidenceStrength": 1,
-      "launchedAt": "2025-08-14",
+      "launchedAt": "2025-08-20",
       "match": {
-        "text": "Bless: Bible Stories & Prayers by Advanced Research Works",
-        "url": "https://apps.apple.com/us/app/bless-bible-stories-prayers/id6749278656?uo=4",
+        "text": "Jesus Kidz by Stones of Fire",
+        "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4",
         "source": "App Store"
       },
       "matchedTerms": [
-        "bible stories",
-        "bible stories for kids",
-        "kids bible stories"
+        "bible for kids"
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 3 search terms",
-        "by": "terms"
+        "reason": "Bible games and exploration for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
-        "date": "2025-08-14",
-        "url": "https://apps.apple.com/us/app/bless-bible-stories-prayers/id6749278656?uo=4"
+        "date": "2025-08-20",
+        "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4"
       },
       "visibility": {
-        "appRating": 4.63157,
-        "appReviews": 19
+        "appRating": 4.4,
+        "appReviews": 5
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:6755939269",
+      "name": "Kidverse Daily Bible Verse",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/kidverse-daily-bible-verse/id6755939269?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2025-12-05",
+          "url": "https://apps.apple.com/us/app/kidverse-daily-bible-verse/id6755939269?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2025-12-04",
+      "match": {
+        "text": "Kidverse Daily Bible Verse by Fredrick Logan",
+        "url": "https://apps.apple.com/us/app/kidverse-daily-bible-verse/id6755939269?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "children's bible"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Daily Bible verses specifically for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2025-12-04",
+        "url": "https://apps.apple.com/us/app/kidverse-daily-bible-verse/id6755939269?uo=4"
+      },
+      "visibility": {
+        "appRating": 5,
+        "appReviews": 5
       },
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
@@ -2488,8 +2380,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 3 search terms",
-        "by": "terms"
+        "reason": "Daily Bible stories for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2502,6 +2394,213 @@
       },
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "bible-buddies-smoky.vercel.app",
+      "name": "bible-buddies-smoky.vercel.app",
+      "kind": "site",
+      "url": "https://bible-buddies-smoky.vercel.app",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-03-17",
+          "url": "https://github.com/evatone123/BibleBuddies",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://bible-buddies-smoky.vercel.app/)"
+        }
+      ],
+      "evidenceStrength": 2,
+      "launchedAt": "2025-12-17",
+      "match": {
+        "text": "evatone123/BibleBuddies: Bible Game for kids",
+        "url": "https://github.com/evatone123/BibleBuddies",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids bible"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible game for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2025-12-17",
+        "url": "https://github.com/evatone123/BibleBuddies"
+      },
+      "visibility": {
+        "githubStars": 0
+      },
+      "price": {
+        "model": "unknown",
+        "status": "not_public",
+        "byAi": false
+      },
+      "facts": {
+        "url": "https://bible-buddies-smoky.vercel.app/",
+        "via": "live",
+        "socialProof": [],
+        "promise": {
+          "value": "BibleBuddies",
+          "quote": "BibleBuddies",
+          "by": "patterns"
+        }
+      },
+      "inBaseRate": true,
+      "laterPeers": []
+    },
+    {
+      "id": "app:6755610808",
+      "name": "Prophetic Stories",
+      "kind": "app",
+      "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-04-03",
+          "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2025-12-19",
+      "match": {
+        "text": "Prophetic Stories by Guilherme Assis",
+        "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "kids bible stories"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Daily Bible stories app for children's faith.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2025-12-19",
+        "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.59999,
+        "appReviews": 5
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "repo:nathankonomroba/kidsenternal",
+      "name": "Nathankonomroba/kidsenternal",
+      "kind": "repo",
+      "url": "https://github.com/Nathankonomroba/kidsenternal",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "repo_recent_commit",
+      "explanation": "A commit was pushed in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-01-03",
+          "url": "https://github.com/Nathankonomroba/kidsenternal",
+          "source": "GitHub",
+          "note": "Last push"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2026-01-03",
+      "match": {
+        "text": "Nathankonomroba/kidsenternal: kids bible study and activities",
+        "url": "https://github.com/Nathankonomroba/kidsenternal",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids bible"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible study and activities for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-01-03",
+        "url": "https://github.com/Nathankonomroba/kidsenternal"
+      },
+      "visibility": {
+        "githubStars": 0
+      },
+      "inBaseRate": true,
+      "laterPeers": []
+    },
+    {
+      "id": "repo:nathankonomroba/kidsforthelord",
+      "name": "Nathankonomroba/kidsforthelord",
+      "kind": "repo",
+      "url": "https://github.com/Nathankonomroba/kidsforthelord",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "repo_recent_commit",
+      "explanation": "A commit was pushed in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-01-03",
+          "url": "https://github.com/Nathankonomroba/kidsforthelord",
+          "source": "GitHub",
+          "note": "Last push"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2026-01-03",
+      "match": {
+        "text": "Nathankonomroba/kidsforthelord: kids bible study and activities",
+        "url": "https://github.com/Nathankonomroba/kidsforthelord",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids bible"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible study and activities for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-01-03",
+        "url": "https://github.com/Nathankonomroba/kidsforthelord"
+      },
+      "visibility": {
+        "githubStars": 0
+      },
+      "inBaseRate": true,
       "laterPeers": []
     },
     {
@@ -2579,6 +2678,179 @@
       "laterPeers": []
     },
     {
+      "id": "kingdom-kids-bible-quiz.vercel.app",
+      "name": "kingdom-kids-bible-quiz.vercel.app",
+      "kind": "site",
+      "url": "https://kingdom-kids-bible-quiz.vercel.app",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "site_recent_change",
+      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "snapshot",
+          "date": "2026-02-10",
+          "url": "https://web.archive.org/web/20260210095833/kingdom-kids-bible-quiz.vercel.app",
+          "source": "Wayback Machine",
+          "note": "Last live capture"
+        },
+        {
+          "kind": "commit",
+          "date": "2026-02-10",
+          "url": "https://github.com/RicoKay22/Kingdom-Kids-Bible-Quiz",
+          "source": "GitHub",
+          "note": "Last push"
+        },
+        {
+          "kind": "dns_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Domain resolves"
+        },
+        {
+          "kind": "http_check",
+          "date": "2026-11-09",
+          "url": "idea-graveyard:check",
+          "source": "Idea Graveyard check",
+          "note": "Responds with HTTP 200 (https://kingdom-kids-bible-quiz.vercel.app/)"
+        }
+      ],
+      "evidenceStrength": 3,
+      "launchedAt": "2026-02-09",
+      "match": {
+        "text": "RicoKay22/Kingdom-Kids-Bible-Quiz: ",
+        "url": "https://github.com/RicoKay22/Kingdom-Kids-Bible-Quiz",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids bible"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible quiz for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-02-09",
+        "url": "https://github.com/RicoKay22/Kingdom-Kids-Bible-Quiz"
+      },
+      "visibility": {
+        "githubStars": 1
+      },
+      "price": {
+        "model": "unknown",
+        "status": "not_public",
+        "byAi": false
+      },
+      "facts": {
+        "url": "https://kingdom-kids-bible-quiz.vercel.app/",
+        "via": "live",
+        "primaryCta": {
+          "value": "Start Quiz",
+          "quote": "Start Quiz",
+          "by": "patterns"
+        },
+        "socialProof": [],
+        "promise": {
+          "value": "Kingdom Kids Bible Quiz",
+          "quote": "Kingdom Kids Bible Quiz",
+          "by": "patterns"
+        }
+      },
+      "inBaseRate": true,
+      "laterPeers": []
+    },
+    {
+      "id": "repo:ahadinabagingipromise-ops/ahadi",
+      "name": "ahadinabagingipromise-ops/Ahadi",
+      "kind": "repo",
+      "url": "https://github.com/ahadinabagingipromise-ops/Ahadi",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "repo_recent_commit",
+      "explanation": "A commit was pushed in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-02-13",
+          "url": "https://github.com/ahadinabagingipromise-ops/Ahadi",
+          "source": "GitHub",
+          "note": "Last push"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2026-02-13",
+      "match": {
+        "text": "ahadinabagingipromise-ops/Ahadi: Kids bible questions ",
+        "url": "https://github.com/ahadinabagingipromise-ops/Ahadi",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids bible"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible questions for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-02-13",
+        "url": "https://github.com/ahadinabagingipromise-ops/Ahadi"
+      },
+      "visibility": {
+        "githubStars": 0
+      },
+      "inBaseRate": true,
+      "laterPeers": []
+    },
+    {
+      "id": "repo:ahadinabagingipromise-ops/ahadi-",
+      "name": "ahadinabagingipromise-ops/Ahadi-",
+      "kind": "repo",
+      "url": "https://github.com/ahadinabagingipromise-ops/Ahadi-",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "repo_recent_commit",
+      "explanation": "A commit was pushed in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "commit",
+          "date": "2026-02-13",
+          "url": "https://github.com/ahadinabagingipromise-ops/Ahadi-",
+          "source": "GitHub",
+          "note": "Last push"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2026-02-13",
+      "match": {
+        "text": "ahadinabagingipromise-ops/Ahadi-: Kids bible questions ",
+        "url": "https://github.com/ahadinabagingipromise-ops/Ahadi-",
+        "source": "GitHub"
+      },
+      "matchedTerms": [
+        "kids bible"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bible questions for kids.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-02-13",
+        "url": "https://github.com/ahadinabagingipromise-ops/Ahadi-"
+      },
+      "visibility": {
+        "githubStars": 0
+      },
+      "inBaseRate": true,
+      "laterPeers": []
+    },
+    {
       "id": "app:6757396487",
       "name": "Bible Stories for Kids Bedtime",
       "kind": "app",
@@ -2613,8 +2885,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 6 search terms",
-        "by": "terms"
+        "reason": "Bedtime Bible stories specifically for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2705,8 +2977,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 3 search terms",
-        "by": "terms"
+        "reason": "Bible devotionals specifically for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2754,8 +3026,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 4 search terms",
-        "by": "terms"
+        "reason": "Bible exploration app specifically for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2802,8 +3074,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 3 search terms",
-        "by": "terms"
+        "reason": "Engaging Bible stories with visuals for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2813,6 +3085,52 @@
       "visibility": {
         "appRating": 4.59999,
         "appReviews": 15
+      },
+      "inBaseRate": false,
+      "excludedBecause": "app_search_only",
+      "laterPeers": []
+    },
+    {
+      "id": "app:6778984366",
+      "name": "FireFly: Bible Bedtime Stories",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4",
+      "status": "active",
+      "statusLabel": "Active",
+      "rule": "app_recent_version",
+      "explanation": "A new App Store version was released in the last 12 months.",
+      "evidence": [
+        {
+          "kind": "app_store",
+          "date": "2026-07-30",
+          "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4",
+          "source": "App Store",
+          "note": "Latest version released"
+        }
+      ],
+      "evidenceStrength": 1,
+      "launchedAt": "2026-06-16",
+      "match": {
+        "text": "FireFly: Bible Bedtime Stories by Lane Sinclair",
+        "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4",
+        "source": "App Store"
+      },
+      "matchedTerms": [
+        "bible stories"
+      ],
+      "relevance": {
+        "value": "same_idea",
+        "reason": "Bedtime Bible stories specifically for children.",
+        "by": "ai"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2026-06-16",
+        "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.88889,
+        "appReviews": 18
       },
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
@@ -2851,8 +3169,8 @@
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 4 search terms",
-        "by": "terms"
+        "reason": "Bible stories for kids in Spanish.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
@@ -2868,10 +3186,10 @@
       "laterPeers": []
     },
     {
-      "id": "app:6790445150",
-      "name": "Bible for Kids・Stories & Games",
+      "id": "app:6793730133",
+      "name": "Hide & Keep",
       "kind": "app",
-      "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4",
+      "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4",
       "status": "active",
       "statusLabel": "Active",
       "rule": "app_recent_version",
@@ -2879,41 +3197,35 @@
       "evidence": [
         {
           "kind": "app_store",
-          "date": "2026-08-29",
-          "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4",
+          "date": "2026-10-30",
+          "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4",
           "source": "App Store",
           "note": "Latest version released"
         }
       ],
       "evidenceStrength": 1,
-      "launchedAt": "2026-08-28",
+      "launchedAt": "2026-08-07",
       "match": {
-        "text": "Bible for Kids・Stories & Games by KALLUM DANIEL BROOKS",
-        "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4",
+        "text": "Hide & Keep by DAVONNE LEE",
+        "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4",
         "source": "App Store"
       },
       "matchedTerms": [
-        "bible for kids",
-        "bible stories",
-        "bible stories for kids",
-        "children's bible",
-        "kids bible",
-        "kids bible stories",
-        "seed:Superbook"
+        "kids bible stories"
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 7 search terms",
-        "by": "terms"
+        "reason": "Interactive Bible discipleship for kids.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
-        "date": "2026-08-28",
-        "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4"
+        "date": "2026-08-07",
+        "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4"
       },
       "visibility": {
         "appRating": 5,
-        "appReviews": 2
+        "appReviews": 5
       },
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
@@ -2967,10 +3279,10 @@
       "laterPeers": []
     },
     {
-      "id": "app:6809949590",
-      "name": "Bible Stories: Quiz & Verses",
+      "id": "app:6794007114",
+      "name": "U-Nite Kids",
       "kind": "app",
-      "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4",
+      "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4",
       "status": "active",
       "statusLabel": "Active",
       "rule": "app_recent_version",
@@ -2978,36 +3290,35 @@
       "evidence": [
         {
           "kind": "app_store",
-          "date": "2026-11-08",
-          "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4",
+          "date": "2026-09-30",
+          "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4",
           "source": "App Store",
           "note": "Latest version released"
         }
       ],
       "evidenceStrength": 1,
-      "launchedAt": "2026-09-18",
+      "launchedAt": "2026-09-30",
       "match": {
-        "text": "Bible Stories: Quiz & Verses by Lucas Cabral",
-        "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4",
+        "text": "U-Nite Kids by CHILD EVANGELISM FELLOWSHIP INCORPORATED",
+        "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4",
         "source": "App Store"
       },
       "matchedTerms": [
-        "bible stories",
-        "bible stories for kids"
+        "bible for kids"
       ],
       "relevance": {
         "value": "same_idea",
-        "reason": "Matched 2 search terms",
-        "by": "terms"
+        "reason": "Engaging Bible learning for children.",
+        "by": "ai"
       },
       "launch": {
         "channel": "app_store",
-        "date": "2026-09-18",
-        "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4"
+        "date": "2026-09-30",
+        "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4"
       },
       "visibility": {
-        "appRating": 0,
-        "appReviews": 0
+        "appRating": 4,
+        "appReviews": 4
       },
       "inBaseRate": false,
       "excludedBecause": "app_search_only",
@@ -3605,155 +3916,6 @@
       "laterPeers": []
     },
     {
-      "id": "bible-buddies-smoky.vercel.app",
-      "name": "bible-buddies-smoky.vercel.app",
-      "kind": "site",
-      "url": "https://bible-buddies-smoky.vercel.app",
-      "status": "active",
-      "statusLabel": "Active",
-      "rule": "site_recent_change",
-      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
-      "evidence": [
-        {
-          "kind": "commit",
-          "date": "2026-03-17",
-          "url": "https://github.com/evatone123/BibleBuddies",
-          "source": "GitHub",
-          "note": "Last push"
-        },
-        {
-          "kind": "dns_check",
-          "date": "2026-11-09",
-          "url": "idea-graveyard:check",
-          "source": "Idea Graveyard check",
-          "note": "Domain resolves"
-        },
-        {
-          "kind": "http_check",
-          "date": "2026-11-09",
-          "url": "idea-graveyard:check",
-          "source": "Idea Graveyard check",
-          "note": "Responds with HTTP 200 (https://bible-buddies-smoky.vercel.app/)"
-        }
-      ],
-      "evidenceStrength": 2,
-      "launchedAt": "2025-12-17",
-      "match": {
-        "text": "evatone123/BibleBuddies: Bible Game for kids",
-        "url": "https://github.com/evatone123/BibleBuddies",
-        "source": "GitHub"
-      },
-      "matchedTerms": [
-        "kids bible"
-      ],
-      "relevance": {
-        "value": "adjacent",
-        "reason": "Bible game for kids.",
-        "by": "ai"
-      },
-      "launch": {
-        "channel": "github",
-        "date": "2025-12-17",
-        "url": "https://github.com/evatone123/BibleBuddies"
-      },
-      "visibility": {
-        "githubStars": 0
-      },
-      "inBaseRate": false,
-      "excludedBecause": "not_same_idea",
-      "laterPeers": []
-    },
-    {
-      "id": "repo:nathankonomroba/kidsenternal",
-      "name": "Nathankonomroba/kidsenternal",
-      "kind": "repo",
-      "url": "https://github.com/Nathankonomroba/kidsenternal",
-      "status": "active",
-      "statusLabel": "Active",
-      "rule": "repo_recent_commit",
-      "explanation": "A commit was pushed in the last 12 months.",
-      "evidence": [
-        {
-          "kind": "commit",
-          "date": "2026-01-03",
-          "url": "https://github.com/Nathankonomroba/kidsenternal",
-          "source": "GitHub",
-          "note": "Last push"
-        }
-      ],
-      "evidenceStrength": 1,
-      "launchedAt": "2026-01-03",
-      "match": {
-        "text": "Nathankonomroba/kidsenternal: kids bible study and activities",
-        "url": "https://github.com/Nathankonomroba/kidsenternal",
-        "source": "GitHub"
-      },
-      "matchedTerms": [
-        "kids bible"
-      ],
-      "relevance": {
-        "value": "adjacent",
-        "reason": "Bible study and activities for kids.",
-        "by": "ai"
-      },
-      "launch": {
-        "channel": "github",
-        "date": "2026-01-03",
-        "url": "https://github.com/Nathankonomroba/kidsenternal"
-      },
-      "visibility": {
-        "githubStars": 0
-      },
-      "inBaseRate": false,
-      "excludedBecause": "not_same_idea",
-      "laterPeers": []
-    },
-    {
-      "id": "repo:nathankonomroba/kidsforthelord",
-      "name": "Nathankonomroba/kidsforthelord",
-      "kind": "repo",
-      "url": "https://github.com/Nathankonomroba/kidsforthelord",
-      "status": "active",
-      "statusLabel": "Active",
-      "rule": "repo_recent_commit",
-      "explanation": "A commit was pushed in the last 12 months.",
-      "evidence": [
-        {
-          "kind": "commit",
-          "date": "2026-01-03",
-          "url": "https://github.com/Nathankonomroba/kidsforthelord",
-          "source": "GitHub",
-          "note": "Last push"
-        }
-      ],
-      "evidenceStrength": 1,
-      "launchedAt": "2026-01-03",
-      "match": {
-        "text": "Nathankonomroba/kidsforthelord: kids bible study and activities",
-        "url": "https://github.com/Nathankonomroba/kidsforthelord",
-        "source": "GitHub"
-      },
-      "matchedTerms": [
-        "kids bible"
-      ],
-      "relevance": {
-        "value": "adjacent",
-        "reason": "Bible study and activities for kids.",
-        "by": "ai"
-      },
-      "launch": {
-        "channel": "github",
-        "date": "2026-01-03",
-        "url": "https://github.com/Nathankonomroba/kidsforthelord"
-      },
-      "visibility": {
-        "githubStars": 0
-      },
-      "inBaseRate": false,
-      "excludedBecause": "not_same_idea",
-      "laterPeers": []
-    },
-    {
       "id": "repo:zyron-tech/biblegame",
       "name": "Zyron-Tech/bibleGame",
       "kind": "repo",
@@ -3835,162 +3997,6 @@
         "channel": "github",
         "date": "2026-02-04",
         "url": "https://github.com/KJC-DNN/BibleQuiz_30_Shorts_FunAndLearning"
-      },
-      "visibility": {
-        "githubStars": 0
-      },
-      "inBaseRate": false,
-      "excludedBecause": "not_same_idea",
-      "laterPeers": []
-    },
-    {
-      "id": "kingdom-kids-bible-quiz.vercel.app",
-      "name": "kingdom-kids-bible-quiz.vercel.app",
-      "kind": "site",
-      "url": "https://kingdom-kids-bible-quiz.vercel.app",
-      "status": "active",
-      "statusLabel": "Active",
-      "rule": "site_recent_change",
-      "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
-      "evidence": [
-        {
-          "kind": "snapshot",
-          "date": "2026-02-10",
-          "url": "https://web.archive.org/web/20260210095833/kingdom-kids-bible-quiz.vercel.app",
-          "source": "Wayback Machine",
-          "note": "Last live capture"
-        },
-        {
-          "kind": "commit",
-          "date": "2026-02-10",
-          "url": "https://github.com/RicoKay22/Kingdom-Kids-Bible-Quiz",
-          "source": "GitHub",
-          "note": "Last push"
-        },
-        {
-          "kind": "dns_check",
-          "date": "2026-11-09",
-          "url": "idea-graveyard:check",
-          "source": "Idea Graveyard check",
-          "note": "Domain resolves"
-        },
-        {
-          "kind": "http_check",
-          "date": "2026-11-09",
-          "url": "idea-graveyard:check",
-          "source": "Idea Graveyard check",
-          "note": "Responds with HTTP 200 (https://kingdom-kids-bible-quiz.vercel.app/)"
-        }
-      ],
-      "evidenceStrength": 3,
-      "launchedAt": "2026-02-09",
-      "match": {
-        "text": "RicoKay22/Kingdom-Kids-Bible-Quiz: ",
-        "url": "https://github.com/RicoKay22/Kingdom-Kids-Bible-Quiz",
-        "source": "GitHub"
-      },
-      "matchedTerms": [
-        "kids bible"
-      ],
-      "relevance": {
-        "value": "adjacent",
-        "reason": "Bible quiz for kids.",
-        "by": "ai"
-      },
-      "launch": {
-        "channel": "github",
-        "date": "2026-02-09",
-        "url": "https://github.com/RicoKay22/Kingdom-Kids-Bible-Quiz"
-      },
-      "visibility": {
-        "githubStars": 1
-      },
-      "inBaseRate": false,
-      "excludedBecause": "not_same_idea",
-      "laterPeers": []
-    },
-    {
-      "id": "repo:ahadinabagingipromise-ops/ahadi",
-      "name": "ahadinabagingipromise-ops/Ahadi",
-      "kind": "repo",
-      "url": "https://github.com/ahadinabagingipromise-ops/Ahadi",
-      "status": "active",
-      "statusLabel": "Active",
-      "rule": "repo_recent_commit",
-      "explanation": "A commit was pushed in the last 12 months.",
-      "evidence": [
-        {
-          "kind": "commit",
-          "date": "2026-02-13",
-          "url": "https://github.com/ahadinabagingipromise-ops/Ahadi",
-          "source": "GitHub",
-          "note": "Last push"
-        }
-      ],
-      "evidenceStrength": 1,
-      "launchedAt": "2026-02-13",
-      "match": {
-        "text": "ahadinabagingipromise-ops/Ahadi: Kids bible questions ",
-        "url": "https://github.com/ahadinabagingipromise-ops/Ahadi",
-        "source": "GitHub"
-      },
-      "matchedTerms": [
-        "kids bible"
-      ],
-      "relevance": {
-        "value": "adjacent",
-        "reason": "Bible questions for kids.",
-        "by": "ai"
-      },
-      "launch": {
-        "channel": "github",
-        "date": "2026-02-13",
-        "url": "https://github.com/ahadinabagingipromise-ops/Ahadi"
-      },
-      "visibility": {
-        "githubStars": 0
-      },
-      "inBaseRate": false,
-      "excludedBecause": "not_same_idea",
-      "laterPeers": []
-    },
-    {
-      "id": "repo:ahadinabagingipromise-ops/ahadi-",
-      "name": "ahadinabagingipromise-ops/Ahadi-",
-      "kind": "repo",
-      "url": "https://github.com/ahadinabagingipromise-ops/Ahadi-",
-      "status": "active",
-      "statusLabel": "Active",
-      "rule": "repo_recent_commit",
-      "explanation": "A commit was pushed in the last 12 months.",
-      "evidence": [
-        {
-          "kind": "commit",
-          "date": "2026-02-13",
-          "url": "https://github.com/ahadinabagingipromise-ops/Ahadi-",
-          "source": "GitHub",
-          "note": "Last push"
-        }
-      ],
-      "evidenceStrength": 1,
-      "launchedAt": "2026-02-13",
-      "match": {
-        "text": "ahadinabagingipromise-ops/Ahadi-: Kids bible questions ",
-        "url": "https://github.com/ahadinabagingipromise-ops/Ahadi-",
-        "source": "GitHub"
-      },
-      "matchedTerms": [
-        "kids bible"
-      ],
-      "relevance": {
-        "value": "adjacent",
-        "reason": "Bible questions for kids.",
-        "by": "ai"
-      },
-      "launch": {
-        "channel": "github",
-        "date": "2026-02-13",
-        "url": "https://github.com/ahadinabagingipromise-ops/Ahadi-"
       },
       "visibility": {
         "githubStars": 0
@@ -4719,7 +4725,7 @@
       ],
       "relevance": {
         "value": "unrelated",
-        "reason": "Explaining academic papers simply.",
+        "reason": "Explaining academic papers for kids.",
         "by": "ai"
       },
       "launch": {
@@ -4742,36 +4748,42 @@
     }
   ],
   "counts": {
-    "active": 32,
-    "inactive": 13,
+    "active": 41,
+    "inactive": 10,
     "closed": 0,
     "acquired": 0,
     "unknown": 3,
-    "sameIdea": 48,
-    "adjacent": 22,
+    "sameIdea": 54,
+    "adjacent": 16,
     "unrelated": 10
   },
   "cohort": {
-    "active": 5,
+    "active": 11,
     "gone": 2,
     "ids": [
+      "bible-buddies-smoky.vercel.app",
       "biblestories.org",
       "door43.org",
       "kiku-jw.github.io",
+      "kingdom-kids-bible-quiz.vercel.app",
+      "repo:ahadinabagingipromise-ops/ahadi",
+      "repo:ahadinabagingipromise-ops/ahadi-",
       "repo:authenticpaulmeyers/bible-ai-chat",
       "repo:bibleworld/bibleworld",
+      "repo:nathankonomroba/kidsenternal",
+      "repo:nathankonomroba/kidsforthelord",
       "repo:rom1212/rbwk",
       "repo:yabtob/ethiopian-bible-kids"
     ],
     "read": {
-      "active": 3,
+      "active": 5,
       "gone": 0
     }
   },
   "funnel": {
     "found": 80,
-    "shown": 7,
-    "notSameIdea": 32,
+    "shown": 13,
+    "notSameIdea": 26,
     "unknownFate": 1,
     "appSearchOnly": 40,
     "yourProduct": 0
@@ -4801,23 +4813,23 @@
       },
       {
         "year": "2025",
-        "launched": 1,
-        "stillRunning": 1
+        "launched": 2,
+        "stillRunning": 2
       },
       {
         "year": "2026",
-        "launched": 2,
-        "stillRunning": 2
+        "launched": 7,
+        "stillRunning": 7
       }
     ]
   },
   "benchmark": {
-    "activeCount": 5,
+    "activeCount": 11,
     "closedCount": 2,
     "traits": [
       {
         "trait": "public_price",
-        "activeWithData": 3,
+        "activeWithData": 5,
         "activeHave": 0,
         "closedWithData": 0,
         "closedHave": 0,
@@ -4841,7 +4853,7 @@
       },
       {
         "trait": "social_proof",
-        "activeWithData": 3,
+        "activeWithData": 5,
         "activeHave": 0,
         "closedWithData": 0,
         "closedHave": 0,
@@ -4849,7 +4861,7 @@
       },
       {
         "trait": "try_free_cta",
-        "activeWithData": 0,
+        "activeWithData": 1,
         "activeHave": 0,
         "closedWithData": 0,
         "closedHave": 0,
@@ -4857,7 +4869,7 @@
       },
       {
         "trait": "launched_on_show_hn",
-        "activeWithData": 5,
+        "activeWithData": 11,
         "activeHave": 0,
         "closedWithData": 2,
         "closedHave": 0,
@@ -4875,7 +4887,7 @@
     "launchChannels": [
       {
         "channel": "github",
-        "active": 5,
+        "active": 11,
         "closed": 2
       }
     ],
@@ -4919,8 +4931,8 @@
   ],
   "appNiche": {
     "count": 40,
-    "active": 27,
-    "fading": 11,
+    "active": 30,
+    "fading": 8,
     "unknown": 2,
     "mainStore": "us",
     "stores": [
@@ -4943,7 +4955,7 @@
         }
       ],
       "topRatings": 37794,
-      "totalRatings": 55596,
+      "totalRatings": 55795,
       "share": 68
     },
     "launchesByYear": [
@@ -4954,12 +4966,12 @@
       },
       {
         "year": "2013",
-        "launched": 6,
+        "launched": 5,
         "reached100": 4
       },
       {
         "year": "2014",
-        "launched": 2,
+        "launched": 1,
         "reached100": 0
       },
       {
@@ -4969,7 +4981,7 @@
       },
       {
         "year": "2016",
-        "launched": 2,
+        "launched": 3,
         "reached100": 2
       },
       {
@@ -4984,17 +4996,17 @@
       },
       {
         "year": "2020",
-        "launched": 3,
+        "launched": 2,
         "reached100": 1
       },
       {
         "year": "2021",
-        "launched": 1,
+        "launched": 2,
         "reached100": 0
       },
       {
         "year": "2022",
-        "launched": 5,
+        "launched": 2,
         "reached100": 2
       },
       {
@@ -5004,17 +5016,17 @@
       },
       {
         "year": "2024",
-        "launched": 1,
-        "reached100": 1
+        "launched": 2,
+        "reached100": 2
       },
       {
         "year": "2025",
-        "launched": 4,
+        "launched": 6,
         "reached100": 1
       },
       {
         "year": "2026",
-        "launched": 8,
+        "launched": 9,
         "reached100": 0
       }
     ],
@@ -5206,12 +5218,6 @@
         "localName": "Bíblia para Colorir"
       },
       {
-        "id": "app:6749278656",
-        "store": "mx",
-        "name": "Bless: Bible Stories & Prayers",
-        "localName": "Bless: Prayer & Meditation"
-      },
-      {
         "id": "app:1566202290",
         "store": "br",
         "name": "Biblia para bebés",
@@ -5240,23 +5246,11 @@
         "store": "br",
         "name": "Jesus Preschool Jigsaw Puzzles",
         "localName": "Bible Jigsaw Puzzles for Kids"
-      },
-      {
-        "id": "app:6790445150",
-        "store": "mx",
-        "name": "Bible for Kids・Stories & Games",
-        "localName": "Biblia para Niños・Historias"
-      },
-      {
-        "id": "app:6790445150",
-        "store": "br",
-        "name": "Bible for Kids・Stories & Games",
-        "localName": "Bíblia Infantil・Histórias"
       }
     ],
     "languages": {
       "EN": 39,
-      "PT": 8,
+      "PT": 9,
       "ES": 10
     },
     "apps": [
@@ -5840,6 +5834,28 @@
         "url": "https://apps.apple.com/us/app/biblebuddy-kids/id6755739837?uo=4"
       },
       {
+        "id": "app:6478859053",
+        "name": "WindowSeat: Kids Bible Stories",
+        "developer": "These Things, LLC",
+        "status": "active",
+        "launchedAt": "2024-09-10",
+        "lastVersionAt": "2026-10-09",
+        "ratings": 122,
+        "rating": 4.86066,
+        "byStore": {
+          "us": {
+            "ratings": 122,
+            "rating": 4.86066,
+            "name": "WindowSeat: Kids Bible Stories"
+          }
+        },
+        "languages": [
+          "EN"
+        ],
+        "contentRating": "4+",
+        "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4"
+      },
+      {
         "id": "app:1441711044",
         "name": "Evergrace: Kids Bible Stories",
         "developer": "Evergrace & Co",
@@ -5893,6 +5909,38 @@
         ],
         "contentRating": "4+",
         "url": "https://apps.apple.com/us/app/godly-kids-bible-app-for-kids/id6737245412?uo=4"
+      },
+      {
+        "id": "app:1080201514",
+        "name": "Bible Study for Kids FREE! Inspirational Verse of the Day App With Daily Devotionals & Inspirations!",
+        "developer": "Michael Quach",
+        "status": "inactive",
+        "launchedAt": "2016-02-15",
+        "lastVersionAt": "2016-02-15",
+        "ratings": 66,
+        "rating": 4,
+        "byStore": {
+          "us": {
+            "ratings": 66,
+            "rating": 4,
+            "name": "Bible Study for Kids FREE! Inspirational Verse of the Day App With Daily Devotionals & Inspirations!"
+          },
+          "mx": {
+            "ratings": 0,
+            "rating": 0,
+            "name": "Bible Study for Kids FREE! Inspirational Verse of the Day App With Daily Devotionals & Inspirations!"
+          },
+          "es": {
+            "ratings": 0,
+            "rating": 0,
+            "name": "Bible Study for Kids FREE! Inspirational Verse of the Day App With Daily Devotionals & Inspirations!"
+          }
+        },
+        "languages": [
+          "EN"
+        ],
+        "contentRating": "4+",
+        "url": "https://apps.apple.com/us/app/bible-study-for-kids-free-inspirational-verse-of-the/id1080201514?uo=4"
       },
       {
         "id": "app:6757396487",
@@ -6027,32 +6075,26 @@
         "url": "https://apps.apple.com/mx/app/mi-biblia-para-colorear/id680249350?uo=4"
       },
       {
-        "id": "app:6749278656",
-        "name": "Bless: Bible Stories & Prayers",
-        "developer": "Advanced Research Works",
+        "id": "app:6778984366",
+        "name": "FireFly: Bible Bedtime Stories",
+        "developer": "Lane Sinclair",
         "status": "active",
-        "launchedAt": "2025-08-14",
-        "lastVersionAt": "2026-06-09",
-        "ratings": 19,
-        "rating": 4.63157,
+        "launchedAt": "2026-06-16",
+        "lastVersionAt": "2026-07-30",
+        "ratings": 18,
+        "rating": 4.88889,
         "byStore": {
           "us": {
-            "ratings": 19,
-            "rating": 4.63157,
-            "name": "Bless: Bible Stories & Prayers"
-          },
-          "mx": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bless: Prayer & Meditation"
+            "ratings": 18,
+            "rating": 4.88889,
+            "name": "FireFly: Bible Bedtime Stories"
           }
         },
         "languages": [
-          "EN",
-          "ES"
+          "EN"
         ],
         "contentRating": "4+",
-        "url": "https://apps.apple.com/us/app/bless-bible-stories-prayers/id6749278656?uo=4"
+        "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4"
       },
       {
         "id": "app:6449032504",
@@ -6230,41 +6272,92 @@
         "url": "https://apps.apple.com/us/app/bible-coloring-book-stories/id1457013395?uo=4"
       },
       {
-        "id": "app:1498631662",
-        "name": "Short Bible Stories",
-        "developer": "Axeraan Technologies",
-        "status": "inactive",
-        "launchedAt": "2020-02-12",
-        "lastVersionAt": "2020-02-12",
+        "id": "app:6751123005",
+        "name": "Jesus Kidz",
+        "developer": "Stones of Fire",
+        "status": "active",
+        "launchedAt": "2025-08-20",
+        "lastVersionAt": "2026-11-05",
         "ratings": 5,
-        "rating": 4.2,
+        "rating": 4.4,
         "byStore": {
           "us": {
             "ratings": 5,
-            "rating": 4.2,
-            "name": "Short Bible Stories"
-          },
-          "mx": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Short Bible Stories"
-          },
-          "es": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Short Bible Stories"
-          },
-          "br": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Short Bible Stories"
+            "rating": 4.4,
+            "name": "Jesus Kidz"
           }
         },
         "languages": [
           "EN"
         ],
         "contentRating": "4+",
-        "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4"
+        "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4"
+      },
+      {
+        "id": "app:6755610808",
+        "name": "Prophetic Stories",
+        "developer": "Guilherme Assis",
+        "status": "active",
+        "launchedAt": "2025-12-19",
+        "lastVersionAt": "2026-04-03",
+        "ratings": 5,
+        "rating": 4.59999,
+        "byStore": {
+          "br": {
+            "ratings": 5,
+            "rating": 4.59999,
+            "name": "Prophetic Stories"
+          }
+        },
+        "languages": [
+          "EN"
+        ],
+        "contentRating": "+4",
+        "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4"
+      },
+      {
+        "id": "app:6755939269",
+        "name": "Kidverse Daily Bible Verse",
+        "developer": "Fredrick Logan",
+        "status": "active",
+        "launchedAt": "2025-12-04",
+        "lastVersionAt": "2025-12-05",
+        "ratings": 5,
+        "rating": 5,
+        "byStore": {
+          "us": {
+            "ratings": 5,
+            "rating": 5,
+            "name": "Kidverse Daily Bible Verse"
+          }
+        },
+        "languages": [
+          "EN"
+        ],
+        "contentRating": "4+",
+        "url": "https://apps.apple.com/us/app/kidverse-daily-bible-verse/id6755939269?uo=4"
+      },
+      {
+        "id": "app:6793730133",
+        "name": "Hide & Keep",
+        "developer": "DAVONNE LEE",
+        "status": "active",
+        "launchedAt": "2026-08-07",
+        "lastVersionAt": "2026-10-30",
+        "ratings": 5,
+        "rating": 5,
+        "byStore": {
+          "us": {
+            "ratings": 5,
+            "rating": 5,
+            "name": "Hide & Keep"
+          }
+        },
+        "languages": [
+          "EN"
+        ],
+        "contentRating": "4+",
+        "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4"
       },
       {
         "id": "app:6781078256",
@@ -6299,6 +6392,54 @@
         "url": "https://apps.apple.com/mx/app/ovejita-biblia-para-ni%C3%B1os/id6781078256?uo=4"
       },
       {
+        "id": "app:6794007114",
+        "name": "U-Nite Kids",
+        "developer": "CHILD EVANGELISM FELLOWSHIP INCORPORATED",
+        "status": "active",
+        "launchedAt": "2026-09-30",
+        "lastVersionAt": "2026-09-30",
+        "ratings": 4,
+        "rating": 4,
+        "byStore": {
+          "us": {
+            "ratings": 4,
+            "rating": 4,
+            "name": "U-Nite Kids"
+          }
+        },
+        "languages": [
+          "AR",
+          "CS",
+          "DA",
+          "NL",
+          "EN",
+          "FI",
+          "FR",
+          "DE",
+          "EL",
+          "HE",
+          "HU",
+          "ID",
+          "IT",
+          "JA",
+          "KO",
+          "LT",
+          "NB",
+          "PL",
+          "PT",
+          "RU",
+          "ES",
+          "SV",
+          "TH",
+          "ZH",
+          "TR",
+          "UK",
+          "VI"
+        ],
+        "contentRating": "4+",
+        "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4"
+      },
+      {
         "id": "app:1545991582",
         "name": "Jesus Preschool Jigsaw Puzzles",
         "developer": "www.HobbyApps.com",
@@ -6324,6 +6465,28 @@
         ],
         "contentRating": "4+",
         "url": "https://apps.apple.com/mx/app/jesus-preschool-jigsaw-puzzles/id1545991582?uo=4"
+      },
+      {
+        "id": "app:6738385114",
+        "name": "Bible Bedtime Stories - Joseph",
+        "developer": "Khawnan Management Solutions LLC",
+        "status": "unknown",
+        "launchedAt": "2025-07-15",
+        "lastVersionAt": "2025-10-17",
+        "ratings": 3,
+        "rating": 5,
+        "byStore": {
+          "us": {
+            "ratings": 3,
+            "rating": 5,
+            "name": "Bible Bedtime Stories - Joseph"
+          }
+        },
+        "languages": [
+          "EN"
+        ],
+        "contentRating": "4+",
+        "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4"
       },
       {
         "id": "app:6758524424",
@@ -6370,43 +6533,6 @@
         "url": "https://apps.apple.com/us/app/faithful-kids/id6761875106?uo=4"
       },
       {
-        "id": "app:6809949590",
-        "name": "Bible Stories: Quiz & Verses",
-        "developer": "Lucas Cabral",
-        "status": "active",
-        "launchedAt": "2026-09-18",
-        "lastVersionAt": "2026-11-08",
-        "ratings": 3,
-        "rating": 0,
-        "byStore": {
-          "us": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bible Stories: Quiz & Verses"
-          },
-          "mx": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bible Stories: Quiz & Verses"
-          },
-          "es": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bible Stories: Quiz & Verses"
-          },
-          "br": {
-            "ratings": 3,
-            "rating": 5,
-            "name": "Bible Stories: Quiz & Verses"
-          }
-        },
-        "languages": [
-          "EN"
-        ],
-        "contentRating": "4+",
-        "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4"
-      },
-      {
         "id": "app:763218550",
         "name": "David vs Goliath - Bible Story",
         "developer": "Righteous Tales",
@@ -6439,211 +6565,29 @@
         "url": "https://apps.apple.com/mx/app/david-vs-goliath-bible-story/id763218550?uo=4"
       },
       {
-        "id": "app:1607393637",
-        "name": "Bible Stories App",
-        "developer": "Luz Ochoa",
+        "id": "app:1552230589",
+        "name": "Kids Not So Boring Bible",
+        "developer": "Not So Boring Bible",
         "status": "inactive",
-        "launchedAt": "2022-01-27",
-        "lastVersionAt": "2022-01-27",
+        "launchedAt": "2021-02-19",
+        "lastVersionAt": "2021-02-19",
         "ratings": 2,
         "rating": 5,
         "byStore": {
           "us": {
             "ratings": 2,
             "rating": 5,
-            "name": "Bible Stories App"
+            "name": "Kids Not So Boring Bible"
           }
         },
         "languages": [
           "EN"
         ],
         "contentRating": "4+",
-        "url": "https://apps.apple.com/us/app/bible-stories-app/id1607393637?uo=4"
-      },
-      {
-        "id": "app:6790445150",
-        "name": "Bible for Kids・Stories & Games",
-        "developer": "KALLUM DANIEL BROOKS",
-        "status": "active",
-        "launchedAt": "2026-08-28",
-        "lastVersionAt": "2026-08-29",
-        "ratings": 2,
-        "rating": 5,
-        "byStore": {
-          "us": {
-            "ratings": 2,
-            "rating": 5,
-            "name": "Bible for Kids・Stories & Games"
-          },
-          "mx": {
-            "ratings": 1,
-            "rating": 2,
-            "name": "Biblia para Niños・Historias"
-          },
-          "es": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bible for Kids・Stories & Games"
-          },
-          "br": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bíblia Infantil・Histórias"
-          }
-        },
-        "languages": [
-          "EN"
-        ],
-        "contentRating": "4+",
-        "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4"
-      },
-      {
-        "id": "app:1616787654",
-        "name": "Short Bible Stories.",
-        "developer": "Deisy Renteria",
-        "status": "inactive",
-        "launchedAt": "2022-03-30",
-        "lastVersionAt": "2022-03-30",
-        "ratings": 1,
-        "rating": 5,
-        "byStore": {
-          "us": {
-            "ratings": 1,
-            "rating": 5,
-            "name": "Short Bible Stories."
-          }
-        },
-        "languages": [
-          "EN"
-        ],
-        "contentRating": "4+",
-        "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4"
-      },
-      {
-        "id": "app:1622805915",
-        "name": "Bible Stories (English)",
-        "developer": "Bible Society of South Africa",
-        "status": "inactive",
-        "launchedAt": "2022-07-11",
-        "lastVersionAt": "2022-07-11",
-        "ratings": 1,
-        "rating": 5,
-        "byStore": {
-          "us": {
-            "ratings": 1,
-            "rating": 5,
-            "name": "Bible Stories (English)"
-          },
-          "mx": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bible Stories (English)"
-          },
-          "es": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bible Stories (English)"
-          },
-          "br": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bible Stories (English)"
-          }
-        },
-        "languages": [
-          "EN"
-        ],
-        "contentRating": "4+",
-        "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4"
-      },
-      {
-        "id": "app:603523083",
-        "name": "Noah’s Ark Storybook",
-        "developer": "TabTale LTD",
-        "status": "inactive",
-        "launchedAt": "2013-04-03",
-        "lastVersionAt": "2018-07-16",
-        "ratings": 1,
-        "rating": 0,
-        "byStore": {
-          "mx": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Noah’s Ark Storybook"
-          },
-          "es": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Noah’s Ark Storybook"
-          },
-          "br": {
-            "ratings": 1,
-            "rating": 4,
-            "name": "Noah’s Ark Storybook"
-          }
-        },
-        "languages": [
-          "EN"
-        ],
-        "contentRating": "4+",
-        "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4"
-      },
-      {
-        "id": "app:6743523135",
-        "name": "EduPlay Kids ELJ: Bible Story",
-        "developer": "Canh Luan",
-        "status": "unknown",
-        "launchedAt": "2025-04-03",
-        "lastVersionAt": "2025-04-22",
-        "ratings": 1,
-        "rating": 2,
-        "byStore": {
-          "us": {
-            "ratings": 1,
-            "rating": 2,
-            "name": "EduPlay Kids ELJ: Bible Story"
-          }
-        },
-        "languages": [
-          "EN"
-        ],
-        "contentRating": "4+",
-        "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4"
-      },
-      {
-        "id": "app:892976626",
-        "name": "Bible ABCs for Kids!",
-        "developer": "Joel Carlson",
-        "status": "active",
-        "launchedAt": "2014-07-10",
-        "lastVersionAt": "2026-10-25",
-        "ratings": 1,
-        "rating": 0,
-        "byStore": {
-          "mx": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bible ABCs for Kids!"
-          },
-          "es": {
-            "ratings": 0,
-            "rating": 0,
-            "name": "Bible ABCs for Kids!"
-          },
-          "br": {
-            "ratings": 1,
-            "rating": 3,
-            "name": "Bible ABCs for Kids!"
-          }
-        },
-        "languages": [
-          "EN"
-        ],
-        "contentRating": "4+",
-        "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4"
+        "url": "https://apps.apple.com/us/app/kids-not-so-boring-bible/id1552230589?uo=4"
       }
     ],
-    "sentence": "40 listed apps for this idea: 27 shipped an update in the last 12 months, 11 have not in more than 2 years. The two most-rated hold 68% of ratings in the US store.",
+    "sentence": "40 listed apps for this idea: 30 shipped an update in the last 12 months, 8 have not in more than 2 years. The two most-rated hold 68% of ratings in the US store.",
     "note": "The App Store lists live apps only: apps that were removed are not visible here, so this is not a death rate. \"Fading\" means listed, with no update in more than 2 years."
   },
   "voice": {
@@ -7185,7 +7129,7 @@
     "candidates": 266,
     "offTopic": 28,
     "judged": 238,
-    "unrelated": 11,
+    "unrelated": 14,
     "kept": 40
   },
   "compare": {
@@ -7211,6 +7155,7 @@
           "bilingual",
           "coloring",
           "devotional",
+          "free_forever",
           "games",
           "no_ads",
           "stories"
@@ -7219,6 +7164,7 @@
           "bilingual": "Declares 2 languages: EN, RU",
           "coloring": "Bible Coloring Book for Kids. Bible Coloring Book for Kids is a…",
           "devotional": "…s and teachers about God, Jesus, faith, kindness, prayer and the Word of God. The app is a great choice f…",
+          "free_forever": "…usic * Simple child-friendly interface * No ads * No in-app purchases * Works on iPhone, iPad and iPod touch ## Benefi…",
           "games": "…Kids is a truly free Christian Coloring and Bible Games app made especially for children. Kids can Color…",
           "no_ads": "…kground music * Simple child-friendly interface * No ads * No in-app purchases * Works on iPhone, iPad and…",
           "stories": "…Games and solve Jigsaw Puzzles while discovering stories about God, Jesus and the Bible! The app includes…"
@@ -7227,6 +7173,20 @@
         "price": {
           "text": "in app purchases",
           "model": "in_app_purchases"
+        },
+        "prices": [],
+        "model": "Free download · in-app purchases",
+        "contentRating": "4+",
+        "launchedYear": "2015",
+        "byStore": {
+          "us": 19445,
+          "mx": 90,
+          "es": 28,
+          "br": 152
+        },
+        "lowReviews": {
+          "low": 2,
+          "read": 54
         },
         "charts": [],
         "reviewsPerMonth": 19.3
@@ -7241,31 +7201,44 @@
         "status": "active",
         "top": true,
         "formats": [
-          "audio",
           "devotional",
           "games",
           "stories",
           "video"
         ],
         "traits": [
-          "audio",
           "bilingual",
           "devotional",
           "games",
-          "lifetime",
           "stories",
           "video"
         ],
         "quotes": {
-          "audio": "…s Bible App includes multiple Bible versions plus audio for the New Living Translation. • A search functi…",
           "bilingual": "Declares 23 languages: SQ, AR, BN, BG, EN, FR",
           "devotional": "…as anxiety, shyness, friends, self-image, wisdom, prayer, and more. ENGAGING VISUALS • 68 full-length, f…",
           "games": "…ll Bible, videos, images and engaging interactive games. Featuring sixty eight (68) full-length, FREE EPI…",
-          "lifetime": "…ble app and get ready to start the adventure of a lifetime!",
           "stories": "…he Lions’ Den, The First Christmas and more Bible stories! Some of the episodes included in the Superbook…",
           "video": "…to life for the entire family with a full Bible, videos, images and engaging interactive games. Featuring…"
         },
         "languages": 23,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2013",
+        "byStore": {
+          "us": 18349,
+          "mx": 963,
+          "es": 181,
+          "br": 436
+        },
+        "lowReviews": {
+          "low": 19,
+          "read": 74
+        },
+        "topComplaint": {
+          "label": "logging in and accounts",
+          "count": 4
+        },
         "charts": [],
         "reviewsPerMonth": 4.4
       },
@@ -7282,12 +7255,32 @@
           "stories"
         ],
         "traits": [
+          "free_forever",
           "stories"
         ],
         "quotes": {
+          "free_forever": "…and iPod touch, the Bible App for Kids is always completely free! Through interactive adventures and beautiful an…",
           "stories": "…es and beautiful animations, kids explore the big stories of the Bible. The Bible App for Kids is a delight…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free",
+        "contentRating": "4+",
+        "launchedYear": "2013",
+        "byStore": {
+          "us": 9531,
+          "mx": 880,
+          "es": 118,
+          "br": 1394
+        },
+        "lowReviews": {
+          "low": 14,
+          "read": 64
+        },
+        "topComplaint": {
+          "label": "audio, voice or sound",
+          "count": 3
+        },
         "charts": [],
         "reviewsPerMonth": 9
       },
@@ -7302,13 +7295,11 @@
         "top": true,
         "formats": [
           "audio",
-          "devotional",
           "stories"
         ],
         "traits": [
           "audio",
           "bilingual",
-          "devotional",
           "no_ads",
           "offline",
           "parental",
@@ -7317,13 +7308,30 @@
         "quotes": {
           "audio": "…stories. Bible for Kids Bedtime Stories – Offline Audiobook Bible for Kids Bedtime Stories is an offline aud…",
           "bilingual": "Declares 4 languages: EN, PT, RU, ES",
-          "devotional": "…lection of diverse texts — historical narratives, prayers, and prophecies. Because many biblical concepts n…",
           "no_ads": "…in mind, the app is 100% kid-safe and completely ad-free. THE BEST BIBLE STORIES FOR KIDS Our Bible for K…",
           "offline": "…Bedtime stories. Bible for Kids Bedtime Stories – Offline Audiobook Bible for Kids Bedtime Stories is an o…",
           "parental": "…n. Designed with parents in mind, the app is 100% kid-safe and completely ad-free. THE BEST BIBLE STORIES F…",
           "stories": "Bible for kids Bedtime stories. Bible for Kids Bedtime Stories – Offline Audiobo…"
         },
         "languages": 4,
+        "prices": [],
+        "model": "Free download · 10 unhappy reviews mention paying",
+        "contentRating": "4+",
+        "launchedYear": "2022",
+        "byStore": {
+          "us": 1890,
+          "mx": 32,
+          "es": 6,
+          "br": 93
+        },
+        "lowReviews": {
+          "low": 19,
+          "read": 52
+        },
+        "topComplaint": {
+          "label": "paying or the paywall",
+          "count": 10
+        },
         "charts": [],
         "reviewsPerMonth": 2.1
       },
@@ -7346,18 +7354,14 @@
           "audio",
           "devotional",
           "free_trial",
-          "offline",
           "stories",
-          "subscription",
           "video"
         ],
         "quotes": {
           "audio": "…xcitement of fun-filled stories as they watch and listen to shows like VeggieTales, Young David, and Minno…",
           "devotional": "…endless hours of popular, faith-filled shows and devotionals that put Jesus and the Bible first. Kids can sea…",
           "free_trial": "…d hundreds more! Start streaming now with a FREE 7-day trial! SHOWS KIDS LOVE AND SO MUCH MORE! - Uplifting,…",
-          "offline": "…ists - Watch in real-time or download content for offline viewing on iPhones and iPads - Stream on multiple…",
           "stories": "…d, and they’ll enjoy the excitement of fun-filled stories as they watch and listen to shows like VeggieTale…",
-          "subscription": "…aming Christian kids shows! WHAT ARE MINNO KIDS SUBSCRIBERS SAYING? “Thanks for the great content! We streame…",
           "video": "Minno - Kids Bible Videos. Minno is a trusted source of Christian content f…"
         },
         "languages": 1,
@@ -7365,6 +7369,47 @@
           "text": "$10.99 / month",
           "model": "free_trial",
           "sourceUrl": "https://apps.apple.com/us/app/minno-kids-bible-videos/id705286113?uo=4"
+        },
+        "prices": [
+          {
+            "text": "$10.99 / month",
+            "from": "seller page",
+            "quote": "hone or iPad\n- Choose your plan: either $10.99/month or $69.99/year (USD)\n-",
+            "url": "https://apps.apple.com/us/app/minno-kids-bible-videos/id705286113?uo=4"
+          },
+          {
+            "text": "$10.99 / month",
+            "from": "store description",
+            "quote": "hone or iPad\n- Choose your plan: either $10.99/month or $69.99/year (USD)\n-"
+          },
+          {
+            "text": "$69.99 / year",
+            "from": "store description",
+            "quote": "hoose your plan: either $10.99/month or $69.99/year (USD)\n- Enter your billi"
+          },
+          {
+            "text": "$10 / month",
+            "from": "users in reviews",
+            "quote": "t uses God should not have to be $69 or $10 a month just to watch the Bib",
+            "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=705286113/sortby=mostrecent/json"
+          }
+        ],
+        "model": "Subscription · free trial",
+        "contentRating": "4+",
+        "launchedYear": "2013",
+        "byStore": {
+          "us": 1744,
+          "mx": 8,
+          "es": 2,
+          "br": 6
+        },
+        "lowReviews": {
+          "low": 8,
+          "read": 50
+        },
+        "topComplaint": {
+          "label": "paying or the paywall",
+          "count": 4
         },
         "charts": [],
         "reviewsPerMonth": 5.4
@@ -7389,6 +7434,7 @@
           "audio",
           "bilingual",
           "devotional",
+          "free_forever",
           "games",
           "stories",
           "subscription",
@@ -7398,12 +7444,27 @@
           "audio": "…magineministries.co.uk) • STORIES: Unique stories read aloud to soothe and encourage your child • FACEBOOK COM…",
           "bilingual": "Declares 6 languages: EN, DE, PT, RU, SR, UK",
           "devotional": "…ible, in 31 fun, thought-provoking, child-centred devotions. Great for pre-schoolers and children under 10. E…",
+          "free_forever": "…action song music videos to enjoy! This App is 100% free and donations to our charity are welcome: Ruach R…",
           "games": "…ry devotion has a Bible verse, a prayer and a fun game to reward your learning! You'll collect diamonds…",
           "stories": "…ore' where you'll find a treasure trove of music, stories and action song music videos to enjoy! This App…",
           "subscription": "…of God follow the blog at Godforkidsapp.com • OR SUBSCRIBE: http://eepurl.com/bPrlRD If you like the app,…",
           "video": "…ure trove of music, stories and action song music videos to enjoy! This App is 100% free and donations t…"
         },
         "languages": 6,
+        "prices": [],
+        "model": "Subscription",
+        "contentRating": "4+",
+        "launchedYear": "2016",
+        "byStore": {
+          "us": 1331,
+          "mx": 2,
+          "es": 2,
+          "br": 5
+        },
+        "lowReviews": {
+          "low": 4,
+          "read": 10
+        },
         "charts": [],
         "reviewsPerMonth": 0.4
       },
@@ -7428,6 +7489,20 @@
           "stories": "Bible Stories in English New. Bible stories for parents, kids a…"
         },
         "languages": 3,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2016",
+        "byStore": {
+          "us": 1044,
+          "mx": 49,
+          "es": 11,
+          "br": 66
+        },
+        "lowReviews": {
+          "low": 0,
+          "read": 6
+        },
         "charts": [],
         "reviewsPerMonth": 0.2
       },
@@ -7446,15 +7521,31 @@
         ],
         "traits": [
           "bilingual",
+          "free_forever",
           "games",
           "stories"
         ],
         "quotes": {
           "bilingual": "Declares 21 languages: HR, CS, EN, FR, DE, ID",
+          "free_forever": "…is called Bibletime and is available to download free of charge from besweb.org The \"SunSchool\" app presents les…",
           "games": "…at course in a new format of exciting stories and puzzles. Story-based games help you understand and rememb…",
           "stories": "…lled activity worksheets, covering the main Bible stories from Creation through to the early Church. Today…"
         },
         "languages": 21,
+        "prices": [],
+        "model": "Free",
+        "contentRating": "4+",
+        "launchedYear": "2015",
+        "byStore": {
+          "us": 759,
+          "mx": 57,
+          "es": 8,
+          "br": 83
+        },
+        "lowReviews": {
+          "low": 1,
+          "read": 16
+        },
         "charts": [],
         "reviewsPerMonth": 0.6
       },
@@ -7480,6 +7571,20 @@
           "stories": "Bible Stories Collection. If you’re looking for a way to introd…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2013",
+        "byStore": {
+          "us": 258,
+          "mx": 0,
+          "es": 1,
+          "br": 1
+        },
+        "lowReviews": {
+          "low": 1,
+          "read": 2
+        },
         "charts": [],
         "reviewsPerMonth": 0.1
       },
@@ -7499,15 +7604,31 @@
         ],
         "traits": [
           "devotional",
+          "free_forever",
           "stories",
           "video"
         ],
         "quotes": {
           "devotional": "…together with our children. THAT is our hope and prayer in this offering to the little ones in all of our…",
+          "free_forever": "…little ones in all of our lives. All videos are free forever.",
           "stories": "Bible Stories for the Young. Your Children are the Future of th…",
           "video": "…ur Children are the Future of this world! These videos are not a “children’s bible” or a “children’s tra…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free",
+        "contentRating": "4+",
+        "launchedYear": "2020",
+        "byStore": {
+          "us": 241,
+          "mx": 0,
+          "es": 0,
+          "br": 0
+        },
+        "lowReviews": {
+          "low": 2,
+          "read": 12
+        },
         "charts": [],
         "reviewsPerMonth": 0.5
       },
@@ -7539,6 +7660,16 @@
           "stories": "…ey through the Biblical account by means of short stories, no wifi necessary. After reading each passage o…"
         },
         "languages": 18,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2022",
+        "byStore": {
+          "us": 217,
+          "mx": 23,
+          "es": 4,
+          "br": 32
+        },
         "charts": []
       },
       {
@@ -7553,31 +7684,42 @@
         "formats": [
           "audio",
           "devotional",
-          "games",
           "stories"
         ],
         "traits": [
           "audio",
           "devotional",
           "discussion",
-          "games",
           "offline",
-          "stories",
-          "subscription"
+          "stories"
         ],
         "quotes": {
           "audio": "…ears hear the Good News of Jesus Christ with our read-aloud Bible Stories For Kids app! The Bible Stories F…",
           "devotional": "…izable playlists - New content added regularly - Prayer & mediations - Offline listening SAMPLE STORY &…",
           "discussion": "…- Printable color-along sheets - Word search - Discussion questions to continue the conversation and solidify your ch…",
-          "games": "…e without the need of them holding the phone is a game changer!” -Julie​​ \"I might’ve cried the first t…",
           "offline": "…content added regularly - Prayer & mediations - Offline listening SAMPLE STORY & PREVIEWS https://bibles…",
-          "stories": "Bible Stories For Kids!. Faith comes through hearing so let the…",
-          "subscription": "…s their imagination for a ride!\" - Rachel A paid subscription is required for this app: Monthly Membership is…"
+          "stories": "Bible Stories For Kids!. Faith comes through hearing so let the…"
         },
         "languages": 1,
         "ages": {
           "min": 3,
           "max": 10
+        },
+        "prices": [
+          {
+            "text": "$5.99 / year",
+            "from": "store description",
+            "quote": "d for this app: \n\nMonthly Membership is $5.99 \nYearly Membership is $59.99"
+          }
+        ],
+        "model": "Subscription",
+        "contentRating": "4+",
+        "launchedYear": "2023",
+        "byStore": {
+          "us": 148,
+          "mx": 0,
+          "es": 0,
+          "br": 0
         },
         "charts": []
       },
@@ -7592,25 +7734,27 @@
         "top": false,
         "formats": [
           "audio",
-          "coloring",
-          "games",
           "stories"
         ],
         "traits": [
           "audio",
-          "coloring",
-          "games",
-          "no_ads",
           "stories"
         ],
         "quotes": {
           "audio": "…New Testaments. Children can explore foundational narratives from the book of Genesis, journey through the liv…",
-          "coloring": "…aking learning interactive and measurable. Bible Coloring Activities: Unleash artistic talent with bible co…",
-          "games": "…ting New Features Coming Soon! Interactive Bible Games for Kids: Fun and educational games designed to r…",
-          "no_ads": "…nwards. Safe & Focused: Grace provides a secure, ad-free space for children to learn and explore their fai…",
           "stories": "Kids Bible Stories | Grace. Unlock the Wonders of the Bible for Your…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2024",
+        "byStore": {
+          "us": 130,
+          "mx": 0,
+          "es": 0,
+          "br": 1
+        },
         "charts": []
       },
       {
@@ -7652,6 +7796,59 @@
           "min": 6,
           "max": 8
         },
+        "prices": [],
+        "model": "Subscription · free trial",
+        "contentRating": "4+",
+        "launchedYear": "2025",
+        "byStore": {
+          "us": 125,
+          "br": 0
+        },
+        "charts": []
+      },
+      {
+        "id": "app:6478859053",
+        "name": "WindowSeat: Kids Bible Stories",
+        "url": "https://apps.apple.com/us/app/windowseat-kids-bible-stories/id6478859053?uo=4",
+        "ratings": 122,
+        "rating": 4.86066,
+        "lastVersionAt": "2026-10-09",
+        "status": "active",
+        "top": false,
+        "formats": [
+          "audio",
+          "devotional",
+          "games",
+          "stories"
+        ],
+        "traits": [
+          "audio",
+          "devotional",
+          "discussion",
+          "free_trial",
+          "games",
+          "offline",
+          "stories",
+          "subscription"
+        ],
+        "quotes": {
+          "audio": "…Seat: Kids Bible Stories. WindowSeat is Christian audio for kids: Bible stories, audio dramas, kids music…",
+          "devotional": "…res and quiet time peaceful. WORD NERD — A DAILY DEVOTIONAL FOR FAMILIES Two minutes a day: a chapter of the…",
+          "discussion": "…day: a chapter of the Bible, a word to learn, and discussion questions families can talk about together. WHAT'S INSIDE…",
+          "free_trial": "…s need something good to listen to. Start with a 7-day free trial, then subscribe monthly or annually. Cancel…",
+          "games": "…chool days, bedtime routines, quiet time, chores, puzzles and crafts — anywhere your kids need something go…",
+          "offline": "…l – Word Nerd, with family discussion questions • Offline listening – download for the car, flights or anyw…",
+          "stories": "WindowSeat: Kids Bible Stories. WindowSeat is Christian audio for kids: Bible st…",
+          "subscription": "…o listen to. Start with a 7-day free trial, then subscribe monthly or annually. Cancel anytime. Download Wi…"
+        },
+        "languages": 1,
+        "prices": [],
+        "model": "Subscription · free trial",
+        "contentRating": "4+",
+        "launchedYear": "2024",
+        "byStore": {
+          "us": 122
+        },
         "charts": []
       },
       {
@@ -7678,6 +7875,15 @@
           "subscription": "…g • Buy once and enjoy your collections without a subscription # Made by Christian parents Evergrace began bec…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Subscription",
+        "contentRating": "4+",
+        "launchedYear": "2019",
+        "byStore": {
+          "us": 114,
+          "es": 0,
+          "br": 0
+        },
         "charts": []
       },
       {
@@ -7711,12 +7917,48 @@
           "games": "…s a ready-made daily faith routine—Bible stories, games, music, and guided prayer designed to help childr…",
           "no_ads": "…nowing every moment inside the app is faith-safe, ad-free, and intentionally designed. A Daily Faith Routin…",
           "stories": "…n families a ready-made daily faith routine—Bible stories, games, music, and guided prayer designed to help…",
-          "subscription": "…s Godly Kids fits naturally into any routine. One Subscription for the Whole Family Create multiple profiles—eac…"
+          "subscription": "…s Godly Kids fits naturally into any routine. One Subscription for the Whole Family Create multiple profile"
         },
         "languages": 2,
-        "ages": {
-          "min": 5,
-          "max": 12
+        "prices": [],
+        "model": "Subscription",
+        "contentRating": "4+",
+        "launchedYear": "2025",
+        "byStore": {
+          "us": 83
+        },
+        "charts": []
+      },
+      {
+        "id": "app:1080201514",
+        "name": "Bible Study for Kids FREE! Inspirational Verse of the Day App With Daily Devotionals & Inspirations!",
+        "url": "https://apps.apple.com/us/app/bible-study-for-kids-free-inspirational-verse-of-the/id1080201514?uo=4",
+        "ratings": 66,
+        "rating": 4,
+        "lastVersionAt": "2016-02-15",
+        "status": "inactive",
+        "top": false,
+        "formats": [
+          "audio",
+          "devotional"
+        ],
+        "traits": [
+          "audio",
+          "devotional"
+        ],
+        "quotes": {
+          "audio": "…ist, and you will be saved.” Acts 16:31 “My son, listen to your father when he corrects you. And don’t i…",
+          "devotional": "Bible Study for Kids FREE! Inspirational Verse of the Day App With Daily Devotionals & Inspirations!. Best…"
+        },
+        "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2016",
+        "byStore": {
+          "us": 66,
+          "mx": 0,
+          "es": 0
         },
         "charts": []
       },
@@ -7751,6 +7993,16 @@
           "min": 2,
           "max": 8
         },
+        "prices": [],
+        "model": "Subscription",
+        "contentRating": "4+",
+        "launchedYear": "2026",
+        "byStore": {
+          "us": 43,
+          "mx": 12,
+          "es": 0,
+          "br": 62
+        },
         "charts": []
       },
       {
@@ -7777,6 +8029,19 @@
           "stories": "Bible Stories: The Creation. ***READ, LISTEN, INTERACT…AND BE I…"
         },
         "languages": 6,
+        "prices": [
+          {
+            "text": "$1.49 to download",
+            "from": "store listing"
+          }
+        ],
+        "model": "Paid download",
+        "contentRating": "4+",
+        "launchedYear": "2010",
+        "byStore": {
+          "us": 57,
+          "mx": 1
+        },
         "charts": []
       },
       {
@@ -7798,6 +8063,13 @@
           "stories": "…ible Run. No jogo, a criança conhece uma parte da história do personagem escolhido, com o qual ela participa…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "+4",
+        "launchedYear": "2017",
+        "byStore": {
+          "br": 37
+        },
         "charts": []
       },
       {
@@ -7829,15 +8101,24 @@
           "stories": "Mi Biblia para Colorear. Historias de la Biblia, colores y recuerdos para compartir…"
         },
         "languages": 10,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2013",
+        "byStore": {
+          "mx": 10,
+          "es": 1,
+          "br": 32
+        },
         "charts": []
       },
       {
-        "id": "app:6749278656",
-        "name": "Bless: Bible Stories & Prayers",
-        "url": "https://apps.apple.com/us/app/bless-bible-stories-prayers/id6749278656?uo=4",
-        "ratings": 19,
-        "rating": 4.63157,
-        "lastVersionAt": "2026-06-09",
+        "id": "app:6778984366",
+        "name": "FireFly: Bible Bedtime Stories",
+        "url": "https://apps.apple.com/us/app/firefly-bible-bedtime-stories/id6778984366?uo=4",
+        "ratings": 18,
+        "rating": 4.88889,
+        "lastVersionAt": "2026-07-30",
         "status": "active",
         "top": false,
         "formats": [
@@ -7846,21 +8127,34 @@
           "stories"
         ],
         "traits": [
+          "ai",
           "audio",
-          "bilingual",
           "devotional",
+          "free_forever",
+          "no_ads",
+          "offline",
           "stories"
         ],
         "quotes": {
-          "audio": "…ery activity is beautifully illustrated, lovingly narrated, and perfectly matched to your child’s age – from…",
-          "bilingual": "Declares 2 languages: EN, ES",
-          "devotional": "Bless: Bible Stories & Prayers. GROW IN FAITH TOGETHER – EVERY DAY Bless is a fr…",
-          "stories": "Bless: Bible Stories & Prayers. GROW IN FAITH TOGETHER – EVERY DAY Ble…"
+          "ai": "…a Talk About It question for the two of you. Warm AI narration reads every word aloud while read-along…",
+          "audio": "…Fly turns Scripture into a calm nightly ritual: a narrated story, a prayer, and lights out. Then, as your ch…",
+          "devotional": "…e into a calm nightly ritual: a narrated story, a prayer, and lights out. Then, as your child grows and th…",
+          "free_forever": "…e is already waiting in the same app. No account. No subscription. No second download. THE WHOLE BIBLE, BUNDLED AN…",
+          "no_ads": "…he whole Bible when they're ready. Free, offline, no ads. FireFly turns Scripture into a calm nightly rit…",
+          "offline": "…onight. The whole Bible when they're ready. Free, offline, no ads. FireFly turns Scripture into a calm nig…",
+          "stories": "FireFly: Bible Bedtime Stories. Bedtime doesn't have to be a battle. A gentle B…"
         },
-        "languages": 2,
+        "languages": 1,
         "ages": {
-          "min": 0,
-          "max": 3
+          "min": 2,
+          "max": 4
+        },
+        "prices": [],
+        "model": "Free",
+        "contentRating": "4+",
+        "launchedYear": "2026",
+        "byStore": {
+          "us": 18
         },
         "charts": []
       },
@@ -7888,6 +8182,16 @@
           "video": "…arah” and many other captivating and faith-filled videos your kids will love."
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2023",
+        "byStore": {
+          "us": 16,
+          "mx": 0,
+          "es": 1,
+          "br": 0
+        },
         "charts": []
       },
       {
@@ -7914,6 +8218,16 @@
           "subscription": "…ur kid’s Bible learning fun every day. About PRO Subscription: The free version of Talez includes limited feat…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Subscription",
+        "contentRating": "4+",
+        "launchedYear": "2026",
+        "byStore": {
+          "us": 15,
+          "mx": 0,
+          "es": 0,
+          "br": 0
+        },
         "charts": []
       },
       {
@@ -7951,6 +8265,16 @@
           "min": 3,
           "max": 12
         },
+        "prices": [],
+        "model": "Subscription",
+        "contentRating": "4+",
+        "launchedYear": "2026",
+        "byStore": {
+          "us": 13,
+          "mx": 0,
+          "es": 0,
+          "br": 0
+        },
         "charts": []
       },
       {
@@ -7966,6 +8290,14 @@
         "traits": [],
         "quotes": {},
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2021",
+        "byStore": {
+          "mx": 4,
+          "br": 9
+        },
         "charts": []
       },
       {
@@ -7993,29 +8325,147 @@
           "stories": "Bible coloring book stories. For kids, it helps develop children’s recognitio…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2019",
+        "byStore": {
+          "us": 6,
+          "mx": 1,
+          "es": 0,
+          "br": 1
+        },
         "charts": []
       },
       {
-        "id": "app:1498631662",
-        "name": "Short Bible Stories",
-        "url": "https://apps.apple.com/us/app/short-bible-stories/id1498631662?uo=4",
+        "id": "app:6751123005",
+        "name": "Jesus Kidz",
+        "url": "https://apps.apple.com/us/app/jesus-kidz/id6751123005?uo=4",
         "ratings": 5,
-        "rating": 4.2,
-        "lastVersionAt": "2020-02-12",
-        "status": "inactive",
+        "rating": 4.4,
+        "lastVersionAt": "2026-11-05",
+        "status": "active",
+        "top": false,
+        "formats": [
+          "audio",
+          "games",
+          "stories"
+        ],
+        "traits": [
+          "audio",
+          "free_forever",
+          "games",
+          "no_ads",
+          "stories"
+        ],
+        "quotes": {
+          "audio": "…mple, gentle play for young children • Many games read aloud, so early readers can play too • Real Bible verse…",
+          "free_forever": "…• Real Bible verses in every section • No ads and no in-app purchases • No data collected • A grown-ups area behind a p…",
+          "games": "…s Kidz. Jesus Kidz is a big, happy world of Bible games for kids. Explore all 39 books of the Old Testame…",
+          "no_ads": "…n play too • Real Bible verses in every section • No ads and no in-app purchases • No data collected • A g…",
+          "stories": "…nah and more • Every game ends by showing how the story points to Jesus NEW TESTAMENT ADVENTURES • Games…"
+        },
+        "languages": 1,
+        "prices": [],
+        "model": "Free",
+        "contentRating": "4+",
+        "launchedYear": "2025",
+        "byStore": {
+          "us": 5
+        },
+        "charts": []
+      },
+      {
+        "id": "app:6755610808",
+        "name": "Prophetic Stories",
+        "url": "https://apps.apple.com/br/app/prophetic-stories/id6755610808?uo=4",
+        "ratings": 0,
+        "rating": 4.59999,
+        "lastVersionAt": "2026-04-03",
+        "status": "active",
         "top": false,
         "formats": [
           "stories"
         ],
         "traits": [
-          "offline",
           "stories"
         ],
         "quotes": {
-          "offline": "…is the best place to share and find bible stories offline, interpreting the bible, inspirational bible stor…",
-          "stories": "Short Bible Stories. Bible Stories is a free application that help us…"
+          "stories": "Prophetic Stories. Ajude seus filhos a crescerem na fé, todos os di…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "+4",
+        "launchedYear": "2025",
+        "byStore": {
+          "br": 5
+        },
+        "charts": []
+      },
+      {
+        "id": "app:6755939269",
+        "name": "Kidverse Daily Bible Verse",
+        "url": "https://apps.apple.com/us/app/kidverse-daily-bible-verse/id6755939269?uo=4",
+        "ratings": 5,
+        "rating": 5,
+        "lastVersionAt": "2025-12-05",
+        "status": "active",
+        "top": false,
+        "formats": [
+          "devotional"
+        ],
+        "traits": [
+          "devotional"
+        ],
+        "quotes": {
+          "devotional": "…tion-free design Perfect for kids, families, and devotion time Kidverse was created to make daily scriptur…"
+        },
+        "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2025",
+        "byStore": {
+          "us": 5
+        },
+        "charts": []
+      },
+      {
+        "id": "app:6793730133",
+        "name": "Hide & Keep",
+        "url": "https://apps.apple.com/us/app/hide-keep/id6793730133?uo=4",
+        "ratings": 5,
+        "rating": 5,
+        "lastVersionAt": "2026-10-30",
+        "status": "active",
+        "top": false,
+        "formats": [
+          "audio",
+          "devotional",
+          "games",
+          "video"
+        ],
+        "traits": [
+          "audio",
+          "devotional",
+          "games",
+          "video"
+        ],
+        "quotes": {
+          "audio": "…ding God's Word in your heart. Read It - Read or listen to the Bible passage while following along in Scr…",
+          "devotional": "…he passage teaches about God through kid-friendly devotionals, reflection questions, and biblical insights that…",
+          "games": "…and become more like Jesus throughout the week. Quiz Me - Build confidence with fun review questions t…",
+          "video": "…n Includes: Hide It - Watch engaging Bible memory videos that introduce each week's Scripture passage and…"
+        },
+        "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2026",
+        "byStore": {
+          "us": 5
+        },
         "charts": []
       },
       {
@@ -8045,6 +8495,51 @@
           "subscription": "…idad de terceros, sin chats, sin compras ocultas SUSCRIPCIÓN PREMIUM Después del cuestionario inicial, se re…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Subscription",
+        "contentRating": "4+",
+        "launchedYear": "2026",
+        "byStore": {
+          "mx": 4,
+          "es": 0,
+          "br": 0
+        },
+        "charts": []
+      },
+      {
+        "id": "app:6794007114",
+        "name": "U-Nite Kids",
+        "url": "https://apps.apple.com/us/app/u-nite-kids/id6794007114?uo=4",
+        "ratings": 4,
+        "rating": 4,
+        "lastVersionAt": "2026-09-30",
+        "status": "active",
+        "top": false,
+        "formats": [
+          "devotional",
+          "stories",
+          "video"
+        ],
+        "traits": [
+          "bilingual",
+          "devotional",
+          "stories",
+          "video"
+        ],
+        "quotes": {
+          "bilingual": "Declares 27 languages: AR, CS, DA, NL, EN, FI",
+          "devotional": "…iblical truths to their lives through interactive devotionals, animated adventures that teach truths from the B…",
+          "stories": "…learn and memorize God’s Word, and exciting radio stories of real life missionaries and Bible heroes.",
+          "video": "…dventures that teach truths from the Bible, music videos to learn and memorize God’s Word, and exciting ra…"
+        },
+        "languages": 27,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2026",
+        "byStore": {
+          "us": 4
+        },
         "charts": []
       },
       {
@@ -8069,6 +8564,48 @@
           "games": "Jesus Preschool Jigsaw Puzzles. Bible Jigsaw Puzzles - is fully free addictive a…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2020",
+        "byStore": {
+          "mx": 3,
+          "br": 1
+        },
+        "charts": []
+      },
+      {
+        "id": "app:6738385114",
+        "name": "Bible Bedtime Stories - Joseph",
+        "url": "https://apps.apple.com/us/app/bible-bedtime-stories-joseph/id6738385114?uo=4",
+        "ratings": 3,
+        "rating": 5,
+        "lastVersionAt": "2025-10-17",
+        "status": "unknown",
+        "top": false,
+        "formats": [
+          "audio",
+          "devotional",
+          "stories"
+        ],
+        "traits": [
+          "audio",
+          "devotional",
+          "stories"
+        ],
+        "quotes": {
+          "audio": "…l truths of God’s Word to life through immersive, audio-only Bible stories. Each biblically faithful stor…",
+          "devotional": "…eroes including missionaries and pastors • Guided prayers and daily devotionals Features Families Will Lov…",
+          "stories": "Bible Bedtime Stories - Joseph. Nurture Your Child’s Faith with Bible B…"
+        },
+        "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2025",
+        "byStore": {
+          "us": 3
+        },
         "charts": []
       },
       {
@@ -8093,6 +8630,13 @@
           "games": "…htful reflections, simple guided prayers, and fun puzzles — daily faith time becomes both achievable and en…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2026",
+        "byStore": {
+          "us": 3
+        },
         "charts": []
       },
       {
@@ -8126,36 +8670,24 @@
           "video": "…e for kids ages 5 and up with 400+ short animated video lessons, quizzes, and reflections. Genesis to Rev…"
         },
         "languages": 1,
-        "charts": []
-      },
-      {
-        "id": "app:6809949590",
-        "name": "Bible Stories: Quiz & Verses",
-        "url": "https://apps.apple.com/us/app/bible-stories-quiz-verses/id6809949590?uo=4",
-        "ratings": 0,
-        "rating": 0,
-        "lastVersionAt": "2026-11-08",
-        "status": "active",
-        "top": false,
-        "formats": [
-          "audio",
-          "devotional",
-          "games",
-          "stories"
+        "prices": [
+          {
+            "text": "$8.99 / month",
+            "from": "store description",
+            "quote": "Faithful Kids requires a subscription: $8.99/month, or $79.99/year with a"
+          },
+          {
+            "text": "$79.99 / year",
+            "from": "store description",
+            "quote": "equires a subscription: $8.99/month, or $79.99/year with a 3-day free trial."
+          }
         ],
-        "traits": [
-          "audio",
-          "devotional",
-          "games",
-          "stories"
-        ],
-        "quotes": {
-          "audio": "…lies closer to Sacred Scripture through immersive audio stories, soothing peace reflections, engaging qui…",
-          "devotional": "…d comfort in God's promises with calming narrated prayers and soothing audio pads. INTERACTIVE BIBLE QUIZ…",
-          "games": "Bible Stories: Quiz & Verses. Immerse yourself in God's Word in an in…",
-          "stories": "Bible Stories: Quiz & Verses. Immerse yourself in God's Word in…"
+        "model": "Subscription · free trial",
+        "contentRating": "4+",
+        "launchedYear": "2026",
+        "byStore": {
+          "us": 3
         },
-        "languages": 1,
         "charts": []
       },
       {
@@ -8180,210 +8712,42 @@
           "stories": "David vs Goliath - Bible Story. MODERN STORYTELLING FOR TODAY'S KIDS! The epic s…"
         },
         "languages": 1,
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "9+",
+        "launchedYear": "2014",
+        "byStore": {
+          "mx": 2,
+          "es": 1,
+          "br": 3
+        },
         "charts": []
       },
       {
-        "id": "app:1607393637",
-        "name": "Bible Stories App",
-        "url": "https://apps.apple.com/us/app/bible-stories-app/id1607393637?uo=4",
+        "id": "app:1552230589",
+        "name": "Kids Not So Boring Bible",
+        "url": "https://apps.apple.com/us/app/kids-not-so-boring-bible/id1552230589?uo=4",
         "ratings": 2,
         "rating": 5,
-        "lastVersionAt": "2022-01-27",
+        "lastVersionAt": "2021-02-19",
         "status": "inactive",
         "top": false,
         "formats": [
-          "audio",
-          "stories",
-          "video"
+          "games"
         ],
         "traits": [
-          "audio",
-          "stories",
-          "video"
+          "games"
         ],
         "quotes": {
-          "audio": "…s that you will find in the Bible for Children in Audio The creation of the world The first couple - Ada…",
-          "stories": "Bible Stories App. Biblical Stories is a free application that…",
-          "video": "…h Sacred History, they need a work that makes the episodes of the Bible understandable and familiarizes them…"
+          "games": "…ot boring! Have fun with Kids Not So Boring Bible trivia with questions and quizzes. Have you heard what's…"
         },
         "languages": 1,
-        "charts": []
-      },
-      {
-        "id": "app:6790445150",
-        "name": "Bible for Kids・Stories & Games",
-        "url": "https://apps.apple.com/us/app/bible-for-kids-stories-games/id6790445150?uo=4",
-        "ratings": 2,
-        "rating": 5,
-        "lastVersionAt": "2026-08-29",
-        "status": "active",
-        "top": false,
-        "formats": [
-          "audio",
-          "games",
-          "stories"
-        ],
-        "traits": [
-          "audio",
-          "games",
-          "no_ads",
-          "parental",
-          "stories",
-          "subscription"
-        ],
-        "quotes": {
-          "audio": "…es. Bible・Stories & Games: Beloved Bible Stories, Read Aloud Bible・Stories & Games turns the greatest stories…",
-          "games": "Bible for Kids・Stories & Games. Bible・Stories & Games: Beloved Bible Stories, Re…",
-          "no_ads": "…subscription required) - Family-Safe by Design: No advertising, no chat, and no links a child could wander off t…",
-          "parental": "…one. Every link that leaves the app sits behind a parental gate. (Pro subscription required) This is far more th…",
-          "stories": "Bible for Kids・Stories & Games. Bible・Stories & Games: Beloved Bible Sto…",
-          "subscription": "…ays know where they are and what comes next. (Pro subscription required) - Read-Aloud Storytelling: A friendly…"
-        },
-        "languages": 1,
-        "ages": {
-          "min": 4,
-          "max": 7
-        },
-        "charts": []
-      },
-      {
-        "id": "app:1616787654",
-        "name": "Short Bible Stories.",
-        "url": "https://apps.apple.com/us/app/short-bible-stories/id1616787654?uo=4",
-        "ratings": 1,
-        "rating": 5,
-        "lastVersionAt": "2022-03-30",
-        "status": "inactive",
-        "top": false,
-        "formats": [
-          "audio",
-          "stories"
-        ],
-        "traits": [
-          "audio",
-          "stories"
-        ],
-        "quotes": {
-          "audio": "…ries app which include a Bedtime bible stories in audio and readings ,These audio stories entertain and h…",
-          "stories": "Short Bible Stories.. Welcome to Shorts bible Stories, where you can…"
-        },
-        "languages": 1,
-        "charts": []
-      },
-      {
-        "id": "app:1622805915",
-        "name": "Bible Stories (English)",
-        "url": "https://apps.apple.com/us/app/bible-stories-english/id1622805915?uo=4",
-        "ratings": 1,
-        "rating": 5,
-        "lastVersionAt": "2022-07-11",
-        "status": "inactive",
-        "top": false,
-        "formats": [
-          "games",
-          "stories"
-        ],
-        "traits": [
-          "games",
-          "offline",
-          "stories"
-        ],
-        "quotes": {
-          "games": "…r Bible stories in English with colour images and quizzes. BIBLE STORIES INCLUDED: • Jesus is born • Jesus…",
-          "offline": "…Zacchaeus • Jesus is alive Download free to read offline. Ideal for children with colour images and quizze…",
-          "stories": "Bible Stories (English). Six popular Bible stories in English w…"
-        },
-        "languages": 1,
-        "charts": []
-      },
-      {
-        "id": "app:603523083",
-        "name": "Noah’s Ark Storybook",
-        "url": "https://apps.apple.com/mx/app/noahs-ark-storybook/id603523083?uo=4",
-        "ratings": 0,
-        "rating": 0,
-        "lastVersionAt": "2018-07-16",
-        "status": "inactive",
-        "top": false,
-        "formats": [
-          "audio",
-          "coloring",
-          "games",
-          "stories"
-        ],
-        "traits": [
-          "audio",
-          "coloring",
-          "games",
-          "stories"
-        ],
-        "quotes": {
-          "audio": "…Features: > Beautiful HD illustrations and a rich narrative on every page > Help Noah and his family build th…",
-          "coloring": "…cal thinking skills > Paint-a-Picture - Dozens of coloring pages and paints > Get crafty with your kids and…",
-          "games": "…nd interactive way. NEW exciting and educational games on each book page! > Jigsaw puzzles - Awesome puz…",
-          "stories": "Noah’s Ark Storybook. This is the classical biblical story of Noah and…"
-        },
-        "languages": 1,
-        "charts": []
-      },
-      {
-        "id": "app:6743523135",
-        "name": "EduPlay Kids ELJ: Bible Story",
-        "url": "https://apps.apple.com/us/app/eduplay-kids-elj-bible-story/id6743523135?uo=4",
-        "ratings": 1,
-        "rating": 2,
-        "lastVersionAt": "2025-04-22",
-        "status": "unknown",
-        "top": false,
-        "formats": [
-          "games",
-          "stories",
-          "video"
-        ],
-        "traits": [
-          "games",
-          "stories",
-          "subscription",
-          "video"
-        ],
-        "quotes": {
-          "games": "…ties, including Bible Stories Videos, Interactive Games, and Kids Storybooks, all aimed at promoting earl…",
-          "stories": "EduPlay Kids ELJ: Bible Story. EduPlay Kids ELJ: Fun and Educational Learning f…",
-          "subscription": "…Animated Characters + Safe Learning Environment Subscription Plans: + Monthly Subscription: $6.99 + Annual…",
-          "video": "…a variety of activities, including Bible Stories Videos, Interactive Games, and Kids Storybooks, all aime…"
-        },
-        "languages": 1,
-        "charts": []
-      },
-      {
-        "id": "app:892976626",
-        "name": "Bible ABCs for Kids!",
-        "url": "https://apps.apple.com/mx/app/bible-abcs-for-kids/id892976626?uo=4",
-        "ratings": 0,
-        "rating": 0,
-        "lastVersionAt": "2026-10-25",
-        "status": "active",
-        "top": false,
-        "formats": [
-          "audio",
-          "coloring"
-        ],
-        "traits": [
-          "audio",
-          "coloring",
-          "no_ads",
-          "offline"
-        ],
-        "quotes": {
-          "audio": "…and themes to life with original songs, friendly narration, and colorful hand-drawn artwork. Designed for pr…",
-          "coloring": "…uraging sounds celebrate each match. EXPLORE THE COLORING BOOK Paint Bible-character pictures with pencils,…",
-          "no_ads": "…d play • Designed for iPhone and iPad FREE, WITH NO ADS No account is required, and the activities, songs…",
-          "offline": "…ed, and the activities, songs, and narration work offline after installation. All learning content and audi…"
-        },
-        "languages": 1,
-        "ages": {
-          "min": 3,
-          "max": 5
+        "prices": [],
+        "model": "Free download, model not stated",
+        "contentRating": "4+",
+        "launchedYear": "2021",
+        "byStore": {
+          "us": 2
         },
         "charts": []
       }
@@ -8397,7 +8761,7 @@
           "of": 7
         },
         "rest": {
-          "have": 29,
+          "have": 26,
           "of": 33
         }
       },
@@ -8417,11 +8781,11 @@
         "key": "audio",
         "label": "Narration or audio",
         "top": {
-          "have": 4,
+          "have": 3,
           "of": 7
         },
         "rest": {
-          "have": 19,
+          "have": 18,
           "of": 33
         }
       },
@@ -8433,7 +8797,7 @@
           "of": 7
         },
         "rest": {
-          "have": 16,
+          "have": 13,
           "of": 33
         }
       },
@@ -8445,7 +8809,7 @@
           "of": 7
         },
         "rest": {
-          "have": 5,
+          "have": 2,
           "of": 33
         }
       },
@@ -8453,11 +8817,11 @@
         "key": "devotional",
         "label": "Prayers or devotionals",
         "top": {
-          "have": 5,
+          "have": 4,
           "of": 7
         },
         "rest": {
-          "have": 10,
+          "have": 15,
           "of": 33
         }
       },
@@ -8465,11 +8829,11 @@
         "key": "subscription",
         "label": "Subscription",
         "top": {
-          "have": 2,
+          "have": 1,
           "of": 7
         },
         "rest": {
-          "have": 11,
+          "have": 9,
           "of": 33
         }
       },
@@ -8481,7 +8845,7 @@
           "of": 7
         },
         "rest": {
-          "have": 2,
+          "have": 3,
           "of": 33
         }
       },
@@ -8489,11 +8853,23 @@
         "key": "lifetime",
         "label": "Lifetime or one-time purchase",
         "top": {
-          "have": 1,
+          "have": 0,
           "of": 7
         },
         "rest": {
           "have": 0,
+          "of": 33
+        }
+      },
+      {
+        "key": "free_forever",
+        "label": "Free forever, or a free tier",
+        "top": {
+          "have": 3,
+          "of": 7
+        },
+        "rest": {
+          "have": 4,
           "of": 33
         }
       },
@@ -8505,7 +8881,7 @@
           "of": 7
         },
         "rest": {
-          "have": 9,
+          "have": 8,
           "of": 33
         }
       },
@@ -8513,11 +8889,11 @@
         "key": "offline",
         "label": "Works offline",
         "top": {
-          "have": 2,
+          "have": 1,
           "of": 7
         },
         "rest": {
-          "have": 5,
+          "have": 4,
           "of": 33
         }
       },
@@ -8529,7 +8905,7 @@
           "of": 7
         },
         "rest": {
-          "have": 4,
+          "have": 3,
           "of": 33
         }
       },
@@ -8541,7 +8917,7 @@
           "of": 7
         },
         "rest": {
-          "have": 1,
+          "have": 2,
           "of": 33
         }
       },
@@ -8565,7 +8941,7 @@
           "of": 7
         },
         "rest": {
-          "have": 0,
+          "have": 1,
           "of": 33
         }
       }
@@ -8581,12 +8957,12 @@
         },
         {
           "year": "2013",
-          "launched": 6,
+          "launched": 5,
           "reached100": 4
         },
         {
           "year": "2014",
-          "launched": 2,
+          "launched": 1,
           "reached100": 0
         },
         {
@@ -8596,7 +8972,7 @@
         },
         {
           "year": "2016",
-          "launched": 2,
+          "launched": 3,
           "reached100": 2
         },
         {
@@ -8611,17 +8987,17 @@
         },
         {
           "year": "2020",
-          "launched": 3,
+          "launched": 2,
           "reached100": 1
         },
         {
           "year": "2021",
-          "launched": 1,
+          "launched": 2,
           "reached100": 0
         },
         {
           "year": "2022",
-          "launched": 5,
+          "launched": 2,
           "reached100": 2
         },
         {
@@ -8631,23 +9007,23 @@
         },
         {
           "year": "2024",
-          "launched": 1,
-          "reached100": 1
+          "launched": 2,
+          "reached100": 2
         },
         {
           "year": "2025",
-          "launched": 4,
+          "launched": 6,
           "reached100": 1
         },
         {
           "year": "2026",
-          "launched": 8,
+          "launched": 9,
           "reached100": 0
         }
       ],
       "recent": {
         "years": "2025–2026",
-        "launched": 12,
+        "launched": 15,
         "reached100": 1
       },
       "inCharts": [],
@@ -8669,15 +9045,15 @@
         {
           "store": "us",
           "list": "Top grossing",
-          "genreName": "Books",
-          "url": "https://itunes.apple.com/us/rss/topgrossingapplications/limit=200/genre=6018/json",
+          "genreName": "Games",
+          "url": "https://itunes.apple.com/us/rss/topgrossingapplications/limit=200/genre=6014/json",
           "date": "2026-11-09"
         },
         {
           "store": "us",
           "list": "Top free",
-          "genreName": "Books",
-          "url": "https://itunes.apple.com/us/rss/topfreeapplications/limit=200/genre=6018/json",
+          "genreName": "Games",
+          "url": "https://itunes.apple.com/us/rss/topfreeapplications/limit=200/genre=6014/json",
           "date": "2026-11-09"
         },
         {
@@ -8697,15 +9073,15 @@
         {
           "store": "mx",
           "list": "Top grossing",
-          "genreName": "Libros",
-          "url": "https://itunes.apple.com/mx/rss/topgrossingapplications/limit=200/genre=6018/json",
+          "genreName": "Juegos",
+          "url": "https://itunes.apple.com/mx/rss/topgrossingapplications/limit=200/genre=6014/json",
           "date": "2026-11-09"
         },
         {
           "store": "mx",
           "list": "Top free",
-          "genreName": "Libros",
-          "url": "https://itunes.apple.com/mx/rss/topfreeapplications/limit=200/genre=6018/json",
+          "genreName": "Juegos",
+          "url": "https://itunes.apple.com/mx/rss/topfreeapplications/limit=200/genre=6014/json",
           "date": "2026-11-09"
         },
         {
@@ -8725,15 +9101,15 @@
         {
           "store": "es",
           "list": "Top grossing",
-          "genreName": "Libros",
-          "url": "https://itunes.apple.com/es/rss/topgrossingapplications/limit=200/genre=6018/json",
+          "genreName": "Juegos",
+          "url": "https://itunes.apple.com/es/rss/topgrossingapplications/limit=200/genre=6014/json",
           "date": "2026-11-09"
         },
         {
           "store": "es",
           "list": "Top free",
-          "genreName": "Libros",
-          "url": "https://itunes.apple.com/es/rss/topfreeapplications/limit=200/genre=6018/json",
+          "genreName": "Juegos",
+          "url": "https://itunes.apple.com/es/rss/topfreeapplications/limit=200/genre=6014/json",
           "date": "2026-11-09"
         },
         {
@@ -8753,15 +9129,15 @@
         {
           "store": "br",
           "list": "Top grossing",
-          "genreName": "Livros",
-          "url": "https://itunes.apple.com/br/rss/topgrossingapplications/limit=200/genre=6018/json",
+          "genreName": "Jogos",
+          "url": "https://itunes.apple.com/br/rss/topgrossingapplications/limit=200/genre=6014/json",
           "date": "2026-11-09"
         },
         {
           "store": "br",
           "list": "Top free",
-          "genreName": "Livros",
-          "url": "https://itunes.apple.com/br/rss/topfreeapplications/limit=200/genre=6018/json",
+          "genreName": "Jogos",
+          "url": "https://itunes.apple.com/br/rss/topfreeapplications/limit=200/genre=6014/json",
           "date": "2026-11-09"
         }
       ],
@@ -8862,19 +9238,16 @@
     "peersFound": 80,
     "peersWithProvenStatus": 71,
     "peersUnknown": 9,
-    "excludedFromBaseRate": 73,
+    "excludedFromBaseRate": 67,
     "ai": {
       "usedFor": [
         "relevance",
         "page_facts"
       ],
-      "neurons": 350.28180634975433,
-      "costUsd": 0.0038530998698472966,
+      "neurons": 527.5999844074249,
+      "costUsd": 0.0058035998284816735,
       "capUsd": 0.25,
-      "notes": [
-        "app relevance: The operation was aborted due to timeout",
-        "app relevance: The operation was aborted due to timeout"
-      ],
+      "notes": [],
       "rejected": []
     }
   }
