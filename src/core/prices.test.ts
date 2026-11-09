@@ -25,7 +25,8 @@ describe('summarizePrices on real-world formats', () => {
   it.each([
     ['fantasaur.com: currency code before the period', 'Read a story 7 days free, then $4.95 USD/month. Payment method required', 4.95, 'month', 'free_trial'],
     ['trydreamtime.com: spaced decimals', 'Dreamtime Family £ 9 . 99 / month Billed through the App Store. Founding Member £ 7 / month', 7, 'month', 'subscription'],
-    ['oscarstories.com: plans win over per-story credits', 'Oscar Premium $49 / year $4.08 / month — Starter 10 coins $4.99 $0.50 / story', 4.08, 'month', 'subscription'],
+    ['oscarstories.com: the per-month figure of a yearly plan is not a monthly plan', 'Oscar Premium $49 / year $4.08 / month — 2 months free vs monthly. Starter 10 coins $4.99 $0.50 / story', 49, 'year', 'subscription'],
+    ['bedtimefable.ai (last capture): "only once" is a one-time price', 'Basic Package Create up to 15 stories $7 only once Get started', 7, 'one_time', 'paid'],
   ] as const)('%s', (_n, text, amount, period, model) => {
     const s = summarizePrices(text);
     expect([s.entry?.amount, s.entry?.period, s.model]).toEqual([amount, period, model]);

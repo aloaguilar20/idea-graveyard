@@ -3,7 +3,7 @@
  * (`public/demo/*.json`, written by `npm run dig`) or, later, from the live API. Pure.
  */
 import { exclusionReason, MIN_KNOWN_FOR_RATE, type BaseRate, type ExclusionReason } from './baseRate';
-import { buildBenchmark, inCohort, type Benchmark, type BenchPrice } from './benchmark';
+import { buildBenchmark, type Benchmark, type BenchPrice } from './benchmark';
 import type { Coverage, SourceReport } from './coverage';
 import type { PageFacts } from './facts';
 import type { PriceMention, PricingModel } from './prices';
@@ -24,7 +24,7 @@ export interface SavedAnalysis {
   prices?: Record<string, { model: PricingModel; entry?: PriceMention; status: 'found' | 'free_only' | 'not_public'; source?: { url: string; by?: 'patterns' | 'ai' } }>;
   facts?: Record<string, PageFacts>;
   userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; source?: { url: string } }; error?: string };
-  ai?: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[] };
+  ai?: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[]; rejected?: Array<{ peerId: string; url: string; field: string; quote: string }> };
 }
 
 /** UI labels (UX_UI §2). Data words in the app, decoration words only in titles. */
@@ -81,6 +81,11 @@ export interface Report {
   counts: Record<Status, number> & { sameIdea: number; adjacent: number; unrelated: number };
   /** The one set every screen counts (benchmark.inCohort): living vs closed or inactive. */
   cohort: { active: number; gone: number; ids: string[] };
+  /**
+   * Where every found product went. The parts always add up to `found` (property in tests):
+   * shown = the cohort; the rest is why each other product is not counted.
+   */
+  funnel: { found: number; shown: number; notSameIdea: number; unknownFate: number; appSearchOnly: number; yourProduct: number };
   benchmark: Benchmark;
   /** Notes the UI must show next to the benchmark (R22.5a, R5.5). */
   notes: string[];
@@ -92,7 +97,7 @@ export interface Report {
     peersWithProvenStatus: number;
     peersUnknown: number;
     excludedFromBaseRate: number;
-    ai: { usedFor: string[]; neurons: number; costUsd: number; capUsd: number; notes: string[] };
+    ai: { usedFor: string[]; neurons: number; costUsd: number; capUsd: number; notes: string[]; rejected: Array<{ peerId: string; url: string; field: string; quote: string }> };
   };
 }
 
@@ -204,8 +209,21 @@ export function buildReport(a: SavedAnalysis): Report {
     cohort: {
       active: benchmark.activeCount,
       gone: benchmark.closedCount,
-      ids: a.peers.filter((p) => inCohort(p) && p.claim.status !== 'unknown').map((p) => p.id).sort(),
+      // Same set as the base rate and the funnel's "shown": no separate rule per screen.
+      ids: a.peers.filter((p) => exclusionReason(p) === null).map((p) => p.id).sort(),
     },
+    funnel: (() => {
+      const f = { found: a.peers.length, shown: 0, notSameIdea: 0, unknownFate: 0, appSearchOnly: 0, yourProduct: 0 };
+      for (const p of a.peers) {
+        const r = exclusionReason(p);
+        if (r === null) f.shown++;
+        else if (r === 'not_same_idea') f.notSameIdea++;
+        else if (r === 'unknown_status') f.unknownFate++;
+        else if (r === 'app_search_only') f.appSearchOnly++;
+        else f.yourProduct++;
+      }
+      return f;
+    })(),
     benchmark,
     notes,
     userProduct: a.userProduct,
@@ -216,7 +234,7 @@ export function buildReport(a: SavedAnalysis): Report {
       peersWithProvenStatus: a.coverage.peersWithProvenStatus,
       peersUnknown: a.coverage.peersUnknown,
       excludedFromBaseRate: a.coverage.excludedFromBaseRate,
-      ai: { usedFor: a.ai?.usedFor ?? [], neurons: a.ai?.neurons ?? 0, costUsd: a.ai?.costUsd ?? a.coverage.aiCostUsd, capUsd: a.ai?.capUsd ?? a.coverage.aiCapUsd, notes: aiNotes },
+      ai: { usedFor: a.ai?.usedFor ?? [], neurons: a.ai?.neurons ?? 0, costUsd: a.ai?.costUsd ?? a.coverage.aiCostUsd, capUsd: a.ai?.capUsd ?? a.coverage.aiCapUsd, notes: aiNotes, rejected: a.ai?.rejected ?? [] },
     },
   };
 }

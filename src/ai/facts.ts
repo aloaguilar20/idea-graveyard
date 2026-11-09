@@ -29,7 +29,13 @@ type Raw = { value?: string | null; quote?: string | null } | null | undefined;
  * Patterns first (CTA, social proof); the model adds promise and audience and may add
  * proof the patterns missed. Every AI fact must quote the page, or it is dropped.
  */
-export async function extractPageFacts(page: PageInput, ai: { client: AiClient; meter: CostMeter } | null): Promise<{ facts: PageFacts; rejected: number }> {
+export interface RejectedQuote {
+  field: string;
+  /** What the model claimed the page said. */
+  quote: string;
+}
+
+export async function extractPageFacts(page: PageInput, ai: { client: AiClient; meter: CostMeter } | null): Promise<{ facts: PageFacts; rejected: number; rejectedQuotes: RejectedQuote[] }> {
   const source = [page.title, page.description, page.h1, page.text].filter(Boolean).join(' \n ');
   const facts: PageFacts = {
     url: page.url,
@@ -42,31 +48,34 @@ export async function extractPageFacts(page: PageInput, ai: { client: AiClient; 
   if (headline) facts.promise = { value: headline.slice(0, 140), quote: headline.slice(0, 140), by: 'patterns' };
 
   let rejected = 0;
-  if (!ai) return { facts, rejected };
+  const rejectedQuotes: RejectedQuote[] = [];
+  if (!ai) return { facts, rejected, rejectedQuotes };
 
   const input = [`Title: ${page.title ?? ''}`, `Description: ${page.description ?? ''}`, `H1: ${page.h1 ?? ''}`, page.text.slice(0, 3000)].join('\n');
   const res = await ai.meter.call(ai.client, 'page_facts', { system: SYSTEM, user: input, maxTokens: 500 });
   const parsed = parseModelJson<{ promise?: Raw; audience?: Raw; primary_cta?: Raw; social_proof?: Array<{ kind?: string; quote?: string }> }>(res.text);
-  if (!parsed) return { facts, rejected };
+  if (!parsed) return { facts, rejected, rejectedQuotes };
 
-  const take = (r: Raw, opinion: boolean): Fact | undefined => {
+  const take = (r: Raw, opinion: boolean, field: string): Fact | undefined => {
     if (!r?.value || !r.quote) return undefined;
     if (!containsQuote(source, r.quote)) {
       rejected++;
+      rejectedQuotes.push({ field, quote: r.quote.slice(0, 200) });
       return undefined;
     }
     return { value: r.value.slice(0, 140), quote: r.quote.slice(0, 200), by: 'ai', ...(opinion ? { opinion: true } : {}) };
   };
-  facts.promise = take(parsed.promise, false) ?? facts.promise;
-  facts.audience = take(parsed.audience, true); // who it is for is an interpretation (R2.5)
-  facts.primaryCta = facts.primaryCta ?? take(parsed.primary_cta, false);
+  facts.promise = take(parsed.promise, false, 'promise') ?? facts.promise;
+  facts.audience = take(parsed.audience, true, 'audience'); // who it is for is an interpretation (R2.5)
+  facts.primaryCta = facts.primaryCta ?? take(parsed.primary_cta, false, 'main button');
   for (const p of parsed.social_proof ?? []) {
     if (!p.kind || !KINDS.has(p.kind) || facts.socialProof.some((f) => f.value === p.kind)) continue;
     if (!p.quote || !containsQuote(source, p.quote)) {
       rejected++;
+      if (p.quote) rejectedQuotes.push({ field: `social proof (${p.kind})`, quote: p.quote.slice(0, 200) });
       continue;
     }
     facts.socialProof.push({ value: p.kind as SocialProofKind, quote: p.quote.slice(0, 200), by: 'ai' });
   }
-  return { facts, rejected };
+  return { facts, rejected, rejectedQuotes };
 }

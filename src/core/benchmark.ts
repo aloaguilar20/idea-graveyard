@@ -66,9 +66,11 @@ export interface Recommendation {
 
 export interface PricePoint {
   peerId: string;
-  /** Monthly equivalent (yearly / 12, weekly × 52 / 12), same currency for the whole comparison. */
+  /** Monthly equivalent, only to place it on one axis. Never shown as if it were the listed price. */
   monthly: number;
   original: PriceMention;
+  /** How the page lists it, e.g. "$49 / year (≈ $4.08 / month)". */
+  listed: string;
   url: string;
 }
 
@@ -76,22 +78,40 @@ export interface PriceComparison {
   currency: string;
   alive: PricePoint[];
   closed: PricePoint[];
+  /** Listed monthly plans only (the honest range to quote): lowest and highest. */
+  aliveMonthlyRange?: { min: number; max: number; count: number };
+  closedMonthly: number[];
+  /** One-time prices, shown apart: they are a different model, not a cheaper month. */
+  oneTime: { alive: PricePoint[]; closed: PricePoint[] };
   /** Prices left out because they are in another currency or have no period. */
   leftOut: Array<{ peerId: string; reason: string }>;
   /** R5.2 spirit: both sides need 3 or more prices before this counts as a pattern. */
   enough: boolean;
 }
 
-/** A founder-facing action (review of Nov 9: "a founder doesn't know what to do with this"). */
+/** A founder-facing action (reviews of Nov 9: actionable, prioritized, measurable, about *your* product). */
 export interface Move {
   id: string;
+  /** this_week: cheap and backed; next: worth it, more work; stop: more common among the dead. */
+  horizon: 'this_week' | 'next' | 'stop';
   title: string;
   /** Counted evidence, observation language. */
   why: string;
-  /** Our suggestion for a small, cheap test. Advice, not data: the UI labels it so. */
+  /** Our suggestion for a small test. Advice, not data: the UI labels it so. */
   howToTest: string;
+  /** What to watch and when to decide. Relative to your own baseline: we invent no benchmarks. */
+  measure: string;
+  effort: 'S' | 'M' | 'L';
   strength: 'differentiator' | 'gap' | 'survivor_trait' | 'table_stakes' | 'small_sample';
+  /** Where the user's product stands, when we know it. */
+  you?: { status: 'yes' | 'no' | 'unknown'; note: string };
   supporters: Supporter[];
+}
+
+/** Shown when the measurable habits don't separate the living from the dead (R22.5b). An interpretation. */
+export interface MarketNote {
+  text: string;
+  opinion: true;
 }
 
 export interface Benchmark {
@@ -103,8 +123,11 @@ export interface Benchmark {
   gaps: Gap[];
   playbook: Recommendation[];
   priceComparison?: PriceComparison;
-  /** At most 3, in order: what to try next. */
+  /** At most 4, ordered by horizon then strength. */
   moves: Move[];
+  /** Habits both the living and the dead had: expected, not decisive. */
+  tableStakes: Array<{ trait: TraitId; label: string; activeHave: number; activeWithData: number; closedHave: number; closedWithData: number; you?: 'yes' | 'no' | 'unknown' }>;
+  marketNote?: MarketNote;
   /** "Launch playbook" when there is no user product (R22.6). */
   mode: 'gaps' | 'launch';
 }
@@ -129,6 +152,22 @@ interface TraitDef {
 
 const FREE_MODELS: ReadonlySet<PricingModel> = new Set(['free', 'freemium', 'free_trial']);
 const TRY_FREE = /\bfree\b|\btry\b|\btrial\b/i;
+/** "7-day trial", "7 days free", "Try Free for 7 Days" (storybooks.app, missed before Nov 9). */
+export const TRIAL_TEXT = /\btrial\b|\b\d+[- ]days? free\b|\bfree for \d+ days?\b/i;
+
+/**
+ * Evidence rule for yes/no traits (review of Nov 9): "yes" needs a positive sign anywhere we read;
+ * "no" needs a pricing model we actually read. A missing price is "no data", never "no".
+ */
+function trialEvidence(p: Peer, d: BenchmarkInput) {
+  const pr = d.prices[p.id];
+  const cta = d.facts[p.id]?.primaryCta;
+  const url = pr?.sourceUrl ?? d.facts[p.id]?.url ?? p.url;
+  if (pr?.model === 'free_trial') return { value: true, url, note: pr.entry?.quote ?? 'Free trial on pricing page' };
+  if (cta && TRIAL_TEXT.test(cta.value)) return { value: true, url: d.facts[p.id].url, note: `Main button: "${cta.value}"` };
+  if (pr && pr.model !== 'unknown') return { value: false, url, note: `Pricing model: ${pr.model}` };
+  return undefined;
+}
 
 const TRAITS: readonly TraitDef[] = [
   {
@@ -148,6 +187,8 @@ const TRAITS: readonly TraitDef[] = [
     label: 'offer a free way in (free plan, freemium or free trial)',
     action: 'Consider testing a free way in',
     has: (p, d) => {
+      const trial = trialEvidence(p, d);
+      if (trial?.value) return trial;
       const pr = d.prices[p.id];
       if (!pr || pr.model === 'unknown') return undefined;
       return { value: FREE_MODELS.has(pr.model), url: pr.sourceUrl ?? p.url, note: `Pricing model: ${pr.model}` };
@@ -159,13 +200,7 @@ const TRAITS: readonly TraitDef[] = [
     id: 'free_trial',
     label: 'offer a free trial',
     action: 'Consider testing a free trial',
-    has: (p, d) => {
-      const pr = d.prices[p.id];
-      const cta = d.facts[p.id]?.primaryCta;
-      if (!pr && !cta) return undefined;
-      const value = pr?.model === 'free_trial' || /\btrial\b|\bdays? free\b/i.test(cta?.value ?? '');
-      return { value, url: pr?.sourceUrl ?? d.facts[p.id]?.url ?? p.url, note: value ? (cta?.quote ?? 'Free trial on pricing page') : 'No free trial found' };
-    },
+    has: trialEvidence,
     user: (u) => (u.price || u.facts?.primaryCta ? u.price?.model === 'free_trial' || /\btrial\b/i.test(u.facts?.primaryCta?.value ?? '') : undefined),
     userNo: 'no free trial',
   },
@@ -233,6 +268,13 @@ function median(xs: number[]): number {
 }
 
 const MONTHLY: Record<string, number> = { month: 1, year: 1 / 12, week: 52 / 12 };
+const PERIOD_WORD: Record<string, string> = { month: 'month', year: 'year', week: 'week' };
+
+function listedText(e: PriceMention, monthly: number): string {
+  if (e.period === 'one_time') return `${money(e.currency, e.amount)} once`;
+  const base = `${money(e.currency, e.amount)} / ${PERIOD_WORD[e.period!]}`;
+  return e.period === 'month' ? base : `${base} (≈ ${money(e.currency, monthly)} / month)`;
+}
 
 function priceComparison(active: Peer[], gone: Peer[], input: BenchmarkInput): PriceComparison | undefined {
   const leftOut: PriceComparison['leftOut'] = [];
@@ -241,11 +283,13 @@ function priceComparison(active: Peer[], gone: Peer[], input: BenchmarkInput): P
       const pr = input.prices[p.id];
       const e = pr?.entry;
       if (!e) return [];
+      if (e.period === 'one_time') return [{ peerId: p.id, monthly: NaN, original: e, listed: listedText(e, NaN), url: pr.sourceUrl ?? p.url }];
       if (!e.period || !(e.period in MONTHLY)) {
-        leftOut.push({ peerId: p.id, reason: e.period === 'one_time' ? 'one-time price' : 'no billing period' });
+        leftOut.push({ peerId: p.id, reason: 'no billing period on the page' });
         return [];
       }
-      return [{ peerId: p.id, monthly: Math.round(e.amount * MONTHLY[e.period] * 100) / 100, original: e, url: pr.sourceUrl ?? p.url }];
+      const monthly = Math.round(e.amount * MONTHLY[e.period] * 100) / 100;
+      return [{ peerId: p.id, monthly, original: e, listed: listedText(e, monthly), url: pr.sourceUrl ?? p.url }];
     });
   const a = points(active);
   const g = points(gone);
@@ -255,14 +299,27 @@ function priceComparison(active: Peer[], gone: Peer[], input: BenchmarkInput): P
   const byCur = new Map<string, number>();
   for (const x of all) byCur.set(x.original.currency, (byCur.get(x.original.currency) ?? 0) + 1);
   const currency = [...byCur.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0][0];
-  const keep = (xs: PricePoint[]) => {
+  const keep = (xs: PricePoint[]): PricePoint[] => {
     for (const x of xs) if (x.original.currency !== currency) leftOut.push({ peerId: x.peerId, reason: `priced in ${x.original.currency}` });
     return xs.filter((x) => x.original.currency === currency).sort((x, y) => x.monthly - y.monthly || x.peerId.localeCompare(y.peerId));
   };
-  const alive = keep(a);
-  const closed = keep(g);
+  const aliveAll = keep(a);
+  const closedAll = keep(g);
+  const recurring = (x: PricePoint) => x.original.period !== 'one_time';
+  const alive = aliveAll.filter(recurring);
+  const closed = closedAll.filter(recurring);
+  const listedMonthly = alive.filter((x) => x.original.period === 'month').map((x) => x.original.amount);
   leftOut.sort((x, y) => x.peerId.localeCompare(y.peerId));
-  return { currency, alive, closed, leftOut, enough: alive.length >= MIN_SUPPORT && closed.length >= MIN_SUPPORT };
+  return {
+    currency,
+    alive,
+    closed,
+    aliveMonthlyRange: listedMonthly.length ? { min: Math.min(...listedMonthly), max: Math.max(...listedMonthly), count: listedMonthly.length } : undefined,
+    closedMonthly: closed.filter((x) => x.original.period === 'month').map((x) => x.original.amount).sort((x, y) => x - y),
+    oneTime: { alive: aliveAll.filter((x) => !recurring(x)), closed: closedAll.filter((x) => !recurring(x)) },
+    leftOut,
+    enough: alive.length >= MIN_SUPPORT && closed.length >= MIN_SUPPORT,
+  };
 }
 
 const money = (cur: string, v: number) => `${cur === 'USD' ? '$' : cur === 'EUR' ? '€' : cur === 'GBP' ? '£' : `${cur} `}${Number.isInteger(v) ? v : v.toFixed(2)}`;
@@ -277,96 +334,124 @@ function trialLength(supporters: Supporter[]): number | undefined {
   return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0];
 }
 
-const MOVE_COPY: Partial<Record<TraitId, { title: string; how: (s: Supporter[], pc?: PriceComparison) => string }>> = {
-  free_trial: {
-    title: 'Offer a free trial',
-    how: (s) => `Put a ${trialLength(s) ? `${trialLength(s)}-day` : 'short'} free trial on your entry plan for two weeks and compare how many trial users pay at the end.`,
-  },
-  public_price: {
-    title: 'Show your price on the home page',
-    how: (_s, pc) => `Put the entry price next to the main button${pc && pc.alive.length ? ` (survivors start between ${money(pc.currency, pc.alive[0].monthly)} and ${money(pc.currency, pc.alive[pc.alive.length - 1].monthly)} a month)` : ''} and compare sign-ups with the week before.`,
-  },
-  free_entry: { title: 'Give people a free way in', how: () => 'Let a first-time visitor finish one story for free before asking for payment, and count how many come back.' },
-  social_proof: { title: 'Show proof from real users', how: () => 'Add two or three testimonials or a user count near the main button and compare clicks with the week before.' },
-  try_free_cta: { title: 'Make the main button a free try', how: () => 'Change the main button to "Try it free" for two weeks and compare clicks on it.' },
-  hn_traction: { title: 'Prepare the Show HN post carefully', how: () => 'Write the post as a story about the problem, link a working demo without sign-up, and answer every comment the first day.' },
-};
-
-const PROMISE_STOP = new Set('a an the and or for of to in on with your you that their every from into by is are be it this our new more make makes made just one all any get gets help helps create creates powered using based'.split(' '));
-
-/** Messaging (R22.1 "Mensaje"): the word survivors' promises share most, compared with the dead. */
-export function promiseWord(active: Peer[], gone: Peer[], input: BenchmarkInput) {
-  const skip = new Set((input.queryWords ?? []).flatMap((w) => w.toLowerCase().split(/[^a-z]+/)).filter(Boolean));
-  const wordsOf = (p: Peer) => {
-    // The verbatim quote, never the AI's paraphrase: the word must be on the page (bug found Nov 9:
-    // the paraphrase said "personalized" where the page did not).
-    const v = input.facts[p.id]?.promise?.quote;
-    return v ? new Set(v.toLowerCase().match(/[a-z]+/g)?.filter((w) => w.length > 3 && !PROMISE_STOP.has(w) && !skip.has(w) && !skip.has(w.replace(/s$/, ''))) ?? []) : null;
-  };
-  const a = active.map((p) => ({ p, w: wordsOf(p) })).filter((x) => x.w);
-  const g = gone.map((p) => ({ p, w: wordsOf(p) })).filter((x) => x.w);
-  const freq = new Map<string, number>();
-  for (const x of a) for (const w of x.w!) freq.set(w, (freq.get(w) ?? 0) + 1);
-  const top = [...freq.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0];
-  // A shared word only means something if a clear majority of survivors use it (live run: "child", 4 of 8).
-  if (!top || top[1] < MIN_SUPPORT || top[1] / a.length < 0.6) return undefined;
-  const [word, activeHave] = top;
-  const closedHave = g.filter((x) => x.w!.has(word)).length;
-  const supporters = a.filter((x) => x.w!.has(word)).map((x) => ({ peerId: x.p.id, url: input.facts[x.p.id].url, note: input.facts[x.p.id].promise!.quote }));
-  return { word, activeHave, activeWithData: a.length, closedHave, closedWithData: g.length, supporters };
+interface MoveCopy {
+  title: string;
+  stopTitle?: string;
+  effort: Move['effort'];
+  how: (s: Supporter[], pc?: PriceComparison) => string;
+  measure: string;
 }
 
-function buildMoves(playbook: Recommendation[], gaps: Gap[], pc: PriceComparison | undefined, pw?: ReturnType<typeof promiseWord>): Move[] {
+const MOVE_COPY: Partial<Record<TraitId, MoveCopy>> = {
+  free_trial: {
+    title: 'Offer a free trial',
+    effort: 'M',
+    how: (s) => `Put a ${trialLength(s) ? `${trialLength(s)}-day` : 'short'} free trial in front of your entry plan.`,
+    measure: 'How many trial users pay when it ends. Decide after 4 weeks, against the weeks before.',
+  },
+  public_price: {
+    title: 'Show your price before sign-up',
+    effort: 'S',
+    how: () => 'Put the entry price next to the main button.',
+    measure: 'Sign-ups per 100 visitors. Decide after 2 weeks, against the 2 weeks before.',
+  },
+  free_entry: {
+    title: 'Let people try one story for free',
+    effort: 'M',
+    how: () => 'Let a first-time visitor finish one story before asking for payment.',
+    measure: 'How many free users come back in 7 days, and how many of those pay.',
+  },
+  social_proof: {
+    title: 'Show proof from real users',
+    effort: 'S',
+    how: () => 'Add two or three real testimonials or a user count near the main button.',
+    measure: 'Clicks on the main button per 100 visitors, 2 weeks against the 2 weeks before.',
+  },
+  try_free_cta: {
+    title: 'Make the main button a free try',
+    effort: 'S',
+    how: () => 'Change the main button to "Try it free".',
+    measure: 'Clicks on the main button per 100 visitors, 2 weeks against the 2 weeks before.',
+  },
+};
+
+const youOf = (t: TraitDef, user: BenchmarkInput['user']): Move['you'] => {
+  if (!user || !t.user) return undefined;
+  const v = t.user(user);
+  return v === undefined ? { status: 'unknown', note: `Not found on ${user.label}` } : v ? { status: 'yes', note: `${user.label[0].toUpperCase()}${user.label.slice(1)} already does this` } : { status: 'no', note: `${user.label[0].toUpperCase()}${user.label.slice(1)}: ${t.userNo}` };
+};
+
+function priceMove(pc: PriceComparison, user: BenchmarkInput['user']): Move | undefined {
+  const r = pc.aliveMonthlyRange;
+  if (!r || r.count < 2) return undefined;
+  const cur = pc.currency;
+  const closedM = pc.closedMonthly;
+  const oneTimeClosed = pc.oneTime.closed;
+  const parts = [`${r.count} survivors list a monthly entry plan between ${money(cur, r.min)} and ${money(cur, r.max)}.`];
+  const yearly = pc.alive.filter((x) => x.original.period !== 'month');
+  if (yearly.length) parts.push(`${yearly.length === 1 ? 'One more lists' : `${yearly.length} more list`} only a yearly plan: ${yearly.map((x) => x.listed).join(', ')}.`);
+  if (closedM.length) parts.push(`The closed ${closedM.length === 1 ? 'one' : 'ones'} with a monthly plan started at ${closedM.map((v) => money(cur, v)).join(' and ')}.`);
+  if (oneTimeClosed.length) parts.push(`${oneTimeClosed.length === 1 ? 'One' : oneTimeClosed.length} closed product charged once instead: ${oneTimeClosed.map((x) => x.listed).join(', ')}.`);
+  if (!pc.enough) parts.push('Small sample: a pattern to test, not a rule.');
+  let you: Move['you'];
+  const ue = user?.price?.entry;
+  if (user) {
+    if (!ue) you = { status: 'unknown', note: `No price found on ${user.label}` };
+    else if (ue.currency !== cur || ue.period !== 'month') you = { status: 'unknown', note: `${user.label[0].toUpperCase()}${user.label.slice(1)}: ${money(ue.currency, ue.amount)}${ue.period ? ` / ${ue.period}` : ''}, not comparable` };
+    else if (ue.amount > r.max) you = { status: 'no', note: `${user.label[0].toUpperCase()}${user.label.slice(1)}: ${money(cur, ue.amount)} / month, above the survivors` };
+    else you = { status: 'yes', note: `${user.label[0].toUpperCase()}${user.label.slice(1)}: ${money(cur, ue.amount)} / month, inside the range` };
+  }
+  return {
+    id: 'price_range',
+    horizon: 'this_week',
+    title: `Price your monthly entry plan between ${money(cur, r.min)} and ${money(cur, r.max)}`,
+    why: parts.join(' '),
+    howToTest: `Launch at ${money(cur, r.min)} a month with a yearly option.`,
+    measure: 'Paying customers per 100 sign-ups, and how many choose yearly. Decide after 4 weeks.',
+    effort: 'S',
+    strength: pc.enough ? 'differentiator' : 'small_sample',
+    you,
+    supporters: pc.alive.map((x) => ({ peerId: x.peerId, url: x.url, note: x.original.quote })),
+  };
+}
+
+function buildPlan(traits: TraitCount[], pc: PriceComparison | undefined, user: BenchmarkInput['user']) {
   const moves: Move[] = [];
-  if (pw) {
-    const aShare = pw.activeHave / pw.activeWithData;
-    const gShare = pw.closedWithData >= MIN_SUPPORT ? pw.closedHave / pw.closedWithData : null;
-    const separates = gShare !== null && aShare - gShare >= MIN_DIFFERENCE;
-    moves.push({
-      id: 'promise_word',
-      title: separates ? `Survivors put "${pw.word}" in their promise` : `"${pw.word}" is what everyone promises`,
-      why: `${pw.activeHave} of ${pw.activeWithData} survivors use "${pw.word}" in their main promise${gShare !== null ? `; ${pw.closedHave} of ${pw.closedWithData} closed products did` : ''}.`,
-      howToTest: separates
-        ? `Write two headlines, one that says concretely what "${pw.word}" means in your product and one without it, and send half your visitors to each for two weeks.`
-        : `Most of the market already says "${pw.word}". Write a headline around what only you do and compare it with a "${pw.word}" headline for two weeks.`,
-      strength: separates ? 'differentiator' : 'survivor_trait',
-      supporters: pw.supporters,
-    });
-  }
-  if (pc && pc.alive.length >= MIN_SUPPORT) {
-    const lo = pc.alive[0].monthly;
-    const hi = pc.alive[pc.alive.length - 1].monthly;
-    const closedText = pc.closed.length
-      ? ` The ${pc.closed.length} closed ${pc.closed.length === 1 ? 'one' : 'ones'} with a monthly price started at ${pc.closed.map((x) => money(pc.currency, x.monthly)).join(' and ')}.`
-      : '';
-    moves.push({
-      id: 'price_range',
-      title: `Start your entry plan between ${money(pc.currency, lo)} and ${money(pc.currency, hi)} a month`,
-      why: `That is where all ${pc.alive.length} survivors with a public monthly price in ${pc.currency} start.${closedText}${pc.enough ? '' : ' Small sample: a pattern to test, not a rule.'}`,
-      howToTest: `Launch at the low end, ${money(pc.currency, lo)}, and offer a yearly plan; check after a month how many pick each.`,
-      strength: pc.enough ? 'differentiator' : 'small_sample',
-      supporters: pc.alive.map((x) => ({ peerId: x.peerId, url: x.url, note: x.original.quote })),
-    });
-  }
-  const rank: Record<Recommendation['kind'], number> = { differentiator: 0, survivor_trait: 2, table_stakes: 3 };
-  const candidates = playbook
-    .map((r) => ({ r, isGap: gaps.some((g) => g.trait === r.trait) }))
-    .sort((a, b) => (a.isGap ? 1 : rank[a.r.kind]) - (b.isGap ? 1 : rank[b.r.kind]));
-  for (const { r, isGap } of candidates) {
-    const copy = MOVE_COPY[r.trait];
-    if (!copy) continue;
-    if (r.trait === 'public_price' && moves.some((m) => m.id === 'price_range')) continue; // same advice
-    moves.push({
-      id: r.trait,
-      title: r.kind === 'table_stakes' && !isGap ? `Don't skip: ${copy.title.toLowerCase()}` : copy.title,
-      why: [r.observation, r.contrast, r.gap].filter(Boolean).join(' '),
-      howToTest: copy.how(r.supporters, pc),
-      strength: isGap ? 'gap' : r.kind,
-      supporters: r.supporters,
-    });
-  }
-  const order: Record<Move['strength'], number> = { differentiator: 0, gap: 1, small_sample: 2, survivor_trait: 3, table_stakes: 4 };
-  return moves.sort((a, b) => order[a.strength] - order[b.strength] || a.id.localeCompare(b.id)).slice(0, 3);
+  const tableStakes: Benchmark['tableStakes'] = [];
+  const pm = pc ? priceMove(pc, user) : undefined;
+  if (pm) moves.push(pm);
+  let differentiators = 0;
+  TRAITS.forEach((t, i) => {
+    const c = traits[i];
+    if (t.recommendable === false || !c.activeWithData) return;
+    const copy = MOVE_COPY[t.id];
+    const aShare = c.activeHave / c.activeWithData;
+    const gShare = c.closedWithData >= MIN_SUPPORT ? c.closedHave / c.closedWithData : null;
+    const you = youOf(t, user);
+    const observation = `${c.activeHave} of ${c.activeWithData} survivors ${t.label}${gShare !== null ? `; ${c.closedHave} of ${c.closedWithData} closed products did` : ''}.`;
+    if (gShare !== null && aShare - gShare >= MIN_DIFFERENCE && c.activeHave >= MIN_SUPPORT && copy) {
+      differentiators++;
+      moves.push({ id: t.id, horizon: copy.effort === 'S' ? 'this_week' : 'next', title: copy.title, why: observation, howToTest: copy.how(c.supporters, pc), measure: copy.measure, effort: copy.effort, strength: 'differentiator', you, supporters: c.supporters });
+    } else if (gShare !== null && gShare - aShare >= MIN_DIFFERENCE && aShare < 0.5 && c.closedHave >= MIN_SUPPORT && copy) {
+      // More common among the dead, and rare among survivors: worth questioning, not copying.
+      const deadSupporters = c.supporters; // survivors that did it, for balance
+      moves.push({ id: `stop_${t.id}`, horizon: 'stop', title: `Don't count on: ${copy.title.toLowerCase()}`, why: observation, howToTest: 'If you already do this, keep it only if your own numbers show it working.', measure: copy.measure, effort: 'S', strength: 'survivor_trait', you, supporters: deadSupporters.length ? deadSupporters : [] });
+    } else if (gShare !== null && c.activeHave >= MIN_SUPPORT) {
+      tableStakes.push({ trait: t.id, label: t.label, activeHave: c.activeHave, activeWithData: c.activeWithData, closedHave: c.closedHave, closedWithData: c.closedWithData, you: you?.status });
+      // A table-stakes habit the user lacks is a real gap: cheap to add, expected by the market.
+      if (you?.status === 'no' && copy) {
+        moves.push({ id: t.id, horizon: 'this_week', title: copy.title, why: `${observation} Expected in this market, and ${you.note.toLowerCase().replace(/^your page: /, 'your page has ')}.`, howToTest: copy.how(c.supporters, pc), measure: copy.measure, effort: copy.effort, strength: 'gap', you, supporters: c.supporters });
+      }
+    }
+  });
+  const marketNote: MarketNote | undefined =
+    differentiators === 0
+      ? { text: 'Survivors and closed products did the same things on their pages: price, free entry, trials, proof. What decided who lasted is probably not on these pages, so put your effort where pages can\'t show it: how you reach your first users, and whether they come back.', opinion: true }
+      : undefined;
+  const order = { this_week: 0, next: 1, stop: 2 } as const;
+  const rank = { gap: 0, differentiator: 1, small_sample: 2, survivor_trait: 3, table_stakes: 4 } as const;
+  moves.sort((a, b) => order[a.horizon] - order[b.horizon] || rank[a.strength] - rank[b.strength] || a.id.localeCompare(b.id));
+  return { moves: moves.filter((m) => m.supporters.length > 0).slice(0, 4), tableStakes, marketNote };
 }
 
 export function buildBenchmark(input: BenchmarkInput): Benchmark {
@@ -456,7 +541,7 @@ export function buildBenchmark(input: BenchmarkInput): Benchmark {
     gaps,
     playbook,
     priceComparison: pc,
-    moves: buildMoves(playbook, gaps, pc, promiseWord(active, gone, input)),
+    ...buildPlan(traits, pc, user),
     mode: user ? 'gaps' : 'launch',
   };
 }

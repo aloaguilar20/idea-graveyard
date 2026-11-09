@@ -39,7 +39,7 @@ export interface DiscoveryResult {
   facts: Record<string, PageFacts>;
   /** Facts of the user's own page, when a URL was given. */
   userProduct?: { url: string; facts?: PageFacts; price?: PriceFinding; error?: string };
-  ai: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[] };
+  ai: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[]; rejected: Array<{ peerId: string; url: string; field: string; quote: string }> };
 }
 
 export interface DiscoverOptions {
@@ -230,6 +230,7 @@ export async function discover(
   const limit = options.priceActive ?? 12;
   const reader = createPageReader(ctx);
   let factsRejected = 0;
+  const rejectedQuotes: DiscoveryResult['ai']['rejected'] = [];
   if (limit > 0) {
     // Only peers judged the same idea feed the benchmark (R3.7).
     const active = peers.filter((p) => p.claim.status === 'active' && p.kind !== 'repo' && p.relevance === 'same_idea');
@@ -254,12 +255,14 @@ export async function discover(
           const r = await extractPageFacts({ url: a.url, via: 'app_store_description', title: a.name, text: a.description }, aiDeps);
           facts[p.id] = r.facts;
           factsRejected += r.rejected;
+          for (const q of r.rejectedQuotes) rejectedQuotes.push({ peerId: p.id, url: a.url, ...q });
         } else {
           const page = await reader.read(`https://${p.id}/`);
           if (!isPageRead(page)) continue;
           const r = await extractPageFacts({ ...page, via: page.via }, aiDeps);
           facts[p.id] = r.facts;
           factsRejected += r.rejected;
+          for (const q of r.rejectedQuotes) rejectedQuotes.push({ peerId: p.id, url: page.url, ...q });
         }
       } catch (e) {
         fail(failures, 'pages', reasonOf(e), 1);
@@ -283,6 +286,7 @@ export async function discover(
       const r = await extractPageFacts({ ...home, via: 'wayback' }, aiDeps);
       facts[p.id] = r.facts;
       factsRejected += r.rejected;
+      for (const q of r.rejectedQuotes) rejectedQuotes.push({ peerId: p.id, url: home.url, ...q });
       await ctx.sleep(1500);
       const pricing = await reader.readArchived(`https://${p.id}/pricing`, ts);
       const text = [home.text, isPageRead(pricing) ? pricing.text : ''].join(' \n ');
@@ -333,6 +337,6 @@ export async function discover(
     apps,
     facts,
     userProduct,
-    ai: { usedFor, costUsd: meter.spentUsd, neurons: meter.spentNeurons, capUsd: meter.capUsd, skipped: meter.skipped, errors: aiErrors },
+    ai: { usedFor, costUsd: meter.spentUsd, neurons: meter.spentNeurons, capUsd: meter.capUsd, skipped: meter.skipped, errors: aiErrors, rejected: rejectedQuotes },
   };
 }

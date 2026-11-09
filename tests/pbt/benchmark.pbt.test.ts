@@ -6,7 +6,7 @@
  */
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { buildBenchmark, passesTone, type BenchmarkInput, type BenchPrice, type PageFacts, type Peer, type StatusClaim } from '../../src/core';
+import { buildBenchmark, buildReport, passesTone, type BenchmarkInput, type BenchPrice, type PageFacts, type Peer, type StatusClaim } from '../../src/core';
 
 const claim = (status: 'active' | 'closed' | 'inactive' | 'unknown'): StatusClaim =>
   status === 'unknown'
@@ -57,6 +57,29 @@ const withUser = fc.tuple(inputArb, fc.boolean(), fc.boolean()).map(([i, proof, 
   },
 }));
 
+describe('report counts', () => {
+  it('the funnel always adds up to the products found, and the cohort is the base rate', () => {
+    fc.assert(
+      fc.property(inputArb, (input) => {
+        const peers = input.peers.map((p, i) => ({ ...p, appSearchOnly: i % 5 === 0 }));
+        const r = buildReport({
+          idea: 'x', generatedAt: '2026-11-09', terms: [], peers,
+          baseRate: { known: 0, active: 0, inactive: 0, closed: 0, acquired: 0, medianLifespanYears: null, lifespanSample: 0, enough: false, excluded: { unknown_status: 0, user_product: 0, not_same_idea: 0, app_search_only: 0 } },
+          baseRateText: '', exclusionsText: null,
+          coverage: { analyzedAt: '2026-11-09', sources: [], peersFound: peers.length, peersWithProvenStatus: 0, peersUnknown: 0, excludedFromBaseRate: 0, aiCostUsd: 0, aiCapUsd: 0.25 },
+          prices: Object.fromEntries(Object.entries(input.prices).map(([k, v]) => [k, { ...v, status: v.entry ? 'found' as const : 'not_public' as const }])),
+          facts: input.facts,
+        });
+        const f = r.funnel;
+        expect(f.shown + f.notSameIdea + f.unknownFate + f.appSearchOnly + f.yourProduct).toBe(f.found);
+        expect(r.cohort.ids.length).toBe(f.shown);
+        expect(r.cohort.active + r.cohort.gone).toBeLessThanOrEqual(f.shown);
+      }),
+      { numRuns: 200 },
+    );
+  });
+});
+
 describe('benchmark properties', () => {
   it('P9: every recommendation and gap is backed by exactly the counted active, same-idea peers', () => {
     fc.assert(
@@ -85,12 +108,12 @@ describe('benchmark properties', () => {
       fc.property(fc.oneof(inputArb, withUser), (input) => {
         const b = buildBenchmark(input);
         const byId = new Map(input.peers.map((p) => [p.id, p]));
-        expect(b.moves.length).toBeLessThanOrEqual(3);
+        expect(b.moves.length).toBeLessThanOrEqual(4);
         for (const m of b.moves) {
           expect(m.supporters.length).toBeGreaterThan(0);
           for (const s of m.supporters) {
             const p = byId.get(s.peerId)!;
-            expect(p.claim.status).toBe('active');
+            expect(p.claim.status).toBe('active'); // every move cites survivors, even "stop" moves
             expect(p.appSearchOnly).not.toBe(true);
             expect(s.url).toMatch(/^https:\/\//);
           }
@@ -100,18 +123,6 @@ describe('benchmark properties', () => {
     );
   });
 
-  it('regression: the messaging move only counts words that appear in the quoted promise', () => {
-    const peer = (id: string, status: 'active' | 'closed'): Peer => ({ id, name: id, kind: 'site', url: `https://${id}/`, matchedTerms: ['t'], relevance: 'same_idea', claim: claim(status) });
-    const fact = (id: string, value: string, quote: string): PageFacts => ({ url: `https://${id}/`, via: 'live', promise: { value, quote, by: 'ai' }, socialProof: [] });
-    const ids = ['a.com', 'b.com', 'c.com', 'd.com'];
-    const b = buildBenchmark({
-      peers: ids.map((i) => peer(i, 'active')),
-      prices: {},
-      facts: Object.fromEntries(ids.map((i) => [i, fact(i, 'Personalized stories for kids', 'Stories your child will love')])),
-    });
-    expect(b.moves.find((m) => m.id === 'promise_word')?.title ?? '').not.toContain('personalized');
-  });
-
   it('P10: no playbook or gap text uses predictive language', () => {
     fc.assert(
       fc.property(withUser, (input) => {
@@ -119,7 +130,8 @@ describe('benchmark properties', () => {
         return [
           ...b.playbook.flatMap((r) => [r.observation, r.contrast ?? '', r.gap ?? '', r.action]),
           ...b.gaps.map((g) => g.text),
-          ...b.moves.flatMap((m) => [m.title, m.why, m.howToTest]),
+          ...b.moves.flatMap((m) => [m.title, m.why, m.howToTest, m.measure, m.you?.note ?? '']),
+          b.marketNote?.text ?? '',
         ].every(passesTone);
       }),
       { numRuns: 300 },

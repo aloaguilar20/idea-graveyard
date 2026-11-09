@@ -4246,6 +4246,14 @@
       "trydreamtime.com"
     ]
   },
+  "funnel": {
+    "found": 60,
+    "shown": 18,
+    "notSameIdea": 16,
+    "unknownFate": 6,
+    "appSearchOnly": 20,
+    "yourProduct": 0
+  },
   "benchmark": {
     "activeCount": 10,
     "closedCount": 8,
@@ -4287,48 +4295,58 @@
       {
         "trait": "free_entry",
         "activeWithData": 5,
-        "activeHave": 3,
+        "activeHave": 4,
         "closedWithData": 4,
         "closedHave": 4,
         "supporters": [
           {
             "peerId": "fantasaur.com",
             "url": "https://www.fantasaur.com/",
-            "note": "Pricing model: free_trial"
+            "note": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
           },
           {
             "peerId": "oscarstories.com",
             "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
-            "note": "Pricing model: free_trial"
+            "note": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/",
+            "note": "Main button: \"Try Free for 7 Days\""
           },
           {
             "peerId": "trydreamtime.com",
             "url": "https://trydreamtime.com/",
-            "note": "Pricing model: free_trial"
+            "note": "lay · Cancel any time ⭐ Founding Member £ 7 / month Locked in for life ·"
           }
         ]
       },
       {
         "trait": "free_trial",
-        "activeWithData": 8,
-        "activeHave": 3,
-        "closedWithData": 7,
+        "activeWithData": 5,
+        "activeHave": 4,
+        "closedWithData": 4,
         "closedHave": 2,
         "supporters": [
           {
             "peerId": "fantasaur.com",
             "url": "https://www.fantasaur.com/",
-            "note": "Create a story"
+            "note": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
           },
           {
             "peerId": "oscarstories.com",
             "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
-            "note": "Download Bedtime Stories"
+            "note": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/",
+            "note": "Main button: \"Try Free for 7 Days\""
           },
           {
             "peerId": "trydreamtime.com",
             "url": "https://trydreamtime.com/",
-            "note": "Get the app"
+            "note": "lay · Cancel any time ⭐ Founding Member £ 7 / month Locked in for life ·"
           }
         ]
       },
@@ -4462,6 +4480,37 @@
     "gaps": [],
     "playbook": [
       {
+        "trait": "free_trial",
+        "kind": "differentiator",
+        "observation": "4 of 5 active peers offer a free trial.",
+        "contrast": "Only 2 of 4 closed or inactive peers did.",
+        "action": "Consider testing a free trial.",
+        "supporters": [
+          {
+            "peerId": "fantasaur.com",
+            "url": "https://www.fantasaur.com/",
+            "note": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
+          },
+          {
+            "peerId": "oscarstories.com",
+            "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+            "note": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/",
+            "note": "Main button: \"Try Free for 7 Days\""
+          },
+          {
+            "peerId": "trydreamtime.com",
+            "url": "https://trydreamtime.com/",
+            "note": "lay · Cancel any time ⭐ Founding Member £ 7 / month Locked in for life ·"
+          }
+        ],
+        "activeHave": 4,
+        "activeWithData": 5
+      },
+      {
         "trait": "public_price",
         "kind": "table_stakes",
         "observation": "5 of 8 active peers show a price on their site or store listing.",
@@ -4500,27 +4549,32 @@
       {
         "trait": "free_entry",
         "kind": "table_stakes",
-        "observation": "3 of 5 active peers offer a free way in (free plan, freemium or free trial).",
+        "observation": "4 of 5 active peers offer a free way in (free plan, freemium or free trial).",
         "contrast": "4 of 4 closed or inactive peers did too, so it does not separate them.",
         "action": "Expected in this market: consider testing a free way in.",
         "supporters": [
           {
             "peerId": "fantasaur.com",
             "url": "https://www.fantasaur.com/",
-            "note": "Pricing model: free_trial"
+            "note": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
           },
           {
             "peerId": "oscarstories.com",
             "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
-            "note": "Pricing model: free_trial"
+            "note": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/",
+            "note": "Main button: \"Try Free for 7 Days\""
           },
           {
             "peerId": "trydreamtime.com",
             "url": "https://trydreamtime.com/",
-            "note": "Pricing model: free_trial"
+            "note": "lay · Cancel any time ⭐ Founding Member £ 7 / month Locked in for life ·"
           }
         ],
-        "activeHave": 3,
+        "activeHave": 4,
         "activeWithData": 5
       }
     ],
@@ -4536,6 +4590,7 @@
             "period": "month",
             "quote": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
           },
+          "listed": "$4.08 / month",
           "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/"
         },
         {
@@ -4547,6 +4602,7 @@
             "period": "month",
             "quote": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
           },
+          "listed": "$4.95 / month",
           "url": "https://www.fantasaur.com/"
         },
         {
@@ -4558,6 +4614,7 @@
             "period": "month",
             "quote": "ary Daily reading reminders Storyteller $4.99 / month Inspire a love for re"
           },
+          "listed": "$4.99 / month",
           "url": "https://www.storybooks.app/pricing"
         },
         {
@@ -4569,6 +4626,7 @@
             "period": "month",
             "quote": ". Bee Lite Starter for curious families $ 7 / month Billed monthly 40 sto"
           },
+          "listed": "$7 / month",
           "url": "https://storybee.app/pricing"
         }
       ],
@@ -4582,6 +4640,7 @@
             "period": "month",
             "quote": "rration Start Free Most Popular Premium $9.95 per month 30 stories per mont"
           },
+          "listed": "$9.95 / month",
           "url": "https://web.archive.org/web/20251007220330/https://bedtimestories.pro/"
         },
         {
@@ -4593,17 +4652,31 @@
             "period": "month",
             "quote": "ity sharing Coming Soon Popular Creator $14.99 / month Ideal for regular cre"
           },
+          "listed": "$14.99 / month",
           "url": "https://web.archive.org/web/20260219101641/https://crazystory.xyz/"
         }
       ],
+      "aliveMonthlyRange": {
+        "min": 4.08,
+        "max": 7,
+        "count": 4
+      },
+      "closedMonthly": [
+        9.95,
+        14.99
+      ],
+      "oneTime": {
+        "alive": [],
+        "closed": []
+      },
       "leftOut": [
         {
           "peerId": "bedtimefable.ai",
-          "reason": "no billing period"
+          "reason": "no billing period on the page"
         },
         {
           "peerId": "kidtalesai.com",
-          "reason": "no billing period"
+          "reason": "no billing period on the page"
         },
         {
           "peerId": "trydreamtime.com",
@@ -4615,9 +4688,12 @@
     "moves": [
       {
         "id": "price_range",
-        "title": "Start your entry plan between $4.08 and $7 a month",
-        "why": "That is where all 4 survivors with a public monthly price in USD start. The 2 closed ones with a monthly price started at $9.95 and $14.99. Small sample: a pattern to test, not a rule.",
-        "howToTest": "Launch at the low end, $4.08, and offer a yearly plan; check after a month how many pick each.",
+        "horizon": "this_week",
+        "title": "Price your monthly entry plan between $4.08 and $7",
+        "why": "4 survivors list a monthly entry plan between $4.08 and $7. The closed ones with a monthly plan started at $9.95 and $14.99. Small sample: a pattern to test, not a rule.",
+        "howToTest": "Launch at $4.08 a month with a yearly option.",
+        "measure": "Paying customers per 100 sign-ups, and how many choose yearly. Decide after 4 weeks.",
+        "effort": "S",
         "strength": "small_sample",
         "supporters": [
           {
@@ -4643,28 +4719,62 @@
         ]
       },
       {
-        "id": "free_entry",
-        "title": "Don't skip: give people a free way in",
-        "why": "3 of 5 active peers offer a free way in (free plan, freemium or free trial). 4 of 4 closed or inactive peers did too, so it does not separate them.",
-        "howToTest": "Let a first-time visitor finish one story for free before asking for payment, and count how many come back.",
-        "strength": "table_stakes",
+        "id": "free_trial",
+        "horizon": "next",
+        "title": "Offer a free trial",
+        "why": "4 of 5 survivors offer a free trial; 2 of 4 closed products did.",
+        "howToTest": "Put a 7-day free trial in front of your entry plan.",
+        "measure": "How many trial users pay when it ends. Decide after 4 weeks, against the weeks before.",
+        "effort": "M",
+        "strength": "differentiator",
         "supporters": [
           {
             "peerId": "fantasaur.com",
             "url": "https://www.fantasaur.com/",
-            "note": "Pricing model: free_trial"
+            "note": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
           },
           {
             "peerId": "oscarstories.com",
             "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
-            "note": "Pricing model: free_trial"
+            "note": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo"
+          },
+          {
+            "peerId": "storybooks.app",
+            "url": "https://www.storybooks.app/",
+            "note": "Main button: \"Try Free for 7 Days\""
           },
           {
             "peerId": "trydreamtime.com",
             "url": "https://trydreamtime.com/",
-            "note": "Pricing model: free_trial"
+            "note": "lay · Cancel any time ⭐ Founding Member £ 7 / month Locked in for life ·"
           }
         ]
+      }
+    ],
+    "tableStakes": [
+      {
+        "trait": "public_price",
+        "label": "show a price on their site or store listing",
+        "activeHave": 5,
+        "activeWithData": 8,
+        "closedHave": 4,
+        "closedWithData": 7
+      },
+      {
+        "trait": "free_entry",
+        "label": "offer a free way in (free plan, freemium or free trial)",
+        "activeHave": 4,
+        "activeWithData": 5,
+        "closedHave": 4,
+        "closedWithData": 4
+      },
+      {
+        "trait": "social_proof",
+        "label": "show social proof (testimonials, user counts, ratings or logos)",
+        "activeHave": 3,
+        "activeWithData": 8,
+        "closedHave": 3,
+        "closedWithData": 7
       }
     ],
     "mode": "launch"
@@ -4723,7 +4833,8 @@
       "capUsd": 0.25,
       "notes": [
         "1 AI facts rejected: quote not found on the page"
-      ]
+      ],
+      "rejected": []
     }
   }
 }

@@ -10,6 +10,8 @@ export interface PriceMention {
   amount: number;
   /** "$0.50 / story": priced per unit, not a plan. */
   perUnit?: boolean;
+  /** "$49 / year · $4.08 / month": a per-month figure of a plan billed yearly. Not a monthly plan. */
+  billedYearly?: boolean;
   currency: 'USD' | 'EUR' | 'GBP';
   period?: Period;
   /** Exact surrounding text, so the price can be checked against its source. */
@@ -48,7 +50,7 @@ const PERIOD: Array<[RegExp, Period]> = [
   [/^\s*(?:\/|per|a|an|every)?\s*(?:week|wk)\b/i, 'week'],
   [/^\s*(?:\/|per|a|an|every)?\s*(?:mo|month|monthly|m)\b/i, 'month'],
   [/^\s*(?:\/|per|a|an|every)?\s*(?:yr|year|yearly|annually|annual|y)\b/i, 'year'],
-  [/^\s*(?:\/|,)?\s*(?:one[- ]time|lifetime|once)\b/i, 'one_time'],
+  [/^\s*(?:\/|,)?\s*(?:only\s+)?(?:one[- ]time|lifetime|once)\b/i, 'one_time'],
 ];
 // "per user / month": allow a short qualifier before the period.
 const QUALIFIER = /^\s*(?:\/|per)\s*(?:user|seat|member|site|editor)\s*/i;
@@ -98,6 +100,13 @@ export function extractPrices(text: string, maxMentions = 20): PriceMention[] {
     out.push(perUnit ? { amount, currency, perUnit, quote } : { amount, currency, period, quote });
     if (out.length >= maxMentions) break;
   }
+  // A per-month figure next to a yearly price that is 12× it is the same plan, billed yearly
+  // (oscarstories.com: "$49 / year $4.08 / month"). Review of Nov 9.
+  for (const m of out) {
+    if (m.period !== 'month') continue;
+    const yearly = out.find((y) => y.period === 'year' && y.currency === m.currency && Math.abs(y.amount / 12 - m.amount) <= 0.02 && (y.quote.includes(m.quote.slice(30, 50)) || m.quote.includes(String(y.amount))));
+    if (yearly) m.billedYearly = true;
+  }
   return out;
 }
 
@@ -107,12 +116,15 @@ const TRIAL = /\b(?:free trial|\d+[- ]days? (?:free )?trial|\d+[- ]days? free|tr
 export function summarizePrices(text: string, opts: { appDownloadPrice?: number; inAppMentioned?: boolean } = {}): PriceSummary {
   const mentions = extractPrices(text);
   const paid = mentions.filter((m) => m.amount > 0 && !m.perUnit);
+  // The entry is a real plan: skip per-month figures of yearly plans when the yearly price is there.
+  const plans = paid.filter((m) => !m.billedYearly);
   const freeSignal = FREE.test(text) || mentions.some((m) => m.amount === 0) || opts.appDownloadPrice === 0;
   const trialSignal = TRIAL.test(text);
   const isRecurring = (m: PriceMention) => m.period === 'week' || m.period === 'month' || m.period === 'year';
-  const recurring = paid.some(isRecurring);
+  const recurring = plans.some(isRecurring);
   // Entry price: the cheapest plan; recurring plans win over one-off amounts when both exist.
-  const entry = [...(recurring ? paid.filter(isRecurring) : paid)].sort((a, b) => a.amount - b.amount)[0];
+  const monthlyFirst = (a: PriceMention, b: PriceMention) => Number(a.period !== 'month') - Number(b.period !== 'month') || a.amount - b.amount;
+  const entry = [...(recurring ? plans.filter(isRecurring) : plans)].sort(monthlyFirst)[0];
 
   let model: PricingModel = 'unknown';
   if (opts.appDownloadPrice === 0 && paid.length === 0) model = opts.inAppMentioned || /\bin-app (?:purchase|subscription)s?\b|\bsubscription\b/i.test(text) ? 'in_app_purchases' : 'unknown';
