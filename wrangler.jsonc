@@ -20,12 +20,14 @@
       "namespace_id": "1001",
       "simple": { "limit": 30, "period": 60 }
     }
-  ]
+  ],
 
-  // Source-response cache (7-day TTL). Create it with:
-  //   npx wrangler kv namespace create CACHE
-  // and paste the returned id here, then uncomment.
-  // "kv_namespaces": [{ "binding": "CACHE", "id": "<id>" }]
+  // Source-response cache (7-day TTL) and the daily AI counter. Namespace "idea-graveyard-cache",
+  // created 2026-11-09. A namespace id is an identifier, not a secret.
+  "kv_namespaces": [{ "binding": "CACHE", "id": "a3c041166b644e1ca002fb83991f2ca4" }],
+
+  // Workers AI (REQUIREMENTS R13). No token needed inside the Worker.
+  "ai": { "binding": "AI" },
 
   // Secrets and private values (not in this public file):
   //   npx wrangler secret put GITHUB_TOKEN

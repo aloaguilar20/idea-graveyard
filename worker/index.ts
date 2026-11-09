@@ -8,6 +8,7 @@ import { Hono } from 'hono';
 export interface Env {
   ASSETS: Fetcher;
   CACHE?: KVNamespace;
+  AI?: Ai;
   RATE_LIMITER?: RateLimit;
   GITHUB_TOKEN?: string;
   CONTACT_EMAIL?: string;
@@ -34,6 +35,7 @@ app.get('/api/health', (c) =>
     bindings: {
       cache: Boolean(c.env.CACHE),
       rateLimiter: Boolean(c.env.RATE_LIMITER),
+      ai: Boolean(c.env.AI),
       githubToken: Boolean(c.env.GITHUB_TOKEN),
     },
   }),
