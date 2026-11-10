@@ -21,7 +21,7 @@ export function HowWeKnow({ report, removed, precomputed, onRestore }: { report:
   const hidden = f.found - f.shown;
   const parts = [
     f.notSameIdea && `${f.notSameIdea} were judged a different idea 🔮`,
-    f.unknownFate && `${f.unknownFate} have no clear fate`,
+    f.unknownFate && `${f.unknownFate} ${f.unknownFate === 1 ? 'has' : 'have'} no clear fate`,
     f.appSearchOnly && `${plural(f.appSearchOnly, 'is an app', 'are apps')} found only through App Store search, which lists live apps only`,
     f.yourProduct && 'one is your product',
   ].filter(Boolean) as string[];
@@ -34,7 +34,7 @@ export function HowWeKnow({ report, removed, precomputed, onRestore }: { report:
         <div>
           <h2 id="how-we-know" className="kicker" style={{ fontFamily: 'var(--sans)', fontSize: 13, fontWeight: 400 }}>How we know · Coroner's notes</h2>
           <p style={{ fontSize: 15, lineHeight: 1.55, margin: '6px 0 0' }}>
-            {f.found} products matched{hidden > 0 ? `; ${hidden} are not counted here: ${parts.join(', ')}.` : '.'} Every status is decided by written rules from dated evidence, not by the AI.
+            {f.found} products matched{hidden > 0 ? `; ${hidden} are not counted in the rate: ${parts.join(', ')}.` : '.'} Every status is decided by written rules from dated evidence, not by the AI.
             {removed > 0 && (
               <>
                 {' '}You removed {plural(removed, 'product')}. <button className="linklike" onClick={onRestore}>Put {removed === 1 ? 'it' : 'them'} back</button>
@@ -59,7 +59,7 @@ export function HowWeKnow({ report, removed, precomputed, onRestore }: { report:
           )}
           {failed.map((s) => (
             <p key={s.source} className="warn" style={{ marginTop: 8 }}>
-              {SOURCE_NAME[s.source] ?? s.source}: {(s.reason ?? '').replace(/\s*\([0-9a-f-]{36}\)/g, '').replace(/(AiError: )+/g, '')}{s.peersAffected ? ` (${plural(s.peersAffected, 'product')} not fully checked)` : ''}
+              {SOURCE_NAME[s.source] ?? s.source}: {(s.reason ?? '').replace(/\s*\([0-9a-f-]{36}\)/g, '').replace(/(AiError: )+/g, '').replace(/^Workers AI 429: Capacity temporarily exceeded, please try again\.?/, 'The AI was busy; those products were checked without it.')}{s.peersAffected ? ` (${plural(s.peersAffected, 'product')} not fully checked)` : ''}
             </p>
           ))}
           <p className="muted small" style={{ marginTop: 10 }}>
@@ -82,7 +82,7 @@ export function HowWeKnow({ report, removed, precomputed, onRestore }: { report:
             </div>
           ))}
           <p className="muted small" style={{ marginTop: 10 }}>
-            Cost: {Math.round(ai.neurons)} neurons, ${ai.costUsd.toFixed(4)} of a ${ai.capUsd.toFixed(2)} cap.
+            AI cost: {ai.costUsd < 0.01 ? 'under 1¢' : `$${ai.costUsd.toFixed(2)}`} (cap {Math.round(ai.capUsd * 100)}¢).
           </p>
         </div>
       </div>

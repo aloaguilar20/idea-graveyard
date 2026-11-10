@@ -60,7 +60,26 @@ fieldset { border: 1px solid var(--line); min-width: 0; }
 table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.data th, table.data td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; }
 table.data th { color: var(--mist); font-weight: 500; }
+/* v2 (UI review, Nov 9) */
+.stitched { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; margin: 14px 0 4px; }
+.stitch-node { display: inline-flex; align-items: center; }
+.stitch-seam { width: 18px; border-top: 2px dashed var(--ember); margin: 0 2px; }
+.stitch-pill { border: 1px solid var(--line); background: var(--crypt); border-radius: 999px; padding: 4px 11px; font-size: 13px; white-space: nowrap; }
+.stitch-pill.failed { border-color: var(--ember); }
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 34px; align-items: start; margin-top: 34px; }
+.case-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 22px; }
+.case-card { text-decoration: none; color: var(--bone); display: flex; flex-direction: column; gap: 6px; transition: border-color .15s; }
+.case-card:hover, .case-card:focus-visible { border-color: var(--candle); }
+.case-line { font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.1; }
+.sample-cert { padding: 18px 20px; }
+.cert-name { font-family: var(--serif); font-size: 26px; font-weight: 600; }
+.cert-row { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.stat { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.1; margin: 4px 0; }
+.trait-group { margin-top: 14px; }
+.trait-group.gap > ul > li { border-left: 3px solid var(--ember); padding-left: 10px; }
 @media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
   body { padding: 0; }
   .wrap { border-radius: 0; padding: 20px 18px 26px; }
   h1 { font-size: 34px; } h2 { font-size: 24px; } .lede { font-size: 17px; }

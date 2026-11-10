@@ -5,6 +5,7 @@ import type { Compare, TraitRow } from '../core/marketCompare';
 import type { Report } from '../core/report';
 import { fmtDate } from '../ui/format';
 import { AppsTable } from '../ui/components/AppsTable';
+import { Stitched } from '../ui/components/Stitched';
 
 const yes = (v?: boolean) => (v === undefined ? <span className="muted">?</span> : v ? <span style={{ color: 'var(--candle)' }} aria-label="yes">✓</span> : <span className="muted" aria-label="no">—</span>);
 const list = (keys: TraitKey[]) => keys.map((k) => TRAIT_LABEL[k]).join(', ') || '—';
@@ -26,10 +27,9 @@ function headline(c: Compare): { h1: string; lede: string } {
   if (!c.you) return { h1: `What the ${top} most-rated apps say they do, next to the other ${c.rows.length - top}.`, lede: 'Add your pitch deck or your page on Dig to see yourself in every row.' };
   const gaps = c.gaps.map((g) => g.label.toLowerCase());
   const edges = c.edges.map((g) => g.label.toLowerCase());
-  const h1 = gaps.length
-    ? `Most of the ${top} most-rated apps say they offer ${gaps.slice(0, 2).join(' and ')}; your deck doesn't.`
-    : `Your deck covers what most of the ${top} most-rated apps say they offer.`;
-  const lede = edges.length ? `You say ${edges.slice(0, 3).join(', ')}; a third or fewer of the most-rated do.` : 'None of what you say is rare among the most-rated.';
+  const g = c.gaps[0];
+  const h1 = g ? `${g.top.have} of the ${top} most-rated apps offer ${g.label.toLowerCase()}. Your deck doesn't mention ${gaps.length > 1 ? 'them, or ' + gaps.slice(1, 2).join('') : 'them'}.` : `Your deck covers what most of the ${top} most-rated apps say they offer.`;
+  const lede = edges.length ? `Where you differ: ${edges.slice(0, 4).join(', ')}. A third or fewer of the most-rated say so.` : 'None of what you say is rare among the most-rated.';
   return { h1, lede };
 }
 
@@ -38,9 +38,9 @@ function SideBySide({ c }: { c: Compare }) {
   const cols = [...c.rows.filter((r) => r.top).slice(0, 6), ...c.rows.filter((r) => !r.top).slice(0, 2)];
   const cell = { padding: '8px 10px', borderTop: '1px solid var(--line)', verticalAlign: 'top' as const, minWidth: 150 };
   const rows: Array<{ label: string; you: string; app: (r: Compare['rows'][number]) => string }> = [
-    { label: `Ratings (${c.mainStore.toUpperCase()})`, you: 'not launched', app: (r) => `${r.ratings.toLocaleString('en-US')}${r.rating ? ` · ${r.rating.toFixed(1)}★` : ''}` },
+    { label: `Ratings (${c.mainStore.toUpperCase()})`, you: 'not launched', app: (r) => (r.ratings ? `${r.ratings.toLocaleString('en-US')}${r.rating ? ` · ${r.rating.toFixed(1)}★` : ''}` : 'no ratings yet') },
     { label: 'Last update', you: '—', app: (r) => `${fmtDate(r.lastVersionAt, 'month')}${r.status === 'inactive' ? ' · Fading' : ''}` },
-    { label: 'Price', you: c.you?.price ?? '—', app: (r) => r.prices.filter((p) => p.from !== 'users in reviews').map((p) => p.text).join(' · ') || (r.prices.length ? `users say ${r.prices[0].text}` : 'not public') },
+    { label: 'Price', you: c.you?.price ?? '—', app: (r) => [...new Set(r.prices.filter((p) => p.from !== 'users in reviews').map((p) => p.text))].join(' · ') || (r.prices.length ? `users say ${r.prices[0].text}` : 'not public') },
     { label: 'Model', you: c.you?.modelText ?? '—', app: (r) => r.model },
     { label: 'Unhappy reviews', you: '—', app: (r) => (r.lowReviews ? `${r.lowReviews.low} of ${r.lowReviews.read}${r.topComplaint ? ` · most: ${r.topComplaint.label}` : ''}` : 'not read') },
     { label: 'Format', you: list(c.you?.formats ?? []), app: (r) => list(r.formats) },
@@ -80,34 +80,55 @@ function SideBySide({ c }: { c: Compare }) {
   );
 }
 
-function TraitTable({ c }: { c: Compare }) {
-  const shown = c.traits.filter((t) => t.top.have + t.rest.have > 0 || t.you);
+function TraitRows({ c, rows }: { c: Compare; rows: TraitRow[] }) {
   const quoteFor = (t: TraitRow) => c.rows.filter((r) => r.top && r.quotes[t.key]).slice(0, 2);
   return (
+    <ul className="list">
+      {rows.map((t) => (
+        <li key={t.key}>
+          <details>
+            <summary style={{ display: 'grid', gridTemplateColumns: 'minmax(150px, 1.2fr) 1fr 1fr 40px', gap: 10, alignItems: 'center', cursor: 'pointer', color: 'var(--bone)' }}>
+              <span>{t.label}</span>
+              <Count have={t.top.have} of={t.top.of} color="var(--candle)" />
+              <Count have={t.rest.have} of={t.rest.of} color="var(--stone)" />
+              <span>{yes(t.you)}</span>
+            </summary>
+            {quoteFor(t).map((r) => (
+              <div key={r.id} className="small" style={{ margin: '6px 0 0 4px' }}>“{r.quotes[t.key]}” <span className="muted">· {r.name}, App Store description</span></div>
+            ))}
+            {t.you && c.you?.quotes[t.key] && <div className="small" style={{ margin: '6px 0 0 4px', color: 'var(--candle)' }}>You: “{c.you.quotes[t.key]}”</div>}
+          </details>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Gaps first: what the most-rated say they do and you don't, then what you share, then what only you say. */
+function TraitTable({ c }: { c: Compare }) {
+  const shown = c.traits.filter((t) => t.top.have + t.rest.have > 0 || t.you);
+  const byTop = (a: TraitRow, b: TraitRow) => b.top.have - a.top.have || b.rest.have - a.rest.have;
+  const groups = c.you
+    ? [
+        { id: 'gap', title: "They do it, you don't", rows: shown.filter((t) => t.you === false && t.top.have > 0).sort(byTop) },
+        { id: 'both', title: 'You both do it', rows: shown.filter((t) => t.you && t.top.have > 0).sort(byTop) },
+        { id: 'only', title: 'Only you, among the most-rated', rows: shown.filter((t) => t.you && t.top.have === 0).sort(byTop) },
+        { id: 'rest', title: 'Only some of the others', rows: shown.filter((t) => !t.you && t.top.have === 0).sort(byTop) },
+      ].filter((g) => g.rows.length)
+    : [{ id: 'all', title: '', rows: [...shown].sort(byTop) }];
+  return (
     <div className="card">
-      <h2 style={{ fontSize: 24 }}>What the most-rated say they do, and what the rest do</h2>
-      <p className="muted small" style={{ margin: '2px 0 10px' }}>Most-rated: {c.threshold}. From each app's store description; open a row for the words it uses.</p>
-      <ul className="list">
-        {shown.map((t) => (
-          <li key={t.key}>
-            <details>
-              <summary style={{ display: 'grid', gridTemplateColumns: 'minmax(150px, 1.2fr) 1fr 1fr 40px', gap: 10, alignItems: 'center', cursor: 'pointer', color: 'var(--bone)' }}>
-                <span>{t.label}</span>
-                <Count have={t.top.have} of={t.top.of} color="var(--candle)" />
-                <Count have={t.rest.have} of={t.rest.of} color="var(--stone)" />
-                <span>{yes(t.you)}</span>
-              </summary>
-              {quoteFor(t).map((r) => (
-                <div key={r.id} className="small" style={{ margin: '6px 0 0 4px' }}>“{r.quotes[t.key]}” <span className="muted">· {r.name}, App Store description</span></div>
-              ))}
-              {t.you && c.you?.quotes[t.key] && <div className="small" style={{ margin: '6px 0 0 4px', color: 'var(--candle)' }}>You: “{c.you.quotes[t.key]}”</div>}
-            </details>
-          </li>
-        ))}
-      </ul>
-      <div className="row small muted" style={{ marginTop: 8, gap: 18 }}>
-        <span><span style={{ color: 'var(--candle)' }}>■</span> most-rated</span><span><span style={{ color: 'var(--stone)' }}>■</span> the rest</span><span>✓ your deck says it</span>
+      <h2 style={{ fontSize: 24 }}>What the most-rated say they do{c.you ? ', next to your deck' : ', and what the rest do'}</h2>
+      <p className="muted small" style={{ margin: '2px 0 4px' }}>Most-rated: {c.threshold}. From each app's store description; open a row for the words it uses.</p>
+      <div className="row small muted" style={{ gap: 18 }}>
+        <span><span style={{ color: 'var(--candle)' }}>■</span> most-rated</span><span><span style={{ color: 'var(--stone)' }}>■</span> the rest</span>{c.you && <span>✓ your deck says it</span>}
       </div>
+      {groups.map((g) => (
+        <div key={g.id} className={`trait-group ${g.id}`}>
+          {g.title && <div className="kicker" style={{ color: g.id === 'gap' ? 'var(--ember)' : g.id === 'only' ? 'var(--candle)' : undefined }}>{g.title} · {g.rows.length}</div>}
+          <TraitRows c={c} rows={g.rows} />
+        </div>
+      ))}
     </div>
   );
 }
@@ -184,15 +205,16 @@ export function ComparePage({ report, slug }: { report: Report; slug: string }) 
       <div style={{ marginTop: 26 }} className="kicker">Compare · {report.idea} · you next to {c.rows.length} listed apps · {fmtDate(report.analyzedAt)}</div>
       <h1>{h.h1}</h1>
       <p className="lede">{h.lede}</p>
-      <section style={{ marginTop: 22 }}><SideBySide c={c} /></section>
-      <section style={{ marginTop: 22 }}><AppsTable c={c} limit={25} /></section>
-      <section className="grid2" style={{ marginTop: 22, alignItems: 'start' }}>
+      <Stitched stitch={report.stitch} />
+      <section className="grid2" style={{ marginTop: 18, alignItems: 'start' }}>
         <TraitTable c={c} />
         <div className="stack">
           <Brief report={report} slug={slug} />
           <Market c={c} />
         </div>
       </section>
+      <section style={{ marginTop: 22 }}><SideBySide c={c} /></section>
+      <section style={{ marginTop: 22 }}><AppsTable c={c} limit={c.rows.length} collapsed={10} /></section>
       <p className="muted small" style={{ marginTop: 14 }}>{c.notes.join(' ')}</p>
     </>
   );

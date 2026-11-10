@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Compare, CompareRow } from '../../core/marketCompare';
 import { TRAIT_LABEL } from '../../core/appTraits';
 import { fmtDate } from '../format';
@@ -37,12 +38,13 @@ const head = { ...cell, borderTop: 0, color: 'var(--mist)', fontWeight: 500, tex
  * Every listed app of the idea at a glance, with your product as the first row: visibility, how it
  * charges (each price with where we saw it), what it is, who it is for, how users feel, and Apple's charts.
  */
-export function AppsTable({ c, onFocus, focusId, limit = 15 }: { c: Compare; onFocus?: (id: string) => void; focusId?: string; limit?: number }) {
-  const rows = c.rows.slice(0, limit);
+export function AppsTable({ c, onFocus, focusId, limit = 15, collapsed }: { c: Compare; onFocus?: (id: string) => void; focusId?: string; limit?: number; collapsed?: number }) {
+  const [all, setAll] = useState(false);
+  const rows = c.rows.slice(0, collapsed && !all ? collapsed : limit);
   const others = Object.keys(rows[0]?.byStore ?? {}).filter((s) => s !== c.mainStore);
   return (
     <div className="card" style={{ padding: '16px 18px' }}>
-      <h2 style={{ fontSize: 24 }}>The apps, side by side{c.you ? ', with yours first' : ''}</h2>
+      <h2 style={{ fontSize: 24 }}>All {c.rows.length} apps{c.you ? ', with yours first' : ''}</h2>
       <div style={{ overflowX: 'auto' }}>
         <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 1260 }}>
           <caption className="sr-only">Same-idea apps with price, model, format, audience, reviews and charts</caption>
@@ -73,7 +75,7 @@ export function AppsTable({ c, onFocus, focusId, limit = 15 }: { c: Compare; onF
                   <div className="small muted">{[r.top ? 'most-rated' : null, r.launchedYear ? `since ${r.launchedYear}` : null].filter(Boolean).join(' · ')}</div>
                 </th>
                 <td style={{ ...cell, minWidth: 150, whiteSpace: 'nowrap' }}>
-                  <span className="mono">{r.ratings.toLocaleString('en-US')}</span>{r.rating ? ` · ${r.rating.toFixed(1)}★` : ''}
+                  {r.ratings ? <><span className="mono">{r.ratings.toLocaleString('en-US')}</span>{r.rating ? ` · ${r.rating.toFixed(1)}★` : ''}</> : <span className="muted">no ratings yet</span>}
                   <div className="small muted mono">{others.map((s) => <div key={s}>{s.toUpperCase()} {(r.byStore[s] ?? 0).toLocaleString('en-US')}</div>)}</div>
                 </td>
                 <td style={{ ...cell, minWidth: 190 }}><Prices r={r} /></td>
@@ -90,6 +92,9 @@ export function AppsTable({ c, onFocus, focusId, limit = 15 }: { c: Compare; onF
           </tbody>
         </table>
       </div>
+      {collapsed && c.rows.length > collapsed && (
+        <button className="btn" style={{ marginTop: 10 }} onClick={() => setAll((v) => !v)} aria-expanded={all}>{all ? `Show the top ${collapsed}` : `Show all ${c.rows.length}`}</button>
+      )}
       <p className="muted small" style={{ marginTop: 8 }}>
         Prices: “site” and “store text” are what the app itself publishes; “users say” is what reviewers wrote, not verified; “not public” means the App Store keeps in-app prices on pages we don't read.
         Unhappy reviews: recent reviews with 3 stars or less, of those read (last 2 years). Format and ages come from each store description. Ratings measure visibility, not downloads.

@@ -6,7 +6,7 @@ import { DEFAULT_STORES } from '../sources/itunes';
 import { ApiError, remoteSteps } from '../ui/api';
 import { DigProgress } from '../ui/components/DigProgress';
 import { ProductInput, type YourProduct } from '../ui/components/ProductInput';
-import { DEMOS } from '../ui/demos';
+import { CaseCards, SampleCertificate, useDemoCards } from '../ui/components/CaseCards';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -31,6 +31,9 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
   const [progress, setProgress] = useState<Progress>();
   const [partial, setPartial] = useState<Report>();
   const [error, setError] = useState<string>();
+  const [tried, setTried] = useState(false);
+  const cards = useDemoCards();
+  const cert = cards?.find((c) => c.certificate)?.certificate;
   const [seconds, setSeconds] = useState(0);
   const started = useRef(0);
 
@@ -91,17 +94,21 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
 
   return (
     <>
-      <section style={{ marginTop: 34, maxWidth: 900 }}>
+      <section className="hero">
+      <div>
         <div className="kicker">Who tried this before, and what happened to them?</div>
-        <h1>Describe your idea. We'll find who tried it and what became of them.</h1>
-        <form className="row" style={{ marginTop: 16 }} onSubmit={(e) => (e.preventDefault(), dig())}>
+        <h1>Before you build it, see who already tried.</h1>
+        <p className="lede muted" style={{ marginBottom: 6 }}>
+          We find the products that tried your idea, check which are still running from dated sources (Hacker News, GitHub, the Wayback Machine, DNS and the App Store), and show what the survivors had in common.
+        </p>
+        <form className="row" style={{ marginTop: 16 }} onSubmit={(e) => (e.preventDefault(), setTried(true), dig())}>
           <label htmlFor="idea" className="sr-only">Your idea</label>
           <input id="idea" className="input" placeholder="e.g. AI bedtime stories for kids" value={idea} disabled={running} aria-describedby="idea-hint" onChange={(e) => (setIdea(e.target.value), setEdited(null), setIdeaFromDeck(false))} />
           <button className="btn primary" type="submit" disabled={running || !idea.trim() || !terms.length}>{running ? 'Digging…' : 'Dig ▸'}</button>
         </form>
         <div id="idea-hint" className="small" style={{ marginTop: 8, minHeight: 20 }}>
           {!running && !idea.trim() && (
-            <span style={{ color: 'var(--candle)' }}>
+            <span style={{ color: tried ? 'var(--candle)' : 'var(--mist)' }}>
               {product.kind === 'deck' ? 'Describe the idea in a few words to start the dig: what it is and who it is for.' : 'Describe the idea in a few words, or start by adding your pitch deck below.'}
             </span>
           )}
@@ -110,13 +117,6 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
             <span style={{ color: 'var(--spectral)' }}>🔮 Suggested from your deck. Edit it if it doesn't describe your product, then press Dig.</span>
           )}
         </div>
-        <div style={{ marginTop: 10, fontSize: 15 }} className="muted">
-          Or open a finished case:{' '}
-          {DEMOS.map((d, i) => (
-            <span key={d.slug}>{i > 0 && ' · '}<a href={`#/case/${d.slug}`}>{d.title}</a></span>
-          ))}
-        </div>
-
         {terms.length > 0 && (
           <div style={{ marginTop: 22 }}>
             <div className="kicker" id="terms-label">We'll search for</div>
@@ -150,7 +150,16 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
             )}
           </div>
         )}
+      </div>
+      {!progress && cert && <SampleCertificate c={cert} />}
       </section>
+
+      {!progress && cards && cards.length > 0 && (
+        <section style={{ marginTop: 26 }}>
+          <div className="kicker">Or open a finished case</div>
+          <CaseCards cards={cards} />
+        </section>
+      )}
 
       {!running && (
         <section style={{ marginTop: 22, maxWidth: 900 }}>

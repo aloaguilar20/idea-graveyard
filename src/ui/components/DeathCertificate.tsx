@@ -15,6 +15,10 @@ const KIND_TEXT: Record<Evidence['kind'], string> = {
   app_store: 'App Store listing.',
 };
 
+/** Log-like notes in plain words; the original stays in the title for the curious. */
+const plain = (n: string) =>
+  n.replace(/^Domain does not resolve.*$/, 'Domain no longer exists').replace(/^No response: .*$/, "Site doesn't answer").replace(/^Responds with HTTP (\d+).*$/, (_m, c) => (Number(c) < 400 ? 'Site answers' : `Site answers with an error (${c})`));
+
 const tagOf = (e: Evidence, today: string) => (e.url === OWN_CHECK_URL ? (e.date === today ? `${e.kind === 'dns_check' ? 'DNS' : 'HTTP'}, checked today` : e.source) : e.source);
 
 function Strength({ n }: { n: number }) {
@@ -73,7 +77,7 @@ export function DeathCertificate({ report, peer, onFocus, onRemove }: { report: 
               <li key={`${e.kind}-${e.date}-${i}`} className={seam ? 'seam' : undefined} style={{ display: 'grid', gridTemplateColumns: '108px 1fr', gap: 12, alignItems: 'baseline', borderTop: i === 0 ? 0 : undefined }}>
                 <span className="mono small" style={{ color: e.date === today ? 'var(--ember)' : 'var(--mist)' }}>{fmtDate(e.date)}</span>
                 <span style={{ fontSize: 15, lineHeight: 1.45 }}>
-                  {e.note ? (e.kind === 'post' ? `“${cleanQuote(e.note, 140)}”` : e.note) : KIND_TEXT[e.kind]}{' '}
+                  {e.note ? (e.kind === 'post' ? `“${cleanQuote(e.note, 140)}”` : plain(e.note)) : KIND_TEXT[e.kind]}{' '}
                   {e.url === OWN_CHECK_URL ? (
                     <span className="tag">{tagOf(e, today)}</span>
                   ) : (

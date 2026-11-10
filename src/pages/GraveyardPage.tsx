@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ExclusionReason } from '../core/baseRate';
 import type { Report, ReportPeer } from '../core/report';
-import { AppNicheTable, nicheHeadline } from '../ui/components/AppNiche';
-import { AppsTable } from '../ui/components/AppsTable';
+import { nicheHeadline } from '../ui/components/AppNiche';
+import { Stitched } from '../ui/components/Stitched';
 import { DeathCertificate } from '../ui/components/DeathCertificate';
 import { HowWeKnow } from '../ui/components/HowWeKnow';
 import { Lifelines } from '../ui/components/Lifelines';
@@ -101,15 +101,21 @@ export function GraveyardPage({ report, slug, precomputed, removed, onRemove, on
           {report.notes.length > 0 && <p className="muted small" style={{ maxWidth: 880 }}>{report.notes.filter((n) => /App Store/.test(n)).join(' ')}</p>}
         </>
       )}
+      <Stitched stitch={report.stitch} />
+      {view === 'web' && cohort.length >= 4 && cohort.filter((p) => p.kind === 'repo').length * 2 > cohort.length && (
+        <p className="warn" style={{ maxWidth: 880 }}>
+          {cohort.filter((p) => p.kind === 'repo').length} of {cohort.length} are code repositories, not products with a site: read this set as experiments, not as a market.
+        </p>
+      )}
       {niche && (
         <div className="row" role="tablist" aria-label="Which products" style={{ marginTop: 10, gap: 4 }}>
-          <button role="tab" className="tab" aria-selected={view === 'apps'} aria-current={view === 'apps' ? 'page' : undefined} onClick={() => (setView('apps'), setFocusId(niche.apps[0]?.id))}>App Store · {niche.count}</button>
+          <button role="tab" className="tab" aria-selected={view === 'apps'} aria-current={view === 'apps' ? 'page' : undefined} onClick={() => (setView('apps'), setFocusId(niche.apps[0]?.id))}>App Store, same idea · {niche.count}</button>
           <button role="tab" className="tab" aria-selected={view === 'web'} aria-current={view === 'web' ? 'page' : undefined} onClick={() => (setView('web'), setFocusId(firstFocus(cohort)))}>Web and code · {cohort.length}</button>
         </div>
       )}
       <div className="row" style={{ marginTop: 16 }}>
-        <a className="btn primary" href={`#/case/${slug}/moves`}>What should I do with this? ▸</a>
-        {report.compare && <a className="btn" href={`#/case/${slug}/compare`}>{report.userProduct ? 'Compare with my app' : 'Compare the apps'}</a>}
+        <a className="btn primary" href={`#/case/${slug}/moves`}>What to try first ▸</a>
+        {report.compare && <a className="btn" href={`#/case/${slug}/compare`}>{report.userProduct ? 'See me next to them' : 'Compare the apps'}</a>}
         {!report.userProduct && <a className="btn" href={`#/?idea=${encodeURIComponent(report.idea)}`}>Add my product</a>}
       </div>
 
@@ -128,7 +134,7 @@ export function GraveyardPage({ report, slug, precomputed, removed, onRemove, on
           )}
           {groups.length > 0 && (
             <details style={{ marginTop: 8 }}>
-              <summary className="small" style={{ cursor: 'pointer' }}>Not counted here ({others.length})</summary>
+              <summary className="small" style={{ cursor: 'pointer' }}>Other products found, not counted here ({others.length})</summary>
               {groups.map((g) => (
                 <div key={g.r} style={{ marginTop: 10 }}>
                   <div className="kicker" style={g.r === 'not_same_idea' ? { color: 'var(--spectral)' } : undefined}>{EXCLUDED[g.r]} · {g.peers.length}</div>
@@ -146,9 +152,32 @@ export function GraveyardPage({ report, slug, precomputed, removed, onRemove, on
           {focus ? <DeathCertificate key={focus.id} report={report} peer={focus} onFocus={open} onRemove={remove} /> : <div className="card muted">Choose a product to open its record.</div>}
         </div>
       </section>
-      {view === 'apps' && niche && (
+      {view === 'apps' && niche && report.compare && (
         <section style={{ marginTop: 22 }}>
-          {report.compare ? <AppsTable c={report.compare} onFocus={open} focusId={focus?.id} /> : <AppNicheTable niche={niche} onFocus={open} focusId={focus?.id} />}
+          <div className="stat-cards">
+            {(() => {
+              const c = report.compare!;
+              const top = c.rows[0];
+              const charted = c.market.inCharts[0];
+              const cards = [
+                top && { k: 'Most-rated', v: top.name, d: `${top.ratings.toLocaleString('en-US')} ratings in the ${c.mainStore.toUpperCase()} store` },
+                c.market.recent && { k: `Launched ${c.market.recent.years}`, v: `${c.market.recent.launched} new apps`, d: `${c.market.recent.reached100} of them ${c.market.recent.reached100 === 1 ? 'has' : 'have'} 100 ratings or more` },
+                charted
+                  ? { k: "In Apple's charts", v: charted.name, d: `#${charted.rank} ${charted.list}${charted.genreName ? ` · ${charted.genreName}` : ''} · ${charted.store.toUpperCase()}` }
+                  : c.market.chartsChecked.length ? { k: "In Apple's charts", v: 'None of them', d: `top 100 of ${[...new Set(c.market.chartsChecked.map((x) => x.genreName ?? x.list))].join(', ')}` } : undefined,
+              ].filter(Boolean) as Array<{ k: string; v: string; d: string }>;
+              return cards.map((x) => (
+                <div key={x.k} className="card">
+                  <div className="kicker">{x.k}</div>
+                  <div className="stat">{x.v}</div>
+                  <div className="small muted">{x.d}</div>
+                </div>
+              ));
+            })()}
+          </div>
+          <p style={{ marginTop: 12 }}>
+            <a href={`#/case/${slug}/compare`}>{report.userProduct ? `See all ${niche.count} next to yours ▸` : `See all ${niche.count} side by side ▸`}</a>
+          </p>
         </section>
       )}
 

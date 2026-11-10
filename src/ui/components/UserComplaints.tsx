@@ -5,7 +5,8 @@ import { fmtDate } from '../format';
 export function UserComplaints({ voice }: { voice: Voice }) {
   const themes = voice.themes.filter((t) => t.lowReviews >= 2).slice(0, 6);
   const trends = voice.apps.filter((a) => a.trend);
-  const max = Math.max(1, ...themes.map((t) => t.lowReviews));
+  // Bars are scaled to all unhappy reviews read, so 17 of 70 looks like a quarter, not a full bar.
+  const max = Math.max(1, voice.low);
   return (
     <section className="card" aria-labelledby="complaints" style={{ marginTop: 22 }}>
       <h2 id="complaints" style={{ fontSize: 26 }}>What their users complain about</h2>
@@ -27,7 +28,7 @@ export function UserComplaints({ voice }: { voice: Voice }) {
                 <span className="mono small">{t.lowReviews} of {voice.low}</span>
               </div>
               <div className="small muted" style={{ marginTop: 4 }}>
-                {t.apps.slice(0, 4).map((a) => `${a.name} ${a.count} of ${a.low}`).join(' · ')}
+                {t.apps.slice(0, 4).map((a) => `${a.name} ${a.count}`).join(' · ')} <span className="muted">(unhappy reviews that mention it)</span>
               </div>
               {t.quotes.slice(0, 2).map((q, i) => (
                 <div key={i} className="small" style={{ marginTop: 4 }}>

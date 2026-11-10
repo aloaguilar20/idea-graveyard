@@ -2,6 +2,7 @@ import type { Report } from '../core/report';
 import { HowWeKnow } from '../ui/components/HowWeKnow';
 import { MovesPlan, TableStakes } from '../ui/components/MovesPlan';
 import { UserComplaints } from '../ui/components/UserComplaints';
+import { Stitched } from '../ui/components/Stitched';
 import { cleanQuote, priceText } from '../ui/format';
 
 const LABEL = { 'your page': 'from your page', 'your pitch deck': 'from your pitch deck', 'your self-reported data': 'self-reported' } as const;
@@ -31,7 +32,7 @@ function YourProduct({ report }: { report: Report }) {
         <ul className="list small" style={{ marginTop: 8 }}>
           {u.facts?.promise && <li>Promise: “{cleanQuote(u.facts.promise.quote, 140)}”</li>}
           {u.facts?.audience && <li style={{ color: 'var(--spectral)' }}>🔮 Audience, our reading: {u.facts.audience.value}</li>}
-          {u.price?.entry ? <li>Price: {priceText(u.price.entry)} · {u.price.model.replace('_', ' ')}</li> : u.price && <li>Model: {u.price.model.replace('_', ' ')}</li>}
+          {report.compare?.you?.price ? <li>Price: {report.compare.you.price} · {report.compare.you.modelText}</li> : u.price?.entry ? <li>Price: {priceText(u.price.entry)} · {u.price.model.replace(/_/g, ' ')}</li> : u.price && <li>Model: {u.price.model.replace(/_/g, ' ')}</li>}
           {!u.facts?.promise && !u.price && <li className="muted">We found nothing we could quote.</li>}
         </ul>
       )}
@@ -45,8 +46,10 @@ export function MovesPage({ report, precomputed, removed, onRestore }: { report:
   const { read } = report.cohort;
   const v = report.voice;
   const fromVoice = b.moves.filter((m) => m.strength === 'user_complaints').length;
-  const h1 = v && fromVoice
-    ? `${v.low} unhappy reviews of ${v.apps.length} competitors point to what to try first.`
+  const firstVoice = b.moves.find((m) => m.strength === 'user_complaints');
+  const theme = firstVoice && v?.themes.find((t) => `voice_${t.theme}` === firstVoice.id);
+  const h1 = v && fromVoice && firstVoice && theme
+    ? `First test: ${firstVoice.title.charAt(0).toLowerCase()}${firstVoice.title.slice(1)}. ${theme.lowReviews} of ${v.low} unhappy competitor reviews mention ${theme.label}.`
     : b.marketNote
       ? 'Little on these pages separates the survivors from the closed.'
       : b.moves.length
@@ -68,7 +71,8 @@ export function MovesPage({ report, precomputed, removed, onRestore }: { report:
         {b.moves.length === 1 && ' One move is worth testing first, with a cheap test and a way to measure it.'}
         {b.moves.length > 1 && ` ${b.moves.length} moves are worth testing, each with a cheap test and a way to measure it.`}
       </p>
-      <section className="grid2" style={{ marginTop: 26, alignItems: 'start' }}>
+      <Stitched stitch={report.stitch} />
+      <section className="grid2" style={{ marginTop: 22, alignItems: 'start' }}>
         <MovesPlan report={report} />
         <div className="stack">
           <YourProduct report={report} />
@@ -81,9 +85,8 @@ export function MovesPage({ report, precomputed, removed, onRestore }: { report:
           <TableStakes report={report} />
           <div className="card">
             <div className="kicker">How to read this</div>
-            <p style={{ fontSize: 15, lineHeight: 1.55, margin: '6px 0 0' }}>
-              A case-control comparison, the method epidemiologists use to compare people who got sick with people who didn't. It shows what survivors had in common, not what kept them alive.
-            </p>
+            <p style={{ fontSize: 15, lineHeight: 1.55, margin: '6px 0 0' }}>Survivors vs the closed: what they had in common, not what kept them alive.</p>
+            <details className="small muted" style={{ marginTop: 6 }}><summary>Method</summary>A case-control comparison, the method epidemiologists use to compare people who got sick with people who didn't.</details>
             {report.notes.map((n) => (
               <p key={n} className="muted small" style={{ margin: '8px 0 0' }}>{n}</p>
             ))}

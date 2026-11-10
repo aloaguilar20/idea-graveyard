@@ -1,0 +1,78 @@
+import { useEffect, useState } from 'react';
+import { fmtDate } from '../format';
+
+export interface DemoCard {
+  slug: string;
+  title: string;
+  idea: string;
+  line: string;
+  analyzedAt: string;
+  stitch: string[];
+  lifelines: Array<{ s: 'a' | 'g'; from: string; to: string }>;
+  certificate?: { name: string; status: string; closure?: { start: string; end: string }; rows: Array<{ date: string; source: string; note: string }> };
+}
+
+/** The landing's finished cases: real headline numbers from public/demo/index.json (scripts/demo-index.ts). */
+export function useDemoCards(): DemoCard[] | undefined {
+  const [cards, setCards] = useState<DemoCard[]>();
+  useEffect(() => {
+    fetch('/demo/index.json')
+      .then((r) => (r.ok ? r.json() : { cards: [] }))
+      .then((d: { cards: DemoCard[] }) => setCards(d.cards))
+      .catch(() => setCards([]));
+  }, []);
+  return cards;
+}
+
+/** One thin bar per product: candle color while running, stone when gone. */
+function MiniLifelines({ rows, until }: { rows: DemoCard['lifelines']; until: string }) {
+  if (!rows.length) return null;
+  const t = (d: string) => Date.parse(d);
+  const min = Math.min(...rows.map((r) => t(r.from)));
+  const span = Math.max(1, t(until) - min);
+  return (
+    <svg viewBox="0 0 200 60" width="100%" height="60" aria-hidden="true" preserveAspectRatio="none">
+      {rows.map((r, i) => {
+        const y = 4 + (i * 52) / Math.max(1, rows.length - 1);
+        return <line key={i} x1={(200 * (t(r.from) - min)) / span} x2={(200 * (t(r.to) - min)) / span} y1={y} y2={y} stroke={r.s === 'a' ? 'var(--candle)' : 'var(--stone)'} strokeWidth={2} strokeLinecap="round" />;
+      })}
+    </svg>
+  );
+}
+
+export function CaseCards({ cards }: { cards: DemoCard[] }) {
+  return (
+    <div className="case-cards">
+      {cards.map((c) => (
+        <a key={c.slug} href={`#/case/${c.slug}`} className="card case-card">
+          <div className="kicker">{c.title}</div>
+          <div className="case-line">{c.line}</div>
+          <MiniLifelines rows={c.lifelines} until={c.analyzedAt} />
+          <div className="small muted">{c.stitch.slice(0, 5).join(' · ')}</div>
+          <div className="small" style={{ marginTop: 6, color: 'var(--link)' }}>Open the case ▸</div>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** A real record, cropped: how one fate is proven from dated sources. */
+export function SampleCertificate({ c }: { c: NonNullable<DemoCard['certificate']>; }) {
+  return (
+    <div className="card sample-cert" aria-label={`Example record: ${c.name}`}>
+      <div className="kicker" style={{ color: 'var(--ember)' }}>Death certificate · a real example</div>
+      <div className="cert-name">{c.name}</div>
+      <div className="small muted" style={{ marginBottom: 10 }}>
+        {c.status}
+        {c.closure ? ` · closed between ${fmtDate(c.closure.start, 'month')} and ${fmtDate(c.closure.end, 'month')}` : ''}
+      </div>
+      {c.rows.map((r, i) => (
+        <div key={i} className={i > 0 && c.rows[i - 1].source !== r.source ? 'cert-row seam' : 'cert-row'}>
+          <span className="mono small muted">{fmtDate(r.date)}</span>
+          <span className="small">{r.note.length > 70 ? `${r.note.slice(0, 68).replace(/\s+\S*$/, '')}…` : r.note} <span className="tag">{r.source}</span></span>
+        </div>
+      ))}
+      <div className="small muted" style={{ marginTop: 10 }}>Sources that were never meant to work together, stitched into one record.</div>
+    </div>
+  );
+}

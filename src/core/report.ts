@@ -128,6 +128,8 @@ export interface Report {
   appSearch?: AppSearchSummary;
   /** Your product next to the listed apps (prices, approach, charts, review pace). */
   compare?: Compare;
+  /** What each stitched source contributed to this case, in the order they are used (the Frankenstein ribbon). */
+  stitch: Array<{ source: string; label: string; count: number; unit: string; failed: boolean }>;
   coverage: {
     analyzedAt: IsoDate;
     sources: SourceReport[];
@@ -232,7 +234,8 @@ export function buildReport(a: SavedAnalysis): Report {
   }
 
   const notes: string[] = [];
-  if (benchmark.traits.some((t) => t.trait === 'launched_on_show_hn' && t.activeWithData > 0)) {
+  const showHnLaunches = a.peers.filter((p) => exclusionReason(p) === null && p.launch?.channel === 'show_hn').length;
+  if (showHnLaunches * 2 > a.peers.filter((p) => exclusionReason(p) === null).length) {
     notes.push('Most peers here were found by searching Show HN, so "launched on Show HN" describes how we found them, not what made them last.');
   }
   if (a.baseRate.excluded.app_search_only > 0) {
@@ -318,6 +321,22 @@ export function buildReport(a: SavedAnalysis): Report {
     appNiche,
     voice,
     appSearch: a.appSearch,
+    stitch: (() => {
+      const failed = (id: string) => sources.some((x) => x.source === id && x.state === 'failed');
+      const sum = (k: 'showHnTotal' | 'githubTotal') => a.terms.reduce((n, t) => n + (t[k] ?? 0), 0);
+      const withEv = (kind: Evidence['kind']) => a.peers.filter((p) => p.claim.evidence.some((e) => e.kind === kind)).length;
+      const rows = [
+        { source: 'show_hn', label: 'Show HN', count: sum('showHnTotal'), unit: 'posts matched' },
+        { source: 'github', label: 'GitHub', count: sum('githubTotal'), unit: 'repos matched' },
+        { source: 'wayback', label: 'Wayback', count: withEv('snapshot'), unit: 'products with captures' },
+        { source: 'http', label: 'DNS + HTTP', count: withEv('http_check'), unit: 'sites checked today' },
+        { source: 'itunes', label: 'App Store', count: a.appSearch?.kept ?? 0, unit: a.appSearch ? `of ${a.appSearch.candidates} apps kept` : 'apps' },
+        { source: 'reviews', label: 'Reviews', count: voice?.read ?? 0, unit: 'read' },
+        { source: 'deck', label: 'Your deck', count: up?.label === 'your pitch deck' ? Object.keys(up.traits?.has ?? {}).length : 0, unit: 'traits read' },
+        { source: 'ai', label: 'Workers AI', count: a.ai?.rejected?.length ?? 0, unit: 'quotes rejected' },
+      ];
+      return rows.filter((r) => r.count > 0 || r.source === 'ai' && (a.ai?.usedFor.length ?? 0) > 0).map((r) => ({ ...r, failed: failed(r.source === 'reviews' || r.source === 'deck' ? 'none' : r.source) }));
+    })(),
     compare: appNiche
       ? buildCompare({
           niche: appNiche,

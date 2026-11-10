@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && tsc -p tsconfig.worker.json && vite build",
+    "build": "tsc && tsc -p tsconfig.worker.json && tsx scripts/demo-index.ts && vite build",
     "preview": "vite preview",
     "test": "vitest",
     "test:pbt": "vitest run tests/pbt",

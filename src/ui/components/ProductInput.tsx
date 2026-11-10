@@ -43,7 +43,7 @@ export function ProductInput({ value, onChange, disabled }: { value: YourProduct
           <button role="tab" aria-selected={mode === 'deck'} className="tab" aria-current={mode === 'deck' ? 'page' : undefined} onClick={() => setMode('deck')} type="button">Not public yet: pitch deck</button>
         </div>
       </div>
-      <p className="muted small" style={{ margin: '6px 0 10px' }}>Add it and each move says where you stand against the products found.</p>
+      <p className="muted small" style={{ margin: '6px 0 10px' }}>Add your site or pitch deck to see yourself next to them.</p>
 
       {mode === 'url' ? (
         <div className="row">

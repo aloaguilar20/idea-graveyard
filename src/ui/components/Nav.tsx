@@ -15,7 +15,6 @@ export function Nav({ current, slug }: { current: Tab; slug?: string }) {
         {tab('graveyard', 'Graveyard', slug && `#/case/${slug}`)}
         {tab('compare', 'Compare', slug && `#/case/${slug}/compare`)}
         {tab('moves', 'What to do', slug && `#/case/${slug}/moves`)}
-        <span className="tab" style={{ color: 'var(--stone)' }}>Market map · soon</span>
       </div>
     </nav>
   );
