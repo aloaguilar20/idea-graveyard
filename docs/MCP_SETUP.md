@@ -1,23 +1,23 @@
-# Servidores MCP
+# MCP servers
 
-Versión 2.0 · 7 de noviembre de 2026
+Version 2.1 · November 9, 2026
 
-Estos servidores son para **desarrollar con Kiro** (investigar fuentes, auditar la UI, desplegar). La app desplegada no depende de ellos: tiene sus propios adaptadores en `src/sources/` (REQUIREMENTS §7).
+These servers are for **developing with Kiro** (researching sources, auditing the UI, deploying). The deployed app does not depend on them: it has its own adapters in `src/sources/` (REQUIREMENTS §7).
 
-Hay dos archivos, porque **`.kiro/` se publica en GitHub** (lo exigen las reglas):
+There are two files, because **`.kiro/` is published on GitHub** (the rules require it):
 
-| Archivo | Qué va | Secretos |
+| File | What goes in it | Secrets |
 |---|---|---|
-| `.kiro/settings/mcp.json` (workspace, público) | Servidores sin claves o con OAuth | Nunca |
-| `~/.kiro/settings/mcp.json` (usuario, privado) | Servidores que necesitan token | Sí |
+| `.kiro/settings/mcp.json` (workspace, public) | Servers without keys, or with OAuth | Never |
+| `~/.kiro/settings/mcp.json` (user, private) | Servers that need a token | Yes |
 
-Kiro combina los dos; si un nombre se repite, gana el workspace.
+Kiro merges both; if a name repeats, the workspace wins.
 
 ---
 
 ## 1. Workspace: `.kiro/settings/mcp.json`
 
-Reemplaza el contenido actual por esto:
+Replace the current content with this:
 
 ```json
 {
@@ -68,9 +68,9 @@ Reemplaza el contenido actual por esto:
 }
 ```
 
-## 2. Usuario: `~/.kiro/settings/mcp.json`
+## 2. User: `~/.kiro/settings/mcp.json`
 
-Agrega esto. Cambia `YOUR_GITHUB_PAT` por un token *fine-grained* de solo lectura sobre repositorios públicos, y para el repo propio, con permiso de issues y pull requests.
+Add this. Replace `YOUR_GITHUB_PAT` with a read-only *fine-grained* token over public repositories, plus issues and pull request permission on our own repo.
 
 ```json
 {
@@ -88,92 +88,103 @@ Agrega esto. Cambia `YOUR_GITHUB_PAT` por un token *fine-grained* de solo lectur
 
 ---
 
-## 3. Para qué sirve cada uno y estado
+## 3. What each one is for, and status
 
-Probado el 7 de noviembre de 2026 con una llamada real a cada servidor.
+Tested on November 7, 2026 with one real call per server.
 
-| Servidor | Prueba | Resultado | Para qué | Fase |
+| Server | Test | Result | Used for | Phase |
 |---|---|---|---|---|
-| `wayback` | `search_archives` sobre `storybooks.app` con `statuscode:200` y `collapse=digest` | ✅ 3 capturas desde el 1 jun 2023. ⚠️ `check_archive_status` falla con un error de esquema (`years.2023` llega como lista); no usarla | Investigar capturas y armar las demos; contraste con `src/sources/wayback` | F0–F2 |
-| `hackernews` | `search` "Show HN bedtime stories" | ✅ fantasaur.com, bedtime-ai.nokk.io, hushwillow.com | Show HN mientras se afinan los términos (R1, R3) | F0–F2 |
-| `github` (usuario) | `get_me` | ✅ autenticado como `aloaguilar20` | Issues, PRs y releases; repos de pares | F0–F3 |
-| `chrome-devtools` | `new_page` en example.com | ✅ | Capturas, consola, red y rendimiento; agente `ux-critic` | F1–F3 |
-| `puppeteer` | Capturas de la UI anterior | ✅ | Capturas rápidas; respaldo | F1–F3 |
-| `a11y` | `audit_webpage` en example.com con `wcag2aa` | ✅ 0 violaciones, 3 reglas pasan | Auditoría axe-core (UX_UI §7 y §9) | F1–F3 |
-| `cloudflare-docs` | Búsqueda sobre SPA con assets estáticos | ✅ | Documentación de Workers, KV, D1, R2 | F0–F2 |
-| `cloudflare-bindings` | — | ❌ No expone herramientas: falta iniciar sesión con OAuth | Crear KV, D1 y R2 desde Kiro | F0–F2 |
-| `cloudflare-observability` | — | ❌ Igual: falta OAuth | Logs del Worker desplegado | F1–F3 |
-| `app-store` | — | ⏸️ Sigue con `"disabled": true` | iTunes Search API para pares de apps móviles (R20, R22) | F1 |
-| `playwright` | — | Quitado: faltaba Chromium y duplica a `chrome-devtools` | — | — |
+| `wayback` | `search_archives` on `storybooks.app` with `statuscode:200` and `collapse=digest` | ✅ 3 captures since Jun 1, 2023. ⚠️ `check_archive_status` fails with a schema error (`years.2023` arrives as a list); don't use it | Researching captures and building demos; cross-check with `src/sources/wayback` | P0–P2 |
+| `hackernews` | `search` "Show HN bedtime stories" | ✅ fantasaur.com, bedtime-ai.nokk.io, hushwillow.com | Show HN while tuning terms (R1, R3) | P0–P2 |
+| `github` (user) | `get_me` | ✅ authenticated as `aloaguilar20` | Issues, PRs and releases; peer repos | P0–P3 |
+| `chrome-devtools` | `new_page` on example.com | ✅ | Screenshots, console, network and performance; `ux-critic` agent | P1–P3 |
+| `puppeteer` | Screenshots of the previous UI | ✅ | Quick screenshots; fallback | P1–P3 |
+| `a11y` | `audit_webpage` on example.com with `wcag2aa` | ✅ 0 violations, 3 rules pass | axe-core audit (UX_UI §7 and §9) | P1–P3 |
+| `cloudflare-docs` | Search on SPA with static assets | ✅ | Workers, KV, D1, R2 docs | P0–P2 |
+| `cloudflare-bindings` | — | ❌ Exposes no tools: OAuth sign-in missing | Creating KV, D1 and R2 from Kiro | P0–P2 |
+| `cloudflare-observability` | — | ❌ Same: OAuth missing | Logs of the deployed Worker | P1–P3 |
+| `app-store` | — | ⏸️ Still `"disabled": true` | iTunes Search API for mobile app peers (R20, R22) | P1 |
+| `playwright` | — | Removed: Chromium was missing and it duplicates `chrome-devtools` | — | — |
 
-**Pendiente del usuario:**
-- En el panel de MCP de Kiro, conectar `cloudflare-bindings` y `cloudflare-observability` para que abra el inicio de sesión de Cloudflare.
-- Cambiar `app-store` a `"disabled": false` cuando empiece la tarea 1.6a.
+**Pending for the user:**
+- In Kiro's MCP panel, connect `cloudflare-bindings` and `cloudflare-observability` so the Cloudflare sign-in opens.
+- Set `app-store` to `"disabled": false` when task 1.6a starts.
 
-## 4. En fases siguientes
+## 4. In later phases
 
-| Servidor | Fase | Nota |
+| Server | Phase | Note |
 |---|---|---|
-| `graveyard` (propio) | F2 | El endpoint `/mcp` del Worker (R16.1). Se agrega como `{"url": "https://<tu-worker>.workers.dev/mcp"}` |
-| Figma | Opcional | Solo si se diseña en Figma |
+| `graveyard` (ours) | P2 | The Worker's `/mcp` endpoint (R16.1). Added as `{"url": "https://<your-worker>.workers.dev/mcp"}` |
+| Figma | Optional | Only if we design in Figma |
 
-## 5. Comprobación después de pegar
+## 5. Check after pasting
 
-1. Abre el panel de MCP de Kiro y confirma que cada servidor aparece conectado.
-2. Pídeme: "lista las herramientas de cada MCP". Pruebo una llamada real por servidor y te digo cuál falla.
-3. Si `a11y` o `hackernews` no arrancan, se desactivan y se anota aquí; ninguno bloquea la fase 1.
+1. Open Kiro's MCP panel and confirm every server shows as connected.
+2. Ask: "list the tools of each MCP". One real call per server, reporting which fails.
+3. If `a11y` or `hackernews` don't start, disable them and note it here; none blocks phase 1.
 
-## Fuentes
+## Sources
 
-- [Kiro: configuración MCP](https://kiro.dev/docs/mcp/configuration/) · [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · [GitHub MCP Server](https://github.com/github/github-mcp-server) · [MCP de Cloudflare](https://developers.cloudflare.com/agents/model-context-protocol/) · [hn-mcp](https://github.com/devabdultech/hn-mcp) · [a11y-mcp](https://github.com/priyankark/a11y-mcp)
-- Versiones en npm el 7 de noviembre de 2026: `chrome-devtools-mcp` 1.12.0, `mcp-wayback-machine` 3.7.1, `@devabdultech/hn-mcp-server` 1.2.2, `a11y-mcp` 1.1.1
+- [Kiro: MCP configuration](https://kiro.dev/docs/mcp/configuration/) · [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · [GitHub MCP Server](https://github.com/github/github-mcp-server) · [Cloudflare MCP](https://developers.cloudflare.com/agents/model-context-protocol/) · [hn-mcp](https://github.com/devabdultech/hn-mcp) · [a11y-mcp](https://github.com/priyankark/a11y-mcp)
+- npm versions on November 7, 2026: `chrome-devtools-mcp` 1.12.0, `mcp-wayback-machine` 3.7.1, `@devabdultech/hn-mcp-server` 1.2.2, `a11y-mcp` 1.1.1
 
 ---
 
-## Anexo: el MCP propio de Idea Graveyard y su Kiro Power (9 nov 2026)
+## Annex: Idea Graveyard's own MCP and its Kiro Power (Nov 9, 2026)
 
-Lo de arriba son los MCP que usamos para **desarrollar**. Este es el MCP que Idea Graveyard **ofrece** a quien construye una app: el agente (Kiro, Claude Code, Claude Desktop) pone el modelo y la suscripción del usuario, y el servidor pone hechos de mercado con fecha y fuente. No necesita API key de modelo.
+The servers above are the ones we use to **develop**. This is the MCP that Idea Graveyard **offers** to people building an app: the agent (Kiro, Claude Code, Claude Desktop) brings the model and the user's subscription, and the server brings dated, sourced market facts. It needs no model API key.
 
-### Herramientas
+### Tools
 
-| Herramienta | Qué devuelve | Red |
+| Tool | Returns | Network |
 |---|---|---|
-| `list_cases`, `get_case` | Casos guardados: titular, nicho, tu producto, acciones sugeridas, brechas y diferencias | No |
-| `compare_apps`, `trait_quotes` | Tabla contra tu app y citas exactas de cada rasgo | No |
-| `complaints`, `market_brief` | Quejas de reseñas con citas; el brief en markdown | No |
-| `search_app_store`, `get_app` | Búsqueda por frase y tienda; ficha con rasgos y precios declarados | iTunes, en caché 7 días |
-| `get_reviews`, `get_chart` | Hasta 250 reseñas recientes con conteo por versión; rankings de Apple | iTunes, con pausas |
-| `dig`, `dig_status` | Análisis completo como trabajo de fondo (3 a 7 min); el caso se guarda en `.cache/cases/` (gitignored) | Todas las fuentes del motor |
+| `list_cases`, `get_case` | Saved cases: headline, niche, your product, suggested moves, gaps and edges | No |
+| `compare_apps`, `trait_quotes` | Table against your app, and exact quotes for each trait | No |
+| `complaints`, `market_brief` | Review complaints with quotes; the brief as markdown | No |
+| `search_app_store`, `get_app` | Search by phrase and store; listing with traits and stated prices | iTunes, cached 7 days |
+| `get_reviews`, `get_chart` | Up to 250 recent reviews with a count per version; Apple rankings | iTunes, with pauses |
+| `dig`, `dig_status` | Full analysis as a background job (3 to 7 min); the case is saved in `.cache/cases/` (gitignored) | All engine sources |
 
-Cada respuesta trae `facts` con `id`, `source`, `date` y `url`; el skill del Power exige citarlos como `[id]`.
+Every answer carries `facts` with `id`, `source`, `date` and `url`; the Power's skill requires citing them as `[id]`.
 
-### Instalar
+A case is any `<slug>.json` in `public/demo`, `.cache/cases` or the bundled `server/cases` **that has a `peers` array**. Other JSON in those folders (such as `public/demo/index.json`, the demo manifest) is ignored. If a case still fails to build, `list_cases` skips it and names it in `limits` instead of failing.
 
-```bash
-npm run power:build        # genera idea-graveyard-power/ (gitignored), portable; con -- --link también lee este repo (casos privados y .env)
-```
-
-- **Kiro:** panel Powers → Add Custom Power → Import power from a folder → `idea-graveyard-power` (carpeta visible en la raíz del repo; Kiro nombra el Power como la carpeta). Se activa con palabras como "competitors", "paywall", "pricing", "app store", "market brief".
-- **Claude Code:** el comando que imprime `power:build` (`claude mcp add idea-graveyard -e IDEA_GRAVEYARD_HOME=… -- node …/idea-graveyard-mcp.mjs`).
-- **Sin Power:** en `.kiro/settings/mcp.json` del repo de la app, `"command": "node", "args": ["…/idea-graveyard-mcp.mjs"], "env": {"IDEA_GRAVEYARD_HOME": "…/idea-graveyard"}`.
-
-Lee `CONTACT_EMAIL` y, si existen, `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_AI_TOKEN` (para leer decks y juzgar relevancia) desde el `.env` de Idea Graveyard. Sin claves de Cloudflare funciona igual, con las reglas de respaldo.
-
-### Probar
+### Install
 
 ```bash
-npx tsx scripts/mcp-smoke.ts          # cliente MCP real por stdio contra el bundle
-npx tsx scripts/mcp-smoke.ts --dig    # además, un dig completo como trabajo de fondo
+npm run power:build        # builds idea-graveyard-power/ (gitignored), portable; with -- --link it also reads this repo (private cases and .env)
 ```
 
-Resultado del 9 nov 2026: 12 herramientas; los casos responden en menos de 15 ms; `get_reviews` 1,5 s; un `dig` sin App Store terminó y su caso se abrió con `get_case`.
+- **Kiro:** Powers panel → Add Custom Power → Import power from a folder → `idea-graveyard-power` (visible folder at the repo root; Kiro names the Power after the folder). It activates on words like "competitors", "paywall", "pricing", "app store", "market brief".
+- **After a rebuild:** Kiro installs a **copy** of the folder in `~/.kiro/powers/installed/idea-graveyard-power/`, so reconnecting the server is not enough. Run `npm run power:build`, then uninstall the Power and import the folder again.
+- **Claude Code:** the command `power:build` prints (`claude mcp add idea-graveyard -e IDEA_GRAVEYARD_HOME=… -- node …/idea-graveyard-mcp.mjs`).
+- **Without the Power:** in the app repo's `.kiro/settings/mcp.json`, `"command": "node", "args": ["…/idea-graveyard-mcp.mjs"], "env": {"IDEA_GRAVEYARD_HOME": "…/idea-graveyard"}`.
 
-### Lo que aprendimos al instalarlo en Kiro (9 nov 2026)
+It reads `CONTACT_EMAIL` and, if present, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN` (to read decks and judge relevance) from Idea Graveyard's `.env`. Without Cloudflare keys it works the same, with the rule fallbacks.
 
-El cargador de Agent Plugins de Kiro (leído en la extensión `kiro.kiro-agent`) es estricto con el `mcp.json` del Power:
-- **Por servidor solo acepta `type`, `command`, `args`, `env` y `cwd`.** Cualquier otro campo, como `autoApprove`, hace que **descarte el servidor sin avisar**. Por eso el Power se instaló con sus skills pero sin herramientas.
-- `command` debe ser un nombre simple (`node`) o empezar con `./`. En `args` y `cwd` expande `${PLUGIN_ROOT}`, la carpeta instalada.
-- Arranca el servidor con `cwd` en la carpeta del Power y le pasa `PLUGIN_ROOT` y `PLUGIN_DATA` (una carpeta de datos propia). `env` no puede redefinirlas. No hay `${workspaceFolder}`.
-- El nombre del Power es el de la carpeta importada.
+### Test
 
-`scripts/build-power.mjs` falla si el servidor lleva un campo no permitido, para que no vuelva a pasar.
+```bash
+npx tsx scripts/mcp-smoke.ts          # real MCP client over stdio against the bundle; exits 1 on any unexpected result
+npx tsx scripts/mcp-smoke.ts --dig    # also a full dig as a background job
+```
+
+**Result, Nov 9, 2026 (after the fix below):** 12 tools; `list_cases` returns 6 cases; case tools answer in under 15 ms; `get_reviews` 1.5 s; `get_case` on a missing slug fails as expected; exit code 0. An earlier `dig` without App Store finished and its case opened with `get_case`.
+
+### Bug found when trying the Power in Kiro (Nov 9, 2026)
+
+- **Symptom:** `list_cases`, the tool the Power says to start with, returned `Cannot read properties of undefined (reading 'map')`.
+- **Cause:** in linked mode (`IDEA_GRAVEYARD_HOME` = this repo), `listCases` took every `*.json` in `public/demo`, including `index.json` (the demo manifest). `buildReport` threw on it, and one bad file failed the whole list. The portable build was not affected: it bundles only the demo cases.
+- **Why the smoke test missed it:** it printed `ERROR list_cases` but exited 0.
+- **Fix:** `mcp/runtime.ts` accepts only files with a `peers` array (in `listCases` and `loadCase`); `mcp/tools-case.ts` skips a case that fails and names it in `limits`; `scripts/mcp-smoke.ts` exits 1 on any unexpected error or unexpected success. Regression test: `mcp/runtime.test.ts` (fails on the old code).
+- **Not a server bug:** errors like `Expected object, received string` come from Kiro's `kiro_powers` tool validating the call before it reaches the server (the agent sent `arguments` as text). They don't reach the MCP.
+
+### What we learned installing it in Kiro (Nov 9, 2026)
+
+Kiro's Agent Plugins loader (read in the `kiro.kiro-agent` extension) is strict about the Power's `mcp.json`:
+- **Per server it accepts only `type`, `command`, `args`, `env` and `cwd`.** Any other field, such as `autoApprove`, makes it **drop the server silently**. That is why the Power first installed with its skills but no tools.
+- `command` must be a plain name (`node`) or start with `./`. In `args` and `cwd` it expands `${PLUGIN_ROOT}`, the installed folder.
+- It starts the server with `cwd` in the Power folder and passes `PLUGIN_ROOT` and `PLUGIN_DATA` (its own data folder). `env` cannot redefine them. There is no `${workspaceFolder}`.
+- The Power's name is the name of the imported folder.
+
+`scripts/build-power.mjs` fails if the server carries a field that is not allowed, so this doesn't happen again.

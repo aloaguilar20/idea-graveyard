@@ -22,7 +22,10 @@ if (portable) {
 const { tools } = await client.listTools();
 console.log(`tools (${tools.length}): ${tools.map((t) => t.name).join(', ')}`);
 
-async function call(name: string, args: Record<string, unknown>) {
+// Unexpected outcomes; the run exits 1 if any (list_cases failed on Nov 9 and the run still exited 0).
+const failures: string[] = [];
+
+async function call(name: string, args: Record<string, unknown>, expectError = false) {
   const t0 = Date.now();
   const r = (await client.callTool({ name, arguments: args })) as { isError?: boolean; content: Array<{ text?: string }> };
   const text = r.content[0]?.text ?? '';
@@ -34,6 +37,7 @@ async function call(name: string, args: Record<string, unknown>) {
     /* markdown */
   }
   console.log(`${r.isError ? 'ERROR ' : ''}${name} (${Date.now() - t0} ms): ${shown.replace(/\s+/g, ' ')}`);
+  if (Boolean(r.isError) !== expectError) failures.push(`${name} ${expectError ? 'should have failed' : 'failed'}: ${text.slice(0, 200)}`);
   return text;
 }
 
@@ -47,7 +51,7 @@ await call('search_app_store', { phrase: 'biblia para niños', store: 'mx', limi
 await call('get_app', { app_id: 705286113, stores: ['us', 'mx'] });
 await call('get_reviews', { app_id: 705286113, store: 'us', pages: 2, max_stars: 3, contains: 'pay' });
 await call('get_chart', { store: 'us', genre_id: '6016', list: 'topgrossingapplications', find_app_ids: [705286113] });
-await call('get_case', { case: 'does-not-exist' });
+await call('get_case', { case: 'does-not-exist' }, true);
 if (DIG) {
   // The job mechanism end to end: start, poll, open the saved case.
   const started = JSON.parse(await call('dig', { idea: 'Privacy-friendly web analytics', case: 'smoke-analytics', apps: false, terms: ['privacy analytics', 'web analytics'] })) as { facts: Array<{ job: string }> };
@@ -60,3 +64,8 @@ if (DIG) {
   await call('get_case', { case: 'smoke-analytics' });
 }
 await client.close();
+if (failures.length) {
+  console.error(`\nFAILED (${failures.length}):\n${failures.join('\n')}`);
+  process.exit(1);
+}
+console.log('\nAll tool calls behaved as expected.');

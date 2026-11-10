@@ -87,6 +87,15 @@ export async function readDeck(path: string, env: Record<string, string>, ai: Ai
 /** Public demos (committed) and private cases (gitignored: built from a deck, or from the MCP). */
 export const caseDirs = (root = home()) => [join(root, 'public/demo'), join(root, '.cache/cases'), bundledCases()];
 
+/** A saved analysis, not another JSON in the same folder (public/demo/index.json is the demo manifest: Nov 9 bug). */
+function isSavedAnalysis(path: string): boolean {
+  try {
+    return Array.isArray((JSON.parse(readFileSync(path, 'utf8')) as { peers?: unknown }).peers);
+  } catch {
+    return false;
+  }
+}
+
 export function listCases(root = home()): Array<{ slug: string; dir: string }> {
   const seen = new Set<string>();
   const out: Array<{ slug: string; dir: string }> = [];
@@ -94,7 +103,7 @@ export function listCases(root = home()): Array<{ slug: string; dir: string }> {
     if (!existsSync(dir)) continue;
     for (const f of readdirSync(dir)) {
       const m = /^([a-z0-9-]+)\.json$/.exec(f);
-      if (!m || f.endsWith('.report.json') || seen.has(m[1])) continue;
+      if (!m || f.endsWith('.report.json') || seen.has(m[1]) || !isSavedAnalysis(join(dir, f))) continue;
       seen.add(m[1]);
       out.push({ slug: m[1], dir });
     }
@@ -106,7 +115,7 @@ export function loadCase(slug: string, root = home()): SavedAnalysis {
   if (!/^[a-z0-9-]{1,60}$/.test(slug)) throw new Error('case must be a slug like "bible-stories-kids"');
   for (const dir of caseDirs(root)) {
     const p = join(dir, `${slug}.json`);
-    if (existsSync(p)) return JSON.parse(readFileSync(p, 'utf8')) as SavedAnalysis;
+    if (existsSync(p) && isSavedAnalysis(p)) return JSON.parse(readFileSync(p, 'utf8')) as SavedAnalysis;
   }
   throw new Error(`No case "${slug}". Use list_cases, or dig to make one.`);
 }

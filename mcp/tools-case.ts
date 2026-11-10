@@ -8,9 +8,17 @@ import { listCases, loadCase } from './runtime';
 const reportOf = (slug: string): Report => buildReport(loadCase(slug));
 
 export function listCasesTool(): ToolAnswer {
-  const facts: Fact[] = listCases().map(({ slug, dir }) => {
-    const r = reportOf(slug);
-    return {
+  // One unreadable case is skipped and named in limits; it must not hide the others.
+  const skipped: string[] = [];
+  const facts: Fact[] = listCases().flatMap(({ slug, dir }): Fact[] => {
+    let r: Report;
+    try {
+      r = reportOf(slug);
+    } catch (e) {
+      skipped.push(`Skipped case "${slug}" in ${dir}: ${(e as Error).message}`);
+      return [];
+    }
+    return [{
       id: `case:${slug}`,
       source: dir.endsWith('demo') || dir.endsWith('cases') && dir.includes('server') ? 'Idea Graveyard demo' : 'Idea Graveyard local case',
       date: r.analyzedAt,
@@ -18,9 +26,9 @@ export function listCasesTool(): ToolAnswer {
       hasYourProduct: Boolean(r.userProduct),
       listedApps: r.appNiche?.count ?? 0,
       knownFate: r.cohort.active + r.cohort.gone,
-    };
+    }];
   });
-  return { summary: `${facts.length} saved cases. Open one with get_case.`, facts };
+  return { summary: `${facts.length} saved cases. Open one with get_case.`, facts, ...(skipped.length ? { limits: skipped } : {}) };
 }
 
 export function getCaseTool(slug: string): ToolAnswer {

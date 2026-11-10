@@ -17,6 +17,18 @@ The engine, the founder flow and the Kiro pieces are built and run locally. What
 | F2. Kiro and extras | ◐ MCP and Power done; Crew and remote MCP cut |
 | Submission | ⬜ |
 
+## Next session (start here)
+
+Closed on Nov 9 with everything pushed to `main` (repo still private).
+
+1. **Decide and run the public deploy (N.1).** Needs the author's OK (public app on the author's Cloudflare account) and a check that `wrangler login` is still valid, or a deploy-only API token. Then `npm run deploy`, one live dig on the public URL, Lighthouse mobile.
+2. **Reinstall the Power** from `idea-graveyard-power/` (`npm run power:build -- --link`), uninstall the old `kiro-power`, reload Kiro, and try it in `biblicuentos-app` (N.2).
+3. **Author runs** (agents don't wait on long runs):
+   - sample-deck case: `npm run dig -- "Bible stories for kids" --apps --slug founder-sample --deck <sample deck>`, then add `founder-sample` to `src/ui/demos.ts`;
+   - stale demos: `npm run dig -- "Uptime monitoring for developers" --slug uptime-monitoring --terms "uptime monitoring,status page,website monitoring,downtime alerts"`, or drop them from the list (N.4).
+4. Then N.5 (moves tied to the deck), N.6 (Séance), N.7 (relevance speed), N.8 (docs cleanup and English).
+5. Credits: about 1,500 left on Nov 9. Keep cycles large; no waiting loops; few screenshots.
+
 ## Next, in order
 
 | # | Task | Done when | Effort |
