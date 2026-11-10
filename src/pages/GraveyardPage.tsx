@@ -114,8 +114,7 @@ export function GraveyardPage({ report, slug, precomputed, removed, onRemove, on
         </div>
       )}
       <div className="row" style={{ marginTop: 16 }}>
-        <a className="btn primary" href={`#/case/${slug}/moves`}>What to try first ▸</a>
-        {report.compare && <a className="btn" href={`#/case/${slug}/compare`}>{report.userProduct ? 'See me next to them' : 'Compare the apps'}</a>}
+        <a className="btn primary" href={report.compare ? `#/case/${slug}/compare` : `#/case/${slug}/moves`}>{report.compare ? (report.userProduct ? 'Next: see where you stand ▸' : 'Next: the competition ▸') : 'Next: what to try ▸'}</a>
         {!report.userProduct && <a className="btn" href={`#/?idea=${encodeURIComponent(report.idea)}`}>Add my product</a>}
       </div>
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { reportWithout, type SavedAnalysis } from './core/report';
 import { DigPage } from './pages/DigPage';
+import { CaseSteps, NextStep } from './ui/components/CaseSteps';
 import { GraveyardPage } from './pages/GraveyardPage';
 import { MovesPage } from './pages/MovesPage';
 import { ComparePage } from './pages/ComparePage';
@@ -92,13 +93,16 @@ export default function App() {
         <p className="warn" role="alert" style={{ marginTop: 26 }}>{loadError} <a href="#/">Start a dig</a></p>
       ) : !report ? (
         <p role="status" className="muted" style={{ marginTop: 26 }}>{slug === LIVE ? 'This live result is gone (it only lives in this tab). ' : 'Opening the case…'}{slug === LIVE && <a href="#/">Start a new dig</a>}</p>
-      ) : route.tab === 'graveyard' ? (
+      ) : null}
+      {route.tab !== 'dig' && report && !loadError && <CaseSteps report={report} slug={route.slug} current={route.tab} />}
+      {route.tab === 'dig' || loadError || !report ? null : route.tab === 'graveyard' ? (
         <GraveyardPage key={slug} report={report} slug={route.slug} precomputed={precomputed} removed={gone} onRemove={onRemove} onRestore={onRestore} />
       ) : route.tab === 'compare' ? (
         <ComparePage report={report} slug={route.slug} />
       ) : (
         <MovesPage report={report} precomputed={precomputed} removed={gone.length} onRestore={() => onRestore()} />
       )}
+      {route.tab !== 'dig' && report && !loadError && <NextStep report={report} slug={route.slug} current={route.tab} />}
     </main>
   );
 }
