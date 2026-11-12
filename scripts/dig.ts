@@ -13,6 +13,10 @@ import { makeUserAgent, type SourceContext } from '../src/sources/context';
 import { runAnalysis } from '../src/analysis/orchestrator';
 import { localSteps } from '../src/analysis/local';
 import { restClient } from '../src/ai/client';
+import { keyedGrowth } from '../src/analysis/keyed';
+import { growthTargets } from '../src/analysis/orchestrator';
+import type { AppRecord } from '../src/sources/itunes';
+import { loadGrowthKeys } from './growth-keys';
 import { deckFacts } from '../src/ai/deck';
 import { CostMeter } from '../src/ai/meter';
 import type { ProvidedProduct } from '../src/analysis/orchestrator';
@@ -98,6 +102,13 @@ const saved = await runAnalysis(localSteps({ ctx, ai }), {
     if (line !== lastLine) console.log((lastLine = line));
   },
 });
+// Keyed growth sources (YouTube, Podcast Index, Google Ads), CLI only; each is "skipped" without its key.
+if (saved.apps && Object.keys(saved.apps).length) {
+  const targets = growthTargets(saved.peers, saved.apps as unknown as Record<string, AppRecord>, today);
+  const keyed = await keyedGrowth(targets, await loadGrowthKeys(env), ctx, console.log);
+  saved.marketing = [...(saved.marketing ?? []), ...keyed.signals];
+  saved.growthCoverage = [...(saved.growthCoverage ?? []), ...keyed.coverage];
+}
 const report = buildReport(saved);
 console.log(`\n${report.headline.text}\nfunnel ${JSON.stringify(report.funnel)} · AI ${saved.ai?.neurons.toFixed(0)} neurons, $${saved.ai?.costUsd.toFixed(4)} · ${Math.round((Date.now() - t0) / 1000)} s`);
 printBenchmark(report.benchmark);

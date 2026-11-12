@@ -3,10 +3,10 @@ import { runAnalysis, type Progress } from '../analysis/orchestrator';
 import { buildReport, type Report, type SavedAnalysis } from '../core/report';
 import { appPhrases, proposeTerms } from '../core/terms';
 import { DEFAULT_STORES } from '../sources/itunes';
-import { ApiError, remoteSteps } from '../ui/api';
+import { ApiError, asUrl, remoteSteps } from '../ui/api';
 import { DigProgress } from '../ui/components/DigProgress';
-import { ProductInput, type YourProduct } from '../ui/components/ProductInput';
-import { CaseCards, SampleCertificate, useDemoCards } from '../ui/components/CaseCards';
+import { ProductInput, readPage, type YourProduct } from '../ui/components/ProductInput';
+import { CaseCards, SampleCertificate, useDemoIndex } from '../ui/components/CaseCards';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -17,14 +17,31 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
   const [newTerm, setNewTerm] = useState('');
   const [apps, setApps] = useState(true);
   const [product, setProductState] = useState<YourProduct>({ kind: 'none' });
-  const [ideaFromDeck, setIdeaFromDeck] = useState(false);
-  // A deck with a suggested idea fills an empty idea field; the user can still edit it.
-  const setProduct = (p: YourProduct) => {
+  const [ideaFrom, setIdeaFrom] = useState<'deck' | 'page' | 'headline' | null>(null);
+  const [reading, setReading] = useState(false);
+  // A deck or page with a suggested idea fills the idea field (empty, or holding the URL); the user can still edit it.
+  const setProduct = (p: YourProduct, replace = !idea.trim()) => {
     setProductState(p);
-    if (p.kind === 'deck' && p.deck.idea && !idea.trim()) {
-      setIdea(p.deck.idea.text);
-      setEdited(null);
-      setIdeaFromDeck(true);
+    if (!replace) return;
+    const head = p.kind === 'page' ? (p.page.page?.description ?? p.page.page?.h1 ?? p.page.page?.title)?.slice(0, 120) : undefined;
+    const suggested = p.kind === 'deck' ? p.deck.idea?.text : p.kind === 'page' ? (p.page.idea?.text ?? head) : undefined;
+    if (!suggested) return;
+    setIdea(suggested);
+    setEdited(null);
+    setIdeaFrom(p.kind === 'deck' ? 'deck' : p.kind === 'page' && p.page.idea ? 'page' : 'headline');
+  };
+  // UX_UI 4.1: one field for an idea or a URL. A URL is read first, and the dig waits for the user.
+  const ideaUrl = asUrl(idea);
+  const readFromField = async () => {
+    if (!ideaUrl) return;
+    setError(undefined);
+    setReading(true);
+    try {
+      setProduct(await readPage(ideaUrl), true);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setReading(false);
     }
   };
   const [running, setRunning] = useState(false);
@@ -32,12 +49,11 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
   const [partial, setPartial] = useState<Report>();
   const [error, setError] = useState<string>();
   const [tried, setTried] = useState(false);
-  const cards = useDemoCards();
-  const cert = cards?.find((c) => c.certificate)?.certificate;
+  const { cards, example: cert } = useDemoIndex();
   const [seconds, setSeconds] = useState(0);
   const started = useRef(0);
 
-  const terms = useMemo(() => edited ?? proposeTerms(idea, 4), [edited, idea]);
+  const terms = useMemo(() => (asUrl(idea) ? [] : (edited ?? proposeTerms(idea, 4))), [edited, idea]);
   const counts = new Map(partial?.terms.map((t) => [t.term, t]) ?? []);
 
   useEffect(() => {
@@ -62,10 +78,17 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         apps,
         today: today(),
         paceMs: 1500,
+        // Review pace and ad trails add 3 to 6 minutes; precomputed cases carry them (npm run growth).
+        growth: false,
         sleep,
         userUrl: product.kind === 'url' ? product.url : undefined,
-        provided: product.kind === 'deck' ? { label: 'your pitch deck', facts: product.deck.facts, price: product.deck.price, traits: product.deck.traits } : undefined,
-        seeds: product.kind === 'deck' ? product.deck.competitors?.map((c) => c.name) : undefined,
+        provided:
+          product.kind === 'deck'
+            ? { label: 'your pitch deck', facts: product.deck.facts, price: product.deck.price, traits: product.deck.traits }
+            : product.kind === 'page'
+              ? { label: 'your page', url: product.page.page?.url ?? product.url, facts: product.page.facts, price: product.page.price, traits: product.page.traits }
+              : undefined,
+        seeds: (product.kind === 'deck' ? product.deck.competitors : product.kind === 'page' ? product.page.competitors : undefined)?.map((c) => c.name),
         onUpdate: (a, p) => {
           setProgress(p);
           setPartial(buildReport(a));
@@ -101,20 +124,28 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         <p className="lede muted" style={{ marginBottom: 6 }}>
           We find the products that tried your idea, check which are still running from dated sources (Hacker News, GitHub, the Wayback Machine, DNS and the App Store), and show what the survivors had in common.
         </p>
-        <form className="row" style={{ marginTop: 16 }} onSubmit={(e) => (e.preventDefault(), setTried(true), dig())}>
+        <form className="row" style={{ marginTop: 16 }} onSubmit={(e) => (e.preventDefault(), setTried(true), ideaUrl ? readFromField() : dig())}>
           <label htmlFor="idea" className="sr-only">Your idea</label>
-          <input id="idea" className="input" placeholder="e.g. AI bedtime stories for kids" value={idea} disabled={running} aria-describedby="idea-hint" onChange={(e) => (setIdea(e.target.value), setEdited(null), setIdeaFromDeck(false))} />
-          <button className="btn primary" type="submit" disabled={running || !idea.trim() || !terms.length}>{running ? 'Digging…' : 'Dig ▸'}</button>
+          <input id="idea" className="input" placeholder="e.g. AI bedtime stories for kids, or https://your-product.com" value={idea} disabled={running || reading} aria-describedby="idea-hint" onChange={(e) => (setIdea(e.target.value), setEdited(null), setIdeaFrom(null))} />
+          {ideaUrl ? (
+            <button className="btn primary" type="submit" disabled={reading}>{reading ? 'Reading your page…' : 'Read page ▸'}</button>
+          ) : (
+            <button className="btn primary" type="submit" disabled={running || !idea.trim() || !terms.length}>{running ? 'Digging…' : 'Dig ▸'}</button>
+          )}
         </form>
         <div id="idea-hint" className="small" style={{ marginTop: 8, minHeight: 20 }}>
           {!running && !idea.trim() && (
             <span style={{ color: tried ? 'var(--candle)' : 'var(--mist)' }}>
-              {product.kind === 'deck' ? 'Describe the idea in a few words to start the dig: what it is and who it is for.' : 'Describe the idea in a few words, or start by adding your pitch deck below.'}
+              {product.kind === 'deck' || product.kind === 'page' ? 'Describe the idea in a few words to start the dig: what it is and who it is for.' : "Describe the idea in a few words, or paste your product's URL to start from your page."}
             </span>
           )}
           {!running && idea.trim() && !terms.length && <span style={{ color: 'var(--candle)' }}>Add at least one search term below.</span>}
-          {!running && ideaFromDeck && idea.trim() && (
-            <span style={{ color: 'var(--spectral)' }}>🔮 Suggested from your deck. Edit it if it doesn't describe your product, then press Dig.</span>
+          {!running && ideaUrl && !reading && <span className="muted">We'll read this page first and suggest what to search for. Nothing is searched yet.</span>}
+          {!running && !ideaUrl && (ideaFrom === 'deck' || ideaFrom === 'page') && idea.trim() && (
+            <span style={{ color: 'var(--spectral)' }}>🔮 Suggested from your {ideaFrom === 'deck' ? 'deck' : 'page'}. Edit it if it doesn't describe your product, then press Dig.</span>
+          )}
+          {!running && !ideaUrl && ideaFrom === 'headline' && idea.trim() && (
+            <span style={{ color: 'var(--candle)' }}>Taken from your page's description. Rewrite it as what the product is and who it's for, then press Dig.</span>
           )}
         </div>
         {terms.length > 0 && (
@@ -145,7 +176,8 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
             {apps && idea.trim() && (
               <p className="small muted" style={{ margin: '6px 0 0 26px' }}>
                 App Store phrases: {appPhrases(idea).map((p) => `“${p}”`).join(' · ')}
-                {product.kind === 'deck' && product.deck.competitors?.length ? ` · plus competitors named in your deck: ${product.deck.competitors.map((c) => c.name).join(', ')}` : ''} · stores {DEFAULT_STORES.map((s) => s.toUpperCase()).join(', ')}
+                {product.kind === 'deck' && product.deck.competitors?.length ? ` · plus competitors named in your deck: ${product.deck.competitors.map((c) => c.name).join(', ')}` : ''}
+                {product.kind === 'page' && product.page.competitors?.length ? ` · plus competitors named on your page: ${product.page.competitors.map((c) => c.name).join(', ')}` : ''} · stores {DEFAULT_STORES.map((s) => s.toUpperCase()).join(', ')}
               </p>
             )}
           </div>

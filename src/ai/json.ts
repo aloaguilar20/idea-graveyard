@@ -1,7 +1,7 @@
 /** Models wrap JSON in prose or code fences. Pull out the first JSON object or array and parse it. */
 export function parseModelJson<T>(text: string): T | null {
   const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text);
-  const candidate = fenced ? fenced[1] : text;
+  let candidate = fenced ? fenced[1] : text;
   const start = candidate.search(/[[{]/);
   if (start < 0) return null;
   const open = candidate[start];
@@ -17,7 +17,12 @@ export function parseModelJson<T>(text: string): T | null {
     }
     if (ch === '"') inStr = true;
     else if (ch === open) depth++;
-    else if (ch === close && --depth === 0) {
+    else if (open === '{' && ch === '}' && depth === 1 && /^\s*,\s*"/.test(candidate.slice(i + 1))) {
+      // Gemma closed the object too early and kept writing keys ({"a":1}}, "b":2}): biblicuentos.com, Nov 11.
+      // Drop the stray brace and keep reading.
+      candidate = candidate.slice(0, i) + candidate.slice(i + 1);
+      i--;
+    } else if (ch === close && --depth === 0) {
       try {
         return JSON.parse(candidate.slice(start, i + 1)) as T;
       } catch {

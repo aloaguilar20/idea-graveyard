@@ -10,6 +10,10 @@ Versión 1.1 · 9 de noviembre de 2026 · Referencia de diseño ("el norte")
 - **What to do** (reemplaza el ledger de §4.7): moves por horizonte (this week / next / stop) con esfuerzo, prueba sugerida marcada "our suggestion", medida y fuentes con fecha de lectura; "Did not separate them" (table stakes), nota de mercado 🔮 como opinión y "How to read this" (caso-control). El ledger en tabla queda fuera de F1.
 - **How we know** (§4.6) une embudo, fuentes, costo y las citas de la IA rechazadas (tachadas).
 
+1.4 (12 Nov): "How they grow" is its own step (`#/case/<slug>/grow`) between Compare and What to try, and What to try adds up to 3 moves from it (own YouTube channel, podcasts, pages for churches, a capped ad test), each counting the apps that show the habit and saying whether they are rising.
+
+1.3 (11 Nov): Compare adds "How they grow" (growth-signals spec): 24 monthly bars of written reviews per app (hatched where the feed does not reach), a "Rising" mark with its counts, and dated promotion signals (ad tags, campaign pages, Google Ads, YouTube, podcasts) with source and link, plus a table version and the sources checked. Signals are observations next to the pace, never causes.
+
 Este documento manda sobre cualquier decisión de interfaz. Si una pantalla, un componente o un texto lo contradice, se cambia la pantalla o se cambia este documento a propósito, nunca en silencio. Reemplaza a `UI_UX_DESIGN.md`, `UI_2026_IMPROVEMENTS.md` y `AUTOCRITIQUE_2026.md` (recuperables en el commit `ccbcbb05`).
 
 Requerimientos relacionados: [REQUIREMENTS.md](./REQUIREMENTS.md). Las fases ([F1], [F2], [F3]) son las mismas.

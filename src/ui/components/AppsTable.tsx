@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Compare, CompareRow } from '../../core/marketCompare';
 import { TRAIT_LABEL } from '../../core/appTraits';
-import { fmtDate } from '../format';
+import { fmtDate, youLanguages, youNoun, youRatings, youSource } from '../format';
 
 const SHORT: Record<string, string> = { stories: 'Stories', video: 'Video', audio: 'Audio', games: 'Games', coloring: 'Coloring', devotional: 'Prayers' };
 const FROM: Record<CompareRow['prices'][number]['from'], string> = { 'seller page': 'site', 'store description': 'store text', 'store listing': 'store', 'users in reviews': 'users say' };
@@ -58,14 +58,14 @@ export function AppsTable({ c, onFocus, focusId, limit = 15, collapsed }: { c: C
           <tbody>
             {c.you && (
               <tr style={{ background: 'rgba(242,176,74,.07)' }}>
-                <th scope="row" style={{ ...cell, textAlign: 'left', color: 'var(--candle)' }}>You<div className="small muted" style={{ fontWeight: 400 }}>{c.you.label === 'your pitch deck' ? 'from your pitch deck' : c.you.label}</div></th>
-                <td style={cell} className="muted">not launched</td>
+                <th scope="row" style={{ ...cell, textAlign: 'left', color: 'var(--candle)' }}>You<div className="small muted" style={{ fontWeight: 400 }}>{youSource(c.you.label)}</div></th>
+                <td style={cell} className={c.you.app ? undefined : 'muted'}>{c.you.app ? <a href={c.you.app.url} target="_blank" rel="noreferrer">{youRatings(c.you, c.mainStore)}</a> : 'not launched'}</td>
                 <td style={{ ...cell, minWidth: 190 }}>{c.you.price ? c.you.price.split(' · ').map((x) => <div key={x} style={{ whiteSpace: 'nowrap' }}>{x}</div>) : <span className="muted">—</span>}</td>
                 <td style={cell}>{c.you.modelText}</td>
                 <td style={cell}>{c.you.formats.map((k) => SHORT[k] ?? TRAIT_LABEL[k]).join(', ') || '—'}</td>
-                <td style={cell}>{c.you.ages ? `${c.you.ages.min}–${c.you.ages.max}` : '—'}</td>
-                <td style={cell}>{c.you.traits.includes('bilingual') ? '2 or more' : '—'}</td>
-                <td style={cell} className="muted" colSpan={4}>Your deck says: {c.you.traits.filter((k) => !['stories', 'video', 'audio', 'games', 'coloring', 'devotional', 'subscription', 'free_trial', 'lifetime'].includes(k)).map((k) => TRAIT_LABEL[k].toLowerCase()).join(', ') || '—'}</td>
+                <td style={cell}>{[c.you.ages ? `${c.you.ages.min}–${c.you.ages.max}` : null, c.you.app?.contentRating].filter(Boolean).join(' · ') || '—'}</td>
+                <td style={cell}>{youLanguages(c.you)}</td>
+                <td style={cell} className="muted" colSpan={4}>{youNoun(c.you.label)} says: {c.you.traits.filter((k) => !['stories', 'video', 'audio', 'games', 'coloring', 'devotional', 'subscription', 'free_trial', 'lifetime'].includes(k)).map((k) => TRAIT_LABEL[k].toLowerCase()).join(', ') || '—'}</td>
               </tr>
             )}
             {rows.map((r) => (

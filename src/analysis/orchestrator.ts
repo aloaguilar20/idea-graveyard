@@ -4,9 +4,10 @@
  * called through the Worker API), so both produce the same result. No I/O of its own.
  */
 import { buildAnalysis } from '../core/analysis';
+import { hostOf, isProhibited, registrableDomain } from '../core/hosts';
 import type { SourceReport } from '../core/coverage';
 import { groupCandidates, type Candidate } from '../core/discovery';
-import type { PageFacts } from '../core/facts';
+import type { ListedApp, PageFacts, ProductProfile } from '../core/facts';
 import type { SlimApp } from '../core/appNiche';
 import type { ReviewSample } from '../core/complaints';
 import type { AppSearchSummary, SavedAnalysis } from '../core/report';
@@ -16,7 +17,9 @@ import { extractPrices } from '../core/prices';
 import type { IsoDate, Peer } from '../core/types';
 import { DEFAULT_STORES, mergeStores, type AppRecord } from '../sources/itunes';
 import type { PriceFinding } from '../sources/pricing';
-import type { AppsOut, ChartsOut, ReadOut, RelevanceOut, ReviewsOut, SearchOut, StepFailure, UserOut } from './steps';
+import type { AdTrailOut, AppsOut, ChartsOut, ReadOut, RelevanceOut, ReviewsOut, SearchOut, StepFailure, UserOut, VelocityOut } from './steps';
+import type { GrowthCoverage, MarketingSignal } from '../core/adtrail';
+import type { VelocitySample } from '../core/velocity';
 import type { ChartSnapshot } from '../sources/charts';
 import { appPeer } from './steps';
 
@@ -30,9 +33,11 @@ export interface Steps {
   apps(phrases: string[], store: string, seeds: string[]): Promise<AppsOut>;
   reviews(appIds: number[], stores: string[]): Promise<ReviewsOut>;
   charts(store: string, genreIds: string[]): Promise<ChartsOut>;
+  velocity(appId: number, store: string): Promise<VelocityOut>;
+  adTrail(target: { appId: number; site: string }): Promise<AdTrailOut>;
 }
 
-export type Stage = 'search' | 'apps' | 'check' | 'relevance' | 'read' | 'ghost' | 'user' | 'reviews' | 'done';
+export type Stage = 'search' | 'apps' | 'check' | 'relevance' | 'read' | 'ghost' | 'user' | 'reviews' | 'growth' | 'done';
 
 export interface Progress {
   stage: Stage;
@@ -47,10 +52,15 @@ export interface Progress {
 /** Facts given by the user instead of a public page (R2.7 form, R2.8 coding agent, R2.9 pitch deck). */
 export interface ProvidedProduct {
   label: 'your page' | 'your pitch deck' | 'your self-reported data';
+  /** The page the facts were read from, when the user gave a URL and we read it before the dig. */
+  url?: string;
   facts?: PageFacts;
   /** Same trait patterns as the apps (appTraits), so you are compared like for like. */
   traits?: Traits;
   price?: { model: PriceFinding['model']; entry?: PriceFinding['entry']; mentions?: PriceFinding['entry'][]; source?: { url: string } };
+  profile?: ProductProfile;
+  app?: ListedApp;
+  googlePlay?: string[];
 }
 
 export interface RunOptions {
@@ -72,12 +82,35 @@ export interface RunOptions {
   paceMs?: number;
   sleep: (ms: number) => Promise<void>;
   onUpdate?: (partial: SavedAnalysis, progress: Progress) => void;
+  /** Review pace and ad signals of the top apps (default on when `apps`). */
+  growth?: boolean;
 }
 
 export const MAX_APP_PEERS = 40;
 const RELEVANCE_BATCH = 60;
 const MAX_APP_CANDIDATES = 240;
 const REVIEW_APPS = 10;
+export const GROWTH_APPS = 10;
+
+/**
+ * Apps for the growth signals (growth-signals G1): the 6 most-rated same-idea apps, then up to 4
+ * launched in the last 3 years, by ratings. The site is the developer's (sellerUrl), never Apple's.
+ */
+export function growthTargets(peers: readonly Peer[], apps: Readonly<Record<string, Pick<AppRecord, 'id' | 'name' | 'developer' | 'sellerUrl' | 'reviews' | 'releasedAt' | 'byStore'>>>, today: IsoDate, max = GROWTH_APPS): Array<{ appId: number; name: string; developer: string; site?: string }> {
+  const ratings = (a: { reviews?: number; byStore?: Record<string, { ratings?: number }> }) => Math.max(a.reviews ?? 0, ...Object.values(a.byStore ?? {}).map((x) => x.ratings ?? 0));
+  const same = peers
+    .filter((p) => p.kind === 'app' && p.relevance === 'same_idea' && !p.isUserProduct && apps[p.id])
+    .map((p) => apps[p.id])
+    .sort((a, b) => ratings(b) - ratings(a) || a.id - b.id);
+  const cutoff = `${Number(today.slice(0, 4)) - 3}${today.slice(4)}`;
+  const top = same.slice(0, 6);
+  const recent = same.filter((a) => !top.includes(a) && (a.releasedAt ?? '') >= cutoff).slice(0, Math.max(0, max - top.length));
+  return [...top, ...recent].map((a) => {
+    const host = a.sellerUrl ? hostOf(a.sellerUrl) : null;
+    const site = host && !host.endsWith('apple.com') && !isProhibited(host) ? a.sellerUrl : undefined;
+    return { appId: a.id, name: a.name, developer: a.developer, site };
+  });
+}
 
 export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAnalysis> {
   const cap = o.aiCapUsd ?? 0.25;
@@ -116,8 +149,24 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   const appVerdicts = new Map<string, RelevanceOut['verdicts'][string]>();
   const reviews: ReviewSample[] = [];
   const charts: ChartSnapshot[] = [];
+  const velocity: VelocitySample[] = [];
+  const marketing: MarketingSignal[] = [];
+  const growthCoverage: GrowthCoverage[] = [];
 
+  // R2.2: your own site or app can turn up in the search; it is "your product", never a peer in the base rate.
+  const yourDomain = (() => {
+    const h = hostOf(o.provided?.url || o.userUrl || '');
+    return h ? registrableDomain(h) : undefined;
+  })();
+  const markYou = () => {
+    const appId = o.provided?.app?.id ?? userProduct?.app?.id;
+    for (const p of peers) {
+      const h = p.kind === 'site' ? hostOf(p.url) : null;
+      if ((appId && p.id === `app:${appId}`) || (yourDomain && h && registrableDomain(h) === yourDomain)) p.isUserProduct = true;
+    }
+  };
   const snapshot = (): SavedAnalysis => {
+    markYou();
     const sources: SourceReport[] = [...new Set<SourceReport['source']>(['show_hn', 'github', 'wayback', 'http', 'dns', ...(o.apps ? (['itunes'] as const) : []), 'pages', 'ai'])].map((source) => {
       const f = failures.get(source as StepFailure['source']);
       return f ? { source, state: 'failed', reason: f.reason, peersAffected: f.peers || undefined } : { source, state: 'checked' };
@@ -141,6 +190,9 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
       reviews,
       appSearch,
       charts,
+      velocity,
+      marketing,
+      growthCoverage,
     } as SavedAnalysis;
   };
   const emit = () => o.onUpdate?.(snapshot(), { ...progress, sources: { ...progress.sources } });
@@ -362,15 +414,56 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
     }
   }
 
+  // 5d. How the apps grow (growth-signals G1–G3): review pace, ad tags and campaign pages. Keyless.
+  if (o.apps && o.growth !== false) {
+    const targets = growthTargets(peers, apps, o.today);
+    const store = (appSearch?.stores ?? ['us'])[0];
+    Object.assign(progress, { stage: 'growth', done: 0, total: targets.length * 2, current: undefined });
+    emit();
+    let paceFailed: string | undefined;
+    for (const t of targets) {
+      progress.current = t.name;
+      const v = await steps.velocity(t.appId, store);
+      used('itunes', v.failures.length > 0);
+      if (v.sample) velocity.push(v.sample);
+      else paceFailed = v.failures[0]?.reason;
+      progress.done++;
+      emit();
+    }
+    growthCoverage.push(paceFailed && !velocity.length ? { source: 'review_pace', state: 'failed', reason: paceFailed } : { source: 'review_pace', state: 'checked', apps: velocity.length });
+    const sites = new Set<string>();
+    let tagSites = 0;
+    let waybackSites = 0;
+    let trailFailed: string | undefined;
+    for (const t of targets) {
+      progress.current = t.name;
+      const host = t.site ? hostOf(t.site) : null;
+      if (t.site && host && !sites.has(host)) {
+        sites.add(host);
+        if (o.paceMs) await o.sleep(o.paceMs);
+        const r = await steps.adTrail({ appId: t.appId, site: t.site });
+        used('wayback', r.failures.some((f) => f.source === 'wayback'));
+        marketing.push(...r.signals);
+        if (r.checked.site) tagSites++;
+        if (r.checked.wayback) waybackSites++;
+        trailFailed ??= r.failures.find((f) => f.source === 'wayback')?.reason;
+      }
+      progress.done++;
+      emit();
+    }
+    growthCoverage.push({ source: 'ad_tags', state: sites.size ? 'checked' : 'skipped', apps: tagSites, reason: sites.size ? `${tagSites} of ${sites.size} developer sites read` : 'no developer sites listed' });
+    growthCoverage.push(trailFailed && !waybackSites ? { source: 'wayback_paths', state: 'failed', reason: trailFailed } : { source: 'wayback_paths', state: sites.size ? 'checked' : 'skipped', apps: waybackSites });
+  }
+
   // 6. The user's product: their page, or what they provided (deck, form, coding agent).
   if (o.provided) {
-    userProduct = { url: '', ...o.provided };
+    userProduct = { ...o.provided, url: o.provided.url ?? '' };
   } else if (o.userUrl) {
     Object.assign(progress, { stage: 'user', done: 0, total: 1, current: o.userUrl });
     const u = await steps.user(o.userUrl, budget());
     charge(u.cost);
     rejected.push(...u.rejected.map((q) => ({ peerId: 'your-product', ...q })));
-    userProduct = { url: u.url, facts: u.facts, price: u.price, error: u.error, label: 'your page' };
+    userProduct = { url: u.page?.url ?? u.url, facts: u.facts, price: u.price, traits: u.traits, profile: u.profile, app: u.app, googlePlay: u.googlePlay, error: u.error, label: 'your page' };
   }
 
   if (rejected.length) aiErrors.push(`${rejected.length} AI ${rejected.length === 1 ? 'fact' : 'facts'} rejected: quote not found on the page`);

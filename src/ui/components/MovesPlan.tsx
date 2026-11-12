@@ -11,6 +11,7 @@ const STRENGTH: Record<Move['strength'], { text: string; color: string }> = {
   table_stakes: { text: "Expected · don't skip", color: 'var(--mist)' },
   small_sample: { text: 'Pattern · small sample', color: 'var(--candle)' },
   user_complaints: { text: "From competitors' reviews", color: 'var(--candle)' },
+  growth_signal: { text: 'From how they grow', color: 'var(--candle)' },
 };
 const EFFORT: Record<Move['effort'], string> = { S: 'Small effort: hours', M: 'Medium effort: days', L: 'Large effort: weeks' };
 

@@ -48,10 +48,18 @@ const PRICE = new RegExp(
 );
 const PERIOD: Array<[RegExp, Period]> = [
   [/^\s*(?:\/|per|a|an|every)?\s*(?:week|wk)\b/i, 'week'],
-  [/^\s*(?:\/|per|a|an|every)?\s*(?:mo|month|monthly|m)\b/i, 'month'],
-  [/^\s*(?:\/|per|a|an|every)?\s*(?:yr|year|yearly|annually|annual|y)\b/i, 'year'],
+  // Single letters only after a slash: "$9/m", "$90/y". Spanish "y" is "and" ("$40 y $70 al año", biblicuentos.com).
+  [/^\s*(?:(?:\/|per|a|an|every)?\s*(?:mo|month|monthly)\b|\/\s*m\b)/i, 'month'],
+  [/^\s*(?:(?:\/|per|a|an|every)?\s*(?:yr|year|yearly|annually|annual)\b|\/\s*y\b)/i, 'year'],
   [/^\s*(?:\/|,)?\s*(?:only\s+)?(?:one[- ]time|lifetime|once)\b/i, 'one_time'],
+  // Spanish and Portuguese: "$4.99 al mes", "R$ 9,90 por mês", "$19.99 al año", "$49 un solo pago".
+  [/^\s*(?:\/|al|a la|por|ao|a)?\s*(?:semana)\b/i, 'week'],
+  [/^\s*(?:\/|al|por|ao)?\s*(?:mes|mês|mensual(?:es)?|mensal)(?![a-zñ])/i, 'month'],
+  [/^\s*(?:\/|al|por|ao)?\s*(?:año|ano|anual(?:es)?)(?![a-zñ])/i, 'year'],
+  [/^\s*(?:,)?\s*(?:un solo pago|una sola vez|pago único|de por vida|pagamento único|uma vez)(?![a-zñ])/i, 'one_time'],
 ];
+// "Other apps charge between $40 and $70 a year": prices of others, said on the page to compare.
+const OTHERS = /\b(?:other apps|others charge|competitors?|otras apps|otras aplicaciones|la competencia|outros apps|outros aplicativos)\b[^.!?]*$/i;
 // "per user / month": allow a short qualifier before the period.
 const QUALIFIER = /^\s*(?:\/|per)\s*(?:user|seat|member|site|editor)\s*/i;
 // "$4.95 USD/month": a currency code between the amount and the period.
@@ -59,7 +67,7 @@ const CODE = /^\s*(?:USD|EUR|GBP|US)\b/i;
 // "$0.50 / story": a per-unit price, not a plan.
 const PER_UNIT = /^\s*(?:\/|per|a|each)\s*(?:story|stories|credit|coin|book|image|video|page|request|message|call|sms|download)s?\b/i;
 // Words that make a price without a period still look like a price (and not money inside content).
-const PRICE_CONTEXT = /\b(?:pric|plan|premium|pro\b|subscri|buy|purchase|lifetime|one[- ]time|pay|trial|unlock|upgrade|billed|tier|starter|basic|family|license|annual|monthly|year|month|week)/i;
+const PRICE_CONTEXT = /\b(?:pric|plan|premium|pro\b|subscri|buy|purchase|lifetime|one[- ]time|pay|trial|unlock|upgrade|billed|tier|starter|basic|family|license|annual|monthly|year|month|week|precio|preço|suscrip|assinatura|pago|mensual|anual|prueba|de por vida)/i;
 
 function periodAfter(rest: string): Period | undefined {
   const s = rest.replace(CODE, '').replace(QUALIFIER, ' / ');
@@ -86,6 +94,7 @@ export function extractPrices(text: string, maxMentions = 20): PriceMention[] {
     if (!rawAmount || !currency) continue;
     const amount = parseAmount(rawAmount);
     if (!Number.isFinite(amount) || amount > 5000) continue;
+    if (OTHERS.test(text.slice(Math.max(0, (m.index ?? 0) - 120), m.index))) continue;
     const end = (m.index ?? 0) + m[0].length;
     const after = text.slice(end, end + 30);
     const period = periodAfter(after);
@@ -110,8 +119,8 @@ export function extractPrices(text: string, maxMentions = 20): PriceMention[] {
   return out;
 }
 
-const FREE = /\b(?:free (?:plan|tier|forever|version|account)|start (?:for )?free|get started (?:for )?free|always free|\$0\b)/i;
-const TRIAL = /\b(?:free trial|\d+[- ]days? (?:free )?trial|\d+[- ]days? free|try (?:it )?(?:for )?free)\b/i;
+const FREE = /\b(?:free (?:plan|tier|forever|version|account)|start (?:for )?free|get started (?:for )?free|always free|\$0\b|gratis para siempre|gratis para empezar|empiecen gratis|empieza gratis|grátis para sempre|plan gratuito|versión gratuita)/i;
+const TRIAL = /\b(?:free trial|\d+[- ]days? (?:free )?trial|\d+[- ]days? free|try (?:it )?(?:for )?free|prueba gratis|prueba gratuita|teste grátis|\d+ días? (?:de prueba )?gratis|\d+ dias? grátis)/i;
 
 export function summarizePrices(text: string, opts: { appDownloadPrice?: number; inAppMentioned?: boolean } = {}): PriceSummary {
   const mentions = extractPrices(text);

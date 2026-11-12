@@ -1,4 +1,4 @@
-export type Tab = 'dig' | 'graveyard' | 'compare' | 'moves';
+export type Tab = 'dig' | 'graveyard' | 'compare' | 'grow' | 'moves';
 
 /** Brand and a way back to a new dig. Inside a case, the steps (CaseSteps) are the navigation. */
 export function Nav({ current }: { current: Tab; slug?: string }) {

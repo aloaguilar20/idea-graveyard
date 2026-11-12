@@ -2,7 +2,7 @@ import type { Progress, Stage } from '../../analysis/orchestrator';
 import type { Report } from '../../core/report';
 import { displayName, fmtDate } from '../format';
 
-const ORDER: Stage[] = ['search', 'apps', 'check', 'relevance', 'read', 'ghost', 'reviews', 'user', 'done'];
+const ORDER: Stage[] = ['search', 'apps', 'check', 'relevance', 'read', 'ghost', 'reviews', 'growth', 'user', 'done'];
 const at = (p: Progress, s: Stage): 'done' | 'now' | 'waiting' => {
   const i = ORDER.indexOf(p.stage), j = ORDER.indexOf(s);
   return i > j ? 'done' : i === j ? 'now' : 'waiting';
@@ -20,6 +20,7 @@ export function DigProgress({ progress, report, seconds, withApps }: { progress:
     progress.stage === 'relevance' ? 'sorting the same idea from look-alikes'
     : progress.stage === 'read' ? `reading survivors' pages · ${progress.done} of ${progress.total}`
     : progress.stage === 'ghost' ? `reading the last captures of the closed · ${progress.done} of ${progress.total}`
+    : progress.stage === 'growth' ? `review pace and ad tags of the top apps · ${progress.done} of ${progress.total}`
     : progress.stage === 'user' ? 'reading your page'
     : progress.stage === 'done' ? 'done' : 'waiting: reads, never decides';
 

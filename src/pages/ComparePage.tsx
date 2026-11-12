@@ -3,7 +3,7 @@ import { buildBrief } from '../core/brief';
 import { TRAIT_LABEL, type TraitKey } from '../core/appTraits';
 import type { Compare, TraitRow } from '../core/marketCompare';
 import type { Report } from '../core/report';
-import { fmtDate } from '../ui/format';
+import { fmtDate, youLanguages, youNoun, youRatings, youSource } from '../ui/format';
 import { AppsTable } from '../ui/components/AppsTable';
 import { Stitched } from '../ui/components/Stitched';
 
@@ -28,7 +28,7 @@ function headline(c: Compare): { h1: string; lede: string } {
   const gaps = c.gaps.map((g) => g.label.toLowerCase());
   const edges = c.edges.map((g) => g.label.toLowerCase());
   const g = c.gaps[0];
-  const h1 = g ? `${g.top.have} of the ${top} most-rated apps offer ${g.label.toLowerCase()}. Your deck doesn't mention ${gaps.length > 1 ? 'them, or ' + gaps.slice(1, 2).join('') : 'them'}.` : `Your deck covers what most of the ${top} most-rated apps say they offer.`;
+  const h1 = g ? `${g.top.have} of the ${top} most-rated apps offer ${g.label.toLowerCase()}. ${youNoun(c.you.label)} doesn't mention ${gaps.length > 1 ? 'them, or ' + gaps.slice(1, 2).join('') : 'them'}.` : `${youNoun(c.you.label)} covers what most of the ${top} most-rated apps say they offer.`;
   const lede = edges.length ? `Where you differ: ${edges.slice(0, 4).join(', ')}. A third or fewer of the most-rated say so.` : 'None of what you say is rare among the most-rated.';
   return { h1, lede };
 }
@@ -38,14 +38,14 @@ function SideBySide({ c }: { c: Compare }) {
   const cols = [...c.rows.filter((r) => r.top).slice(0, 6), ...c.rows.filter((r) => !r.top).slice(0, 2)];
   const cell = { padding: '8px 10px', borderTop: '1px solid var(--line)', verticalAlign: 'top' as const, minWidth: 150 };
   const rows: Array<{ label: string; you: string; app: (r: Compare['rows'][number]) => string }> = [
-    { label: `Ratings (${c.mainStore.toUpperCase()})`, you: 'not launched', app: (r) => (r.ratings ? `${r.ratings.toLocaleString('en-US')}${r.rating ? ` · ${r.rating.toFixed(1)}★` : ''}` : 'no ratings yet') },
-    { label: 'Last update', you: '—', app: (r) => `${fmtDate(r.lastVersionAt, 'month')}${r.status === 'inactive' ? ' · Fading' : ''}` },
+    { label: `Ratings (${c.mainStore.toUpperCase()})`, you: c.you ? youRatings(c.you, c.mainStore) : '—', app: (r) => (r.ratings ? `${r.ratings.toLocaleString('en-US')}${r.rating ? ` · ${r.rating.toFixed(1)}★` : ''}` : 'no ratings yet') },
+    { label: 'Last update', you: c.you?.app?.lastVersionAt ? fmtDate(c.you.app.lastVersionAt, 'month') : '—', app: (r) => `${fmtDate(r.lastVersionAt, 'month')}${r.status === 'inactive' ? ' · Fading' : ''}` },
     { label: 'Price', you: c.you?.price ?? '—', app: (r) => [...new Set(r.prices.filter((p) => p.from !== 'users in reviews').map((p) => p.text))].join(' · ') || (r.prices.length ? `users say ${r.prices[0].text}` : 'not public') },
     { label: 'Model', you: c.you?.modelText ?? '—', app: (r) => r.model },
     { label: 'Unhappy reviews', you: '—', app: (r) => (r.lowReviews ? `${r.lowReviews.low} of ${r.lowReviews.read}${r.topComplaint ? ` · most: ${r.topComplaint.label}` : ''}` : 'not read') },
     { label: 'Format', you: list(c.you?.formats ?? []), app: (r) => list(r.formats) },
-    { label: 'Experience', you: list((c.you?.traits ?? []).filter((k) => ['no_ads', 'offline', 'parental', 'discussion', 'ai'].includes(k))), app: (r) => list(r.traits.filter((k) => ['no_ads', 'offline', 'parental', 'discussion', 'ai'].includes(k))) },
-    { label: 'Languages', you: c.you?.traits.includes('bilingual') ? '2 or more' : '—', app: (r) => (r.languages ? `${r.languages} declared` : '—') },
+    { label: 'Experience', you: list((c.you?.traits ?? []).filter((k) => ['no_ads', 'no_account', 'offline', 'parental', 'discussion', 'ai'].includes(k))), app: (r) => list(r.traits.filter((k) => ['no_ads', 'no_account', 'offline', 'parental', 'discussion', 'ai'].includes(k))) },
+    { label: 'Languages', you: c.you ? youLanguages(c.you) : '—', app: (r) => (r.languages ? `${r.languages} declared` : '—') },
     { label: 'Ages', you: c.you?.ages ? `${c.you.ages.min}–${c.you.ages.max}` : '—', app: (r) => (r.ages ? `${r.ages.min}–${r.ages.max}` : '—') },
     { label: "In Apple's charts", you: '—', app: (r) => r.charts.map((h) => `#${h.rank} ${h.list} ${h.store.toUpperCase()}`).join(', ') || '—' },
     { label: 'Reviews per month', you: '—', app: (r) => (r.reviewsPerMonth !== undefined ? String(r.reviewsPerMonth) : '—') },
@@ -57,7 +57,7 @@ function SideBySide({ c }: { c: Compare }) {
         <thead>
           <tr>
             <th scope="col" style={{ ...cell, borderTop: 0, position: 'sticky', left: 0, background: 'var(--crypt)', textAlign: 'left' }}><span className="sr-only">Row</span></th>
-            <th scope="col" style={{ ...cell, borderTop: 0, textAlign: 'left', color: 'var(--candle)' }}>You{c.you ? ` · ${c.you.label === 'your pitch deck' ? 'from your deck' : c.you.label}` : ''}</th>
+            <th scope="col" style={{ ...cell, borderTop: 0, textAlign: 'left', color: 'var(--candle)' }}>You{c.you ? ` · ${youSource(c.you.label)}` : ''}</th>
             {cols.map((r) => (
               <th key={r.id} scope="col" style={{ ...cell, borderTop: 0, textAlign: 'left' }}>
                 <a href={r.url} target="_blank" rel="noreferrer">{r.name}</a>
@@ -70,7 +70,7 @@ function SideBySide({ c }: { c: Compare }) {
           {rows.map((row) => (
             <tr key={row.label}>
               <th scope="row" style={{ ...cell, position: 'sticky', left: 0, background: 'var(--crypt)', textAlign: 'left', color: 'var(--mist)', fontWeight: 500 }}>{row.label}</th>
-              <td style={{ ...cell, background: 'rgba(242,176,74,.06)' }}>{c.you ? row.you : <a href="#/">Add your deck</a>}</td>
+              <td style={{ ...cell, background: 'rgba(242,176,74,.06)' }}>{c.you ? row.you : <a href="#/">Add your page or deck</a>}</td>
               {cols.map((r) => <td key={r.id} style={cell}>{row.app(r)}</td>)}
             </tr>
           ))}
@@ -118,10 +118,10 @@ function TraitTable({ c }: { c: Compare }) {
     : [{ id: 'all', title: '', rows: [...shown].sort(byTop) }];
   return (
     <div className="card">
-      <h2 style={{ fontSize: 24 }}>What the most-rated say they do{c.you ? ', next to your deck' : ', and what the rest do'}</h2>
+      <h2 style={{ fontSize: 24 }}>What the most-rated say they do{c.you ? `, next to ${youNoun(c.you.label).toLowerCase()}` : ', and what the rest do'}</h2>
       <p className="muted small" style={{ margin: '2px 0 4px' }}>Most-rated: {c.threshold}. From each app's store description; open a row for the words it uses.</p>
       <div className="row small muted" style={{ gap: 18 }}>
-        <span><span style={{ color: 'var(--candle)' }}>■</span> most-rated</span><span><span style={{ color: 'var(--stone)' }}>■</span> the rest</span>{c.you && <span>✓ your deck says it</span>}
+        <span><span style={{ color: 'var(--candle)' }}>■</span> most-rated</span><span><span style={{ color: 'var(--stone)' }}>■</span> the rest</span>{c.you && <span>✓ {youNoun(c.you.label).toLowerCase()} says it</span>}
       </div>
       {groups.map((g) => (
         <div key={g.id} className={`trait-group ${g.id}`}>

@@ -30,6 +30,12 @@ describe('AI output is never trusted blindly', () => {
   it('reads JSON wrapped in prose and code fences, as small models return it', () => {
     expect(parseModelJson('Sure! Here it is:\n```json\n{"items":[{"id":"a","relevance":"unrelated"}]}\n```')).toEqual({ items: [{ id: 'a', relevance: 'unrelated' }] });
     expect(parseModelJson('no json here')).toBeNull();
+    // Regression (biblicuentos.com, Nov 11): the object closed after "idea" and the lists were lost.
+    expect(parseModelJson('```json\n{"what":{"value":"a","quote":"b"},"idea":{"value":"c","quote":"d"}},\n "features":[{"value":"e","quote":"f"}]}\n```')).toEqual({
+      what: { value: 'a', quote: 'b' },
+      idea: { value: 'c', quote: 'd' },
+      features: [{ value: 'e', quote: 'f' }],
+    });
   });
 
   it('falls back to the 2-term rule for peers the model skips or garbles', async () => {

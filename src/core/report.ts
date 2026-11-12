@@ -6,11 +6,14 @@ import { buildAnalysis } from './analysis';
 import { buildAppNiche, type AppNiche, type SlimApp } from './appNiche';
 import { detectTraits, type Traits } from './appTraits';
 import { buildCompare, type Compare } from './marketCompare';
+import { buildGrowth, type Growth, type GrowthCoverage, type MarketingSignal } from './adtrail';
+import type { VelocitySample } from './velocity';
 import { buildVoice, complaintMoves, type ReviewSample, type Voice } from './complaints';
 import { exclusionReason, MIN_KNOWN_FOR_RATE, type BaseRate, type ExclusionReason } from './baseRate';
-import { buildBenchmark, type Benchmark, type BenchPrice } from './benchmark';
+import { buildBenchmark, type Benchmark, type BenchPrice, type Move } from './benchmark';
+import { growthMoves } from './growthMoves';
 import type { Coverage, SourceReport } from './coverage';
-import type { PageFacts } from './facts';
+import type { ListedApp, PageFacts, ProductProfile } from './facts';
 import type { PriceMention, PricingModel } from './prices';
 import type { ClosureRange, Evidence, IsoDate, Peer, Relevance, Status } from './types';
 
@@ -28,7 +31,7 @@ export interface SavedAnalysis {
   coverage: Coverage;
   prices?: Record<string, { model: PricingModel; entry?: PriceMention; status: 'found' | 'free_only' | 'not_public'; source?: { url: string; by?: 'patterns' | 'ai' } }>;
   facts?: Record<string, PageFacts>;
-  userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; mentions?: Array<PriceMention | undefined>; source?: { url: string } }; error?: string; label?: 'your page' | 'your pitch deck' | 'your self-reported data'; traits?: Traits };
+  userProduct?: { url: string; facts?: PageFacts; price?: { model: PricingModel; entry?: PriceMention; mentions?: Array<PriceMention | undefined>; source?: { url: string } }; error?: string; label?: 'your page' | 'your pitch deck' | 'your self-reported data'; traits?: Traits; profile?: ProductProfile; app?: ListedApp; googlePlay?: string[] };
   ai?: { usedFor: string[]; costUsd: number; neurons: number; capUsd: number; skipped: number; errors: string[]; rejected?: Array<{ peerId: string; url: string; field: string; quote: string }> };
   /** App records of the app peers, keyed by peer id ("app:<id>"), without descriptions (app-niche). */
   apps?: Record<string, SlimApp>;
@@ -37,6 +40,10 @@ export interface SavedAnalysis {
   appSearch?: AppSearchSummary;
   /** Apple's top charts for the niche's genres, on the analysis date. */
   charts?: Array<{ store: string; genreId: string; genreName?: string; list: string; date: string; url: string; ids: number[] }>;
+  /** Growth signals (growth-signals): review pace per month and how the top apps promote themselves. */
+  velocity?: VelocitySample[];
+  marketing?: MarketingSignal[];
+  growthCoverage?: GrowthCoverage[];
 }
 
 export interface AppSearchSummary {
@@ -128,6 +135,8 @@ export interface Report {
   appSearch?: AppSearchSummary;
   /** Your product next to the listed apps (prices, approach, charts, review pace). */
   compare?: Compare;
+  /** Review pace and promotion signals of the top apps. */
+  growth?: Growth;
   /** What each stitched source contributed to this case, in the order they are used (the Frankenstein ribbon). */
   stitch: Array<{ source: string; label: string; count: number; unit: string; failed: boolean }>;
   coverage: {
@@ -228,9 +237,16 @@ export function buildReport(a: SavedAnalysis): Report {
   const voice = a.reviews?.length
     ? buildVoice({ apps: (appNiche?.apps ?? []).map((x) => ({ id: Number(x.id.replace(/^app:/, '')), name: x.name, rating: x.rating, ratings: x.ratings })), samples: a.reviews })
     : undefined;
-  if (voice) {
+  const youLabel = up ? (up.label === 'your pitch deck' ? 'Your deck' : up.label === 'your page' ? 'Your page' : 'What you told us') : '';
+  const growth = buildGrowth({ velocity: a.velocity ?? [], signals: a.marketing ?? [], apps: a.apps ?? {}, coverage: a.growthCoverage ?? [], today: a.coverage.analyzedAt });
+  if (voice || growth) {
     const order = { this_week: 0, next: 1, stop: 2 } as const;
-    benchmark.moves = [...complaintMoves(voice), ...benchmark.moves].sort((x, y) => order[x.horizon] - order[y.horizon]).slice(0, 5);
+    const fromVoice = voice ? complaintMoves(voice, up ? { label: youLabel, traits: up.traits } : undefined) : [];
+    const youText = up ? JSON.stringify([up.facts, up.profile, up.traits]) : '';
+    const fromGrowth = growth ? growthMoves({ growth, you: up ? { label: youLabel, text: youText } : undefined }) : [];
+    // Open moves first; a complaint you already answer goes last, so the plan stays about what to try.
+    const covered = (m: Move) => Number(m.you?.status === 'yes');
+    benchmark.moves = [...fromVoice, ...fromGrowth, ...benchmark.moves].sort((x, y) => covered(x) - covered(y) || order[x.horizon] - order[y.horizon]).slice(0, 6);
   }
 
   const notes: string[] = [];
@@ -318,6 +334,7 @@ export function buildReport(a: SavedAnalysis): Report {
     benchmark,
     notes,
     userProduct: a.userProduct,
+    growth,
     appNiche,
     voice,
     appSearch: a.appSearch,
@@ -348,7 +365,7 @@ export function buildReport(a: SavedAnalysis): Report {
           today: a.coverage.analyzedAt,
           apps: a.apps,
           voice,
-          you: up ? { label: up.label ?? 'your page', traits: up.traits, price: up.price } : undefined,
+          you: up ? { label: up.label ?? 'your page', traits: up.traits, price: up.price, app: up.app, siteLanguages: up.profile?.languages.map((l) => l.value) } : undefined,
         })
       : undefined,
     coverage: {

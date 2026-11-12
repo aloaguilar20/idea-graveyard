@@ -55,7 +55,20 @@ export interface Compare {
   mainStore: string;
   threshold: string;
   rows: CompareRow[];
-  you?: { label: string; formats: TraitKey[]; traits: TraitKey[]; quotes: Partial<Record<TraitKey, string>>; ages?: { min: number; max: number }; price?: string; model?: PricingModel; modelText: string };
+  you?: {
+    label: string;
+    formats: TraitKey[];
+    traits: TraitKey[];
+    quotes: Partial<Record<TraitKey, string>>;
+    ages?: { min: number; max: number };
+    price?: string;
+    model?: PricingModel;
+    modelText: string;
+    /** Your own App Store listing, when your site links to it (same fields as the rows). */
+    app?: { name: string; url: string; store: string; ratings?: number; rating?: number; lastVersionAt?: IsoDate; languages: number; contentRating?: string };
+    /** Languages your site names, when there is no listing. */
+    siteLanguages?: string[];
+  };
   traits: TraitRow[];
   /** The most-rated mostly say it, you don't (at least 3 and at least 60% of them). */
   gaps: TraitRow[];
@@ -89,7 +102,13 @@ export interface CompareInput {
   today: IsoDate;
   apps?: Readonly<Record<string, SlimApp>>;
   voice?: Voice;
-  you?: { label: string; traits?: Traits; price?: { model: PricingModel; entry?: PriceMention; mentions?: Array<PriceMention | undefined> } };
+  you?: {
+    label: string;
+    traits?: Traits;
+    price?: { model: PricingModel; entry?: PriceMention; mentions?: Array<PriceMention | undefined> };
+    app?: { name: string; url: string; store: string; ratings?: number; rating?: number; lastVersionAt?: string; languages?: string[]; contentRating?: string };
+    siteLanguages?: string[];
+  };
 }
 
 function paceOf(samples: readonly ReviewSample[], appId: number, store: string, today: IsoDate): number | undefined {
@@ -217,11 +236,15 @@ export function buildCompare(input: CompareInput): Compare {
           : input.you.price?.entry ? priceText(input.you.price.entry) : undefined,
         model: input.you.price?.model,
         modelText: [
-          youKeys.has('subscription') || input.you.price?.model === 'subscription' ? 'Subscription' : input.you.price?.model === 'free' ? 'Free' : 'Model not stated',
+          youKeys.has('subscription') || input.you.price?.model === 'subscription' || [input.you.price?.entry, ...(input.you.price?.mentions ?? [])].some((m) => m?.period && m.period !== 'one_time') ? 'Subscription' : input.you.price?.model === 'free' ? 'Free' : 'Model not stated',
           ...(youKeys.has('free_forever') ? ['free tier'] : []),
           ...(youKeys.has('free_trial') ? ['free trial'] : []),
           ...(youKeys.has('lifetime') ? ['lifetime'] : []),
         ].join(' · '),
+        app: input.you.app
+          ? { name: input.you.app.name, url: input.you.app.url, store: input.you.app.store, ratings: input.you.app.ratings, rating: input.you.app.rating, lastVersionAt: input.you.app.lastVersionAt, languages: input.you.app.languages?.length ?? 0, contentRating: input.you.app.contentRating }
+          : undefined,
+        siteLanguages: input.you.siteLanguages?.length ? input.you.siteLanguages : undefined,
       }
     : undefined;
 

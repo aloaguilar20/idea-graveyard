@@ -5,22 +5,27 @@
  */
 import { classifyRelevance, type RelevanceVerdict } from '../ai/relevance';
 import { extractPageFacts, type RejectedQuote } from '../ai/facts';
+import { extractProfile } from '../ai/profile';
+import { detectTraits, type Traits } from '../core/appTraits';
 import { CostMeter } from '../ai/meter';
 import type { AiClient } from '../ai/client';
 import type { Candidate, PeerDraft } from '../core/discovery';
-import type { PageFacts } from '../core/facts';
+import type { ListedApp, PageFacts, ProductProfile } from '../core/facts';
 import { summarizePrices } from '../core/prices';
 import { decideStatus } from '../core/status';
 import type { Peer, PeerSignals } from '../core/types';
 import { SourceError, type SourceContext } from '../sources/context';
 import { searchGithubRepos } from '../sources/github';
 import { searchShowHn } from '../sources/hn';
-import { searchApps, searchNiche, type AppRecord } from '../sources/itunes';
-import { fetchReviews } from '../sources/reviews';
+import { DEFAULT_STORES, lookupApps, searchApps, searchNiche, type AppRecord } from '../sources/itunes';
+import { fetchReviewHistory, fetchReviews, reviewsUrl } from '../sources/reviews';
+import { toSample, type VelocitySample } from '../core/velocity';
+import { AD_TAG_LABEL, campaignPaths, detectAdTags, type AdTag, type MarketingSignal } from '../core/adtrail';
+import { hostOf } from '../core/hosts';
 import { fetchChart, type ChartList, type ChartSnapshot } from '../sources/charts';
 import type { ReviewSample } from '../core/complaints';
-import { createPageReader, isPageRead } from '../sources/page';
-import { findAppPrice, findSitePrice, type PriceFinding } from '../sources/pricing';
+import { createPageReader, isPageRead, productLinks, storeLinks, type PageRead } from '../sources/page';
+import { findAppPrice, findSitePrice, pricingLinks, type PriceFinding } from '../sources/pricing';
 import { checkDns, checkSite } from '../sources/site';
 import { createWaybackClient } from '../sources/wayback';
 
@@ -78,6 +83,20 @@ export interface UserOut {
   url: string;
   facts?: PageFacts;
   price?: PriceFinding;
+  /** Same trait patterns as the apps, so your page is compared like for like. */
+  traits?: Traits;
+  /** 🔮 A searchable description of the product, from a page quote the code checked. */
+  idea?: { text: string; quote: string };
+  /** Competitors the page names, each with a checked quote (App Store seeds). */
+  competitors?: Array<{ name: string; quote: string }>;
+  /** What the site says across its pages: features, platforms, plans, differentiators. */
+  profile?: ProductProfile;
+  /** The product's own App Store listing, when the site links to it. */
+  app?: ListedApp;
+  /** Google Play package ids linked from the site (not fetched: Google Play is not an authorized source). */
+  googlePlay?: string[];
+  /** What the page says about itself, so the user can confirm we read the right one. */
+  page?: { url: string; via: 'live' | 'wayback'; title?: string; description?: string; h1?: string };
   error?: string;
   rejected: Array<RejectedQuote & { url: string }>;
   cost: StepCost;
@@ -320,21 +339,140 @@ export async function ghostStep(target: { id: string; timestamp: string }, budge
   return out;
 }
 
-/** The user's own public page (R2.1–R2.3). */
+/**
+ * The user's own site (R2.1–R2.4): the home, up to 3 pages about the product and the pricing page;
+ * its App Store listing when the site links to one. Facts, price, traits, a profile and a suggested idea.
+ * About 15 outbound requests, so it fits one Worker invocation.
+ */
 export async function userStep(url: string, budgetUsd: number, { ctx, ai }: StepDeps): Promise<UserOut> {
   const meter = new CostMeter(budgetUsd);
   const deps = ai ? { client: ai, meter } : null;
   const reader = createPageReader(ctx);
-  const page = await reader.read(url);
-  if (!isPageRead(page)) return { url, error: `We couldn't read that page (${page.reason}).`, rejected: [], cost: costOf(meter) };
-  const r = await extractPageFacts({ ...page, via: page.via }, deps).catch(() => null);
+  const home = await reader.read(url);
+  if (!isPageRead(home)) return { url, error: `We couldn't read that page (${home.reason.replace('_', ' ')}). Describe it in a sentence instead.`, rejected: [], cost: costOf(meter) };
+
+  const pages: PageRead[] = [home];
+  for (const link of productLinks(home)) {
+    const r = await reader.read(link, { allowWayback: false });
+    if (isPageRead(r) && r.text.length > 200) pages.push(r);
+  }
   const price = await findSitePrice(url, reader, {}, deps).catch(() => undefined);
+  // The plans page, for the profile (the price finder stops at the home when it finds a price there).
+  for (const link of pricingLinks(home).slice(0, 1)) {
+    if (pages.some((p) => p.requestedUrl === link)) continue;
+    const r = await reader.read(link, { allowWayback: false });
+    if (isPageRead(r)) pages.push(r);
+  }
+
+  const links = storeLinks(pages.flatMap((p) => p.links));
+  let record: AppRecord | undefined;
+  let store = '';
+  for (const id of links.appStore.slice(0, 1)) {
+    for (const st of DEFAULT_STORES) {
+      record = (await lookupApps([id], ctx, st).catch(() => new Map<number, AppRecord>())).get(id);
+      if (record) {
+        store = st;
+        break;
+      }
+    }
+  }
+
+  const r = await extractPageFacts({ ...home, via: home.via }, deps).catch(() => null);
+  const forProfile = pages.map((p) => ({ url: p.url, text: [p.title, p.description, p.h1, p.mainText || p.text].filter(Boolean).join(' \n ') }));
+  if (record) forProfile.push({ url: record.url, text: `${record.name}. ${record.description}` });
+  const prof = deps ? await extractProfile(forProfile, deps).catch(() => null) : null;
+  const own = forProfile.map((p) => p.text).join(' \n ');
+  const appPrice = !price?.entry && record ? await findAppPrice(record, reader, deps).catch(() => undefined) : undefined;
   return {
     url,
     facts: r?.facts,
-    price,
+    price: appPrice?.entry ? appPrice : price,
+    traits: detectTraits(own, record?.languages ?? []),
+    idea: prof?.profile.idea ? { text: prof.profile.idea.value, quote: prof.profile.idea.quote } : undefined,
+    competitors: prof?.profile.competitors.length ? prof.profile.competitors.map((c) => ({ name: c.value, quote: c.quote })) : undefined,
+    profile: prof?.profile,
+    app: record
+      ? { id: record.id, name: record.name, url: record.url, store, rating: record.rating, ratings: record.reviews, releasedAt: record.releasedAt, lastVersionAt: record.lastVersionAt, languages: record.languages, contentRating: record.contentRating, genre: record.genre, downloadPrice: record.downloadPrice, currency: record.currency }
+      : undefined,
+    googlePlay: links.googlePlay.length ? links.googlePlay : undefined,
+    page: { url: home.url, via: home.via, title: home.title, description: home.description, h1: home.h1 },
     error: r ? undefined : 'Facts could not be extracted.',
-    rejected: (r?.rejectedQuotes ?? []).map((q) => ({ ...q, url: page.url })),
+    rejected: [...(r?.rejectedQuotes ?? []).map((q) => ({ ...q, url: home.url })), ...(prof?.rejected ?? []).map((q) => ({ ...q, url: home.url }))],
     cost: costOf(meter),
   };
+}
+
+export interface VelocityOut {
+  sample?: VelocitySample;
+  failures: StepFailure[];
+}
+
+/** Review pace of one app in one store (growth-signals G1): up to 10 RSS pages, about 15 s. */
+export async function velocityStep(appId: number, store: string, { ctx }: StepDeps): Promise<VelocityOut> {
+  const since = new Date(Date.parse(ctx.today) - 730 * 86_400_000).toISOString().slice(0, 10);
+  try {
+    const h = await fetchReviewHistory(appId, store, since, ctx);
+    return { sample: toSample(appId, store, h.dates, since, h.covered, reviewsUrl(appId, store)), failures: [] };
+  } catch (e) {
+    return { failures: [{ source: 'itunes', reason: reasonOf(e) }] };
+  }
+}
+
+export interface AdTrailOut {
+  signals: MarketingSignal[];
+  /** Which parts ran: the live site, the Wayback index. */
+  checked: { site: boolean; wayback: boolean };
+  failures: StepFailure[];
+}
+
+/**
+ * Ad and attribution tags on a competitor's site today and in one capture per year, plus campaign
+ * pages and UTM sources from the Wayback index (growth-signals G2, G3). About 6 requests, Wayback paced.
+ */
+export async function adTrailStep(target: { appId: number; site: string }, { ctx }: StepDeps): Promise<AdTrailOut> {
+  const out: AdTrailOut = { signals: [], checked: { site: false, wayback: false }, failures: [] };
+  const host = hostOf(target.site);
+  if (!host) return out;
+  const reader = createPageReader(ctx);
+  const page = await reader.read(target.site, { allowWayback: false });
+  const today = detectAdTags(isPageRead(page) ? page.html : '');
+  if (isPageRead(page)) out.checked.site = true;
+  else out.failures.push({ source: 'pages', reason: page.reason });
+  const wb = createWaybackClient(ctx);
+  try {
+    // When did each tag first show up? One capture per year, oldest first.
+    const stamps = await wb.yearly(host, 3);
+    const seen = new Map<AdTag, { ts: string; quote: string }>();
+    const before = new Map<AdTag, string>();
+    let prev: string | undefined;
+    for (const ts of stamps) {
+      const html = await wb.html(host, ts);
+      if (html === null) continue;
+      for (const t of detectAdTags(html)) {
+        if (seen.has(t.tag)) continue;
+        seen.set(t.tag, { ts, quote: t.quote });
+        // Not in the previous capture we read: it appeared between the two.
+        if (prev) before.set(t.tag, prev);
+      }
+      prev = ts;
+    }
+    const iso = (ts: string) => `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}`;
+    for (const [tag, v] of seen) {
+      out.signals.push({ appId: target.appId, kind: 'ad_tag', tag, label: AD_TAG_LABEL[tag], date: iso(v.ts), notBefore: before.get(tag) ? iso(before.get(tag)!) : undefined, url: `https://web.archive.org/web/${v.ts}/https://${host}/`, quote: v.quote, source: 'Wayback Machine' });
+    }
+    // Recent campaigns only (last 3 years): the question is how apps grow now.
+    const recent = `${Number(ctx.today.slice(0, 4)) - 3}${ctx.today.slice(4)}`;
+    for (const c of campaignPaths(await wb.paths(host), host).filter((x) => x.firstSeen >= recent)) {
+      out.signals.push({ appId: target.appId, kind: c.kind, label: c.label, date: c.firstSeen, url: c.url, source: 'Wayback Machine' });
+    }
+    out.checked.wayback = true;
+  } catch (e) {
+    out.failures.push({ source: 'wayback', reason: reasonOf(e) });
+  }
+  // Tags on the live site that no yearly capture had: dated by our own check today.
+  for (const t of today) {
+    if (out.signals.some((s) => s.kind === 'ad_tag' && s.tag === t.tag)) continue;
+    out.signals.push({ appId: target.appId, kind: 'ad_tag', tag: t.tag, label: AD_TAG_LABEL[t.tag], date: ctx.today, url: isPageRead(page) ? page.url : target.site, quote: t.quote, source: 'Idea Graveyard check' });
+  }
+  return out;
 }

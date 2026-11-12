@@ -102,7 +102,7 @@ export interface Move {
   /** What to watch and when to decide. Relative to your own baseline: we invent no benchmarks. */
   measure: string;
   effort: 'S' | 'M' | 'L';
-  strength: 'differentiator' | 'gap' | 'survivor_trait' | 'table_stakes' | 'small_sample' | 'user_complaints';
+  strength: 'differentiator' | 'gap' | 'survivor_trait' | 'table_stakes' | 'small_sample' | 'user_complaints' | 'growth_signal';
   /** Where the user's product stands, when we know it. */
   you?: { status: 'yes' | 'no' | 'unknown'; note: string };
   supporters: Supporter[];
@@ -451,7 +451,7 @@ function buildPlan(traits: TraitCount[], pc: PriceComparison | undefined, user: 
       ? { text: 'Survivors and closed products did the same things on their pages: price, free entry, trials, proof. What decided who lasted is probably not on these pages, so put your effort where pages can\'t show it: how you reach your first users, and whether they come back.', opinion: true }
       : undefined;
   const order = { this_week: 0, next: 1, stop: 2 } as const;
-  const rank = { gap: 0, differentiator: 1, user_complaints: 2, small_sample: 3, survivor_trait: 4, table_stakes: 5 } as const;
+  const rank = { gap: 0, differentiator: 1, user_complaints: 2, growth_signal: 2, small_sample: 3, survivor_trait: 4, table_stakes: 5 } as const;
   moves.sort((a, b) => order[a.horizon] - order[b.horizon] || rank[a.strength] - rank[b.strength] || a.id.localeCompare(b.id));
   return { moves: moves.filter((m) => m.supporters.length > 0).slice(0, 4), tableStakes, marketNote };
 }

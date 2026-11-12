@@ -1,3 +1,4 @@
+import { hostOf, registrableDomain } from '../core/hosts';
 import { htmlToText } from '../core/prices';
 import type { SourceContext } from './context';
 import { createRobotsCache } from './robots';
@@ -12,6 +13,8 @@ export interface PageRead {
   description?: string;
   h1?: string;
   text: string;
+  /** The text without <nav>, <header> and <footer>: menus say "Blog Stories", not what the product does. */
+  mainText: string;
   html: string;
   links: Array<{ href: string; label: string }>;
 }
@@ -25,7 +28,7 @@ function attr(html: string, re: RegExp): string | undefined {
   return m ? htmlToText(m[1]).slice(0, 300) || undefined : undefined;
 }
 
-export function parseHtml(html: string, baseUrl: string): Pick<PageRead, 'title' | 'description' | 'h1' | 'text' | 'links'> {
+export function parseHtml(html: string, baseUrl: string): Pick<PageRead, 'title' | 'description' | 'h1' | 'text' | 'mainText' | 'links'> {
   const links: PageRead['links'] = [];
   for (const m of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
     try {
@@ -44,8 +47,58 @@ export function parseHtml(html: string, baseUrl: string): Pick<PageRead, 'title'
       attr(html, /<meta[^>]+property=["']og:description["'][^>]*content=["']([^"']*)["']/i),
     h1: attr(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i),
     text: htmlToText(html),
+    mainText: htmlToText(html.replace(/<(nav|header|footer)\b[\s\S]*?<\/\1>/gi, ' ')),
     links,
   };
+}
+
+const ABOUT_PRODUCT = /(feature|how[-_ ]it[-_ ]works|product|about|faq|why|tour|benefit|app\b|download|caracter|funciones|como[-_ ]funciona|acerca|nosotros|preguntas|descarga)/i;
+const NOT_PRODUCT = /(blog|login|log in|sign ?in|sign ?up|register|privacy|terms|legal|cookie|careers|jobs|contact|status|docs?\b|changelog|press|\.pdf$|\.(png|jpe?g|svg|webp)$)/i;
+
+/**
+ * Same-site pages that describe the product (features, how it works, about, FAQ), best first.
+ * Pricing pages are left to the price finder, which reads them anyway.
+ */
+export function productLinks(page: Pick<PageRead, 'url' | 'links'>, max = 3): string[] {
+  const home = hostOf(page.url);
+  if (!home) return [];
+  const self = page.url.split('#')[0].replace(/\/$/, '');
+  const out: string[] = [];
+  for (const l of page.links) {
+    const h = hostOf(l.href);
+    if (!h || registrableDomain(h) !== registrableDomain(home)) continue;
+    const clean = l.href.split('#')[0].split('?')[0].replace(/\/$/, '');
+    const path = (() => {
+      try {
+        return new URL(clean).pathname;
+      } catch {
+        return '';
+      }
+    })();
+    if (clean === self || path === '' || path === '/' || out.includes(clean)) continue;
+    const hay = `${path} ${l.label}`;
+    if (NOT_PRODUCT.test(hay) || /(pric|plans?\b)/i.test(hay) || !ABOUT_PRODUCT.test(hay)) continue;
+    out.push(clean);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/**
+ * App Store and Google Play ids linked from the page. Only the ids are taken from the hrefs: the
+ * store web pages themselves are never fetched (R22.1c); the App Store id goes to the iTunes lookup API.
+ */
+export function storeLinks(links: ReadonlyArray<{ href: string }>): { appStore: number[]; googlePlay: string[] } {
+  const appStore = new Set<number>();
+  const googlePlay = new Set<string>();
+  for (const { href } of links) {
+    // Only /app/ links: developer pages (/developer/<name>/id<n>) carry ids too.
+    const a = /^https?:\/\/(?:apps|itunes)\.apple\.com\/(?:[a-z]{2}\/)?app\/(?:[^/?#]+\/)?id(\d{6,12})\b/i.exec(href);
+    if (a) appStore.add(Number(a[1]));
+    const g = /^https?:\/\/play\.google\.com\/store\/apps\/details\?(?:[^#]*&)?id=([\w.]+)/i.exec(href);
+    if (g) googlePlay.add(g[1]);
+  }
+  return { appStore: [...appStore].slice(0, 3), googlePlay: [...googlePlay].slice(0, 3) };
 }
 
 /**

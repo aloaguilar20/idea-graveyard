@@ -55,8 +55,8 @@ Thumbs.db
 # Validation raw responses
 scripts/validation/out/raw/
 
-# Local cases built from private decks: never committed
-public/demo/biblicuentos*.json
+# Local cases built from private decks: never committed (name them *-private.json)
+public/demo/*-private*.json
 market-brief-*.md
 
 # Installable Kiro Power built by npm run power:build (absolute paths of this machine)

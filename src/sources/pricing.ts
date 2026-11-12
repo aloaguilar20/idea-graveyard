@@ -41,7 +41,8 @@ async function aiStep(texts: Array<{ text: string; url: string; via: 'live' | 'w
 
 const PRICING_LINK = /(pric|plans?\b|premium|subscri|upgrade|membership)/i;
 
-function pricingLinks(page: PageRead): string[] {
+/** Same-site links that look like a pricing or plans page, at most 2. */
+export function pricingLinks(page: Pick<PageRead, 'url' | 'links'>): string[] {
   const home = hostOf(page.url);
   const out: string[] = [];
   for (const l of page.links) {

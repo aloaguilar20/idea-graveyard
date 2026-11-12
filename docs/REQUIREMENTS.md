@@ -272,6 +272,13 @@ Medición del 9 nov (5 apps de Biblia infantil, 16 tiendas): EE. UU. 148 calific
 
 ---
 
+### R24. How the top apps grow [F1] (spec: `.kiro/specs/growth-signals`)
+- R24.1 THE System SHALL chart written reviews per month (last 24 months, main store) for the 6 most-rated same-idea apps and up to 4 launched in the last 3 years, mark months the feed does not reach as not visible, and mark an app "rising" only when its last 3 full months have at least 6 reviews and at least as many as the 6 before.
+- R24.2 THE System SHALL detect ad and attribution tags (Meta, TikTok, Google Ads, Snap, Pinterest, AppsFlyer, Adjust, Branch, Google Tag Manager) on each developer site, and date them with one Wayback capture per year.
+- R24.3 THE System SHALL list campaign-looking pages and UTM sources from the Wayback index of each site, with the first capture.
+- R24.4–R24.6 WHERE the keys are configured (CLI), THE System SHALL add Google Ads (EEA and Turkey), YouTube videos and podcast episodes that name each app, each with date and link.
+- R24.7 THE System SHALL present these as dated observations next to the review pace and never say a channel caused growth.
+
 ## 6. Requerimientos no funcionales
 
 | Área | Requerimiento | Fase |
@@ -353,6 +360,11 @@ Los MCP de Kiro (Wayback, Puppeteer y otros) se usan **durante el desarrollo**. 
 | **iTunes Search API** | Pares de apps móviles y su presencia por país (R23): precio de descarga, descripción, `sellerUrl`, rating, reseñas, lanzamiento y última versión (R20, R22.1b) | Público, sin clave | Revisar términos antes de F1b | F1 | ⚠️ |
 | Páginas web de `apps.apple.com` y `play.google.com` | — | — | Apple prohíbe extraer páginas de su sitio; Google Play, sin revisar | — | ❌ |
 | **Páginas de los pares** (home y precios) | Hechos, precio y modelo (R2.4, R22) | Público, respetando `robots.txt` | Una solicitud por página, `User-Agent` identificable, caché de 7 días | F1 | ✅ |
+| **iTunes customer-reviews RSS** (pages 1–10) | Review pace per month of the top apps (R24.1) | Public, no key, same host as the Search API | 1.5 s between pages; at most 500 reviews per app and store | F1 | ✅ |
+| **Developer sites and their Wayback captures** | Ad and attribution tags, campaign pages, UTM sources (R24.2, R24.3) | Public, `robots.txt` for the live page | One read of the home, one capture per year for 3 years, one CDX query; Wayback paced | F1 | ✅ |
+| **Google Ads Transparency Center** (BigQuery public dataset `google_ads_transparency_center`) | Ads per advertiser, formats, first and last shown (R24.4) | Google Cloud project and service account; CLI only | EEA and Turkey only; dry run first, capped by `BQ_MAX_GB` (default 100 GB of the 1 TB monthly free tier) | F1 | ⚠ |
+| **YouTube Data API v3** | Videos that name an app, views, paid placement (R24.5) | API key; CLI only | 10 000 quota units per day; 101 per app | F1 | ✅ |
+| **Podcast Index API** | Podcast episodes that name an app (R24.6) | Free key and secret; CLI only | Signed requests; 1 s between calls | F1 | ✅ |
 | **Bluesky** (AT Protocol) | Menciones desde 2023 | Público | Abierto | F3 | ✅ |
 | Devpost | — | — | Sus términos prohíben extraer datos y administra el hackathon | — | ❌ |
 | Web de Product Hunt, Reddit, X, TikTok | — | — | Prohíben extraer datos, o la API es cara o cerrada | — | ❌ |

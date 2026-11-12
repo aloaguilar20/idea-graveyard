@@ -9,19 +9,25 @@ export interface DemoCard {
   analyzedAt: string;
   stitch: string[];
   lifelines: Array<{ s: 'a' | 'g'; from: string; to: string }>;
-  certificate?: { name: string; status: string; closure?: { start: string; end: string }; rows: Array<{ date: string; source: string; note: string }> };
+  certificate?: Certificate;
 }
+export type Certificate = { name: string; status: string; closure?: { start: string; end: string }; lastAlive?: string; fromIdea?: string; rows: Array<{ date: string; source: string; note: string }> };
 
 /** The landing's finished cases: real headline numbers from public/demo/index.json (scripts/demo-index.ts). */
 export function useDemoCards(): DemoCard[] | undefined {
-  const [cards, setCards] = useState<DemoCard[]>();
+  return useDemoIndex().cards;
+}
+
+/** Cards plus the landing's example record (from a listed case, or another saved case when none has a closed product). */
+export function useDemoIndex(): { cards?: DemoCard[]; example?: Certificate } {
+  const [index, setIndex] = useState<{ cards?: DemoCard[]; example?: Certificate }>({});
   useEffect(() => {
     fetch('/demo/index.json')
       .then((r) => (r.ok ? r.json() : { cards: [] }))
-      .then((d: { cards: DemoCard[] }) => setCards(d.cards))
-      .catch(() => setCards([]));
+      .then((d: { cards: DemoCard[]; example?: Certificate }) => setIndex({ cards: d.cards, example: d.example }))
+      .catch(() => setIndex({ cards: [] }));
   }, []);
-  return cards;
+  return index;
 }
 
 /** One thin bar per product: candle color while running, stone when gone. */
@@ -57,14 +63,14 @@ export function CaseCards({ cards }: { cards: DemoCard[] }) {
 }
 
 /** A real record, cropped: how one fate is proven from dated sources. */
-export function SampleCertificate({ c }: { c: NonNullable<DemoCard['certificate']>; }) {
+export function SampleCertificate({ c }: { c: Certificate }) {
   return (
     <div className="card sample-cert" aria-label={`Example record: ${c.name}`}>
-      <div className="kicker" style={{ color: 'var(--ember)' }}>Death certificate · a real example</div>
+      <div className="kicker" style={{ color: c.closure ? 'var(--ember)' : 'var(--stone)' }}>{c.closure ? 'Death certificate' : 'Fading record'} · a real example</div>
       <div className="cert-name">{c.name}</div>
       <div className="small muted" style={{ marginBottom: 10 }}>
         {c.status}
-        {c.closure ? ` · closed between ${fmtDate(c.closure.start, 'month')} and ${fmtDate(c.closure.end, 'month')}` : ''}
+        {c.closure ? ` · closed between ${fmtDate(c.closure.start, 'month')} and ${fmtDate(c.closure.end, 'month')}` : c.lastAlive ? ` · last sign of life ${fmtDate(c.lastAlive, 'month')}` : ''}
       </div>
       {c.rows.map((r, i) => (
         <div key={i} className={i > 0 && c.rows[i - 1].source !== r.source ? 'cert-row seam' : 'cert-row'}>
@@ -72,7 +78,7 @@ export function SampleCertificate({ c }: { c: NonNullable<DemoCard['certificate'
           <span className="small">{r.note.length > 70 ? `${r.note.slice(0, 68).replace(/\s+\S*$/, '')}…` : r.note} <span className="tag">{r.source}</span></span>
         </div>
       ))}
-      <div className="small muted" style={{ marginTop: 10 }}>Sources that were never meant to work together, stitched into one record.</div>
+      <div className="small muted" style={{ marginTop: 10 }}>Sources that were never meant to work together, stitched into one record.{c.fromIdea ? ` From a dig for “${c.fromIdea}”.` : ''}</div>
     </div>
   );
 }

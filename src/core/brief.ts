@@ -39,6 +39,14 @@ export function buildBrief(r: Report): string {
     if (up.facts?.promise) push(`- Promise (${src}): "${md(up.facts.promise.quote)}"`);
     if (up.facts?.audience) push(`- 🔮 Audience, our reading: ${md(up.facts.audience.value)}`);
     if (up.price?.entry) push(`- Price: ${up.price.entry.currency === 'USD' ? '$' : ''}${up.price.entry.amount}${up.price.entry.period ? ` / ${up.price.entry.period}` : ''} (${up.price.model.replace('_', ' ')})`);
+    const p = up.profile;
+    if (p?.what) push(`- What it is (our wording of "${md(p.what.quote)}", ${p.what.url}): ${md(p.what.value)}`);
+    for (const [title, items] of [['Features', p?.features], ['Plans', p?.plans], ['Platforms', p?.platforms], ['Languages', p?.languages]] as const) {
+      if (items?.length) push(`- ${title}: ${items.map((q) => `${md(q.value)} ("${md(q.quote)}")`).join('; ')}`);
+    }
+    if (p?.differentiators.length) push(`- 🔮 What the site says sets it apart: ${p.differentiators.map((q) => `${md(q.value)} ("${md(q.quote)}")`).join('; ')}`);
+    if (up.app) push(`- App Store listing (iTunes lookup, ${up.app.store.toUpperCase()}): ${md(up.app.name)}, ${up.app.ratings ?? 0} ratings${up.app.rating ? `, ${up.app.rating.toFixed(1)}★` : ''}, last update ${up.app.lastVersionAt ?? '—'}, ${up.app.languages?.length ?? 0} languages declared (${up.app.url})`);
+    if (p?.pages.length) push(`- Pages read: ${p.pages.join(', ')}`);
     if (c?.you) push(`- Says it has: ${c.you.traits.map((k) => TRAIT_LABEL[k]).join(', ') || 'nothing we could detect'}${c.you.ages ? ` · ages ${c.you.ages.min}–${c.you.ages.max}` : ''}`);
   } else {
     push('- Not provided. Fill this in from the repository before comparing.');
@@ -71,6 +79,18 @@ export function buildBrief(r: Report): string {
       push(`| [${md(a.name)}](${a.url}) | ${a.ratings.toLocaleString('en-US')} | ${a.lastVersionAt ?? '—'} | ${a.price ? md(a.price.text) : '—'} | ${a.formats.map((k: TraitKey) => TRAIT_LABEL[k]).join(', ') || '—'} | ${a.languages || '—'} | ${a.charts.map((h) => `#${h.rank} ${h.list} ${h.store.toUpperCase()}`).join('; ') || '—'} |`);
     }
     push('');
+  }
+
+  if (r.growth) {
+    const g = r.growth;
+    push(`## How the top apps grow (review pace and promotion, ${g.store.toUpperCase()} store)`, '');
+    push(`Written reviews per month in the App Store feed, last 24 months, next to dated promotion signals. Seen together does not mean one caused the other.`, '');
+    for (const a of g.apps) {
+      const pace = a.last3 !== null ? `${a.last3} reviews in the last 3 months${a.prev6 !== null ? `, ${a.prev6} in the 6 before` : ''}${a.rising ? ' (rising)' : ''}` : 'review history not fully visible';
+      push(`- **${md(a.name)}** (${a.url}): ${pace}.`);
+      for (const s of a.signals.slice(0, 6)) push(`  - ${s.kind.replace('_', ' ')}: ${md(s.label)}${s.date ? `, ${s.date}` : ''}${s.paid ? ', paid placement' : ''} (${s.source}; ${s.url})`);
+    }
+    push('', `_Sources: ${g.coverage.map((c) => `${c.source} ${c.state}${c.reason ? ` (${md(c.reason)})` : ''}`).join('; ')}. ${g.notes.join(' ')}_`, '');
   }
 
   if (r.voice) {

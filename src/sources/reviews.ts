@@ -60,3 +60,20 @@ export async function fetchReviews(appId: number, store: string, ctx: SourceCont
   const r = parseReviews(await getJson<unknown>(ctx, 'itunes', reviewsUrl(appId, store, page)), appId, store);
   return page === 1 ? r : r.map((x) => ({ ...x, url: reviewsUrl(appId, store, page) }));
 }
+
+/**
+ * Review history for the pace chart (growth-signals G1): pages of 50 until the window is covered,
+ * the feed runs out, or page 10 (the feed's last). Paced like the other RSS reads.
+ * `covered` = every review since `since` was seen (the feed ended or went past the window).
+ */
+export async function fetchReviewHistory(appId: number, store: string, since: IsoDate, ctx: SourceContext, maxPages = 10): Promise<{ dates: IsoDate[]; covered: boolean; pages: number }> {
+  const dates: IsoDate[] = [];
+  for (let page = 1; page <= maxPages; page++) {
+    if (page > 1) await ctx.sleep(1500);
+    const r = await fetchReviews(appId, store, ctx, page);
+    dates.push(...r.map((x) => x.date));
+    if (r.length < 50) return { dates, covered: true, pages: page };
+    if (r.some((x) => x.date < since)) return { dates, covered: true, pages: page };
+  }
+  return { dates, covered: false, pages: maxPages };
+}

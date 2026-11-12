@@ -5,18 +5,19 @@ import { CaseSteps, NextStep } from './ui/components/CaseSteps';
 import { GraveyardPage } from './pages/GraveyardPage';
 import { MovesPage } from './pages/MovesPage';
 import { ComparePage } from './pages/ComparePage';
+import { GrowPage } from './pages/GrowPage';
 import { Nav, type Tab } from './ui/components/Nav';
 
 const LIVE = 'live';
 const LIVE_KEY = 'idea-graveyard:live';
 const NONE: string[] = [];
 
-type Route = { tab: 'dig'; idea?: string } | { tab: 'graveyard' | 'compare' | 'moves'; slug: string };
+type Route = { tab: 'dig'; idea?: string } | { tab: 'graveyard' | 'compare' | 'grow' | 'moves'; slug: string };
 
 function parse(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#/, '').split('?');
-  const m = /^\/case\/([a-z0-9-]+)(?:\/(moves|compare))?$/.exec(path);
-  if (m) return { tab: (m[2] as 'moves' | 'compare' | undefined) ?? 'graveyard', slug: m[1] };
+  const m = /^\/case\/([a-z0-9-]+)(?:\/(moves|compare|grow))?$/.exec(path);
+  if (m) return { tab: (m[2] as 'moves' | 'compare' | 'grow' | undefined) ?? 'graveyard', slug: m[1] };
   return { tab: 'dig', idea: new URLSearchParams(query).get('idea') ?? undefined };
 }
 
@@ -99,6 +100,8 @@ export default function App() {
         <GraveyardPage key={slug} report={report} slug={route.slug} precomputed={precomputed} removed={gone} onRemove={onRemove} onRestore={onRestore} />
       ) : route.tab === 'compare' ? (
         <ComparePage report={report} slug={route.slug} />
+      ) : route.tab === 'grow' ? (
+        <GrowPage report={report} />
       ) : (
         <MovesPage report={report} precomputed={precomputed} removed={gone.length} onRestore={() => onRestore()} />
       )}

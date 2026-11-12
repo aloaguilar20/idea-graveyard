@@ -3,6 +3,7 @@
  * themes are counted by fixed patterns among reviews with 3 stars or less. A quote is evidence of
  * what a user wrote, not of what the app does.
  */
+import type { TraitKey, Traits } from './appTraits';
 import type { Move, Supporter } from './benchmark';
 import type { IsoDate } from './types';
 
@@ -214,8 +215,21 @@ const THEME_MOVES: Partial<Record<ThemeId, { title: string; how: string; measure
   },
 };
 
-/** Req 4.5: a theme with at least 8 low reviews in at least 2 apps becomes a move. */
-export function complaintMoves(v: Voice): Move[] {
+/** The trait of yours that already answers a complaint ("Sin cuenta ni registro" answers "logging in and accounts"). */
+const ANSWERED_BY: Partial<Record<ThemeId, TraitKey>> = { paywall: 'free_forever', login: 'no_account', ads: 'no_ads', offline: 'offline' };
+
+function youOn(theme: ThemeId, you?: { label: string; traits?: Traits }): Pick<Move, 'you'> {
+  const key = ANSWERED_BY[theme];
+  if (!you?.traits || !key) return {};
+  const q = you.traits.has[key];
+  return q ? { you: { status: 'yes', note: `${you.label} already says it: “…${q.quote.replace(/^…\S*\s|\s\S*…$/g, '').trim()}…”` } } : { you: { status: 'no', note: `${you.label} doesn't say it.` } };
+}
+
+/**
+ * Req 4.5: a theme with at least 8 low reviews in at least 2 apps becomes a move. With your product's
+ * traits, a move you already cover says so, quoting you, and goes after the ones you don't.
+ */
+export function complaintMoves(v: Voice, you?: { label: string; traits?: Traits }): Move[] {
   const moves: Move[] = [];
   for (const t of v.themes) {
     const copy = THEME_MOVES[t.theme];
@@ -236,7 +250,9 @@ export function complaintMoves(v: Voice): Move[] {
       effort: copy.effort,
       strength: 'user_complaints',
       supporters,
+      ...youOn(t.theme, you),
     });
   }
-  return moves.slice(0, 3);
+  const covered = (m: Move) => Number(m.you?.status === 'yes');
+  return moves.sort((a, b) => covered(a) - covered(b)).slice(0, 3);
 }

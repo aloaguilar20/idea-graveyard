@@ -1,6 +1,6 @@
 import type { Report } from '../../core/report';
 
-export type StepId = 'graveyard' | 'compare' | 'moves';
+export type StepId = 'graveyard' | 'compare' | 'grow' | 'moves';
 
 export interface Step {
   id: StepId;
@@ -9,11 +9,12 @@ export interface Step {
   href: string;
 }
 
-/** The analysis as one story: what happened, where you stand, what to try. Compare only when the App Store was searched. */
+/** The analysis as one story: what happened, where you stand, how they grow, what to try. Compare only when the App Store was searched. */
 export function caseSteps(report: Report, slug: string): Step[] {
   const you = Boolean(report.userProduct);
   const steps: Step[] = [{ id: 'graveyard', title: 'What happened', question: 'Who tried it, and who is still running', href: `#/case/${slug}` }];
   if (report.compare) steps.push({ id: 'compare', title: you ? 'Where you stand' : 'The competition', question: you ? 'You next to the apps that do it' : 'What the apps that do it offer and charge', href: `#/case/${slug}/compare` });
+  if (report.growth) steps.push({ id: 'grow', title: 'How they grow', question: 'Review pace and how the top apps get found', href: `#/case/${slug}/grow` });
   steps.push({ id: 'moves', title: 'What to try', question: 'Moves with a cheap test and a measure', href: `#/case/${slug}/moves` });
   return steps;
 }

@@ -3,6 +3,7 @@ import { HowWeKnow } from '../ui/components/HowWeKnow';
 import { MovesPlan, TableStakes } from '../ui/components/MovesPlan';
 import { UserComplaints } from '../ui/components/UserComplaints';
 import { Stitched } from '../ui/components/Stitched';
+import { ProductProfile } from '../ui/components/ProductProfile';
 import { cleanQuote, priceText } from '../ui/format';
 
 const LABEL = { 'your page': 'from your page', 'your pitch deck': 'from your pitch deck', 'your self-reported data': 'self-reported' } as const;
@@ -36,6 +37,12 @@ function YourProduct({ report }: { report: Report }) {
           {!u.facts?.promise && !u.price && <li className="muted">We found nothing we could quote.</li>}
         </ul>
       )}
+      {!u.error && (u.profile || u.app) && (
+        <details style={{ marginTop: 8 }}>
+          <summary className="small">What your site says, page by page</summary>
+          <ProductProfile profile={u.profile} app={u.app} googlePlay={u.googlePlay} />
+        </details>
+      )}
     </div>
   );
 }
@@ -45,12 +52,16 @@ export function MovesPage({ report, precomputed, removed, onRestore }: { report:
   const b = report.benchmark;
   const { read } = report.cohort;
   const v = report.voice;
-  const fromVoice = b.moves.filter((m) => m.strength === 'user_complaints').length;
-  const firstVoice = b.moves.find((m) => m.strength === 'user_complaints');
-  const theme = firstVoice && v?.themes.find((t) => `voice_${t.theme}` === firstVoice.id);
-  const h1 = v && fromVoice && firstVoice && theme
-    ? `First test: ${firstVoice.title.charAt(0).toLowerCase()}${firstVoice.title.slice(1)}. ${theme.lowReviews} of ${v.low} unhappy competitor reviews mention ${theme.label}.`
-    : b.marketNote
+  // The first move you don't already cover leads (a complaint your page answers is a confirmation, not a test).
+  const first = b.moves.find((m) => m.you?.status !== 'yes');
+  const fromVoice = b.moves.filter((m) => m.strength === 'user_complaints' || m.strength === 'growth_signal').length;
+  const theme = first?.strength === 'user_complaints' ? v?.themes.find((t) => `voice_${t.theme}` === first.id) : undefined;
+  const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+  const h1 = first && theme && v
+    ? `First test: ${lower(first.title)}. ${theme.lowReviews} of ${v.low} unhappy competitor reviews mention ${theme.label}.`
+    : first?.strength === 'growth_signal'
+      ? `First test: ${lower(first.title)}. ${first.why.split('. ')[0].replace(/ \(.*$/, '')}.`
+      : b.marketNote
       ? 'Little on these pages separates the survivors from the closed.'
       : b.moves.length
         ? 'Here is what the survivors did that the closed did less.'
@@ -67,6 +78,7 @@ export function MovesPage({ report, precomputed, removed, onRestore }: { report:
           read.active ? `the pages of ${read.active} products still running` : '',
           read.gone ? `the last captures of ${read.gone} that closed` : '',
           v ? `${v.read} App Store reviews from the last 2 years of ${v.apps.length} same-idea apps` : '',
+          report.growth ? `the review pace and promotion signals of ${report.growth.counts.apps} top apps` : '',
         ].filter(Boolean).reduce((acc, x, i, all) => acc + (i === 0 ? 'We read ' : i === all.length - 1 ? ' and ' : ', ') + x, '')}.
         {b.moves.length === 1 && ' One move is worth testing first, with a cheap test and a way to measure it.'}
         {b.moves.length > 1 && ` ${b.moves.length} moves are worth testing, each with a cheap test and a way to measure it.`}

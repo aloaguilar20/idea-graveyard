@@ -1,8 +1,30 @@
 import { useRef, useState } from 'react';
-import { ApiError, uploadDeck, type DeckResult } from '../api';
+import type { UserOut } from '../../analysis/steps';
+import { ApiError, asUrl, readProductPage, uploadDeck, type DeckResult } from '../api';
 import { cleanQuote, priceText } from '../format';
+import { ProductProfile } from './ProductProfile';
 
-export type YourProduct = { kind: 'none' } | { kind: 'url'; url: string } | { kind: 'deck'; name: string; deck: DeckResult };
+export type YourProduct =
+  | { kind: 'none' }
+  /** Typed but not read yet: the dig reads it at the end, as before. */
+  | { kind: 'url'; url: string }
+  /** Read before the dig: its facts, price and suggested idea are shown and reused. */
+  | { kind: 'page'; url: string; page: UserOut }
+  | { kind: 'deck'; name: string; deck: DeckResult };
+
+/** Reads a page and turns the answer into a product, or throws a message for the user. */
+export async function readPage(raw: string): Promise<YourProduct & { kind: 'page' }> {
+  const url = asUrl(raw);
+  if (!url) throw new Error('That does not look like a web address.');
+  try {
+    const page = await readProductPage(url);
+    if (!page.page) throw new Error(page.error ?? "We couldn't read that page. Describe it in a sentence instead.");
+    return { kind: 'page', url, page };
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 429) throw new Error('Live reading is paused for now. Try again later.');
+    throw e;
+  }
+}
 
 const ACCEPT = '.pdf,.pptx,.docx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
@@ -12,6 +34,7 @@ const ACCEPT = '.pdf,.pptx,.docx,application/pdf,application/vnd.openxmlformats-
  */
 export function ProductInput({ value, onChange, disabled }: { value: YourProduct; onChange: (v: YourProduct) => void; disabled?: boolean }) {
   const [mode, setMode] = useState<'url' | 'deck'>(value.kind === 'deck' ? 'deck' : 'url');
+  const [draft, setDraft] = useState(value.kind === 'url' || value.kind === 'page' ? value.url : '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
   const file = useRef<HTMLInputElement>(null);
@@ -30,6 +53,18 @@ export function ProductInput({ value, onChange, disabled }: { value: YourProduct
     }
   };
 
+  const read = async () => {
+    setError(undefined);
+    setBusy(true);
+    try {
+      onChange(await readPage(draft));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const facts = value.kind === 'deck' ? value.deck.facts : undefined;
   const price = value.kind === 'deck' ? value.deck.price : undefined;
 
@@ -45,8 +80,10 @@ export function ProductInput({ value, onChange, disabled }: { value: YourProduct
       </div>
       <p className="muted small" style={{ margin: '6px 0 10px' }}>Add your site or pitch deck to see yourself next to them.</p>
 
-      {mode === 'url' ? (
-        <div className="row">
+      {mode === 'url' && value.kind === 'page' ? (
+        <PageSummary url={value.url} page={value.page} onRemove={() => (setDraft(''), onChange({ kind: 'none' }))} />
+      ) : mode === 'url' ? (
+        <form className="row" onSubmit={(e) => (e.preventDefault(), read())}>
           <label htmlFor="your-url" className="sr-only">Your product's URL</label>
           <input
             id="your-url"
@@ -54,10 +91,14 @@ export function ProductInput({ value, onChange, disabled }: { value: YourProduct
             style={{ fontSize: 16, padding: '10px 14px' }}
             placeholder="https://your-product.com"
             inputMode="url"
-            value={value.kind === 'url' ? value.url : ''}
-            onChange={(e) => onChange(e.target.value.trim() ? { kind: 'url', url: e.target.value.trim() } : { kind: 'none' })}
+            value={draft}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              onChange(e.target.value.trim() ? { kind: 'url', url: asUrl(e.target.value) ?? e.target.value.trim() } : { kind: 'none' });
+            }}
           />
-        </div>
+          <button className="btn" type="submit" disabled={busy || !asUrl(draft)}>{busy ? 'Reading your page…' : 'Read page'}</button>
+        </form>
       ) : value.kind === 'deck' ? (
         <div>
           <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -92,5 +133,41 @@ export function ProductInput({ value, onChange, disabled }: { value: YourProduct
       )}
       {error && <p className="warn" role="alert" style={{ marginTop: 10 }}>{error}</p>}
     </fieldset>
+  );
+}
+
+/** What we took from the user's page: facts with their quote, AI readings marked 🔮. */
+export function PageSummary({ url, page, onRemove }: { url: string; page: UserOut; onRemove?: () => void }) {
+  const f = page.facts;
+  const p = page.price;
+  return (
+    <div>
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <a className="mono small" href={page.page?.url ?? url} target="_blank" rel="noreferrer">
+          {new URL(page.page?.url ?? url).host} · read {page.page?.via === 'wayback' ? 'from its latest Wayback capture' : 'live'}
+        </a>
+        {onRemove && <button className="btn" type="button" onClick={onRemove}>Remove</button>}
+      </div>
+      <ul className="list small" style={{ marginTop: 8 }} aria-label="What we took from your page">
+        {f?.promise && <li>Promise: “{cleanQuote(f.promise.quote, 140)}”</li>}
+        {f?.audience && <li style={{ color: 'var(--spectral)' }}>🔮 Audience, our reading: {f.audience.value}</li>}
+        {f?.primaryCta && <li>Main button: “{cleanQuote(f.primaryCta.quote, 60)}”</li>}
+        {p?.entry ? (
+          <li>
+            Price: {[...new Set([p.entry, ...p.mentions].map(priceText))].slice(0, 4).join(' · ')} · {p.model.replace('_', ' ')}
+            {p.source?.url && <> · <a href={p.source.url} target="_blank" rel="noreferrer">source</a></>}
+          </li>
+        ) : p && <li>Price: {p.status === 'free_only' ? 'Free' : 'No public price'} · {p.model.replace('_', ' ')}</li>}
+        {f?.socialProof.map((s, i) => <li key={i}>Proof ({s.value}): “{cleanQuote(s.quote, 100)}”</li>)}
+        {page.competitors?.length ? <li>Competitors named: {page.competitors.map((c) => c.name).join(', ')} <span className="muted">(searched by name in the App Store)</span></li> : null}
+        {!f?.promise && !p?.entry && <li className="muted">We found no promise or price we could quote from this page.</li>}
+        {page.rejected.map((r, i) => (
+          <li key={`r${i}`} className="muted">
+            <del>“{cleanQuote(r.quote, 100)}”</del> offered as the {r.field}; not on your page, so left out.
+          </li>
+        ))}
+      </ul>
+      <ProductProfile profile={page.profile} app={page.app} googlePlay={page.googlePlay} />
+    </div>
   );
 }

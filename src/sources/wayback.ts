@@ -62,5 +62,42 @@ export function createWaybackClient(ctx: SourceContext) {
     return parseCdx(rows, host);
   }
 
-  return { signals };
+  async function retryOnce<T>(run: () => Promise<T>): Promise<T> {
+    try {
+      return await run();
+    } catch (e) {
+      if (!(e instanceof SourceError)) throw e;
+      await ctx.sleep(WAYBACK_RETRY_MS);
+      return run();
+    }
+  }
+
+  /** CDX rows: the product host's unique URLs captured in the last 3 years (G3), at most 2000. */
+  async function paths(host: string): Promise<Array<[string, string]>> {
+    const url = `https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(`${host}/*`)}&output=json&fl=original,timestamp&collapse=urlkey&filter=statuscode:200&from=${Number(ctx.today.slice(0, 4)) - 3}&limit=2000`;
+    const rows = await retryOnce(() => paced(() => getJson<string[][]>(ctx, 'wayback', url)));
+    return rows.filter((r) => r[0] !== 'original' && r.length >= 2).map((r) => [r[0], r[1]] as [string, string]);
+  }
+
+  /** The first live capture of the home in each of the last `years` years, oldest first (G2.1). */
+  async function yearly(host: string, years = 3): Promise<string[]> {
+    const from = Number(ctx.today.slice(0, 4)) - years + 1;
+    const url = `https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(host)}&output=json&fl=timestamp&filter=statuscode:200&collapse=timestamp:4&from=${from}`;
+    const rows = await retryOnce(() => paced(() => getJson<string[][]>(ctx, 'wayback', url)));
+    return rows.filter((r) => /^\d{14}$/.test(r[0])).map((r) => r[0]).slice(-years);
+  }
+
+  /** Raw HTML of a capture (id_ = without the Wayback toolbar), paced. */
+  async function html(host: string, timestamp: string): Promise<string | null> {
+    return paced(async () => {
+      try {
+        const res = await ctx.fetch(`https://web.archive.org/web/${timestamp}id_/https://${host}/`, { headers: { 'User-Agent': ctx.userAgent } });
+        return res.ok ? (await res.text()).slice(0, 600_000) : null;
+      } catch {
+        return null;
+      }
+    });
+  }
+
+  return { signals, paths, yearly, html };
 }

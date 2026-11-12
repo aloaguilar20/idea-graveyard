@@ -2,7 +2,7 @@ import { Hono, type Context } from 'hono';
 import { bindingClient, type AiClient } from '../src/ai/client';
 import { deckFacts, DECK_TYPES, MAX_DECK_BYTES } from '../src/ai/deck';
 import { CostMeter } from '../src/ai/meter';
-import { appsStep, chartsStep, checkStep, ghostStep, readStep, relevanceStep, reviewsStep, searchStep, userStep, type StepDeps } from '../src/analysis/steps';
+import { adTrailStep, appsStep, chartsStep, checkStep, ghostStep, readStep, relevanceStep, reviewsStep, searchStep, userStep, velocityStep, type StepDeps } from '../src/analysis/steps';
 import type { PeerDraft } from '../src/core/discovery';
 import { hostOf, isProhibited } from '../src/core/hosts';
 import { makeUserAgent, type SourceCache, type SourceContext } from '../src/sources/context';
@@ -209,6 +209,20 @@ app.post('/api/step/charts', async (c) => {
   const genres = b.genreIds;
   if (!Array.isArray(genres) || genres.length > 3 || !genres.every((g) => typeof g === 'string' && /^\d{4,5}$/.test(g))) throw new BadInput('genreIds must be up to 3 App Store genre ids');
   return c.json(await chartsStep(storeCode(b.store), genres as string[], await deps(c.env)));
+});
+// Growth signals (growth-signals G1–G3), one app per call: at most 10 RSS pages, or about 6 page and Wayback requests.
+app.post('/api/step/velocity', async (c) => {
+  const b = await body(c);
+  const id = Number(b.appId);
+  if (!Number.isInteger(id) || id <= 0) throw new BadInput('appId must be an App Store id');
+  return c.json(await velocityStep(id, storeCode(b.store), await deps(c.env)));
+});
+app.post('/api/step/adtrail', async (c) => {
+  const b = await body(c);
+  const t = b.target as { appId?: unknown; site?: unknown } | undefined;
+  const id = Number(t?.appId);
+  if (!Number.isInteger(id) || id <= 0) throw new BadInput('target.appId must be an App Store id');
+  return c.json(await adTrailStep({ appId: id, site: publicUrl(t?.site, 'target.site') }, await deps(c.env)));
 });
 app.post('/api/step/user', async (c) => {
   const b = await body(c);

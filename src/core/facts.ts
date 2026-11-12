@@ -23,6 +23,49 @@ export interface PageFacts {
   socialProof: Array<Fact<SocialProofKind>>;
 }
 
+/** A value with the exact text it comes from and the page that text is on. */
+export interface Quoted {
+  value: string;
+  quote: string;
+  url: string;
+}
+
+/**
+ * What the user's own site says about the product, across several of its pages (R2.4). Each item
+ * quotes a page; `value` is the model's short wording of that quote, so the UI marks it 🔮 except
+ * where it shows the quote itself.
+ */
+export interface ProductProfile {
+  what?: Quoted;
+  idea?: Quoted;
+  features: Quoted[];
+  platforms: Quoted[];
+  audiences: Quoted[];
+  differentiators: Quoted[];
+  plans: Quoted[];
+  languages: Quoted[];
+  competitors: Quoted[];
+  /** Every page that was read, home first. */
+  pages: string[];
+}
+
+/** The product's own App Store listing, found through a link on its site (iTunes lookup, never apps.apple.com). */
+export interface ListedApp {
+  id: number;
+  name: string;
+  url: string;
+  store: string;
+  rating?: number;
+  ratings?: number;
+  releasedAt?: string;
+  lastVersionAt?: string;
+  languages?: string[];
+  contentRating?: string;
+  genre?: string;
+  downloadPrice?: number;
+  currency?: string;
+}
+
 const CTA_WORDS = /^(?:start|try|get|sign ?up|join|download|create|book|request|see|install|begin|make|claim|subscribe|buy)\b/i;
 
 /** First button-like link or button whose label starts with an action verb. */

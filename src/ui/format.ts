@@ -44,3 +44,14 @@ export const cleanQuote = (q: string, max = 110) => {
   const t = start > 0 && start <= 20 ? s.slice(start) : s;
   return t.length > max ? `${t.slice(0, max).replace(/\s+\S*$/, '')}…` : t;
 };
+
+type You = NonNullable<import('../core/marketCompare').Compare['you']>;
+/** Where your column comes from, in the words used on every screen. */
+export const youSource = (label: string) => (label === 'your pitch deck' ? 'from your pitch deck' : label === 'your page' ? 'from your page' : 'self-reported');
+/** Short form for headlines: "Your deck", "Your page". */
+export const youNoun = (label: string) => (label === 'your pitch deck' ? 'Your deck' : label === 'your page' ? 'Your page' : 'What you told us');
+/** Your ratings from your own listing (iTunes lookup), in the store where it was found. */
+export const youRatings = (y: You, mainStore: string) =>
+  !y.app ? 'not launched' : y.app.ratings ? `${y.app.ratings.toLocaleString('en-US')}${y.app.rating ? ` · ${y.app.rating.toFixed(1)}★` : ''}${y.app.store !== mainStore ? ` (${y.app.store.toUpperCase()} store)` : ''}` : 'no ratings yet';
+export const youLanguages = (y: You) =>
+  y.app?.languages ? `${y.app.languages} declared` : y.siteLanguages?.length ? `${y.siteLanguages.length} on your site` : y.traits.includes('bilingual') ? '2 or more' : '—';
