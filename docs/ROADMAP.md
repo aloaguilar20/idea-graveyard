@@ -35,9 +35,9 @@ Closed on Nov 9 with everything pushed to `main` (repo still private).
 |---|---|---|---|
 | N.1 | **Public deploy** (`npm run deploy`, KV, demos, private cases stripped) | Public URL without login; a live dig completes; Lighthouse mobile Performance ≥ 85, Accessibility ≥ 95 | M |
 | N.2 | Test the Power installed in `biblicuentos-app` (portable build, `idea-graveyard-power/`) and tune the skill on what the agent does | The agent lists cases, compares, and proposes changes citing `[id]` | S |
-| N.3 | Public founder case from a **sample deck** the author can publish (author runs `npm run dig … --deck`) | On the landing as a case card | S |
-| N.4 | Regenerate or drop the stale demos `uptime-monitoring` and `kids-bible-stories` (old engine; e.g. rubygems.org as a peer) | Every listed demo comes from the current engine | S |
-| N.5 | What to do: tie moves to the deck ("your deck already has a free tier") and turn Compare's gaps into "Next" moves | Each move says where the founder stands | M |
+| N.3 | ✅ Nov 12: public founder case from **biblicuentos.com** (its public page, no deck) | On the landing as the only case card | S |
+| N.4 | ✅ Nov 12: only Biblicuentos is listed; older demos stay as files, unlisted | Every listed demo comes from the current engine | S |
+| N.5 | ◐ Nov 12: complaint and growth moves say where you stand, quoting your page; Compare's gaps are not moves yet | Each move says where the founder stands | M |
 | N.6 | Séance: snapshot diff (`src/core/changes.ts`) and the before/after view | One survivor shows a dated, linked change | M |
 | N.7 | Speed of the app-relevance step (sometimes several minutes) | A live dig with apps finishes in under 5 minutes | S |
 | N.8 | Docs cleanup before going public: translate or remove Spanish docs (rule: all docs in English), remove internal notes | Repo public, nothing private or stale | M |
@@ -115,6 +115,7 @@ Feature freeze: **Monday Nov 30**. After that, fixes only.
 
 ## Change log
 
+- **Nov 12:** URL input reads your site (profile with checked quotes, own App Store listing); growth signals (review pace, ad tags dated with Wayback, campaign pages, YouTube, Podcast Index; Google Ads prepared, off); new step "How they grow"; growth moves in What to try. 77 tests.
 - **Nov 9 (v2.0):** rewritten in English with real status. Added N.1–N.9; Crew, remote MCP, market map and chat cut.
 - **Nov 9:** app niche, Compare, review complaints, brief, MCP and Power, UI v2 and analysis steps.
 - **Nov 8:** Workers AI instead of Bedrock, prices chain for apps, apps.apple.com and play.google.com excluded.
