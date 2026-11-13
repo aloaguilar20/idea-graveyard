@@ -88,6 +88,8 @@ export interface RunOptions {
 
 export const MAX_APP_PEERS = 40;
 const RELEVANCE_BATCH = 60;
+/** Relevance batches in flight at once: 2 halves the wait and stays well under the Worker's rate limit. */
+const RELEVANCE_PARALLEL = 2;
 const MAX_APP_CANDIDATES = 240;
 const REVIEW_APPS = 10;
 export const GROWTH_APPS = 10;
@@ -242,18 +244,29 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
     const candidatesForAi = onTopic.sort((a, b) => seeded(b) - seeded(a) || maxRatings(b) - maxRatings(a) || a.id - b.id).slice(0, MAX_APP_CANDIDATES);
     Object.assign(progress, { stage: 'apps', done: stores.length, total: stores.length, current: 'judging relevance' });
     emit();
-    for (let i = 0; i < candidatesForAi.length; i += RELEVANCE_BATCH) {
-      const batch = candidatesForAi.slice(i, i + RELEVANCE_BATCH);
-      const rel = await steps.relevance(
-        o.idea,
-        batch.map((a) => ({ id: `app:${a.id}`, text: `${a.name} (${a.genre ?? 'app'}, by ${a.developer}): ${a.description.replace(/\s+/g, ' ').slice(0, 140)}`, matchedTerms: (a.matched ?? []).slice(0, 8) })),
-        budget(),
+    // Batches run RELEVANCE_PARALLEL at a time (each one took 50–140 s in turn on Nov 13); each gets its share of
+    // what is left of the budget, so running them together never spends past the cap.
+    const batches: AppRecord[][] = [];
+    for (let i = 0; i < candidatesForAi.length; i += RELEVANCE_BATCH) batches.push(candidatesForAi.slice(i, i + RELEVANCE_BATCH));
+    for (let i = 0; i < batches.length; i += RELEVANCE_PARALLEL) {
+      const group = batches.slice(i, i + RELEVANCE_PARALLEL);
+      const share = budget() / group.length;
+      const results = await Promise.all(
+        group.map((batch) =>
+          steps.relevance(
+            o.idea,
+            batch.map((a) => ({ id: `app:${a.id}`, text: `${a.name} (${a.genre ?? 'app'}, by ${a.developer}): ${a.description.replace(/\s+/g, ' ').slice(0, 140)}`, matchedTerms: (a.matched ?? []).slice(0, 8) })),
+            share,
+          ),
+        ),
       );
-      charge(rel.cost);
-      used('ai', !rel.usedAi);
-      if (rel.usedAi) usedFor.add('relevance');
-      if (rel.error) aiErrors.push(`app relevance: ${rel.error}`);
-      for (const [id, v] of Object.entries(rel.verdicts)) appVerdicts.set(id, v);
+      for (const rel of results) {
+        charge(rel.cost);
+        used('ai', !rel.usedAi);
+        if (rel.usedAi) usedFor.add('relevance');
+        if (rel.error) aiErrors.push(`app relevance: ${rel.error}`);
+        for (const [id, v] of Object.entries(rel.verdicts)) appVerdicts.set(id, v);
+      }
     }
     // Deterministic guard on top of the AI: the idea's audience must appear in the listing.
     const forAudience = audienceTest(o.idea);
@@ -269,16 +282,22 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
     // A competitor the user named is the user's call, not the AI's: for each name, the best-rated listing whose
     // name contains it counts as the same idea (Theo and Bible Bff were left out of the Biblicuentos case, Nov 13).
     // The AI's reading stays in the reason, so the record says who decided.
+    // The name must match as whole words ("Theo: Prayer" yes, "TheoTown" no), and when the AI already took one
+    // listing of that name as the same idea, nothing else is promoted (TheoTown, a city builder, got in on Nov 13).
     const named = new Map<string, AppRecord>();
+    const satisfied = new Set<string>();
     for (const a of candidatesForAi) {
       for (const m of a.matched ?? []) {
         if (!m.startsWith('seed:')) continue;
         const name = m.slice(5);
-        if (!fold(`${a.name} ${Object.values(a.byStore ?? {}).map((x) => x.name).join(' ')}`).includes(fold(name))) continue;
+        const words = fold(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').trim();
+        if (!words || !new RegExp(`(^|[^a-z0-9])${words}($|[^a-z0-9])`).test(fold(`${a.name} ${Object.values(a.byStore ?? {}).map((x) => x.name).join(' ')}`))) continue;
+        if (appVerdicts.get(`app:${a.id}`)?.relevance === 'same_idea') satisfied.add(name);
         const best = named.get(name);
         if (!best || maxRatings(a) > maxRatings(best)) named.set(name, a);
       }
     }
+    for (const name of satisfied) named.delete(name);
     const namedIds = new Set([...named.values()].map((a) => a.id));
     for (const [name, a] of named) {
       const id = `app:${a.id}`;
@@ -373,9 +392,17 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   Object.assign(progress, { stage: 'read', done: 0, total: toRead.length });
   for (const p of toRead) {
     progress.current = p.id;
-    const r = await steps.read({ id: p.id, kind: p.kind === 'app' ? 'app' : 'site', app: apps[p.id] }, budget());
-    used('pages', r.failures.length > 0);
-    absorb(p.id, r);
+    // A seller site on a prohibited host is never sent: the app is read from its store text alone.
+    const a = apps[p.id];
+    const sellerHost = a?.sellerUrl ? hostOf(a.sellerUrl) : undefined;
+    const app = a && sellerHost && isProhibited(sellerHost) ? { ...a, sellerUrl: undefined } : a;
+    // One page that cannot be read is a gap in coverage, not the end of the dig.
+    const r = await steps.read({ id: p.id, kind: p.kind === 'app' ? 'app' : 'site', app }, budget()).catch((e: Error) => {
+      fail({ source: 'pages', reason: `${p.name}: ${e.message}` }, 1);
+      return undefined;
+    });
+    used('pages', !r || r.failures.length > 0);
+    if (r) absorb(p.id, r);
     progress.done++;
     emit();
   }
@@ -390,9 +417,12 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   for (const { p, ts } of gone) {
     progress.current = p.id;
     if (o.paceMs) await o.sleep(o.paceMs);
-    const r = await steps.ghost({ id: p.id, timestamp: ts }, budget());
-    used('wayback', r.failures.length > 0);
-    absorb(p.id, r);
+    const r = await steps.ghost({ id: p.id, timestamp: ts }, budget()).catch((e: Error) => {
+      fail({ source: 'wayback', reason: `${p.name}: ${e.message}` }, 1);
+      return undefined;
+    });
+    used('wayback', !r || r.failures.length > 0);
+    if (r) absorb(p.id, r);
     progress.done++;
     emit();
   }

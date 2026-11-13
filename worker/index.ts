@@ -114,7 +114,16 @@ function appFrom(v: unknown): AppRecord | undefined {
   if (v === undefined) return undefined;
   const a = v as AppRecord;
   if (!a || typeof a.id !== 'number' || typeof a.name !== 'string') throw new BadInput('app is invalid');
-  if (a.sellerUrl) a.sellerUrl = publicUrl(a.sellerUrl, 'app.sellerUrl');
+  // A developer site we may not read (a Facebook page, Google Play, a local address) is dropped, not refused:
+  // the app is still read from its store text. Refusing it ended a 9-minute live dig (Nov 13).
+  if (a.sellerUrl) {
+    try {
+      a.sellerUrl = publicUrl(a.sellerUrl, 'app.sellerUrl');
+    } catch (e) {
+      if (!(e instanceof BadInput)) throw e;
+      a.sellerUrl = undefined;
+    }
+  }
   a.description = String(a.description ?? '').slice(0, 6000);
   return a;
 }

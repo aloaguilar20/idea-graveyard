@@ -47,6 +47,31 @@ function steps(verdicts: Record<string, 'same_idea' | 'adjacent' | 'unrelated'>)
   };
 }
 
+describe('a page that cannot be read', () => {
+  it('never sends a prohibited seller site, and one failed read does not end the dig (regression: live dig stopped at 9 min, Nov 13)', async () => {
+    const sent: Array<string | undefined> = [];
+    const s = steps({});
+    const withSites: Steps = {
+      ...s,
+      apps: async (phrases, store, seeds) => {
+        const r = await s.apps(phrases, store, seeds);
+        r.apps.forEach((a, i) => (a.sellerUrl = i === 0 ? 'https://www.reddit.com/r/theo' : `https://app${a.id}.example.com`));
+        return r;
+      },
+      read: async (target) => {
+        sent.push(target.app?.sellerUrl);
+        if (target.id === 'app:3') throw new Error('Request failed (400)');
+        return { failures: [], rejected: [], cost: { neurons: 0, usd: 0 } };
+      },
+    };
+    const saved = await runAnalysis(withSites, { idea: 'Bible stories for kids', terms: ['bible stories'], apps: true, seeds: ['Theo'], today: '2026-11-13', growth: false, sleep: async () => undefined });
+    expect(sent.length).toBeGreaterThanOrEqual(2);
+    expect(sent).not.toContain('https://www.reddit.com/r/theo');
+    expect(saved.coverage.sources.find((x) => x.source === 'pages')).toMatchObject({ state: 'failed' });
+    expect(saved.peers.some((p) => p.id === 'app:3')).toBe(true);
+  });
+});
+
 describe('competitors you name (seeds)', () => {
   it('keeps the best-rated listing of each name as the same idea, even when the AI reads it as adjacent (regression: Theo, Nov 13)', async () => {
     const saved = await runAnalysis(steps({ 'app:1': 'adjacent', 'app:2': 'unrelated' }), {
@@ -64,5 +89,21 @@ describe('competitors you name (seeds)', () => {
     // Its namesake the AI judged unrelated stays out: only the best-rated match of a name is promoted.
     expect(saved.peers.some((p) => p.id === 'app:2')).toBe(false);
     expect(saved.peers.find((p) => p.id === 'app:3')?.relevance).toBe('same_idea');
+  });
+
+  it('matches the name as whole words, and promotes nothing when the AI already took a listing of that name (regression: TheoTown, Nov 13)', async () => {
+    const s = steps({ 'app:4': 'unrelated' });
+    const withTown: Steps = {
+      ...s,
+      apps: async (phrases, store, seeds) => {
+        const r = await s.apps(phrases, store, seeds);
+        if (store === 'us') r.apps.push(app(4, 'TheoTown', 90000, seeds.map((x) => `seed:${x}`), 'Build your city. Bible of city builders.'));
+        return r;
+      },
+    };
+    const saved = await runAnalysis(withTown, { idea: 'Bible stories for kids', terms: ['bible stories'], apps: true, seeds: ['Theo'], today: '2026-11-13', growth: false, sleep: async () => undefined });
+    expect(saved.peers.some((p) => p.id === 'app:4')).toBe(false);
+    // Theo itself was judged the same idea by the AI: its reason is the AI's, not "You named".
+    expect(saved.peers.find((p) => p.id === 'app:1')?.relevanceReason).toBe('test');
   });
 });
