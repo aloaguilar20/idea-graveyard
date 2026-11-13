@@ -17,7 +17,8 @@ const growth: Growth = {
     ]),
     app(2, 'Quiet app', false, [{ appId: 2, kind: 'ad_tag', tag: 'gtm', label: 'Google Tag Manager', url: 'https://q.example', source: 'Idea Graveyard check' }]),
   ],
-  counts: { apps: 2, rising: 0, withAdTags: 1, withGoogleAds: 0, withYoutube: 1, withPodcast: 0 },
+  counts: { apps: 2, rising: 0, withAdTags: 1, withGoogleAds: 0, withYoutube: 1, withPodcast: 0, withCreators: 0 },
+  creators: [],
   coverage: [],
   notes: [],
 };

@@ -33,9 +33,9 @@ export async function keyedGrowth(targets: readonly GrowthTarget[], keys: Growth
     let failed: string | undefined;
     for (const t of targets) {
       try {
-        const vids = await searchVideos(t.name, since, keys.youtubeKey, ctx, 10, { developer: t.developer, appId: t.appId });
+        const vids = await searchVideos(t.name, since, keys.youtubeKey, ctx, 25, { developer: t.developer, appId: t.appId });
         log(`  youtube ${t.name}: ${vids.length} videos`);
-        for (const v of vids) signals.push({ appId: t.appId, kind: 'youtube', label: `${v.own ? 'Own channel' : `Mention by ${v.channel}`}: ${v.title}`, date: v.publishedAt, url: v.url, quote: v.quote, count: v.views, paid: v.paid, source: 'YouTube Data API' });
+        for (const v of vids) signals.push({ appId: t.appId, kind: 'youtube', label: `${v.own ? 'Own channel' : `Mention by ${v.channel}`}: ${v.title}`, date: v.publishedAt, url: v.url, quote: v.quote, count: v.views, paid: v.paid, channel: v.channel, channelId: v.channelId, own: v.own, source: 'YouTube Data API' });
       } catch (e) {
         failed = msg(e);
         if (/40[13]|quota/i.test(failed)) break;

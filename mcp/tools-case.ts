@@ -41,6 +41,9 @@ export function getCaseTool(slug: string): ToolAnswer {
     for (const g of r.compare.gaps) facts.push({ id: `case:${slug}:gap:${g.key}`, source: 'store descriptions', date: r.analyzedAt, text: `${g.label}: ${g.top.have} of ${g.top.of} most-rated apps say it; your product does not` });
     for (const e of r.compare.edges) facts.push({ id: `case:${slug}:edge:${e.key}`, source: 'store descriptions', date: r.analyzedAt, text: `${e.label}: you say it; ${e.top.have} of ${e.top.of} most-rated do` });
   }
+  for (const c of (r.growth?.creators ?? []).slice(0, 12)) {
+    facts.push({ id: `case:${slug}:creator:${c.key}`, source: 'YouTube Data API', date: c.last ?? r.analyzedAt, url: c.url, channel: c.name, independent: !c.ownOf, covers: c.apps.map((a) => a.name), videos: c.videos.length, views: c.views, paidVideos: c.paid, from: c.first, to: c.last, topVideo: c.videos[0]?.url });
+  }
   if (r.benchmark.marketNote) facts.push({ id: `case:${slug}:market-note`, source: 'Idea Graveyard (opinion 🔮)', date: r.analyzedAt, text: r.benchmark.marketNote.text, opinion: true });
   return {
     summary: `${r.idea}: ${r.appNiche?.sentence ?? r.headline.text}`,

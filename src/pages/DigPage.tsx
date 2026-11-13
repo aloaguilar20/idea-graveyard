@@ -7,6 +7,8 @@ import { ApiError, asUrl, remoteSteps } from '../ui/api';
 import { DigProgress } from '../ui/components/DigProgress';
 import { ProductInput, readPage, type YourProduct } from '../ui/components/ProductInput';
 import { CaseCards, SampleCertificate, useDemoIndex } from '../ui/components/CaseCards';
+import { Graveyard3D } from '../ui/components/Graveyard3D';
+import type { Plot } from '../ui/scene/GraveyardScene';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -50,6 +52,17 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
   const [error, setError] = useState<string>();
   const [tried, setTried] = useState(false);
   const { cards, example: cert } = useDemoIndex();
+  // The landing's backdrop is the featured case itself: its real lifelines, drawn as the field.
+  const feature = cards?.[0];
+  const plots = useMemo<Plot[]>(() => (feature?.lifelines ?? []).map((l, i) => ({ id: String(i), name: '', state: l.s === 'a' ? 'alive' : 'gone', from: l.from, to: l.to, weight: 0.2 + ((i * 7) % 5) * 0.12 })), [feature]);
+  // During a dig the same field is built live: each product rises as soon as its fate is decided.
+  const live = useMemo<Plot[]>(
+    () =>
+      (partial?.peers ?? [])
+        .filter((p) => p.launchedAt && (p.relevance === undefined || p.relevance.value === 'same_idea'))
+        .map((p) => ({ id: p.id, name: p.name, state: p.status === 'active' ? 'alive' : p.status === 'unknown' ? 'fog' : 'gone', from: p.launchedAt!, to: p.status === 'active' ? today() : (p.closure?.lastAlive ?? today()), weight: 0.3 })),
+    [partial],
+  );
   const [seconds, setSeconds] = useState(0);
   const started = useRef(0);
 
@@ -117,90 +130,142 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
 
   return (
     <>
-      <section className="hero">
-      <div>
-        <div className="kicker">Who tried this before, and what happened to them?</div>
-        <h1>Before you build it, see who already tried.</h1>
-        <p className="lede muted" style={{ marginBottom: 6 }}>
-          We find the products that tried your idea, check which are still running from dated sources (Hacker News, GitHub, the Wayback Machine, DNS and the App Store), and show what the survivors had in common.
-        </p>
-        <form className="row" style={{ marginTop: 16 }} onSubmit={(e) => (e.preventDefault(), setTried(true), ideaUrl ? readFromField() : dig())}>
-          <label htmlFor="idea" className="sr-only">Your idea</label>
-          <input id="idea" className="input" placeholder="e.g. AI bedtime stories for kids, or https://your-product.com" value={idea} disabled={running || reading} aria-describedby="idea-hint" onChange={(e) => (setIdea(e.target.value), setEdited(null), setIdeaFrom(null))} />
-          {ideaUrl ? (
-            <button className="btn primary" type="submit" disabled={reading}>{reading ? 'Reading your page…' : 'Read page ▸'}</button>
-          ) : (
-            <button className="btn primary" type="submit" disabled={running || !idea.trim() || !terms.length}>{running ? 'Digging…' : 'Dig ▸'}</button>
-          )}
-        </form>
-        <div id="idea-hint" className="small" style={{ marginTop: 8, minHeight: 20 }}>
-          {!running && !idea.trim() && (
-            <span style={{ color: tried ? 'var(--candle)' : 'var(--mist)' }}>
-              {product.kind === 'deck' || product.kind === 'page' ? 'Describe the idea in a few words to start the dig: what it is and who it is for.' : "Describe the idea in a few words, or paste your product's URL to start from your page."}
-            </span>
-          )}
-          {!running && idea.trim() && !terms.length && <span style={{ color: 'var(--candle)' }}>Add at least one search term below.</span>}
-          {!running && ideaUrl && !reading && <span className="muted">We'll read this page first and suggest what to search for. Nothing is searched yet.</span>}
-          {!running && !ideaUrl && (ideaFrom === 'deck' || ideaFrom === 'page') && idea.trim() && (
-            <span style={{ color: 'var(--spectral)' }}>🔮 Suggested from your {ideaFrom === 'deck' ? 'deck' : 'page'}. Edit it if it doesn't describe your product, then press Dig.</span>
-          )}
-          {!running && !ideaUrl && ideaFrom === 'headline' && idea.trim() && (
-            <span style={{ color: 'var(--candle)' }}>Taken from your page's description. Rewrite it as what the product is and who it's for, then press Dig.</span>
-          )}
+      <header className="bar">
+        <div className="bar-in wrap" style={{ justifyContent: 'space-between' }}>
+          <a className="brand" href="#/"><svg width="15" height="18" viewBox="0 0 16 19" aria-hidden="true"><path d="M2,18 v-10 a6,6 0 0 1 12,0 v10 z" fill="var(--candle)" /></svg>Idea Graveyard</a>
+          {feature && <a className="btn sm" href={`#/case/${feature.slug}`}>Open a finished case ▸</a>}
         </div>
-        {terms.length > 0 && (
-          <div style={{ marginTop: 22 }}>
-            <div className="kicker" id="terms-label">We'll search for</div>
-            <div className="row" style={{ marginTop: 8 }} aria-labelledby="terms-label">
-              {terms.map((t) => {
-                const c = counts.get(t);
-                return (
-                  <span key={t} className="chip" style={c?.tooBroad ? { borderColor: 'var(--ember)' } : undefined}>
-                    {t}
-                    {c?.showHnTotal !== undefined && <span className="muted">{c.showHnTotal} on Show HN</span>}
-                    {c?.tooBroad && <span style={{ color: 'var(--ember)' }}>too broad, try a narrower phrase</span>}
-                    {!running && <button type="button" aria-label={`Remove ${t}`} onClick={() => removeTerm(t)}>×</button>}
+      </header>
+      <main>
+        <section className="hero3d landing-hero">
+          {(progress || (feature && plots.length > 0)) && (
+            <Graveyard3D
+              plots={progress ? live : plots}
+              today={progress ? today() : feature!.analyzedAt}
+              interactive={false}
+              shift={0.1}
+              summary={progress ? `The field so far: ${live.filter((p) => p.state === 'alive').length} still running, ${live.filter((p) => p.state === 'gone').length} stopped.` : `A field of candles and stones: the real lifelines of the finished case “${feature!.title}”.`}
+            />
+          )}
+          <div className="veil" />
+          <div className="over wrap">
+            <div className="hero-copy">
+              <div className="kicker">Who tried this before, and what happened to them?</div>
+              <h1>Before you build it, see who already tried.</h1>
+              <p className="lede">
+                We find the products that tried your idea, prove from dated sources which are still running, put yours next to them, and leave you with a short plan of tests. Every claim links to its source. No predictions.
+              </p>
+              <form className="row" style={{ marginTop: 8 }} onSubmit={(e) => (e.preventDefault(), setTried(true), ideaUrl ? readFromField() : dig())}>
+                <label htmlFor="idea" className="sr-only">Your idea, or your product's URL</label>
+                <input id="idea" className="input" placeholder="AI bedtime stories for kids, or https://your-product.com" value={idea} disabled={running || reading} aria-describedby="idea-hint" onChange={(e) => (setIdea(e.target.value), setEdited(null), setIdeaFrom(null))} />
+                {ideaUrl ? (
+                  <button className="btn primary" type="submit" disabled={reading}>{reading ? 'Reading your page…' : 'Read page ▸'}</button>
+                ) : (
+                  <button className="btn primary" type="submit" disabled={running || !idea.trim() || !terms.length}>{running ? 'Digging…' : 'Dig ▸'}</button>
+                )}
+              </form>
+              <div id="idea-hint" className="small" style={{ minHeight: 20 }}>
+                {!running && !idea.trim() && (
+                  <span style={{ color: tried ? 'var(--candle)' : 'var(--mist)' }}>
+                    {product.kind === 'deck' || product.kind === 'page' ? 'Describe the idea in a few words to start the dig: what it is and who it is for.' : "Describe the idea in a few words, or paste your product's URL to start from your page."}
                   </span>
-                );
-              })}
-              {!running && (
-                <form className="row" style={{ gap: 6 }} onSubmit={(e) => (e.preventDefault(), addTerm())}>
-                  <label htmlFor="new-term" className="sr-only">Add a search term</label>
-                  <input id="new-term" className="chip" style={{ background: 'transparent', color: 'var(--bone)', width: 170 }} placeholder="+ add a term" value={newTerm} onChange={(e) => setNewTerm(e.target.value)} />
-                </form>
+                )}
+                {!running && idea.trim() && !terms.length && !ideaUrl && <span className="candle">Add at least one search term below.</span>}
+                {!running && ideaUrl && !reading && <span className="muted">We'll read this page first and suggest what to search for. Nothing is searched yet.</span>}
+                {!running && !ideaUrl && (ideaFrom === 'deck' || ideaFrom === 'page') && idea.trim() && (
+                  <span className="spectral">🔮 Suggested from your {ideaFrom === 'deck' ? 'deck' : 'page'}. Edit it if it doesn't describe your product, then press Dig.</span>
+                )}
+                {!running && !ideaUrl && ideaFrom === 'headline' && idea.trim() && (
+                  <span className="candle">Taken from your page's description. Rewrite it as what the product is and who it's for, then press Dig.</span>
+                )}
+              </div>
+              {terms.length > 0 && (
+                <div>
+                  <div className="kicker" id="terms-label">We'll search for</div>
+                  <div className="row" style={{ marginTop: 8 }} aria-labelledby="terms-label">
+                    {terms.map((t) => {
+                      const c = counts.get(t);
+                      return (
+                        <span key={t} className="chip" style={c?.tooBroad ? { borderColor: 'var(--ember)' } : undefined}>
+                          {t}
+                          {c?.showHnTotal !== undefined && <span className="muted">{c.showHnTotal} on Show HN</span>}
+                          {c?.tooBroad && <span className="ember">too broad, try a narrower phrase</span>}
+                          {!running && <button type="button" aria-label={`Remove ${t}`} onClick={() => removeTerm(t)}>×</button>}
+                        </span>
+                      );
+                    })}
+                    {!running && (
+                      <form className="row" style={{ gap: 6 }} onSubmit={(e) => (e.preventDefault(), addTerm())}>
+                        <label htmlFor="new-term" className="sr-only">Add a search term</label>
+                        <input id="new-term" className="chip" style={{ color: 'var(--bone)', width: 170 }} placeholder="+ add a term" value={newTerm} onChange={(e) => setNewTerm(e.target.value)} />
+                      </form>
+                    )}
+                  </div>
+                  <label className="row small muted" style={{ marginTop: 10, gap: 8 }}>
+                    <input type="checkbox" checked={apps} disabled={running} onChange={(e) => setApps(e.target.checked)} /> Also search the App Store (listed apps are described apart: removed apps can't be seen there)
+                  </label>
+                  {apps && idea.trim() && (
+                    <p className="small muted" style={{ margin: '6px 0 0 26px' }}>
+                      App Store phrases: {appPhrases(idea).map((p) => `“${p}”`).join(' · ')}
+                      {product.kind === 'deck' && product.deck.competitors?.length ? ` · plus competitors named in your deck: ${product.deck.competitors.map((c) => c.name).join(', ')}` : ''}
+                      {product.kind === 'page' && product.page.competitors?.length ? ` · plus competitors named on your page: ${product.page.competitors.map((c) => c.name).join(', ')}` : ''} · stores {DEFAULT_STORES.map((s) => s.toUpperCase()).join(', ')}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
-            <label className="row small muted" style={{ marginTop: 10, gap: 8 }}>
-              <input type="checkbox" checked={apps} disabled={running} onChange={(e) => setApps(e.target.checked)} /> Also search the App Store (listed apps are described apart: removed apps can't be seen there)
-            </label>
-            {apps && idea.trim() && (
-              <p className="small muted" style={{ margin: '6px 0 0 26px' }}>
-                App Store phrases: {appPhrases(idea).map((p) => `“${p}”`).join(' · ')}
-                {product.kind === 'deck' && product.deck.competitors?.length ? ` · plus competitors named in your deck: ${product.deck.competitors.map((c) => c.name).join(', ')}` : ''}
-                {product.kind === 'page' && product.page.competitors?.length ? ` · plus competitors named on your page: ${product.page.competitors.map((c) => c.name).join(', ')}` : ''} · stores {DEFAULT_STORES.map((s) => s.toUpperCase()).join(', ')}
-              </p>
+            {progress && (
+              <div className="scene-legend" role="status">
+                <span><i className="lg-candle" /><b className="mono" style={{ color: 'var(--bone)' }}>{live.filter((p) => p.state === 'alive').length}</b>&nbsp;still running</span>
+                <span><i className="lg-stone" /><b className="mono" style={{ color: 'var(--bone)' }}>{live.filter((p) => p.state === 'gone').length}</b>&nbsp;stopped</span>
+                <span><i className="lg-fog" /><b className="mono" style={{ color: 'var(--bone)' }}>{live.filter((p) => p.state === 'fog').length}</b>&nbsp;not proven yet</span>
+                <span>The field fills in as each fate is decided.</span>
+              </div>
+            )}
+            {!progress && feature && (
+              <div className="scene-legend">
+                <span><i className="lg-candle" />still running</span>
+                <span><i className="lg-stone" />stopped</span>
+                <span><i className="lg-trail" />launch to last sign of life</span>
+                <span>This field is a real case: <a href={`#/case/${feature.slug}`}>{feature.title} ▸</a></span>
+              </div>
             )}
           </div>
-        )}
-      </div>
-      {!progress && cert && <SampleCertificate c={cert} />}
-      </section>
-
-      {!progress && cards && cards.length > 0 && (
-        <section style={{ marginTop: 26 }}>
-          <div className="kicker">Or open a finished case</div>
-          <CaseCards cards={cards} />
         </section>
-      )}
 
-      {!running && (
-        <section style={{ marginTop: 22, maxWidth: 900 }}>
-          <ProductInput value={product} onChange={setProduct} disabled={running} />
-        </section>
-      )}
-      {error && <p className="warn" role="alert" style={{ marginTop: 18 }}>{error}</p>}
-      {progress && <DigProgress progress={progress} report={partial} seconds={seconds} withApps={apps} />}
-      <p className="muted small" style={{ marginTop: 26 }}>Every status is backed by a dated source. We describe what happened; we don't predict.</p>
+        <div className="wrap">
+          {error && <p className="warn" role="alert" style={{ marginTop: 22 }}>{error}</p>}
+          {progress && <DigProgress progress={progress} report={partial} seconds={seconds} withApps={apps} />}
+
+          {!running && (
+            <section style={{ marginTop: 28, maxWidth: 900 }}>
+              <ProductInput value={product} onChange={setProduct} disabled={running} />
+            </section>
+          )}
+
+          {!progress && cards && cards.length > 0 && (
+            <section style={{ marginTop: 56 }}>
+              <div className="kicker">A finished case, opened in a second</div>
+              <div className="split" style={{ marginTop: 4 }}>
+                <CaseCards cards={cards} />
+                {cert && <div style={{ marginTop: 16 }}><SampleCertificate c={cert} /></div>}
+              </div>
+            </section>
+          )}
+
+          {!progress && (
+            <section style={{ marginTop: 56 }}>
+              <div className="kicker">What you leave with</div>
+              <div className="how" style={{ marginTop: 16 }}>
+                <div className="card"><div className="h-card" style={{ marginTop: 8 }}>The field, proven</div><p className="muted" style={{ lineHeight: 1.55 }}>Who tried it, who is still running and who stopped, each fate decided by written rules from Hacker News, GitHub, the Wayback Machine, DNS and the App Store.</p></div>
+                <div className="card"><div className="h-card" style={{ marginTop: 8 }}>Where you stand</div><p className="muted" style={{ lineHeight: 1.55 }}>Your page or deck next to the most-rated: what they claim, what they charge, what their users complain about, and how the ones that grow get found.</p></div>
+                <div className="card hot"><div className="h-card" style={{ marginTop: 8 }}>A plan, and your agent</div><p className="muted" style={{ lineHeight: 1.55 }}>Up to 5 moves with their count, a cheap test and a measure. Track them here, or hand the cited brief to Kiro or Claude Code through the MCP.</p></div>
+              </div>
+            </section>
+          )}
+          <footer className="foot">Every status is backed by a dated source. We describe what happened; we don't predict.</footer>
+        </div>
+      </main>
     </>
   );
 }

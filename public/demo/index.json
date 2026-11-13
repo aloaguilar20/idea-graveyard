@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-12T16:04:28.165Z",
+ "generatedAt": "2026-11-12T20:32:26.674Z",
  "cards": [
   {
    "slug": "biblicuentos",
@@ -83,6 +83,154 @@
      "to": "2026-11-11"
     }
    ]
+  },
+  {
+   "slug": "ai-bedtime-stories",
+   "title": "AI bedtime stories for kids",
+   "idea": "AI bedtime stories for kids",
+   "line": "8 of 19 are gone",
+   "analyzedAt": "2026-11-09",
+   "stitch": [
+    "Show HN",
+    "GitHub",
+    "Wayback",
+    "DNS + HTTP",
+    "Workers AI"
+   ],
+   "lifelines": [
+    {
+     "s": "g",
+     "from": "2023-05-31",
+     "to": "2023-10-17"
+    },
+    {
+     "s": "a",
+     "from": "2023-06-01",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "g",
+     "from": "2023-06-05",
+     "to": "2024-07-16"
+    },
+    {
+     "s": "a",
+     "from": "2023-09-07",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "a",
+     "from": "2023-11-11",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "g",
+     "from": "2023-12-16",
+     "to": "2025-11-10"
+    },
+    {
+     "s": "a",
+     "from": "2024-04-14",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "a",
+     "from": "2024-04-21",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "g",
+     "from": "2024-07-01",
+     "to": "2026-04-16"
+    },
+    {
+     "s": "a",
+     "from": "2024-07-18",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "g",
+     "from": "2024-12-27",
+     "to": "2025-04-02"
+    },
+    {
+     "s": "a",
+     "from": "2025-01-03",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "g",
+     "from": "2025-03-09",
+     "to": "2026-06-15"
+    },
+    {
+     "s": "a",
+     "from": "2025-03-10",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "g",
+     "from": "2025-03-19",
+     "to": "2026-02-19"
+    },
+    {
+     "s": "g",
+     "from": "2025-08-26",
+     "to": "2025-10-07"
+    },
+    {
+     "s": "a",
+     "from": "2026-02-25",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "a",
+     "from": "2026-04-21",
+     "to": "2026-11-09"
+    },
+    {
+     "s": "a",
+     "from": "2026-08-29",
+     "to": "2026-11-09"
+    }
+   ],
+   "certificate": {
+    "name": "bedtime-ai.nokk.io",
+    "status": "Closed",
+    "closure": {
+     "lastAlive": "2025-11-10",
+     "start": "2025-11-10",
+     "end": "2026-11-09"
+    },
+    "lastAlive": "2025-11-10",
+    "rows": [
+     {
+      "date": "2023-12-30",
+      "source": "Hacker News",
+      "note": "Show HN: Tonight's Bedtime Story – AI generated stories with images and audio"
+     },
+     {
+      "date": "2025-02-09",
+      "source": "GitHub",
+      "note": "Last push; repository archived"
+     },
+     {
+      "date": "2025-11-10",
+      "source": "Wayback Machine",
+      "note": "Last live capture"
+     },
+     {
+      "date": "2026-11-09",
+      "source": "Idea Graveyard check",
+      "note": "Domain does not resolve (rcode 2)"
+     },
+     {
+      "date": "2026-11-09",
+      "source": "Idea Graveyard check",
+      "note": "No response: fetch failed"
+     }
+    ]
+   }
   }
  ],
  "example": {

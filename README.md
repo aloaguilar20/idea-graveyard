@@ -35,6 +35,8 @@ Statuses are decided by written rules (`src/core/status.ts`), and the comparison
 
 | Screen | What it answers |
 |---|---|
+The case reads as one page: a verdict over a 3D field of every product (candles still running, stones stopped, placed by launch date), then six chapters in a sticky bar, ending in a plan you can tick off.
+
 | **Dig** | Your idea or your URL in the same field, editable search terms, optional pitch deck; a URL is read first and shows what we took from your site (each fact with its quote and page) and a suggested search 🔮; live progress per source |
 | **Graveyard** | How many are gone and how fast; lifelines from launch to last sign of life; a death certificate per product (evidence rows, source seams, ghost capture); the App Store niche when it is the larger set |
 | **Compare** | Your app first (from your page, deck or your own App Store listing), then every listed app: ratings per store, prices with where they were seen, model, format, ages, languages, unhappy reviews and top complaint, Apple charts; what the most-rated say they do vs the rest, and where you differ; the market (launches per year, charts); **How they grow** (cases with growth signals): written reviews per month for the top apps with a "Rising" mark, next to dated promotion signals; **download a market brief** for your coding agent |

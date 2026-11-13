@@ -6080,8 +6080,137 @@
       "withAdTags": 2,
       "withGoogleAds": 0,
       "withYoutube": 2,
-      "withPodcast": 2
+      "withPodcast": 2,
+      "withCreators": 0
     },
+    "creators": [
+      {
+        "key": "own:app:705286113",
+        "name": "Minno - Kids Bible Videos (own channel)",
+        "url": "https://www.youtube.com/watch?v=x25XmEnh6b8",
+        "apps": [
+          {
+            "id": "app:705286113",
+            "name": "Minno - Kids Bible Videos",
+            "videos": 10
+          }
+        ],
+        "videos": [
+          {
+            "title": "3 Hours of AMAZING Bible Stories for Kids | From Creation to Jesus to Revelation!",
+            "url": "https://www.youtube.com/watch?v=x25XmEnh6b8",
+            "date": "2024-11-26",
+            "views": 4702505,
+            "paid": false,
+            "appId": "app:705286113"
+          },
+          {
+            "title": "The Story of Samson's Hair | Bible Stories for Kids",
+            "url": "https://www.youtube.com/watch?v=wnNlMW03Wr0",
+            "date": "2026-02-07",
+            "views": 2835141,
+            "paid": false,
+            "appId": "app:705286113"
+          },
+          {
+            "title": "They Wanted a King (And It Went Wrong) 😬 | Bible Stories for Kids",
+            "url": "https://www.youtube.com/watch?v=3OJaNj9NftU",
+            "date": "2026-06-13",
+            "views": 1135009,
+            "paid": false,
+            "appId": "app:705286113"
+          },
+          {
+            "title": "Ordinary People God Use in EXTRAORDINARY Ways! | Bible Stories for Kids",
+            "url": "https://www.youtube.com/watch?v=-p2NRPOzlgg",
+            "date": "2026-07-27",
+            "views": 372638,
+            "paid": false,
+            "appId": "app:705286113"
+          },
+          {
+            "title": "The Parables of Jesus (Good Samaritan, Lost Sheep, & More!) | Bible Stories for Kids",
+            "url": "https://www.youtube.com/watch?v=BpJrnD6FNYw",
+            "date": "2026-10-17",
+            "views": 349279,
+            "paid": false,
+            "appId": "app:705286113"
+          },
+          {
+            "title": "When Jesus Walked on Water! 😲 | Bible Stories for Kids",
+            "url": "https://www.youtube.com/watch?v=vmrEA2CqJck",
+            "date": "2026-10-02",
+            "views": 264412,
+            "paid": false,
+            "appId": "app:705286113"
+          },
+          {
+            "title": "The Bible's BIGGEST Blunders... and How God Fixed Them! | Bible Stories for Kids",
+            "url": "https://www.youtube.com/watch?v=h5L0BM6VZJc",
+            "date": "2026-09-19",
+            "views": 199271,
+            "paid": false,
+            "appId": "app:705286113"
+          },
+          {
+            "title": "Jesus Came to Their Home, Then This Happened... (The Story of Mary & Martha) Bible Stories for Kids",
+            "url": "https://www.youtube.com/watch?v=YyIEm4SZ5jk",
+            "date": "2026-10-23",
+            "views": 162496,
+            "paid": false,
+            "appId": "app:705286113"
+          },
+          {
+            "title": "Why the Shepherd Left 99 Sheep to Save One - The Parable of the Lost Sheep | Bible Stories for Kids",
+            "url": "https://www.youtube.com/watch?v=8NVE7Xbp28o",
+            "date": "2026-10-16",
+            "views": 112846,
+            "paid": false,
+            "appId": "app:705286113"
+          },
+          {
+            "title": "How the Man Who Couldn't Walk Got Up and Ran Home! | Bible Stories for Kids",
+            "url": "https://www.youtube.com/watch?v=bAkdhAgbC5c",
+            "date": "2026-11-08",
+            "views": 38244,
+            "paid": false,
+            "appId": "app:705286113"
+          }
+        ],
+        "views": 10171841,
+        "paid": 0,
+        "ownOf": "app:705286113",
+        "first": "2024-11-26",
+        "last": "2026-11-08"
+      },
+      {
+        "key": "own:app:606378030",
+        "name": "Superbook Kids Bible (own channel)",
+        "url": "https://www.youtube.com/watch?v=nK15MJRu1-0",
+        "apps": [
+          {
+            "id": "app:606378030",
+            "name": "Superbook Kids Bible",
+            "videos": 1
+          }
+        ],
+        "videos": [
+          {
+            "title": "Superbook - Samuel and the Call of God - Season 3 Episode 6",
+            "url": "https://www.youtube.com/watch?v=nK15MJRu1-0",
+            "date": "2026-05-25",
+            "views": 48620,
+            "paid": false,
+            "appId": "app:606378030"
+          }
+        ],
+        "views": 48620,
+        "paid": 0,
+        "ownOf": "app:606378030",
+        "first": "2026-05-25",
+        "last": "2026-05-25"
+      }
+    ],
     "coverage": [
       {
         "source": "review_pace",

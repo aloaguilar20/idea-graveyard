@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { fmtDate } from '../format';
 
+const plain = (n: string) => n.replace(/^Domain does not resolve.*$/, 'Domain no longer exists').replace(/^No response: .*$/, "Site doesn't answer");
+
 export interface DemoCard {
   slug: string;
   title: string;
@@ -75,7 +77,7 @@ export function SampleCertificate({ c }: { c: Certificate }) {
       {c.rows.map((r, i) => (
         <div key={i} className={i > 0 && c.rows[i - 1].source !== r.source ? 'cert-row seam' : 'cert-row'}>
           <span className="mono small muted">{fmtDate(r.date)}</span>
-          <span className="small">{r.note.length > 70 ? `${r.note.slice(0, 68).replace(/\s+\S*$/, '')}…` : r.note} <span className="tag">{r.source}</span></span>
+          <span className="small">{plain(r.note).length > 70 ? `${plain(r.note).slice(0, 68).replace(/\s+\S*$/, '')}…` : plain(r.note)} <span className="tag">{r.source}</span></span>
         </div>
       ))}
       <div className="small muted" style={{ marginTop: 10 }}>Sources that were never meant to work together, stitched into one record.{c.fromIdea ? ` From a dig for “${c.fromIdea}”.` : ''}</div>

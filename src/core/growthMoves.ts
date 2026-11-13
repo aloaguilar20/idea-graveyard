@@ -5,8 +5,9 @@
  */
 import type { Growth, MarketingSignal } from './adtrail';
 import type { Move, Supporter } from './benchmark';
+import { videoParts } from './creators';
 
-const ownChannel = (s: MarketingSignal) => s.kind === 'youtube' && s.label.startsWith('Own channel');
+const ownChannel = (s: MarketingSignal) => s.kind === 'youtube' && videoParts(s).own;
 const adTag = (s: MarketingSignal) => s.kind === 'ad_tag' && s.tag !== 'gtm';
 const podcast = (s: MarketingSignal) => s.kind === 'podcast';
 const churches = (s: MarketingSignal) => s.kind === 'campaign_page' && /church|iglesia|ministr/i.test(s.label);
@@ -57,6 +58,29 @@ export function growthMoves({ growth: g, you }: GrowthMoveInput): Move[] {
       strength: 'growth_signal',
       you: said(/youtube/i),
       supporters: supporters(ownChannel),
+    });
+  }
+
+  const indie = (g.creators ?? []).filter((c) => !c.ownOf);
+  if (indie.length) {
+    const ids = [...new Set(indie.flatMap((c) => c.apps.map((a) => a.id)))];
+    const detail = indie
+      .slice(0, 3)
+      .map((c) => {
+        const top = Math.max(...c.videos.map((v) => v.views ?? 0));
+        return `${c.name} on ${c.apps.map((a) => a.name).join(' and ')}: ${c.videos.length} ${c.videos.length === 1 ? 'video' : 'videos'}${top ? `, up to ${fmtViews(top)} views` : ''}${c.paid ? `, ${c.paid} marked as paid` : ''}`;
+      })
+      .join('; ');
+    moves.push({
+      id: 'grow_creators',
+      horizon: 'this_week',
+      title: 'Write to the channels that already cover apps like yours',
+      why: `${ids.length} ${of} ${ids.length === 1 ? 'is' : 'are'} covered by ${indie.length} independent YouTube ${indie.length === 1 ? 'channel' : 'channels'} in the last 2 years (${detail}).${pace(ids)}`,
+      howToTest: 'Write to 5 of these channels with a free code and a tagged store link; offer each the same terms.',
+      measure: 'Installs per channel link in the 2 weeks after each video, and what each one cost you.',
+      effort: 'S',
+      strength: 'growth_signal',
+      supporters: indie.slice(0, 4).map((c) => ({ peerId: c.apps[0].id, url: c.videos[0].url, note: `${c.name}: ${c.videos[0].title}${c.videos[0].date ? `, ${month(c.videos[0].date)}` : ''}${c.videos[0].views ? `, ${fmtViews(c.videos[0].views)} views` : ''}` })),
     });
   }
 

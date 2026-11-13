@@ -115,6 +115,8 @@ Feature freeze: **Monday Nov 30**. After that, fixes only.
 
 ## Change log
 
+- **Nov 12 (later):** creators per app (`src/core/creators.ts`): YouTube videos grouped by channel, with a card in How they grow, a `grow_creators` move and creator facts in the MCP `get_case`. YouTube search now keeps the channel id and returns up to 25 videos per app. Next: ad longevity from Google Ads Transparency (EEA and Turkey only).
+
 - **Nov 12:** URL input reads your site (profile with checked quotes, own App Store listing); growth signals (review pace, ad tags dated with Wayback, campaign pages, YouTube, Podcast Index; Google Ads prepared, off); new step "How they grow"; growth moves in What to try. 77 tests.
 - **Nov 9 (v2.0):** rewritten in English with real status. Added N.1–N.9; Crew, remote MCP, market map and chat cut.
 - **Nov 9:** app niche, Compare, review complaints, brief, MCP and Power, UI v2 and analysis steps.

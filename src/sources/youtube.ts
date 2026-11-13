@@ -10,6 +10,7 @@ export interface VideoMention {
   id: string;
   title: string;
   channel: string;
+  channelId?: string;
   publishedAt: IsoDate;
   views?: number;
   /** YouTube's own paid-placement flag, or "#ad", "sponsored", "patrocinado" in the description. */
@@ -88,7 +89,7 @@ async function searchVideosFor(q: string, appName: string, since: IsoDate, key: 
   );
   const ids = (search.items ?? []).map((i) => i.id?.videoId).filter((x): x is string => Boolean(x));
   if (!ids.length) return [];
-  const videos = await getJson<{ items?: Array<{ id: string; snippet?: { title?: string; description?: string; channelTitle?: string; publishedAt?: string }; statistics?: { viewCount?: string }; paidProductPlacementDetails?: { hasPaidProductPlacement?: boolean } }> }>(
+  const videos = await getJson<{ items?: Array<{ id: string; snippet?: { title?: string; description?: string; channelTitle?: string; channelId?: string; publishedAt?: string }; statistics?: { viewCount?: string }; paidProductPlacementDetails?: { hasPaidProductPlacement?: boolean } }> }>(
     ctx,
     'youtube',
     `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,paidProductPlacementDetails&id=${ids.join(',')}`,
@@ -107,6 +108,7 @@ async function searchVideosFor(q: string, appName: string, since: IsoDate, key: 
       id: v.id,
       title: title.slice(0, 160),
       channel: (v.snippet?.channelTitle ?? '').slice(0, 80),
+      channelId: v.snippet?.channelId,
       publishedAt,
       views: v.statistics?.viewCount ? Number(v.statistics.viewCount) : undefined,
       paid: Boolean(v.paidProductPlacementDetails?.hasPaidProductPlacement) || PAID_WORDS.test(desc),

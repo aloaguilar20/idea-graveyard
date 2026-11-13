@@ -4,6 +4,7 @@
  * Pure. Every signal is an observation with its source and date; nothing here says a channel caused growth.
  */
 import { MIN_KNOWN_FOR_RATE } from './baseRate';
+import { buildCreators, type Creator } from './creators';
 import type { SlimApp } from './appNiche';
 import { buildSeries, monthsEnding, type VelocitySample, type VelocitySeries } from './velocity';
 import type { IsoDate } from './types';
@@ -103,6 +104,11 @@ export interface MarketingSignal {
   count?: number;
   /** Paid placement flagged by YouTube, or "#ad"/"sponsored" in the description. */
   paid?: boolean;
+  /** YouTube only: who published it. Older saved cases carry it only in the label ("Mention by X: …"). */
+  channel?: string;
+  channelId?: string;
+  /** YouTube only: published by the app's own channel. */
+  own?: boolean;
 }
 
 export type GrowthSourceId = 'review_pace' | 'ad_tags' | 'wayback_paths' | 'google_ads' | 'youtube' | 'podcast_index';
@@ -117,7 +123,9 @@ export interface Growth {
   months: string[];
   store: string;
   apps: Array<VelocitySeries & { id: string; name: string; url: string; launchedYear?: string; ratings: number; signals: MarketingSignal[] }>;
-  counts: { apps: number; rising: number; withAdTags: number; withGoogleAds: number; withYoutube: number; withPodcast: number };
+  counts: { apps: number; rising: number; withAdTags: number; withGoogleAds: number; withYoutube: number; withPodcast: number; withCreators: number };
+  /** YouTube channels that published about these apps, independent ones first. */
+  creators: Creator[];
   coverage: GrowthCoverage[];
   notes: string[];
 }
@@ -141,11 +149,14 @@ export function buildGrowth(input: { velocity: readonly VelocitySample[]; signal
   ];
   if (input.coverage.some((c) => c.source === 'google_ads' && c.state === 'checked')) notes.push('Google Ads data covers ads shown in the European Economic Area and Turkey only.');
   if (apps.length < MIN_KNOWN_FOR_RATE) notes.push('Fewer than 8 apps: read the counts as cases, not as a pattern.');
+  const creators = buildCreators(apps);
+  const covered = new Set(creators.filter((c) => !c.ownOf).flatMap((c) => c.apps.map((a) => a.id)));
   return {
     months: monthsEnding(input.today),
     store: input.velocity[0]?.store ?? 'us',
     apps,
-    counts: { apps: apps.length, rising: apps.filter((a) => a.rising).length, withAdTags: apps.filter((a) => a.signals.some((s) => s.kind === 'ad_tag' && s.tag !== 'gtm')).length, withGoogleAds: has('google_ads'), withYoutube: has('youtube'), withPodcast: has('podcast') },
+    counts: { apps: apps.length, rising: apps.filter((a) => a.rising).length, withAdTags: apps.filter((a) => a.signals.some((s) => s.kind === 'ad_tag' && s.tag !== 'gtm')).length, withGoogleAds: has('google_ads'), withYoutube: has('youtube'), withPodcast: has('podcast'), withCreators: covered.size },
+    creators,
     coverage: [...input.coverage],
     notes,
   };

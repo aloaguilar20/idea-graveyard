@@ -2,6 +2,14 @@
 
 Versión 1.1 · 9 de noviembre de 2026 · Referencia de diseño ("el norte")
 
+**2.0 (12 Nov): "the case file".** The case is no longer four step pages; it is one story on one page (`src/ui/case/`), and this replaces §3 and the layouts of §4.3–§4.7 on purpose. The rules of §1, §2, §5 and §7 stand.
+- **Verdict** (top of `#/case/<slug>`): the field in 3D behind the one-sentence answer, then up to 5 numbers to leave with and three beats (what happened → where you stand → what to try first), each linking to the chapter that proves it.
+- **The 3D field** (`src/ui/scene/GraveyardScene.ts`, three.js loaded on demand, outside the initial bundle): time runs left to right; a candle is a product still running (taller = more ratings), a stone one that stopped, a faint stone one whose fate is not proven; the line on the ground is launch → last sign of life; a ring at "today" is your product when it is not listed yet. Hover names it, click opens its record. It is one image to assistive tech: the same products are keyboard-reachable rows in the lifelines chart. Static under `prefers-reduced-motion`; without WebGL the page reads the same. This supersedes "Cementerio 3D, F3, never the default" in §4.8.
+- **Chapters**, in a sticky bar with scroll-spy: 01 The field (lifelines, who holds the ratings, entrants per year, store by store) · 02 Where you stand (gaps / shared / only you, claim by claim with the exact words, price ladder, ages, one line per app) · 03 Their users (complaint themes scaled to the total, whether your page already answers each, unhappy share per app) · 04 How they grow (monthly reviews with every dated signal pinned to its month) · 05 Your plan · 06 How we know (where all found products went, the stitched sources, what the AI was caught misquoting). Old links `/compare` and `/moves` still resolve.
+- **Record** (§4.4) is a side panel again, opened from the 3D field, a lifeline, or any table row; `Esc` closes and focus returns.
+- **Your plan**: open moves first, each with its counted fraction, test and measure, and a status (To do / Testing / Decided) kept in this browser (`localStorage`, nothing is sent); findings your page already answers are listed apart as confirmations; the brief, the agent prompt, the MCP tools and "copy plan as checklist" sit beside it.
+- Landing: the backdrop is the featured case's real lifelines drawn as the same field.
+
 1.1: contrato de datos (§4.0), filas de cerrados, notas de sesgo, estados de precio, modo en vivo, mapa de mercados (§4.9) y Séance bloqueada por la tarea 1.4. Categoría: Frankenstein.
 
 1.2 (9 nov): la UI real sigue los mocks v3 (`docs/mocks/`), que cambian tres pantallas de este documento a propósito:
@@ -9,6 +17,8 @@ Versión 1.1 · 9 de noviembre de 2026 · Referencia de diseño ("el norte")
 - **Graveyard** (reemplaza la cuadrícula de lápidas de §4.3): titular contado ("8 of 19 are gone…"), lifelines de lanzamiento a última señal de vida y, al lado, el **death certificate** (§4.4 como tarjeta, no panel lateral): evidencia con etiqueta de fuente y costuras punteadas entre fuentes, fantasma en iframe opcional, intentos posteriores y "Not a peer" con Undo. Los no contados se listan por motivo bajo "Not counted here".
 - **What to do** (reemplaza el ledger de §4.7): moves por horizonte (this week / next / stop) con esfuerzo, prueba sugerida marcada "our suggestion", medida y fuentes con fecha de lectura; "Did not separate them" (table stakes), nota de mercado 🔮 como opinión y "How to read this" (caso-control). El ledger en tabla queda fuera de F1.
 - **How we know** (§4.6) une embudo, fuentes, costo y las citas de la IA rechazadas (tachadas).
+
+1.5 (12 Nov): "How they grow" adds "Who covers them on YouTube": the YouTube videos already found, grouped by channel (independent channels first, then the apps' own), with the apps each covers, videos, views, paid marks, dates and the most-viewed video. A tile counts the apps covered by independent channels, and Your plan adds "Write to the channels that already cover apps like yours" when there is at least one.
 
 1.4 (12 Nov): "How they grow" is its own step (`#/case/<slug>/grow`) between Compare and What to try, and What to try adds up to 3 moves from it (own YouTube channel, podcasts, pages for churches, a capped ad test), each counting the apps that show the habit and saying whether they are rising.
 
