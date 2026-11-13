@@ -24,7 +24,7 @@ Closed on Nov 13 with everything pushed to `main` (`d12558f2`, repo still privat
 1. **Public deploy (N.1).** Needs the author's OK and a valid `wrangler login`. Then `npm run deploy`, one live dig on the public URL with each "Try it live" example (this also warms the KV cache, so judges' runs of the same examples are fast), Lighthouse mobile.
 2. **Second complete case with real deaths (N.10).** Re-run `ai-bedtime-stories` with the current engine, then `npm run growth -- ai-bedtime-stories`. The Biblicuentos niche is almost all alive; the graveyard moment needs this case.
 3. **Live-dig quality on varied ideas (N.11).** Run 5 different ideas (one in Spanish, one without an audience, one B2B) and fix what reads wrong. Known: the AI suggested "biblical" instead of "Bible" from biblicuentos.com, which makes store phrases nobody types.
-4. **Make Kiro visible (K.1–K.7 below).** Start with K.1: write the `case-ui` and `named-competitors` specs, then do N.11 spec first in Kiro. Then the missing hooks and `tone.md` (K.2, K.3).
+4. **Make Kiro visible (K.1–K.6 below).** Start with K.1: write the `case-ui` and `named-competitors` specs, then do N.11 spec first in Kiro. Then the missing hooks and `tone.md` (K.2, K.3).
 5. **Power in a real repo (N.2 = K.6)**, recorded for the video.
 6. **Video (E.2):** follow [VIDEO.md](./VIDEO.md); set up the Remotion project in `video/` early, record the screen clips only after N.1 and N.10.
 7. Credits: keep cycles large; no waiting loops; few screenshots.
@@ -131,7 +131,6 @@ The Kiro story for the submission: *the product's rule is the process's rule* (R
 | K.4 | Custom agents exist but were never run over the cases (1.10 was cut) | Un-cut it: run `devils-advocate` over the two listed cases and record what it tried to refute and what was downgraded; add the planned `ux-critic` agent and run it on the public URL (N.9) | Write-up with the agent's own output; 3 s in the video |
 | K.5 | Kiro CLI not used yet (planned for batch agent runs and demo scripts) | Run K.4's agents through Kiro CLI; put the command in the README | Write-up |
 | K.6 | The Power has not been shown proposing a change in a real repo (N.2) | Install it in the Biblicuentos app repo, ask "review the paywall against the market using the case biblicuentos", keep the session | Video 2:20–2:42 |
-| K.7 | Kiro write-up (E.4) is a README table | One page: the story above, then each Kiro feature → the file that proves it → what it caught or produced. Declare which parts were made with other tools | Submission |
 
 Crew stays cut (it needs its own repo); say so in the write-up as "next".
 
