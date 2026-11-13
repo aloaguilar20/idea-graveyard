@@ -1,6 +1,6 @@
 import type { Report } from '../../core/report';
 import { cleanQuote, fmtDate, hostOf } from '../format';
-import { ChapterSection, Ext, Reveal } from './bits';
+import { ChapterSection, Ext, KeyStrip, Reveal } from './bits';
 import type { Chapter } from './story';
 
 const SOURCE_NAME: Record<string, string> = { show_hn: 'Show HN', github: 'GitHub', itunes: 'App Store', wayback: 'Wayback', http: 'HTTP', dns: 'DNS', rdap: 'RDAP', pages: 'Pages', ai: 'Workers AI' };
@@ -21,10 +21,19 @@ export function Proof({ c, report, removed, precomputed, onRestore }: { c: Chapt
   const s = report.appSearch;
   return (
     <ChapterSection c={c} tone="paper" last title={`${f.found} products found. Here is where every one of them went.`} lede="Every status is decided by written rules from dated evidence, never by the AI. What we could not check is listed, not hidden.">
+      <KeyStrip
+        label="How we know, in numbers"
+        items={[
+          { value: report.coverage.peersWithProvenStatus, of: f.found, label: 'products with a status proven by dated evidence' },
+          { value: report.stitch.length, label: 'sources stitched into one record per product', sub: report.stitch.map((x) => x.label).join(', ') },
+          { value: ai.rejected.length, label: `AI ${ai.rejected.length === 1 ? 'quote' : 'quotes'} caught and thrown away`, sub: 'every quote is checked against the page', tone: ai.rejected.length ? ('ember' as const) : undefined },
+          { value: ai.costUsd < 0.01 ? '<1¢' : `$${ai.costUsd.toFixed(2)}`, label: 'AI cost of the whole case', sub: `cap ${Math.round(ai.capUsd * 100)}¢` },
+        ]}
+      />
       <Reveal>
         <div className="card">
           <div className="funnel" role="img" aria-label={parts.map((p) => `${p.n} ${p.label}`).join('; ')}>
-            {parts.map((p) => <span key={p.label} style={{ flex: p.n, background: p.color }}>{p.n}</span>)}
+            {parts.map((p) => <span key={p.label} style={{ flex: p.n, background: p.color, color: p.color === 'var(--stone)' ? '#101216' : undefined }}>{p.n}</span>)}
           </div>
           <ul className="row small" style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', gap: '6px 20px' }}>
             {parts.map((p) => <li key={p.label}><span aria-hidden="true" style={{ color: p.color }}>■</span> <b className="mono">{p.n}</b> {p.label}</li>)}

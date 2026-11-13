@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import type { Growth, MarketingSignal } from '../../core/adtrail';
 import type { Creator } from '../../core/creators';
 import type { Report } from '../../core/report';
 import { fmtDate } from '../format';
-import { ChapterSection, Ext, More, Reveal } from './bits';
+import { ChapterSection, Detail, Ext, KeyStrip, More, PickRow, Reveal } from './bits';
 import type { Chapter } from './story';
 
 type Row = Growth['apps'][number];
@@ -135,7 +136,7 @@ function Creators({ creators, onOpen }: { creators: Creator[]; onOpen: (id: stri
 
 const quiet = (r: Row) => r.signals.length === 0 && r.counts.every((c) => !c);
 
-export function Grow({ c, report, onOpen }: { c: Chapter; report: Report; onOpen: (id: string) => void }) {
+export function Grow({ c, report, hot, onHot, onOpen }: { c: Chapter; report: Report; hot?: string; onHot: (id?: string) => void; onOpen: (id: string) => void }) {
   const g = report.growth!;
   const n = g.counts;
   const checked = (src: Growth['coverage'][number]['source']) => g.coverage.some((x) => x.source === src && x.state === 'checked');
@@ -148,66 +149,72 @@ export function Grow({ c, report, onOpen }: { c: Chapter; report: Report; onOpen
     { n: n.withGoogleAds, label: 'with Google ads in Europe', show: checked('google_ads') },
   ].filter((t) => t.show);
   // Apps that show promotion lead; the rest follow by review pace.
-  const loud = g.apps.filter((r) => !quiet(r)).sort((x, y) => y.signals.length - x.signals.length);
-  const appRow = (row: Row) => {
-            const all = ordered(row.signals);
-            return (
-              <div key={row.id} className="grow-row">
-                <div>
-                  <button className="linklike" style={{ color: 'var(--bone)', textDecoration: 'none', fontWeight: 600, fontSize: 16 }} onClick={() => onOpen(row.id)}>{row.name}</button>
-                  <div className="muted small">{[row.launchedYear ? `since ${row.launchedYear}` : null, row.ratings ? `${row.ratings.toLocaleString('en-US')} ratings` : null].filter(Boolean).join(' · ')}</div>
-                  {row.rising ? (
-                    <div className="small candle" style={{ marginTop: 6 }}>↑ Rising: {row.last3} reviews in 3 months vs {row.prev6} in the 6 before</div>
-                  ) : row.last3 !== null ? (
-                    <div className="small" style={{ marginTop: 6 }}>{row.last3} in the last 3 months{row.prev6 !== null ? ` · ${row.prev6} in the 6 before` : ''}</div>
-                  ) : null}
-                </div>
-                <Pace row={row} months={g.months} />
-                <div>
-                  {all.length === 0 ? (
-                    <span className="muted small">No ad tags, campaign pages or mentions found in the sources checked.</span>
-                  ) : (
-                    <ul className="list" style={{ margin: 0 }}>
-                      {all.slice(0, 3).map((s, i) => <Signal key={i} s={s} />)}
-                      {all.length > 3 && (
-                        <li style={{ borderTop: 0, padding: '2px 0' }}>
-                          <details><summary className="small">{all.length - 3} more signals</summary><ul className="list" style={{ margin: 0 }}>{all.slice(3).map((s, i) => <Signal key={i} s={s} />)}</ul></details>
-                        </li>
-                      )}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            );
-  };
+  const loud = g.apps.filter((r) => !quiet(r)).sort((x, y) => y.signals.length - x.signals.length || (y.last3 ?? 0) - (x.last3 ?? 0));
+  const [pick, setPick] = useState(loud[0]?.id);
+  const sel = loud.find((r) => r.id === pick);
+  const maxSignals = Math.max(1, ...loud.map((r) => r.signals.length));
+  const selSignals = sel ? ordered(sel.signals) : [];
   const h1 = n.rising ? `${n.rising} of the ${n.apps} top apps ${n.rising === 1 ? 'is' : 'are'} gaining reviews faster than before.` : `None of the ${n.apps} top apps is gaining reviews faster than before.`;
   return (
     <ChapterSection c={c} tone="paper" title={h1} lede="When each one gained written reviews, with every promotion signal we could date pinned to its month. Seen together is not cause: the moves that come from this are tests, not recipes.">
-      <Reveal>
-        <div className="vitals" role="list" aria-label="How many of the top apps show each habit">
-          {tiles.map((t) => (
-            <div key={t.label} className="vital" role="listitem">
-              <span className="v" style={{ color: t.n ? 'var(--candle)' : 'var(--mist)' }}>{t.n}<small> of {n.apps}</small></span>
-              <span className="l">{t.label}</span>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-      <Reveal delay={60} style={{ marginTop: 28 }}>
-        <div className="card">
-          <div className="row small muted" style={{ gap: '6px 18px', marginBottom: 4 }} aria-hidden="true">
-            <span>One bar = written reviews in a month ({g.store.toUpperCase()} store, 24 months)</span>
-            <span><span className="mk mk-yt">Y</span>YouTube</span>
-            <span><span className="mk mk-pod">P</span>podcast</span>
-            <span><span className="mk mk-ad">A</span>ad or tracking tag</span>
-            <span><span className="mk mk-page">C</span>campaign page or link</span>
-            <span>Each row has its own scale</span>
+      <KeyStrip label="How many of the top apps show each habit" items={tiles.map((t) => ({ value: t.n, of: n.apps, label: t.label, tone: t.n ? ('candle' as const) : ('mist' as const) }))} />
+      <div className="master">
+        <Reveal>
+          <div className="card">
+            <div className="kicker">The top apps · {g.store.toUpperCase()} store, 24 months</div>
+            <div className="h-card">Choose an app to see when it gained reviews, and how it gets found.</div>
+            <div className="list-head" aria-hidden="true"><span /><span>App</span><span>Promotion seen</span><span>Last 3 mo</span></div>
+            {loud.map((r, i) => (
+              <PickRow
+                key={r.id}
+                n={i + 1}
+                name={r.name}
+                sub={[r.signals.length ? `${r.signals.length} promotion ${r.signals.length === 1 ? 'signal' : 'signals'}` : 'no promotion seen', r.rising ? 'rising' : null, r.launchedYear ? `since ${r.launchedYear}` : null].filter(Boolean).join(' · ')}
+                bar={r.signals.length / maxSignals}
+                tone={r.rising ? 'var(--candle)' : 'var(--stone)'}
+                value={r.last3 ?? '—'}
+                valueSub={r.prev6 !== null ? `vs ${r.prev6} before` : 'reviews'}
+                selected={r.id === pick}
+                hot={r.id === hot}
+                onHover={(on) => onHot(on ? r.id : undefined)}
+                onClick={() => setPick(r.id)}
+                label={`${r.name}: ${r.signals.length} promotion signals, ${r.last3 ?? 0} written reviews in the last 3 months. Show its pace.`}
+              />
+            ))}
+            {g.apps.some(quiet) && <p className="small muted" style={{ marginTop: 12 }}>No written reviews and no promotion seen in these 24 months: {g.apps.filter(quiet).map((r, i) => <span key={r.id}>{i > 0 && ', '}<button className="linklike" onClick={() => onOpen(r.id)}>{r.name}</button></span>)}.</p>}
           </div>
-          {loud.slice(0, 3).map(appRow)}
-          {loud.length > 3 && <More label={`${loud.length - 3} more apps: ${loud.slice(3).map((r) => r.name.split(/[:\-–|]/)[0].trim()).join(', ')}`}>{loud.slice(3).map(appRow)}</More>}
-          {g.apps.some(quiet) && <p className="small" style={{ borderTop: '1px solid var(--line)', padding: '14px 0 2px' }}><b>No written reviews and no promotion signals in these 24 months:</b> {g.apps.filter(quiet).map((r, i) => <span key={r.id}>{i > 0 && ', '}<button className="linklike" onClick={() => onOpen(r.id)}>{r.name}</button></span>)}.</p>}
-          <details style={{ marginTop: 12 }}>
-            <summary className="small">Monthly counts as a table, and the sources behind this chapter</summary>
+        </Reveal>
+        <Reveal delay={60}>
+          {sel && (
+            <Detail kicker={sel.rising ? '↑ Rising in written reviews' : 'Written reviews per month'} title={<button className="linklike" style={{ color: 'inherit', textDecoration: 'none', fontFamily: 'inherit', fontSize: 'inherit' }} onClick={() => onOpen(sel.id)}>{sel.name} ▸</button>}>
+              <p className="small muted" style={{ marginBottom: 10 }}>{[sel.ratings ? `${sel.ratings.toLocaleString('en-US')} ratings` : null, sel.last3 !== null ? `${sel.last3} reviews in the last 3 months, ${sel.prev6 ?? 0} in the 6 before` : null].filter(Boolean).join(' · ')}</p>
+              <Pace row={sel} months={g.months} />
+              <div className="row small muted" style={{ gap: '6px 14px', margin: '10px 0 4px' }} aria-hidden="true">
+                <span><span className="mk mk-yt">Y</span>YouTube</span>
+                <span><span className="mk mk-pod">P</span>podcast</span>
+                <span><span className="mk mk-ad">A</span>ad or tracking tag</span>
+                <span><span className="mk mk-page">C</span>campaign page</span>
+              </div>
+              {selSignals.length === 0 ? (
+                <p className="muted small" style={{ marginTop: 8 }}>No ad tags, campaign pages or mentions found in the sources checked.</p>
+              ) : (
+                <ul className="list" style={{ marginTop: 6 }}>
+                  {selSignals.slice(0, 5).map((s, i) => <Signal key={i} s={s} />)}
+                  {selSignals.length > 5 && (
+                    <li style={{ borderTop: 0, padding: '2px 0' }}>
+                      <details><summary className="small">{selSignals.length - 5} more signals</summary><ul className="list" style={{ margin: 0 }}>{selSignals.slice(5).map((s, i) => <Signal key={i} s={s} />)}</ul></details>
+                    </li>
+                  )}
+                </ul>
+              )}
+            </Detail>
+          )}
+        </Reveal>
+      </div>
+      <Reveal className="gap-l">
+        <div>
+          <details className="more">
+            <summary>Monthly counts as a table, and the sources behind this chapter</summary>
             <div style={{ overflowX: 'auto', marginTop: 8 }}>
               <table className="small mono" style={{ borderCollapse: 'collapse' }}>
                 <caption className="sr-only">Written reviews per month, by app</caption>
@@ -227,7 +234,7 @@ export function Grow({ c, report, onOpen }: { c: Chapter; report: Report; onOpen
               ))}
             </ul>
           </details>
-          <p className="muted small" style={{ marginTop: 10 }}>{g.notes.join(' ')}</p>
+          <p className="muted small" style={{ marginTop: 14 }}>{g.notes.join(' ')}</p>
         </div>
       </Reveal>
       {checked('youtube') && (g.creators?.length ?? 0) > 0 && (

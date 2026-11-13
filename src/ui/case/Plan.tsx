@@ -5,7 +5,7 @@ import type { Report } from '../../core/report';
 import { cleanQuote, displayName, priceText, whereRead } from '../format';
 import { PriceChart } from '../components/PriceChart';
 import { ProductProfile } from '../components/ProductProfile';
-import { ChapterSection, CopyButton, Count, Ext, Reveal } from './bits';
+import { ChapterSection, CopyButton, Count, Ext, KeyStrip, Reveal } from './bits';
 import { coveredMoves, moveFraction, openMoves, planHeadline, planMarkdown, type Chapter } from './story';
 
 export type MoveStatus = 'todo' | 'testing' | 'kept' | 'dropped';
@@ -194,6 +194,8 @@ export function Plan({ c, report, slug, plan, setPlan }: { c: Chapter; report: R
   const { read } = report.cohort;
   const v = report.voice;
   const started = open.filter((m) => (plan[m.id]?.s ?? 'todo') !== 'todo').length;
+  const kept = open.filter((m) => plan[m.id]?.s === 'kept').length;
+  const quick = open.filter((m) => m.effort === 'S').length;
   const basis = [
     read.active ? `the pages of ${read.active} products still running` : '',
     read.gone ? `the last captures of ${read.gone} that closed` : '',
@@ -209,6 +211,14 @@ export function Plan({ c, report, slug, plan, setPlan }: { c: Chapter; report: R
   })();
   return (
     <ChapterSection c={c} tone="glow" title={title} lede={basis.length ? `${count ? `${count} ` : ''}Built from ${basis.join(basis.length > 2 ? ', ' : ' and ')}. Each move carries its count, a cheap test and a measure; the test is our suggestion, the count is not.` : c.question}>
+      <KeyStrip
+        label="Your plan, in numbers"
+        items={[
+          ...(covered.length ? [{ value: covered.length, label: `loudest ${covered.length === 1 ? 'complaint' : 'complaints'} your page already answers`, sub: 'your edge: keep it', tone: 'candle' as const }] : []),
+          { value: open.length, label: `${open.length === 1 ? 'move' : 'moves'} to test`, sub: quick ? `${quick} take hours, not days` : undefined },
+          { value: started, of: open.length, label: 'in test or decided', sub: kept ? `${kept} kept` : 'saved in this browser', tone: started ? ('candle' as const) : ('mist' as const) },
+        ]}
+      />
       <div className="split">
         <div className="stack">
           {covered.length > 0 && (
@@ -231,17 +241,6 @@ export function Plan({ c, report, slug, plan, setPlan }: { c: Chapter; report: R
                 })}
                 <p className="muted small" style={{ marginTop: 8 }}>Counted in reviews of competitors; it says what their users miss, not how yours will react.</p>
               </section>
-            </Reveal>
-          )}
-          {open.length > 0 && (
-            <Reveal className="plan-top" style={{ marginBottom: 0 }}>
-              <div className="row" style={{ gap: 14 }}>
-                <div className="ring" style={{ ['--p' as string]: open.length ? (100 * started) / open.length : 0 }} aria-hidden="true"><span>{started}/{open.length}</span></div>
-                <div>
-                  <div style={{ fontWeight: 600 }}>{started === 0 ? `${open.length} ${open.length === 1 ? 'move' : 'moves'} to test, none started` : `${started} of ${open.length} ${open.length === 1 ? 'move' : 'moves'} in test or decided`}</div>
-                  <div className="muted small">Mark a move as you go. Saved in this browser only.</div>
-                </div>
-              </div>
             </Reveal>
           )}
           {b.moves.length === 0 && (

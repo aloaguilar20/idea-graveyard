@@ -11,12 +11,23 @@ import { Graveyard3D } from '../ui/components/Graveyard3D';
 import type { Plot } from '../ui/scene/GraveyardScene';
 
 const today = () => new Date().toISOString().slice(0, 10);
+/** The engine searches at most 5 competitor names per store (Worker: 8 phrases + 5 names per call). */
+const MAX_RIVALS = 5;
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: SavedAnalysis) => void }) {
   const [idea, setIdea] = useState(prefill ?? '');
   const [edited, setEdited] = useState<string[] | null>(null);
   const [newTerm, setNewTerm] = useState('');
+  // Competitors the user names: searched by name in every store and always kept (App Store seeds).
+  const [rivals, setRivals] = useState<string[]>([]);
+  const [newRival, setNewRival] = useState('');
+  const addRival = () => {
+    // Commas let someone paste a list: "Theo, Minno, Superbook".
+    const add = newRival.split(',').map((x) => x.trim().slice(0, 60)).filter(Boolean);
+    setRivals((r) => [...r, ...add.filter((x) => !r.some((y) => y.toLowerCase() === x.toLowerCase()))].slice(0, MAX_RIVALS));
+    setNewRival('');
+  };
   const [apps, setApps] = useState(true);
   const [product, setProductState] = useState<YourProduct>({ kind: 'none' });
   const [ideaFrom, setIdeaFrom] = useState<'deck' | 'page' | 'headline' | null>(null);
@@ -101,7 +112,10 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
             : product.kind === 'page'
               ? { label: 'your page', url: product.page.page?.url ?? product.url, facts: product.page.facts, price: product.page.price, traits: product.page.traits }
               : undefined,
-        seeds: (product.kind === 'deck' ? product.deck.competitors : product.kind === 'page' ? product.page.competitors : undefined)?.map((c) => c.name),
+        // Yours first: the engine searches at most 5 names, and the ones you typed matter most.
+        seeds: [...rivals, ...((product.kind === 'deck' ? product.deck.competitors : product.kind === 'page' ? product.page.competitors : undefined)?.map((c) => c.name) ?? [])]
+          .filter((x, i, all) => all.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i)
+          .slice(0, MAX_RIVALS),
         onUpdate: (a, p) => {
           setProgress(p);
           setPartial(buildReport(a));
@@ -210,6 +224,26 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
                       {product.kind === 'deck' && product.deck.competitors?.length ? ` · plus competitors named in your deck: ${product.deck.competitors.map((c) => c.name).join(', ')}` : ''}
                       {product.kind === 'page' && product.page.competitors?.length ? ` · plus competitors named on your page: ${product.page.competitors.map((c) => c.name).join(', ')}` : ''} · stores {DEFAULT_STORES.map((s) => s.toUpperCase()).join(', ')}
                     </p>
+                  )}
+                  {apps && (
+                    <div style={{ marginTop: 18 }}>
+                      <div className="kicker" id="rivals-label">Competitors you already know · optional</div>
+                      <p className="small muted" style={{ margin: '4px 0 8px' }}>Their App Store names. Each one is searched by name in every store and always counted, even if the search phrases miss it. Up to {MAX_RIVALS}.</p>
+                      <div className="row" aria-labelledby="rivals-label">
+                        {rivals.map((r) => (
+                          <span key={r} className="chip" style={{ borderColor: 'var(--candle)' }}>
+                            {r}
+                            {!running && <button type="button" aria-label={`Remove ${r}`} onClick={() => setRivals(rivals.filter((x) => x !== r))}>×</button>}
+                          </span>
+                        ))}
+                        {!running && rivals.length < MAX_RIVALS && (
+                          <form className="row" style={{ gap: 6 }} onSubmit={(e) => (e.preventDefault(), addRival())}>
+                            <label htmlFor="new-rival" className="sr-only">Add a competitor by its App Store name</label>
+                            <input id="new-rival" className="chip" style={{ color: 'var(--bone)', width: 210 }} placeholder="+ e.g. Theo, Minno" value={newRival} onChange={(e) => setNewRival(e.target.value)} />
+                          </form>
+                        )}
+                      </div>
+                    </div>
                   )}
                 </div>
               )}

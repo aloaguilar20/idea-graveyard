@@ -17,6 +17,8 @@ import { chapters, defaultView, fieldRows, openMoves, type ChapterId, type View 
 export function CasePage({ report, slug, chapter, precomputed, removed, onRemove, onRestore }: { report: Report; slug: string; chapter?: ChapterId; precomputed: boolean; removed: string[]; onRemove: (id: string) => void; onRestore: (ids?: string[]) => void }) {
   const [view, setView] = useState<View>(() => defaultView(report));
   const [openId, setOpenId] = useState<string>();
+  // The app under the pointer anywhere in the field: highlighted in every chart and in the 3D field at once.
+  const [hot, setHot] = useState<string>();
   const [undo, setUndo] = useState<{ id: string; name: string }>();
   const [at, setAt] = useState<ChapterId>('verdict');
   const [plan, setPlan] = usePlan(slug);
@@ -79,11 +81,11 @@ export function CasePage({ report, slug, chapter, precomputed, removed, onRemove
         </div>
       </header>
       <main>
-        <Verdict report={report} slug={slug} view={view} setView={setView} rows={rows} focusId={openId} onOpen={open} />
-        <Field c={by('field')!} report={report} view={view} setView={setView} rows={rows} focusId={openId} onOpen={open} />
-        {report.compare && by('stand') && <Stand c={by('stand')!} report={report} onOpen={open} />}
-        {report.voice && by('voice') && <Voice c={by('voice')!} report={report} slug={slug} onOpen={open} />}
-        {report.growth && by('grow') && <Grow c={by('grow')!} report={report} onOpen={open} />}
+        <Verdict report={report} slug={slug} view={view} setView={setView} rows={rows} focusId={hot ?? openId} onOpen={open} />
+        <Field c={by('field')!} report={report} view={view} setView={setView} rows={rows} focusId={openId} onOpen={open} hot={hot} onHot={setHot} />
+        {by('stand') && <Stand c={by('stand')!} report={report} hot={hot} onHot={setHot} onOpen={open} />}
+        {report.voice && by('voice') && <Voice c={by('voice')!} report={report} slug={slug} hot={hot} onHot={setHot} onOpen={open} />}
+        {report.growth && by('grow') && <Grow c={by('grow')!} report={report} hot={hot} onHot={setHot} onOpen={open} />}
         <Plan c={by('plan')!} report={report} slug={slug} plan={plan} setPlan={setPlan} />
         <Proof c={by('proof')!} report={report} removed={removed.length} precomputed={precomputed} onRestore={() => onRestore()} />
         <footer className="foot wrap">Every status is backed by a dated source. We describe what happened; we don't predict. <a href="#/">Dig another idea ▸</a></footer>

@@ -90,8 +90,6 @@ export class GraveyardScene {
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400);
   private markers: Marker[] = [];
-  private ray = new THREE.Raycaster();
-  private pointer = new THREE.Vector2(2, 2);
   private hovered: Marker | null = null;
   private focused: string | undefined;
   private ring: THREE.Mesh;
@@ -190,7 +188,7 @@ export class GraveyardScene {
     todayLine.position.set(x(end), 0.02, 0);
     this.field.add(todayLine);
     const tl = label('today', '#f2b04a');
-    tl.position.set(x(end), 0.6, DEPTH / 2 + 2.8);
+    tl.position.set(x(end), 0.6, -DEPTH / 2 - 2.6);
     this.field.add(tl);
     this.keep(tl.material as THREE.SpriteMaterial);
     this.keep((tl.material as THREE.SpriteMaterial).map!);
@@ -206,7 +204,7 @@ export class GraveyardScene {
     const stoneGeo = this.keep(new THREE.ExtrudeGeometry(shape, { depth: 0.28, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2, curveSegments: 14 }).translate(0, 0, -0.14));
     const stoneMat = this.keep(new THREE.MeshStandardMaterial({ color: 0xa3acb8, roughness: 0.9, metalness: 0.05, emissive: 0x2a3038, emissiveIntensity: 0.6 }));
     const fogMat = this.keep(new THREE.MeshStandardMaterial({ color: C.dim, roughness: 1, transparent: true, opacity: 0.35 }));
-    const hitGeo = this.keep(new THREE.CylinderGeometry(0.75, 0.75, 1, 8).translate(0, 0.5, 0));
+    const hitGeo = this.keep(new THREE.CylinderGeometry(1.05, 1.05, 1, 8).translate(0, 0.5, 0));
     const hitMat = this.keep(new THREE.MeshBasicMaterial({ visible: false }));
     const poolGeo = this.keep(new THREE.CircleGeometry(1, 28));
     const trailGeo = this.keep(new THREE.PlaneGeometry(1, 1).translate(0.5, 0, 0));
@@ -280,10 +278,11 @@ export class GraveyardScene {
     if (this.o.you) {
       const ring = new THREE.Mesh(this.keep(new THREE.RingGeometry(0.8, 0.98, 48)), this.keep(new THREE.MeshBasicMaterial({ color: C.candle, transparent: true, opacity: 0.95, side: THREE.DoubleSide, fog: false })));
       ring.rotation.x = -Math.PI / 2;
-      ring.position.set(x(end) + 2.2, 0.03, DEPTH / 2 - 3);
+      ring.position.set(x(end) - 1.2, 0.03, -DEPTH / 2 + 1);
       this.field.add(ring);
       this.youRing = ring;
       const yl = label(this.o.you, '#f2b04a', 46);
+      yl.visible = false;
       yl.position.set(x(end) + 2.2, 0.6, DEPTH / 2 + 0.2);
       this.field.add(yl);
       this.keep(yl.material as THREE.SpriteMaterial);
@@ -391,12 +390,23 @@ export class GraveyardScene {
     cancelAnimationFrame(this.raf);
   }
 
+  /** The product nearest the pointer on screen (within 48 px), so a candle does not need pixel-hunting. */
   private pick(e: PointerEvent): Marker | null {
     const r = this.renderer.domElement.getBoundingClientRect();
-    this.pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-    this.ray.setFromCamera(this.pointer, this.camera);
-    const hit = this.ray.intersectObjects(this.markers.map((m) => m.hit), false)[0];
-    return hit ? (hit.object.userData.marker as Marker) : null;
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    const v = new THREE.Vector3();
+    let best: Marker | null = null;
+    let bestD = 48 * 48;
+    for (const m of this.markers) {
+      for (const h of [0.2, m.hit.scale.y * 0.6]) {
+        v.set(m.group.position.x, h, m.group.position.z).project(this.camera);
+        if (v.z > 1) continue;
+        const sx = ((v.x + 1) / 2) * r.width, sy = ((1 - v.y) / 2) * r.height;
+        const d = (sx - px) ** 2 + (sy - py) ** 2;
+        if (d < bestD) (bestD = d), (best = m);
+      }
+    }
+    return best;
   }
 
   private onMove = (e: PointerEvent) => {

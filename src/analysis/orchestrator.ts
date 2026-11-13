@@ -237,7 +237,9 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
     // Apps that never mention the topic are not judged (YouTube Kids, Bluey, ReelShort on Nov 9). Seeds always are.
     const stems = topicStems(o.idea);
     const onTopic = merged.filter((a) => a.matched?.some((m) => m.startsWith('seed:')) || !stems.length || stems.some((st) => fold(`${a.name} ${Object.values(a.byStore ?? {}).map((x) => x.name).join(' ')} ${a.description.slice(0, 600)}`).includes(st)));
-    const candidatesForAi = onTopic.sort((a, b) => maxRatings(b) - maxRatings(a) || a.id - b.id).slice(0, MAX_APP_CANDIDATES);
+    // Competitors the user named are always judged, however few ratings they have.
+    const seeded = (a: AppRecord) => Number(Boolean(a.matched?.some((m) => m.startsWith('seed:'))));
+    const candidatesForAi = onTopic.sort((a, b) => seeded(b) - seeded(a) || maxRatings(b) - maxRatings(a) || a.id - b.id).slice(0, MAX_APP_CANDIDATES);
     Object.assign(progress, { stage: 'apps', done: stores.length, total: stores.length, current: 'judging relevance' });
     emit();
     for (let i = 0; i < candidatesForAi.length; i += RELEVANCE_BATCH) {
@@ -264,10 +266,31 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
         if (v?.relevance === 'same_idea' && !forAudience(text)) appVerdicts.set(id, { relevance: 'adjacent', reason: 'Its listing never mentions the audience of the idea', by: 'terms' });
       }
     }
+    // A competitor the user named is the user's call, not the AI's: for each name, the best-rated listing whose
+    // name contains it counts as the same idea (Theo and Bible Bff were left out of the Biblicuentos case, Nov 13).
+    // The AI's reading stays in the reason, so the record says who decided.
+    const named = new Map<string, AppRecord>();
+    for (const a of candidatesForAi) {
+      for (const m of a.matched ?? []) {
+        if (!m.startsWith('seed:')) continue;
+        const name = m.slice(5);
+        if (!fold(`${a.name} ${Object.values(a.byStore ?? {}).map((x) => x.name).join(' ')}`).includes(fold(name))) continue;
+        const best = named.get(name);
+        if (!best || maxRatings(a) > maxRatings(best)) named.set(name, a);
+      }
+    }
+    const namedIds = new Set([...named.values()].map((a) => a.id));
+    for (const [name, a] of named) {
+      const id = `app:${a.id}`;
+      const v = appVerdicts.get(id);
+      if (v?.relevance === 'same_idea') continue;
+      appVerdicts.set(id, { relevance: 'same_idea', reason: `You named “${name}” as a competitor${v ? `; the AI read it as ${v.relevance === 'adjacent' ? 'adjacent' : 'unrelated'}${v.reason ? ` (${v.reason})` : ''}` : ''}`, by: 'terms' });
+    }
     const rank = (a: AppRecord) => ({ same_idea: 0, adjacent: 1, unrelated: 2 })[appVerdicts.get(`app:${a.id}`)?.relevance ?? 'adjacent'];
     const keep = candidatesForAi
       .filter((a) => appVerdicts.get(`app:${a.id}`)?.relevance !== 'unrelated')
-      .sort((a, b) => rank(a) - rank(b) || maxRatings(b) - maxRatings(a) || a.id - b.id)
+      // Named competitors first, so the cap never drops them.
+      .sort((a, b) => Number(namedIds.has(b.id)) - Number(namedIds.has(a.id)) || rank(a) - rank(b) || maxRatings(b) - maxRatings(a) || a.id - b.id)
       .slice(0, MAX_APP_PEERS);
     for (const app of keep) {
       apps[`app:${app.id}`] = app;

@@ -100,6 +100,21 @@ export function appPhrases(idea: string, max = 6): string[] {
   const head = core.find((w) => !MODIFIERS.has(w) && !/(?:ed|ful|ly|ive)$/.test(w)) ?? core[0];
   const out: string[] = [];
   const add = (t: string) => out.length < max && !out.includes(t) && out.push(t);
+  if (audience && KIDLIKE.has(audience)) {
+    // Parents type "kids", not "children", and no adjectives: Theo (4,273 ratings) ranks for "bible stories for kids"
+    // and "kids bible", never for "illustrated bible stories for children" (Biblicuentos case, Nov 13).
+    const plain = core.filter((w) => !MODIFIERS.has(w) && !/(?:ed|ful|ly|ive)$/.test(w)).join(' ') || topic;
+    add(`${plain} for kids`);
+    add(`kids ${plain}`);
+    if (plain.includes(' ')) {
+      add(`${head} for kids`);
+      add(`kids ${head}`);
+    }
+    add(`children's ${plain.includes(' ') ? head : plain}`);
+    // The founder's own words last, so the search also covers how they described it.
+    add(audience !== 'kids' || topic !== plain ? `${topic} for ${audience}` : topic);
+    return out;
+  }
   if (audience) {
     add(`${topic} for ${audience}`);
     add(`${audience} ${topic}`);

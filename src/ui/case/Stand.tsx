@@ -2,56 +2,100 @@ import { useState } from 'react';
 import type { Compare, CompareRow, TraitRow } from '../../core/marketCompare';
 import type { Report } from '../../core/report';
 import { fmtDate, youNoun, youSource } from '../format';
-import { ChapterSection, Count, Ext, More, Reveal } from './bits';
+import { ChapterSection, Count, Detail, Ext, KeyStrip, More, PickRow, Reveal } from './bits';
 import { priceLadder, standHeadline, type Chapter, type PricePoint } from './story';
 
 const FROM: Record<CompareRow['prices'][number]['from'], string> = { 'seller page': 'its site', 'store description': 'store text', 'store listing': 'store', 'users in reviews': 'users say' };
 
-function TraitMatrix({ c }: { c: Compare }) {
+type Hot = { hot?: string; onHot: (id?: string) => void; onOpen: (id: string) => void };
+
+/** Claim by claim, as a list you choose from; the panel names every app that makes the chosen claim, in its own words. */
+function Claims({ c, hot, onHot, onOpen }: { c: Compare } & Hot) {
   const shown = c.traits.filter((t) => t.top.have + t.rest.have > 0 || t.you);
   const byTop = (a: TraitRow, b: TraitRow) => b.top.have - a.top.have || b.rest.have - a.rest.have;
   const gapKeys = new Set(c.gaps.map((g) => g.key));
   const edgeKeys = new Set(c.edges.map((g) => g.key));
-  const groups = c.you
+  const groups = (c.you
     ? [
         { id: 'gap', title: "Most of them say it, you don't", color: 'var(--ember)', rows: shown.filter((t) => gapKeys.has(t.key)) },
         { id: 'only', title: 'You say it, few of them do', color: 'var(--candle)', rows: shown.filter((t) => edgeKeys.has(t.key)) },
         { id: 'both', title: 'You both say it', color: undefined, rows: shown.filter((t) => t.you && !edgeKeys.has(t.key)) },
         { id: 'rest', title: "Some of them say it, you don't", color: undefined, rows: shown.filter((t) => !t.you && !gapKeys.has(t.key)) },
-      ].filter((g) => g.rows.length)
-    : [{ id: 'all', title: '', color: undefined, rows: shown }];
-  const quotes = (t: TraitRow) => c.rows.filter((r) => r.quotes[t.key]).sort((a, b) => Number(b.top) - Number(a.top)).slice(0, 2);
-  type G = (typeof groups)[number];
-  const group = (g: G) => (
-        <div key={g.id} className="trait-group">
-          {g.title && <div className="kicker" style={{ color: g.color }}>{g.title} · {g.rows.length}</div>}
-          {g.rows.sort(byTop).map((t) => (
-            <details key={t.key} className={`trait-item ${g.id}`}>
-              <summary className="trait">
-                <span>{t.label}</span>
-                <span>{c.you && <span className={`you-mark ${t.you ? 'yes' : 'no'}`} role="img" aria-label={t.you ? 'you say it' : "you don't mention it"}>{t.you ? '✓' : '–'}</span>}</span>
-                <Count have={t.top.have} of={t.top.of} />
-                <Count have={t.rest.have} of={t.rest.of} color="var(--stone)" width={70} />
-              </summary>
-              <div className="trait-quotes">
-                {t.you && c.you?.quotes[t.key] && <div><b className="candle">You</b> “{c.you.quotes[t.key]}”</div>}
-                {quotes(t).map((r) => <div key={r.id}><b>{r.name}</b> “{r.quotes[t.key]}” <span className="muted">· store description</span></div>)}
-                {!quotes(t).length && !(t.you && c.you?.quotes[t.key]) && <span className="muted">No app in this set says it.</span>}
-              </div>
-            </details>
-          ))}
-        </div>
+      ]
+    : [{ id: 'all', title: 'What the apps say they offer', color: undefined, rows: shown }]
+  )
+    .filter((g) => g.rows.length)
+    .map((g) => ({ ...g, rows: [...g.rows].sort(byTop) }));
+  const [key, setKey] = useState(groups[0]?.rows[0]?.key);
+  const t = shown.find((x) => x.key === key);
+  const sayers = t ? c.rows.filter((r) => r.traits.includes(t.key)).sort((a, b) => Number(b.top) - Number(a.top) || b.ratings - a.ratings) : [];
+  const top = c.rows.filter((r) => r.top).length;
+  const pointAt = (id: string) => ({ onMouseEnter: () => onHot(id), onMouseLeave: () => onHot(undefined) });
+  const row = (x: TraitRow) => (
+    <PickRow
+      key={x.key}
+      n={c.you ? (x.you ? '✓' : '–') : undefined}
+      name={x.label}
+      sub={c.you ? (x.you ? 'you say it' : "you don't mention it") : undefined}
+      bar={x.top.of ? x.top.have / x.top.of : 0}
+      tone={gapKeys.has(x.key) ? 'var(--ember)' : 'var(--candle)'}
+      value={`${x.top.have} of ${x.top.of}`}
+      valueSub={`others ${x.rest.have}/${x.rest.of}`}
+      selected={x.key === key}
+      onClick={() => setKey(x.key)}
+      label={`${x.label}: ${x.top.have} of ${x.top.of} most-rated, ${x.rest.have} of ${x.rest.of} others${c.you ? (x.you ? ', you say it' : ", you don't") : ''}. Show who says it.`}
+    />
   );
-  // With your product, the differences lead and the rest opens on demand; without it, everything is shown.
+  // With your product, the differences lead and the rest opens on demand.
   const lead = c.you ? groups.filter((g) => g.id === 'gap' || g.id === 'only') : groups;
   const rest = groups.filter((g) => !lead.includes(g));
+  const group = (g: (typeof groups)[number]) => (
+    <div key={g.id}>
+      <div className="group-k kicker" style={{ color: g.color }}>{g.title} · {g.rows.length}</div>
+      {g.rows.map(row)}
+    </div>
+  );
   return (
-    <div className="card">
-      <div className="h-card">Claim by claim</div>
-      <p className="muted small" style={{ marginBottom: 14 }}>From each app's store description{c.you ? ` and ${youNoun(c.you.label).toLowerCase()}` : ''}. Most-rated: {c.threshold}. “Says so” is not “does it well”. Open a row for the exact words.</p>
-      <div className="trait-head" aria-hidden="true"><span>What is offered</span><span>{c.you ? 'You' : ''}</span><span>Most-rated</span><span>The rest</span></div>
-      {lead.map(group)}
-      {rest.length > 0 && <More label={`${rest.reduce((n, g) => n + g.rows.length, 0)} more claims: ${rest.map((g) => g.title.toLowerCase()).join('; ')}`}>{rest.map(group)}</More>}
+    <div className="master">
+      <Reveal>
+        <div className="card">
+          <div className="kicker">Claim by claim · store descriptions{c.you ? ` and ${youNoun(c.you.label).toLowerCase()}` : ''}</div>
+          <div className="h-card">Choose a claim to see who makes it.</div>
+          <div className="list-head" aria-hidden="true"><span>{c.you ? 'You' : ''}</span><span>Claim</span><span>Most-rated ({top})</span><span>Count</span></div>
+          {lead.map(group)}
+          {rest.length > 0 && <More label={`${rest.reduce((n, g) => n + g.rows.length, 0)} more claims you share or don't make`}>{rest.map(group)}</More>}
+          <p className="muted small" style={{ marginTop: 12 }}>Most-rated: {c.threshold}. “Says so” is not “does it well”.</p>
+        </div>
+      </Reveal>
+      <Reveal delay={60}>
+        {t && (
+          <Detail kicker={t.you ? 'You say it' : c.you ? "You don't mention it" : 'Who says it'} title={<>{t.label}: <span className="candle">{t.top.have} of {t.top.of}</span> most-rated, {t.rest.have} of {t.rest.of} others.</>}>
+            {t.you && c.you?.quotes[t.key] && (
+              <figure><blockquote className="quote" style={{ margin: 0 }}>{c.you.quotes[t.key]}</blockquote><figcaption className="small candle" style={{ marginTop: 6 }}>{youNoun(c.you.label)}</figcaption></figure>
+            )}
+            {sayers.filter((r) => r.quotes[t.key]).slice(0, 3).map((r) => (
+              <figure key={r.id}>
+                <blockquote className="quote" style={{ margin: 0, fontSize: 18 }}>{r.quotes[t.key]}</blockquote>
+                <figcaption className="small muted" style={{ marginTop: 6 }}><button className="linklike" onClick={() => onOpen(r.id)} {...pointAt(r.id)}>{r.name}</button>{r.top ? ' · most-rated' : ''} · store description</figcaption>
+              </figure>
+            ))}
+            {sayers.length > 0 ? (
+              <>
+                <div className="kicker" style={{ marginTop: 10 }}>All {sayers.length} that say it</div>
+                <div className="row" style={{ gap: 6, marginTop: 8 }}>
+                  {sayers.map((r) => (
+                    <button key={r.id} className={`pill${r.id === hot ? ' hot' : ''}`} style={{ cursor: 'pointer', borderColor: r.top ? 'var(--candle)' : undefined }} onClick={() => onOpen(r.id)} {...pointAt(r.id)}>
+                      {r.name.split(/[:\-–|]/)[0].trim()}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p className="muted">No listed app says it.</p>
+            )}
+          </Detail>
+        )}
+      </Reveal>
     </div>
   );
 }
@@ -185,23 +229,36 @@ function Leaderboard({ c, onOpen }: { c: Compare; onOpen: (id: string) => void }
   );
 }
 
-export function Stand({ c: ch, report, onOpen }: { c: Chapter; report: Report; onOpen: (id: string) => void }) {
+export function Stand({ c: ch, report, hot, onHot, onOpen }: { c: Chapter; report: Report } & Hot) {
   const c = report.compare!;
   const h = standHeadline(c);
   const both = c.traits.filter((t) => t.you && !c.edges.some((e) => e.key === t.key)).length;
   const top = c.rows.filter((r) => r.top).length;
+  const month = priceLadder(c).month;
+  const you = month.find((p) => p.you);
+  const others = month.filter((p) => !p.you && !p.said);
+  const higher = you ? others.filter((p) => p.amount > you.amount).length : 0;
   return (
     <ChapterSection c={ch} tone="paper" title={h.h1} lede={h.lede}>
-      {c.you && (
-        <Reveal className="score" style={{ marginBottom: 28 }}>
-          <div className="card"><div className="num ember">{c.gaps.length}</div><div style={{ marginTop: 6 }}>{c.gaps.length === 1 ? 'gap' : 'gaps'}: most of the {top} most-rated say it, you don't</div><div className="muted small">{c.gaps.map((g) => g.label).join(', ') || 'None found in what the pages say.'}</div></div>
-          <div className="card"><div className="num">{both}</div><div style={{ marginTop: 6 }}>shared: you and the field both say it</div><div className="muted small">Expected by buyers; not a reason to choose you.</div></div>
-          <div className="card hot"><div className="num candle">{c.edges.length}</div><div style={{ marginTop: 6 }}>only you: a third or fewer of the most-rated say it</div><div className="muted small">{c.edges.slice(0, 4).map((g) => g.label).join(', ')}{c.edges.length > 4 ? '…' : ''}</div></div>
-        </Reveal>
-      )}
-      <div className="split">
-        <Reveal><TraitMatrix c={c} /></Reveal>
-        <Reveal delay={80} className="stack"><Prices c={c} /><Ages c={c} /></Reveal>
+      <KeyStrip
+        label="Where you stand, in numbers"
+        items={[
+          ...(c.you
+            ? [
+                { value: c.gaps.length, label: `gaps: most of the ${top} most-rated say it, you don't`, sub: c.gaps.map((g) => g.label).join(', ') || 'none found', tone: c.gaps.length ? ('ember' as const) : undefined },
+                { value: c.edges.length, label: 'only you: a third or fewer of the most-rated say it', sub: c.edges.slice(0, 3).map((g) => g.label).join(', '), tone: 'candle' as const },
+                { value: both, label: 'shared with the field', sub: 'expected by buyers, not a reason to choose you' },
+              ]
+            : [{ value: top, of: c.rows.length, label: 'apps are most-rated', sub: c.threshold }]),
+          ...(you && others.length
+            ? [{ value: `${you.symbol}${you.amount}`, label: 'your monthly price', sub: others.length === 1 ? `the only other published monthly price: ${others[0].symbol}${others[0].amount} (${others[0].who.split(/[:\-–]/)[0].trim()})` : `${higher} of ${others.length} published monthly prices are higher` }]
+            : []),
+        ]}
+      />
+      <Claims c={c} hot={hot} onHot={onHot} onOpen={onOpen} />
+      <div className="split even gap-l">
+        <Reveal><Prices c={c} /></Reveal>
+        <Reveal delay={60}><Ages c={c} /></Reveal>
       </div>
       <Reveal className="gap-l">
         <More label={`All ${c.rows.length} apps, one line each: ratings, how they charge, unhappy reviews, ages`}>

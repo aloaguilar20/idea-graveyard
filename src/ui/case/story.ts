@@ -16,13 +16,17 @@ const n = (x: number) => x.toLocaleString('en-US');
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** The app niche leads when it is the larger set or the web set is too small (app-niche Req 6.2). */
+/** A comparison needs a field to compare with: below 5 listed apps there are no "most-rated" to speak of. */
+export const MIN_COMPARE = 5;
+export const hasCompare = (r: Report) => Boolean(r.compare && (r.compare.rows.length >= MIN_COMPARE || r.compare.you));
+
 export const defaultView = (r: Report): View => (r.appNiche && (!r.headline.enough || r.appNiche.count >= r.cohort.ids.length) ? 'apps' : 'web');
 
 export function chapters(r: Report): Chapter[] {
   const you = Boolean(r.userProduct);
   const list: Array<Chapter | false | undefined> = [
     { id: 'field', n: '', short: 'The field', title: 'Who tried it, and who is still running', question: 'Every product of the same idea, from launch to its last sign of life.' },
-    r.compare && { id: 'stand', n: '', short: you ? 'Where you stand' : 'The competition', title: you ? 'Where you stand next to them' : 'What the apps that do it offer and charge', question: you ? 'What the most-rated say they do, what you say, and where the two differ.' : 'What the most-rated say they do, and what the rest do.' },
+    hasCompare(r) && { id: 'stand', n: '', short: you ? 'Where you stand' : 'The competition', title: you ? 'Where you stand next to them' : 'What the apps that do it offer and charge', question: you ? 'What the most-rated say they do, what you say, and where the two differ.' : 'What the most-rated say they do, and what the rest do.' },
     r.voice && { id: 'voice', n: '', short: 'Their users', title: 'What their users complain about', question: 'Recent reviews with 3 stars or less: the openings competitors leave.' },
     r.growth && { id: 'grow', n: '', short: 'How they grow', title: 'How the top apps get found', question: 'Written reviews per month, next to every promotion signal we could date.' },
     { id: 'plan', n: '', short: you ? 'Your plan' : 'The plan', title: 'What to try, in order', question: 'Each move with its evidence, a cheap test and a measure. Tests, not promises.' },
@@ -69,7 +73,7 @@ export interface Vital { value: string; of?: string; label: string; sub?: string
 /** The numbers a reader should leave with. Each one is a count from the report, with the chapter that proves it. */
 export function vitals(r: Report): Vital[] {
   const out: Vital[] = [];
-  const niche = r.appNiche;
+  const niche = defaultView(r) === 'apps' ? r.appNiche : undefined;
   const { active, gone } = r.cohort;
   if (niche) {
     out.push({ value: n(niche.count), label: 'apps already listed for this idea', sub: `${niche.active} updated in the last 12 months · ${niche.fading} fading`, to: 'field' });
@@ -78,8 +82,14 @@ export function vitals(r: Report): Vital[] {
   }
   const cohortPeers = r.peers.filter((p) => p.inBaseRate);
   const mostlyRepos = cohortPeers.filter((p) => p.kind === 'repo').length * 2 > cohortPeers.length;
-  if ((r.headline.enough && !(niche && mostlyRepos)) || !niche) out.push({ value: String(gone), of: String(active + gone), label: 'web products and repos are gone', sub: `${active} still running`, tone: 'ember', to: 'field' });
-  const recent = r.compare?.market.recent;
+  if ((r.headline.enough && !(niche && mostlyRepos)) || !niche) out.push({ value: String(gone), of: String(active + gone), label: niche ? 'web products and repos are gone' : 'products we could verify are gone', sub: `${active} still running`, tone: 'ember', to: 'field' });
+  const l = r.lifelines;
+  if (!niche && l.medianGoneMonths !== undefined && l.goneMonths.length >= 3) {
+    out.push({ value: `${Math.round(l.medianGoneMonths)} mo`, label: 'median time a closed site was seen alive', sub: `shortest ${l.goneMonths[0]}, longest ${l.goneMonths[l.goneMonths.length - 1]} months`, tone: 'ember', to: 'field' });
+    const busiest = [...l.byLaunchYear].sort((x, y) => y.launched - x.launched)[0];
+    if (busiest && busiest.launched >= 3) out.push({ value: String(busiest.stillRunning), of: String(busiest.launched), label: `launched in ${busiest.year} are still running`, sub: 'the busiest launch year', to: 'field' });
+  }
+  const recent = hasCompare(r) ? r.compare?.market.recent : undefined;
   if (recent && recent.launched >= 3) out.push({ value: String(recent.reached100), of: String(recent.launched), label: `apps launched in ${recent.years} reached 100 ratings`, sub: 'New entrants are many; few get seen', to: 'field' });
   const theme = r.voice?.themes[0];
   if (r.voice && theme) out.push({ value: String(theme.lowReviews), of: String(r.voice.low), label: `unhappy reviews mention ${theme.label}`, sub: `from ${r.voice.read} recent reviews of ${r.voice.apps.length} apps`, tone: 'ember', to: 'voice' });
@@ -142,7 +152,7 @@ export function beats(r: Report, view: View): Array<{ to: ChapterId; kicker: str
           ? `${r.cohort.gone} of ${r.cohort.active + r.cohort.gone} products we could verify are gone.`
           : 'Too few verified cases for a pattern; read each record.',
   });
-  const c = r.compare;
+  const c = hasCompare(r) ? r.compare : undefined;
   if (c?.you) {
     const answered = coveredMoves(r).filter((m) => m.strength === 'user_complaints');
     const counts = answered.map((m) => moveFraction(m)).filter((f): f is NonNullable<typeof f> => Boolean(f));

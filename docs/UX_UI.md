@@ -10,6 +10,14 @@ Versión 1.1 · 9 de noviembre de 2026 · Referencia de diseño ("el norte")
 - **Your plan**: open moves first, each with its counted fraction, test and measure, and a status (To do / Testing / Decided) kept in this browser (`localStorage`, nothing is sent); findings your page already answers are listed apart as confirmations; the brief, the agent prompt, the MCP tools and "copy plan as checklist" sit beside it.
 - Landing: the backdrop is the featured case's real lifelines drawn as the same field.
 
+**2.1 (12 Nov): two materials, one idea per screen.**
+- Each chapter is a sheet laid over the one before (rounded top, shadow), so the change of chapter is a change of material, not a divider. **Night** is the graveyard: verdict, the field, their users (ember tint), the plan (candle tint). **Paper** is the case file you read: where you stand, how they grow, how we know. Paper tokens are redefined on `.band.paper` (accent `#8A5200`, 5:1 on paper); every text color passes AA in both.
+- One idea and one visual per screen; detail opens on demand (`More`): 8 lifelines, the differences in the claim matrix, 3 complaint themes, 3 growing apps, and the full app table are shown first.
+- The verdict leads with your edge when your page already answers the loudest complaints; a growth move says "a habit, not a proven result" when none of the apps showing it is rising. Each move shows how much it stands on.
+- The plan keeps To do / Testing / Kept / Dropped with a note and a date (this browser only), copies as a checklist, and prints the case.
+- The comparison chapter appears only with 5 or more listed apps (or your product); web-led cases show lifespan numbers instead.
+- During a live dig the landing's field is built as each fate is decided. The 3D scene names nothing in place (names collided with the headline); hover and the lifelines name each product.
+
 1.1: contrato de datos (§4.0), filas de cerrados, notas de sesgo, estados de precio, modo en vivo, mapa de mercados (§4.9) y Séance bloqueada por la tarea 1.4. Categoría: Frankenstein.
 
 1.2 (9 nov): la UI real sigue los mocks v3 (`docs/mocks/`), que cambian tres pantallas de este documento a propósito:

@@ -11,6 +11,16 @@ describe('proposeTerms', () => {
     expect(proposeTerms('Bible stories for kids')).toEqual(['bible stories', 'kids bible']);
     expect(appPhrases('Bible stories for kids')).toEqual(['bible stories for kids', 'kids bible stories', 'bible for kids', 'kids bible', "children's bible", 'bible stories']);
   });
+  it('searches the store the way parents type it, whatever word the idea uses (regression: Theo missed, Nov 13)', () => {
+    expect(appPhrases('illustrated Bible stories app for children')).toEqual([
+      'bible stories for kids',
+      'kids bible stories',
+      'bible for kids',
+      'kids bible',
+      "children's bible",
+      'illustrated bible stories for children',
+    ]);
+  });
   it('drops filler words', () => {
     const t = proposeTerms('A simple app to help developers monitor uptime and status pages');
     expect(t).toContain('status pages');
