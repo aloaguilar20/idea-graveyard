@@ -1,33 +1,33 @@
 # Idea Graveyard: roadmap
 
-Version 2.0 · Nov 9, 2026 · Deadline: **Friday Dec 4, 2026, 2:00 PM PT** (submit by Thursday Dec 3 night).
+Version 2.1 · Nov 13, 2026 · Deadline: **Friday Dec 4, 2026, 2:00 PM PT** (submit by Thursday Dec 3 night).
 Sources: [REQUIREMENTS.md](./REQUIREMENTS.md), [UX_UI.md](./UX_UI.md), [UI_REVIEW.md](./UI_REVIEW.md).
 
 Status: ✅ done · ◐ partly done · ⬜ to do · ✂ cut (declared as "next" in the submission, never shown as done).
 
 ## Where we are
 
-The engine, the founder flow and the Kiro pieces are built and run locally. What is missing is mostly **delivery**: a public URL, demo data that is current, the write-up and the video.
+The engine, the case UI (v3, "the case file") and the Kiro pieces are built, and a live dig from the browser completes end to end (Nov 13: biblicuentos.com with Theo as a named competitor, about 5 minutes). What is missing is **delivery**: a public URL, a second complete case, the video and the write-up.
 
 | Phase | Status |
 |---|---|
 | F0. Foundations | ✅ |
 | F1a. Engine and sources | ✅ except the Séance diff (1.4) and the market map (1.6h) |
-| F1b. UI and deploy | ◐ UI v2 done; **public deploy not done** |
+| F1b. UI and deploy | ◐ UI v3 done (one story page, 3D field, six chapters on one system); **public deploy not done** |
 | F2. Kiro and extras | ◐ MCP and Power done; Crew and remote MCP cut |
 | Submission | ⬜ |
 
 ## Next session (start here)
 
-Closed on Nov 9 with everything pushed to `main` (repo still private).
+Closed on Nov 13 with everything pushed to `main` (`d12558f2`, repo still private). 80 tests pass.
 
-1. **Decide and run the public deploy (N.1).** Needs the author's OK (public app on the author's Cloudflare account) and a check that `wrangler login` is still valid, or a deploy-only API token. Then `npm run deploy`, one live dig on the public URL, Lighthouse mobile.
-2. **Reinstall the Power** from `idea-graveyard-power/` (`npm run power:build -- --link`), uninstall the old `kiro-power`, reload Kiro, and try it in `biblicuentos-app` (N.2).
-3. **Author runs** (agents don't wait on long runs):
-   - sample-deck case: `npm run dig -- "Bible stories for kids" --apps --slug founder-sample --deck <sample deck>`, then add `founder-sample` to `src/ui/demos.ts`;
-   - stale demos: `npm run dig -- "Uptime monitoring for developers" --slug uptime-monitoring --terms "uptime monitoring,status page,website monitoring,downtime alerts"`, or drop them from the list (N.4).
-4. Then N.5 (moves tied to the deck), N.6 (Séance), N.7 (relevance speed), N.8 (docs cleanup and English).
-5. Credits: about 1,500 left on Nov 9. Keep cycles large; no waiting loops; few screenshots.
+1. **Public deploy (N.1).** Needs the author's OK and a valid `wrangler login`. Then `npm run deploy`, one live dig on the public URL with each "Try it live" example (this also warms the KV cache, so judges' runs of the same examples are fast), Lighthouse mobile.
+2. **Second complete case with real deaths (N.10).** Re-run `ai-bedtime-stories` with the current engine, then `npm run growth -- ai-bedtime-stories`. The Biblicuentos niche is almost all alive; the graveyard moment needs this case.
+3. **Live-dig quality on varied ideas (N.11).** Run 5 different ideas (one in Spanish, one without an audience, one B2B) and fix what reads wrong. Known: the AI suggested "biblical" instead of "Bible" from biblicuentos.com, which makes store phrases nobody types.
+4. **Make Kiro visible (K.1–K.7 below).** Start with K.1: write the `case-ui` and `named-competitors` specs, then do N.11 spec first in Kiro. Then the missing hooks and `tone.md` (K.2, K.3).
+5. **Power in a real repo (N.2 = K.6)**, recorded for the video.
+6. **Video (E.2):** follow [VIDEO.md](./VIDEO.md); set up the Remotion project in `video/` early, record the screen clips only after N.1 and N.10.
+7. Credits: keep cycles large; no waiting loops; few screenshots.
 
 ## Next, in order
 
@@ -37,11 +37,17 @@ Closed on Nov 9 with everything pushed to `main` (repo still private).
 | N.2 | Test the Power installed in `biblicuentos-app` (portable build, `idea-graveyard-power/`) and tune the skill on what the agent does | The agent lists cases, compares, and proposes changes citing `[id]` | S |
 | N.3 | ✅ Nov 12: public founder case from **biblicuentos.com** (its public page, no deck) | On the landing as the only case card | S |
 | N.4 | ✅ Nov 12: only Biblicuentos is listed; older demos stay as files, unlisted | Every listed demo comes from the current engine | S |
-| N.5 | ◐ Nov 12: complaint and growth moves say where you stand, quoting your page; Compare's gaps are not moves yet | Each move says where the founder stands | M |
-| N.6 | Séance: snapshot diff (`src/core/changes.ts`) and the before/after view | One survivor shows a dated, linked change | M |
-| N.7 | Speed of the app-relevance step (sometimes several minutes) | A live dig with apps finishes in under 5 minutes | S |
+| N.5 | ◐ Nov 12: complaint and growth moves say where you stand, quoting your page; Compare's gaps are not moves yet. Nov 13: findings your page already answers lead the verdict as "your edge" | Each move says where the founder stands; gaps become moves (engine, `src/core`) | M |
+| N.6 | ✂ proposed: Séance (snapshot diff and before/after). Not needed for the story; declare as "next" | — | M |
+| N.7 | ◐ Nov 13: relevance batches run 2 at a time (a live dig took about 5 min, part of it cache) | A cold live dig with apps finishes in under 5 minutes on the public URL | S |
 | N.8 | Docs cleanup before going public: translate or remove Spanish docs (rule: all docs in English), remove internal notes | Repo public, nothing private or stale | M |
 | N.9 | Final critique with a subagent on the public URL | Findings fixed or listed | S |
+| N.10 | Second complete case with closures: `ai-bedtime-stories` re-dug with the current engine, plus growth; listed on the landing | Two complete cases on the landing, one with a real graveyard | S (author run) |
+| N.11 | Live-dig quality on 5 varied ideas: suggested idea uses the words people type ("Bible", not "biblical"); audience detected in Spanish and Portuguese; synonyms for other audiences (teens, students, parents) | Each of the 5 reads right without hand edits | M |
+| N.12 | Show apps left out by the 40-app cap (judged adjacent) with their reason and a way to add them back (Bible Bff, Brilliant Bible on Nov 13) | Nothing found is silently dropped | S |
+| N.13 | Judging week limits: raise the daily AI cap and the rate limit for Nov 30 – Dec 18, and say on the landing what happens when they are hit | Five judges digging at once do not see "paused" | S |
+| N.14 | "For judges" path: one paragraph in the README and the submission (open Biblicuentos, try one live example, see the MCP in the video) | A judge knows what to open first in 10 seconds | S |
+| N.15 | Lighthouse and axe on the v3 UI (desktop and 390 px), including the paper bands and the drawer | Performance ≥ 85 mobile, Accessibility ≥ 95, no serious axe issues | S |
 
 Feature freeze: **Monday Nov 30**. After that, fixes only.
 
@@ -50,7 +56,7 @@ Feature freeze: **Monday Nov 30**. After that, fixes only.
 | # | Task | Status |
 |---|---|---|
 | E.1 | Feature freeze on Nov 30 | ⬜ |
-| E.2 | Video under 3 min on YouTube: problem, demo path (UI_REVIEW "90-second demo path"), Kiro and the MCP in a real repo, close. No third-party music or brands | ⬜ |
+| E.2 | Video under 3 min on YouTube, built with **Remotion** from the saved cases: storyboard, voice-over, project layout and checklist in [VIDEO.md](./VIDEO.md). No third-party music or brands | ⬜ |
 | E.3 | Description with one section per judging criterion, in English | ⬜ |
 | E.4 | Kiro write-up: specs, steering, hooks, agents, MCP (dev and product), Power, PBT, each linked to a file in `.kiro/` or `power/` | ◐ README table |
 | E.5 | Blog post mentioning Kiroween 2026 | ⬜ |
@@ -113,7 +119,40 @@ Feature freeze: **Monday Nov 30**. After that, fixes only.
 | Product Hunt channels (2.6) | Needs API permission |
 | F3: modes, verticals, 3D, Tauri, Spanish version | After the hackathon |
 
+## Making Kiro visible
+
+The Kiro story for the submission: *the product's rule is the process's rule* (REQUIREMENTS §9). What the app demands (no evidence, no display), Kiro enforces while it is built. Today that story is true but thin on screen. Gaps against the plan in REQUIREMENTS §9, and what closes each:
+
+| # | Gap | Do | Shows in |
+|---|---|---|---|
+| K.1 | The UI v3 and named competitors (Nov 12–13) were built outside a spec. Only 4 of the planned specs exist (`evidence-core`, `peer-discovery`, `app-niche`, `growth-signals`) | Write `.kiro/specs/case-ui/` and `.kiro/specs/named-competitors/` from UX_UI 2.0–2.2 and the code, and say plainly in the write-up that they were specified after the fact. Do N.11 and N.12 **in Kiro, spec first**: requirements → design → tasks, executed task by task | Write-up; 3 s of the tasks view in the video |
+| K.2 | 2 of the 4 planned hooks exist (prohibited domains, core tests on save). Missing: tone check on `src/ui/**` (no "copy", "will succeed", "probability"…) and property tests when the agent stops | Add both hooks in `.kiro/hooks/`, same format as `test-core-on-save.json`. Show the tone hook catching a forbidden word once | Video Kiro beat; write-up |
+| K.3 | Steering `tone.md` (planned) is missing | Add it with the vocabulary of UX_UI §2 and the forbidden words; `fileMatch` on UI files | Write-up |
+| K.4 | Custom agents exist but were never run over the cases (1.10 was cut) | Un-cut it: run `devils-advocate` over the two listed cases and record what it tried to refute and what was downgraded; add the planned `ux-critic` agent and run it on the public URL (N.9) | Write-up with the agent's own output; 3 s in the video |
+| K.5 | Kiro CLI not used yet (planned for batch agent runs and demo scripts) | Run K.4's agents through Kiro CLI; put the command in the README | Write-up |
+| K.6 | The Power has not been shown proposing a change in a real repo (N.2) | Install it in the Biblicuentos app repo, ask "review the paywall against the market using the case biblicuentos", keep the session | Video 2:20–2:42 |
+| K.7 | Kiro write-up (E.4) is a README table | One page: the story above, then each Kiro feature → the file that proves it → what it caught or produced. Declare which parts were made with other tools | Submission |
+
+Crew stays cut (it needs its own repo); say so in the write-up as "next".
+
+## Hackathon readiness review (Nov 13)
+
+An opinion, written after a full day on the UI and a live dig. What a winning entry needs, in order of how much each one moves the judges:
+
+1. **Something the judges can open (blocking).** No public URL yet. A judge who cannot try it judges the video only. N.1 first, then N.13 so a busy afternoon does not show "paused".
+2. **The video carries most of the score.** Three minutes, one story: an idea → the 3D field and "8 of 19 are gone" → one death certificate with its stitched sources → your product next to the most-rated (Theo) → the complaints you already answer → one move with its test → the agent in the repo citing `[id]`s. Record it on the public URL, not localhost.
+3. **The graveyard moment needs deaths.** Biblicuentos is the best founder story, but its niche is almost all alive. Open the video and the landing with a case that has real closures (N.10), then switch to Biblicuentos for "where you stand".
+4. **Live digs must read right for ideas we did not test.** Today they are good for kids' apps in English. A judge will type their own idea; N.11 is the difference between "it works" and "it found nothing useful".
+5. **Kiro has to be visible, not just used.** Specs, steering, hooks, the custom agents, property tests, the MCP and the Power are all real; the write-up (E.4) and 30 seconds of video should show each with its file, and the Power proposing a change in a real repo (N.2).
+6. **Frankenstein is the category: say it in the first screen.** The "Stitched from" ribbon and the certificate's seams are the proof; name the stitched sources in the title card of the video and the first line of the description.
+7. **Trust is the differentiator; keep it loud.** Every number links to its source, the AI is caught misquoting on screen, no predictions. Do not add anything that weakens this before the freeze.
+8. **Cut, do not polish.** Séance (N.6) and the market map stay cut. Feature freeze on Nov 30 holds; after it, only N.15 findings and copy.
+
+What is already strong: the evidence engine and its rules, the case UI (verdict first, six chapters on one system, every row opens its record), named competitors in the dig, the market brief and the MCP for coding agents.
+
 ## Change log
+
+- **Nov 13:** Case UI v3: one story page with a 3D field (three.js, lazy), verdict and key numbers first, six chapters on one system (key strip, list with a detail panel, named rows with linked highlight), night and paper bands, plan with status, notes and print. Engine: App Store phrases use the words parents type ("bible stories for kids"); competitors you name on the dig form are searched by name and always kept (whole-word match); a page, review feed or ad trail that fails for one product is a coverage gap, not the end of the dig; relevance batches run 2 at a time. Dig form: "Try it live" examples, optional growth on live digs. The public Biblicuentos case is now the live dig of Nov 13 with Theo, enriched with growth. 80 tests.
 
 - **Nov 12 (later):** creators per app (`src/core/creators.ts`): YouTube videos grouped by channel, with a card in How they grow, a `grow_creators` move and creator facts in the MCP `get_case`. YouTube search now keeps the channel id and returns up to 25 videos per app. Next: ad longevity from Google Ads Transparency (EEA and Turkey only).
 

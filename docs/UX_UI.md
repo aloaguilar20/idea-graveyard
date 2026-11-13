@@ -18,6 +18,12 @@ Versión 1.1 · 9 de noviembre de 2026 · Referencia de diseño ("el norte")
 - The comparison chapter appears only with 5 or more listed apps (or your product); web-led cases show lifespan numbers instead.
 - During a live dig the landing's field is built as each fate is decided. The 3D scene names nothing in place (names collided with the headline); hover and the lifelines name each product.
 
+**2.2 (13 Nov): one system for every chapter.** Every chapter of a case is built from the same three pieces in `src/ui/case/bits.tsx`; a new chapter or section uses them instead of a new layout:
+- `KeyStrip`: the chapter's numbers, first.
+- A list you choose from (`PickRow`: rank, name with a line under it, a bar, the value) next to a `Detail` panel that sticks while the list scrolls. Every named app row highlights the same app across the charts and the 3D field (`hot` state in `CasePage`) and opens its record on click.
+- `More`: anything long opens on demand.
+- The dig form takes "Competitors you already know" (up to 5 store names, always counted, marked "You named …" when the AI disagreed), one-click "Try it live" examples, and an opt-in "Also measure how they grow".
+
 1.1: contrato de datos (§4.0), filas de cerrados, notas de sesgo, estados de precio, modo en vivo, mapa de mercados (§4.9) y Séance bloqueada por la tarea 1.4. Categoría: Frankenstein.
 
 1.2 (9 nov): la UI real sigue los mocks v3 (`docs/mocks/`), que cambian tres pantallas de este documento a propósito:
