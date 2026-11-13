@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-11-13T03:44:31.260Z",
+ "generatedAt": "2026-11-13T04:01:16.674Z",
  "cards": [
   {
    "slug": "biblicuentos",
    "title": "Biblicuentos · Bible stories app for kids",
    "idea": "illustrated Bible stories app for children",
-   "line": "40 listed apps; the top two hold 76% of ratings",
-   "analyzedAt": "2026-11-11",
+   "line": "40 listed apps; the top two hold 62% of ratings",
+   "analyzedAt": "2026-11-13",
    "stitch": [
     "Show HN",
     "GitHub",
@@ -20,12 +20,12 @@
     {
      "s": "a",
      "from": "2010-10-09",
-     "to": "2026-11-11"
+     "to": "2026-11-13"
     },
     {
      "s": "a",
      "from": "2011-04-25",
-     "to": "2026-11-11"
+     "to": "2026-11-13"
     },
     {
      "s": "g",
@@ -40,17 +40,12 @@
     {
      "s": "a",
      "from": "2016-02-10",
-     "to": "2026-11-11"
+     "to": "2026-11-13"
     },
     {
      "s": "g",
      "from": "2017-06-30",
      "to": "2017-06-30"
-    },
-    {
-     "s": "g",
-     "from": "2019-05-22",
-     "to": "2019-05-22"
     },
     {
      "s": "g",
@@ -65,7 +60,7 @@
     {
      "s": "a",
      "from": "2024-04-30",
-     "to": "2026-11-11"
+     "to": "2026-11-13"
     },
     {
      "s": "g",
@@ -75,12 +70,7 @@
     {
      "s": "a",
      "from": "2025-06-11",
-     "to": "2026-11-11"
-    },
-    {
-     "s": "a",
-     "from": "2026-01-26",
-     "to": "2026-11-11"
+     "to": "2026-11-13"
     }
    ]
   },

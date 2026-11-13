@@ -476,7 +476,8 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
     let paceFailed: string | undefined;
     for (const t of targets) {
       progress.current = t.name;
-      const v = await steps.velocity(t.appId, store);
+      // One app whose review feed cannot be read is a gap, not the end of the dig.
+      const v = await steps.velocity(t.appId, store).catch((e: Error) => ({ sample: undefined, failures: [{ source: 'itunes' as const, reason: `${t.name}: ${e.message}` }] }));
       used('itunes', v.failures.length > 0);
       if (v.sample) velocity.push(v.sample);
       else paceFailed = v.failures[0]?.reason;
@@ -494,7 +495,7 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
       if (t.site && host && !sites.has(host)) {
         sites.add(host);
         if (o.paceMs) await o.sleep(o.paceMs);
-        const r = await steps.adTrail({ appId: t.appId, site: t.site });
+        const r = await steps.adTrail({ appId: t.appId, site: t.site }).catch((e: Error) => ({ signals: [], checked: { site: false, wayback: false }, failures: [{ source: 'wayback' as const, reason: `${t.name}: ${e.message}` }] }));
         used('wayback', r.failures.some((f) => f.source === 'wayback'));
         marketing.push(...r.signals);
         if (r.checked.site) tagSites++;

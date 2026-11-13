@@ -13,6 +13,12 @@ import type { Plot } from '../ui/scene/GraveyardScene';
 const today = () => new Date().toISOString().slice(0, 10);
 /** The engine searches at most 5 competitor names per store (Worker: 8 phrases + 5 names per call). */
 const MAX_RIVALS = 5;
+/** One-click examples for a first live dig (judges, first visitors): they fill the form; Dig still starts it. */
+const EXAMPLES: ReadonlyArray<{ label: string; idea: string; rivals?: string[] }> = [
+  { label: 'AI bedtime stories for kids', idea: 'AI bedtime stories for kids' },
+  { label: 'Bible stories app for kids, with Theo as a known rival', idea: 'illustrated Bible stories app for children', rivals: ['Theo'] },
+  { label: 'Habit tracker', idea: 'habit tracker app' },
+];
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: SavedAnalysis) => void }) {
@@ -29,6 +35,7 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
     setNewRival('');
   };
   const [apps, setApps] = useState(true);
+  const [grow, setGrow] = useState(false);
   const [product, setProductState] = useState<YourProduct>({ kind: 'none' });
   const [ideaFrom, setIdeaFrom] = useState<'deck' | 'page' | 'headline' | null>(null);
   const [reading, setReading] = useState(false);
@@ -102,8 +109,9 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         apps,
         today: today(),
         paceMs: 1500,
-        // Review pace and ad trails add 3 to 6 minutes; precomputed cases carry them (npm run growth).
-        growth: false,
+        // Review pace and ad tags (no keys needed) add 3 to 6 minutes, so they are asked for. YouTube and
+        // podcasts need keys and stay in the CLI (npm run growth).
+        growth: apps && grow,
         sleep,
         userUrl: product.kind === 'url' ? product.url : undefined,
         provided:
@@ -178,6 +186,17 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
                   <button className="btn primary" type="submit" disabled={running || !idea.trim() || !terms.length}>{running ? 'Digging…' : 'Dig ▸'}</button>
                 )}
               </form>
+              {!running && !progress && !idea.trim() && (
+                <div className="row small" style={{ gap: 8 }} aria-label="Try it live with an example">
+                  <span className="muted">Try it live:</span>
+                  {EXAMPLES.map((x) => (
+                    <button key={x.label} type="button" className="chip" style={{ cursor: 'pointer', color: 'var(--bone)' }} onClick={() => (setIdea(x.idea), setEdited(null), setIdeaFrom(null), setRivals(x.rivals ?? []), setTried(false))}>
+                      {x.label}
+                    </button>
+                  ))}
+                  <span className="muted">· about 5 minutes; {feature ? <a href={`#/case/${feature.slug}`}>a finished case opens at once</a> : 'finished cases open at once'}</span>
+                </div>
+              )}
               <div id="idea-hint" className="small" style={{ minHeight: 20 }}>
                 {!running && !idea.trim() && (
                   <span style={{ color: tried ? 'var(--candle)' : 'var(--mist)' }}>
@@ -218,6 +237,11 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
                   <label className="row small muted" style={{ marginTop: 10, gap: 8 }}>
                     <input type="checkbox" checked={apps} disabled={running} onChange={(e) => setApps(e.target.checked)} /> Also search the App Store (listed apps are described apart: removed apps can't be seen there)
                   </label>
+                  {apps && (
+                    <label className="row small muted" style={{ marginTop: 6, gap: 8, flexWrap: 'nowrap', alignItems: 'flex-start' }}>
+                      <input type="checkbox" style={{ marginTop: 3 }} checked={grow} disabled={running} onChange={(e) => setGrow(e.target.checked)} /> Also measure how they grow: written reviews per month and dated ad tags of the top apps (adds 3 to 6 minutes)
+                    </label>
+                  )}
                   {apps && idea.trim() && (
                     <p className="small muted" style={{ margin: '6px 0 0 26px' }}>
                       App Store phrases: {appPhrases(idea).map((p) => `“${p}”`).join(' · ')}
