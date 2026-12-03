@@ -8,6 +8,13 @@ Every status, date, price and quote links to its source. No predictions: only wh
 
 > Kiroween Hackathon 2026 · Category: **Frankenstein** · Built with Kiro
 
+## For judges
+
+- **Try it:** <PUBLIC_URL> (no login). Open the **Biblicuentos** case first: it opens instantly. Then dig one of the "Try it live" examples (3 to 7 minutes).
+- **Video (3 min):** <VIDEO_URL>
+- **How Kiro was used:** [Kiro in this repository](#kiro-in-this-repository) below, and [docs/HOOKS.md](./docs/HOOKS.md) for the two hooks (2-minute read, with a command to test the blocking hook yourself).
+- **Run it locally without keys:** `npm install && npm run build && npx wrangler dev`. The saved cases need no keys; a new dig needs a free Cloudflare account.
+
 ---
 
 ## Why Frankenstein
@@ -33,17 +40,23 @@ Statuses are decided by written rules (`src/core/status.ts`), and the comparison
 
 ## What you see
 
-| Screen | What it answers |
-|---|---|
 The case reads as one page: a verdict over a 3D field of every product (candles still running, stones stopped, placed by launch date), then six chapters in a sticky bar, ending in a plan you can tick off.
 
+| Screen | What it answers |
+|---|---|
 | **Dig** | Your idea or your URL in the same field, editable search terms, optional pitch deck; a URL is read first and shows what we took from your site (each fact with its quote and page) and a suggested search 🔮; live progress per source |
 | **Graveyard** | How many are gone and how fast; lifelines from launch to last sign of life; a death certificate per product (evidence rows, source seams, ghost capture); the App Store niche when it is the larger set |
 | **Compare** | Your app first (from your page, deck or your own App Store listing), then every listed app: ratings per store, prices with where they were seen, model, format, ages, languages, unhappy reviews and top complaint, Apple charts; what the most-rated say they do vs the rest, and where you differ; the market (launches per year, charts); **How they grow** (cases with growth signals): written reviews per month for the top apps with a "Rising" mark, next to dated promotion signals; **download a market brief** for your coding agent |
 | **What to do** | Up to 5 moves with their evidence, a cheap test (labeled "our suggestion") and a measure; each says whether your product already covers it, quoting you; what competitors' users complain about; what did not separate the living from the dead; what your site says, page by page |
 | **How we know** | Sources checked and failed, what was left out and why, what the AI was caught misquoting, the cost |
 
-The finished case opens instantly: **Biblicuentos**, a Bible stories app for kids, analyzed from its public page (biblicuentos.com) with its App Store niche, complaints and growth signals.
+Finished cases open instantly from the landing page (`public/demo/`):
+
+| Case | What it shows best |
+|---|---|
+| **Biblicuentos** | A founder's case: a Bible stories app for kids, analyzed from its public page (biblicuentos.com) with its App Store niche, complaints and growth signals |
+| **AI bedtime stories for kids** | The graveyard: 8 of 19 same-idea products are gone, each with its dated evidence |
+| **Read-it-later apps**, **Habit tracker apps** | Crowded App Store niches where a few apps hold most of the ratings |
 
 ---
 
@@ -179,7 +192,7 @@ CLI only: src/analysis/keyed.ts (YouTube, Podcast Index, Google Ads) with keys f
 
 - The analysis runs as small steps so each Worker invocation stays under the free plan's 50 outbound requests.
 - `src/core/` is pure: no `fetch`, no clock, no environment. The UI only reads the report (`src/core/report.ts`).
-- Initial JS ~103 KB gzipped (budget: 200 KB).
+- Initial JS ~134 KB gzipped (budget: 200 KB); the 3D field (three.js) is lazy-loaded.
 
 ## Kiro in this repository
 
@@ -187,7 +200,7 @@ CLI only: src/analysis/keyed.ts (YouTube, Podcast Index, Google Ads) with keys f
 |---|---|
 | Specs (requirements → design → tasks) | `.kiro/specs/evidence-core`, `peer-discovery`, `app-niche`, `growth-signals` |
 | Steering | `.kiro/steering/` (product rules, evidence rules, tech, structure, UX, working agreement) |
-| Hooks | `.kiro/hooks/` (block prohibited domains before any tool call; run tests on save) |
+| Hooks | `.kiro/hooks/` (block prohibited domains before any tool call; run tests on save), explained in [docs/HOOKS.md](./docs/HOOKS.md) |
 | Custom agents | `.kiro/agents/` (forensic, devils-advocate, idea-amplifier, mvp-evaluator) |
 | MCP (development) | `.kiro/settings/mcp.json`: Wayback, Hacker News, Chrome DevTools, a11y, Cloudflare docs |
 | MCP (product) + Power | `mcp/` and `power/` (see above) |
@@ -197,6 +210,7 @@ CLI only: src/analysis/keyed.ts (YouTube, Podcast Index, Google Ads) with keys f
 
 - A known status needs dated evidence (the type system rejects it otherwise); fewer than 8 known cases means counts only, no percentages.
 - The AI must quote its source; the code checks the quote before using anything (rejected quotes are shown struck through).
+- Products the AI says it knows tried the idea are checked with the same status rules and shown with their evidence, but left out of the rate, because the AI chose them.
 - Prices other apps are quoted at on a page ("other apps charge $40 to $70 a year") are not taken as the page's own.
 - Growth signals are dated observations shown next to the review pace, never causes; a review history the feed cut can't be marked "Rising".
 - Prohibited sources are blocked by a hook and by the Worker: devpost.com, producthunt.com (web), reddit.com, twitter.com / x.com, apps.apple.com, play.google.com.
@@ -205,7 +219,7 @@ CLI only: src/analysis/keyed.ts (YouTube, Podcast Index, Google Ads) with keys f
 ## Tests
 
 ```bash
-npx vitest run src tests/pbt     # 74 tests: rules, properties, recorded real responses
+npx vitest run                   # 117 tests: rules, properties, recorded real responses
 npm run typecheck:worker && npm run typecheck:mcp
 ```
 
@@ -222,7 +236,9 @@ npm run typecheck:worker && npm run typecheck:mcp
 
 ## Docs
 
-Internal docs are in Spanish: [requirements](./docs/REQUIREMENTS.md), [UX/UI](./docs/UX_UI.md), [roadmap](./docs/ROADMAP.md), [MCP setup](./docs/MCP_SETUP.md), [growth signals setup](./docs/GROWTH_SETUP.md) (English), [Biblicuentos review](./docs/ANALISIS_BIBLICUENTOS.md), [AppKittie research](./docs/INVESTIGACION_APPKITTIE.md), [agent plan](./docs/PLAN_AGENTE.md).
+In English: [hooks](./docs/HOOKS.md), [roadmap](./docs/ROADMAP.md), [MCP setup](./docs/MCP_SETUP.md), [growth signals setup](./docs/GROWTH_SETUP.md), [video plan](./docs/VIDEO.md).
+
+Partly in Spanish (written during the build): [requirements](./docs/REQUIREMENTS.md), [UX/UI](./docs/UX_UI.md).
 
 ## Author
 

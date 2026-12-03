@@ -4,7 +4,7 @@
     {
       "name": "Block prohibited data sources",
       "trigger": "PreToolUse",
-      "description": "Blocks any tool call whose input contains a URL on devpost.com, producthunt.com (except api.producthunt.com), reddit.com, twitter.com or x.com, including URLs nested inside Wayback links. See docs/REQUIREMENTS.md section 8.",
+      "description": "Blocks any tool call whose input contains a URL on devpost.com, producthunt.com (except api.producthunt.com), reddit.com, redd.it, twitter.com, x.com, apps.apple.com or play.google.com, including URLs nested inside Wayback links. See docs/REQUIREMENTS.md section 8.",
       "matcher": "web_fetch|execute_bash|tool_call|navigate|new_page|archived|fetch",
       "action": {
         "type": "command",
