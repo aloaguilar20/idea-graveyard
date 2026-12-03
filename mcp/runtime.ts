@@ -42,7 +42,7 @@ export function loadEnv(root = home()): Record<string, string> {
       )
     : {};
   // Variables set by the MCP client (Kiro, Claude Code) win over the file.
-  const keys = ['GITHUB_TOKEN', 'CONTACT_EMAIL', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_AI_TOKEN'];
+  const keys = ['GITHUB_TOKEN', 'CONTACT_EMAIL', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_AI_TOKEN', 'YOUTUBE_API_KEY', 'PODCASTINDEX_KEY', 'PODCASTINDEX_SECRET', 'GOOGLE_APPLICATION_CREDENTIALS', 'GOOGLE_CLOUD_PROJECT', 'BQ_MAX_GB'];
   return { ...fromFile, ...Object.fromEntries(keys.filter((k) => process.env[k]).map((k) => [k, process.env[k]!])) };
 }
 
@@ -112,7 +112,7 @@ export function listCases(root = home()): Array<{ slug: string; dir: string }> {
 }
 
 export function loadCase(slug: string, root = home()): SavedAnalysis {
-  if (!/^[a-z0-9-]{1,60}$/.test(slug)) throw new Error('case must be a slug like "bible-stories-kids"');
+  if (!/^[a-z0-9-]{1,60}$/.test(slug)) throw new Error('case must be a slug like "biblicuentos"');
   for (const dir of caseDirs(root)) {
     const p = join(dir, `${slug}.json`);
     if (existsSync(p) && isSavedAnalysis(p)) return JSON.parse(readFileSync(p, 'utf8')) as SavedAnalysis;

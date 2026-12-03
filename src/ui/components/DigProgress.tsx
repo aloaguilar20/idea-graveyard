@@ -1,6 +1,8 @@
 import type { Progress, Stage } from '../../analysis/orchestrator';
 import type { Report } from '../../core/report';
 import { displayName, fmtDate } from '../format';
+import { digLine } from '../nudges';
+import { Nudge } from './Nudge';
 
 const ORDER: Stage[] = ['search', 'apps', 'check', 'relevance', 'read', 'ghost', 'reviews', 'growth', 'user', 'done'];
 const at = (p: Progress, s: Stage): 'done' | 'now' | 'waiting' => {
@@ -57,7 +59,10 @@ export function DigProgress({ progress, report, seconds, withApps }: { progress:
   const mm = Math.floor(seconds / 60), ss = seconds % 60;
 
   return (
-    <section className="grid2" style={{ marginTop: 28 }} aria-live="polite">
+    <>
+    {/* Not a live region: the patience line changes every 15 s and would chatter. The counts below are announced. */}
+    <Nudge line={digLine(progress.stage, progress.done, progress.total, seconds)} className="nudge-wide" />
+    <section className="grid2" style={{ marginTop: 18 }} aria-live="polite">
       <div className="card">
         <h2>Digging · {mm ? `${mm} min ` : ''}{ss} s so far</h2>
         <div className="muted" style={{ fontSize: 15 }}>Sources that were never meant to work together, stitched into one record per product.</div>
@@ -93,8 +98,9 @@ export function DigProgress({ progress, report, seconds, withApps }: { progress:
         ) : (
           <p className="muted">Statuses appear here as each product is checked.</p>
         )}
-        <p className="muted small" style={{ marginTop: 14 }}>A full dig takes a few minutes, mostly waiting politely for the Wayback Machine. Keep this tab open and in front: browsers slow down hidden tabs.</p>
+        <p className="muted small" style={{ marginTop: 14 }}>A full dig takes a few minutes, mostly waiting politely for the Wayback Machine.</p>
       </div>
     </section>
+    </>
   );
 }

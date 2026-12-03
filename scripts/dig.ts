@@ -7,14 +7,14 @@
  * Reads GITHUB_TOKEN and CONTACT_EMAIL from .env. Writes public/demo/<slug>.json.
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { buildReport, proposeTerms } from '../src/core';
+import { buildReport } from '../src/core';
 import { printBenchmark } from './bench-lib';
 import { makeUserAgent, type SourceContext } from '../src/sources/context';
 import { runAnalysis } from '../src/analysis/orchestrator';
 import { localSteps } from '../src/analysis/local';
 import { restClient } from '../src/ai/client';
 import { keyedGrowth } from '../src/analysis/keyed';
-import { growthTargets } from '../src/analysis/orchestrator';
+import { fieldTerms, growthTargets } from '../src/analysis/orchestrator';
 import type { AppRecord } from '../src/sources/itunes';
 import { loadGrowthKeys } from './growth-keys';
 import { deckFacts } from '../src/ai/deck';
@@ -45,7 +45,8 @@ if (!idea) {
 }
 
 const env = loadEnv();
-const terms = arg('terms')?.split(',').map((t) => t.trim()).filter(Boolean) ?? proposeTerms(idea).slice(0, 4);
+let terms = arg('terms')?.split(',').map((t) => t.trim()).filter(Boolean) ?? [];
+let field: ReturnType<typeof fieldTerms>['field'];
 const slug = arg('slug') ?? idea.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
 const today = new Date().toISOString().slice(0, 10);
 
@@ -60,7 +61,6 @@ const ctx: SourceContext = {
 };
 
 const t0 = Date.now();
-console.log(`Idea: ${idea}\nTerms: ${terms.join(' | ')}`);
 const ai = !process.argv.includes('--no-ai') && env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_AI_TOKEN
   ? restClient({
       accountId: env.CLOUDFLARE_ACCOUNT_ID,
@@ -87,9 +87,18 @@ if (deckPath) {
   console.log(`Deck: ${d.idea?.text ?? '(no idea suggested)'} · price ${d.price?.entry?.amount ?? '-'} ${d.price?.entry?.period ?? ''} · traits ${Object.keys(d.traits.has).join(', ')} · competitors ${deckSeeds.join(', ') || 'none'}`);
 }
 let lastLine = '';
+// No --terms: the field card (R1.2), each proposed term counted on Show HN; without AI, the words of the idea.
+if (!terms.length) {
+  const f = fieldTerms(idea, ai ? await localSteps({ ctx, ai }).field(idea, undefined, 0.05) : undefined);
+  terms = f.terms;
+  field = f.field;
+  if (field) console.log(`Field 🔮: ${field.what ?? ''} · alternatives: ${field.alternatives.join('; ')}${field.dropped.length ? ` · dropped: ${field.dropped.map((d) => `${d.term} (${d.reason})`).join(', ')}` : ''}${field.known?.length ? ` · known attempts to check: ${field.known.map((k) => k.site ?? k.name).join(', ')}` : ''}`);
+}
+console.log(`Idea: ${idea}\nTerms: ${terms.join(' | ')}`);
 const saved = await runAnalysis(localSteps({ ctx, ai }), {
   idea,
   terms,
+  field,
   apps: process.argv.includes('--apps'),
   stores: arg('stores')?.split(',').map((x) => x.trim()).filter(Boolean),
   seeds: [...(arg('seeds')?.split(',').map((x) => x.trim()).filter(Boolean) ?? []), ...deckSeeds].filter((x, i, all) => all.indexOf(x) === i).slice(0, 5),

@@ -2,7 +2,7 @@ import { Hono, type Context } from 'hono';
 import { bindingClient, type AiClient } from '../src/ai/client';
 import { deckFacts, DECK_TYPES, MAX_DECK_BYTES } from '../src/ai/deck';
 import { CostMeter } from '../src/ai/meter';
-import { adTrailStep, appsStep, chartsStep, checkStep, ghostStep, readStep, relevanceStep, reviewsStep, searchStep, userStep, velocityStep, type StepDeps } from '../src/analysis/steps';
+import { adTrailStep, appsStep, chartsStep, checkStep, countsStep, fieldStep, ghostStep, isSiteLike, linksStep, namedStep, readStep, relevanceStep, reviewsStep, searchStep, userStep, velocityStep, type StepDeps } from '../src/analysis/steps';
 import type { PeerDraft } from '../src/core/discovery';
 import { hostOf, isProhibited } from '../src/core/hosts';
 import { makeUserAgent, type SourceCache, type SourceContext } from '../src/sources/context';
@@ -162,7 +162,8 @@ app.post('/api/step/relevance', async (c) => {
   if (!Array.isArray(items) || items.length > 80) throw new BadInput('items must be an array of up to 80');
   const clean = items.map((i) => ({ id: str((i as { id: unknown }).id, 300, 'item.id'), text: String((i as { text: unknown }).text ?? '').slice(0, 200), matchedTerms: Array.isArray((i as { matchedTerms: unknown }).matchedTerms) ? ((i as { matchedTerms: unknown[] }).matchedTerms.slice(0, 8).map(String)) : [] }));
   const d = await deps(c.env);
-  const r = await relevanceStep(str(b.idea, 300, 'idea'), clean, budget(b.budgetUsd), d);
+  const field = typeof b.field === 'string' ? b.field.slice(0, 800) : undefined;
+  const r = await relevanceStep(str(b.idea, 300, 'idea'), clean, budget(b.budgetUsd), d, field);
   await chargeToday(c.env, r.cost.neurons);
   return c.json(r);
 });
@@ -228,10 +229,41 @@ app.post('/api/step/velocity', async (c) => {
 });
 app.post('/api/step/adtrail', async (c) => {
   const b = await body(c);
-  const t = b.target as { appId?: unknown; site?: unknown } | undefined;
+  const t = b.target as { appId?: unknown; peerId?: unknown; site?: unknown } | undefined;
+  const site = publicUrl(t?.site, 'target.site');
+  // An app (App Store id) or a site peer (its host).
+  if (t?.peerId !== undefined) return c.json(await adTrailStep({ peerId: publicHost(t.peerId, 'target.peerId'), site }, await deps(c.env)));
   const id = Number(t?.appId);
   if (!Number.isInteger(id) || id <= 0) throw new BadInput('target.appId must be an App Store id');
-  return c.json(await adTrailStep({ appId: id, site: publicUrl(t?.site, 'target.site') }, await deps(c.env)));
+  return c.json(await adTrailStep({ appId: id, site }, await deps(c.env)));
+});
+// Competitors named for the web: up to 5, at most 2 requests each. A site must be a public host.
+app.post('/api/step/named', async (c) => {
+  const b = await body(c);
+  const suggested = b.suggested === true;
+  const seeds = strList(b.seeds, suggested ? 8 : 5, 120, 'seeds');
+  for (const s of seeds) if (isSiteLike(s)) publicHost(hostOf(/^https?:\/\//i.test(s) ? s : `https://${s}`), 'seed host');
+  return c.json(await namedStep(seeds, await deps(c.env), suggested ? 'suggested' : 'named'));
+});
+// The field card before a dig: one AI call, plus a Show HN count per proposed term.
+app.post('/api/step/field', async (c) => {
+  const b = await body(c);
+  const d = await deps(c.env);
+  const r = await fieldStep(str(b.idea, 300, 'idea'), typeof b.pageText === 'string' ? b.pageText.slice(0, 3000) : undefined, budget(b.budgetUsd), d);
+  await chargeToday(c.env, r.cost.neurons);
+  return c.json(r);
+});
+// Show HN counts for the dig form: up to 8 terms, one Algolia request each (cached 7 days).
+app.post('/api/step/counts', async (c) => {
+  const b = await body(c);
+  return c.json(await countsStep(strList(b.terms, 8, 80, 'terms'), await deps(c.env)));
+});
+// Growth for a site: one Algolia request.
+app.post('/api/step/links', async (c) => {
+  const b = await body(c);
+  const t = b.target as { peerId?: unknown; domain?: unknown } | undefined;
+  const domain = publicHost(t?.domain, 'target.domain');
+  return c.json(await linksStep({ peerId: publicHost(t?.peerId, 'target.peerId'), domain }, await deps(c.env)));
 });
 app.post('/api/step/user', async (c) => {
   const b = await body(c);

@@ -54,6 +54,7 @@ export type RuleId =
   | 'site_down_recent'
   | 'site_for_sale_recent'
   | 'site_cross_domain_redirect'
+  | 'site_shutdown_notice'
   | 'site_parked'
   | 'site_repo_archived'
   | 'site_recent_change'
@@ -91,6 +92,10 @@ export interface PeerSignals {
     error?: string;
     /** Final URL after redirects. */
     finalUrl?: string;
+    /** `<title>` of the final page, to tell a shutdown notice from a new home (atom.io → github.blog). */
+    title?: string;
+    /** The URL that was checked, before redirects. */
+    requestedUrl?: string;
     crossDomainRedirect: boolean;
     forSaleRedirect: boolean;
     parked: boolean;
@@ -143,6 +148,10 @@ export interface Peer {
   relevanceReason?: string;
   /** 'ai' = model opinion (🔮); 'terms' = fallback rule R3.7. */
   relevanceBy?: 'ai' | 'terms';
+  /** AI opinion (field card): a buyer would weigh it instead, even if it is a different kind of product. Never used for the base rate. */
+  alternative?: boolean;
+  /** Named by the AI as a known attempt (field card): shown with its evidence, never counted in the rate. */
+  suggestedByAi?: boolean;
   /** R8.1: first visible launch channel, with its source. */
   launch?: { channel: 'show_hn' | 'app_store' | 'github'; date?: IsoDate; url: string };
   /** R6.5, R22.1: visibility signals, each from an API. */

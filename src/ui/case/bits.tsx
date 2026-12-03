@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Chapter } from './story';
 
 /** Fades a block in the first time it enters the viewport. Static under prefers-reduced-motion (theme.css). */
@@ -18,6 +18,24 @@ export function Reveal({ children, className = '', style, delay = 0 }: { childre
 export type Tone = 'night' | 'paper' | 'dusk' | 'glow';
 
 /** One chapter, one sheet: its own material (night or paper), laid over the chapter before it. */
+/** The case's chapter list, so each chapter can end by naming the next one (CasePage provides it). */
+export const CaseNav = createContext<{ slug: string; list: Chapter[]; teaser: (c: Chapter) => string } | undefined>(undefined);
+
+/** The end of a chapter: what the next one holds, one click away. */
+function NextUp({ c }: { c: Chapter }) {
+  const nav = useContext(CaseNav);
+  const i = nav ? nav.list.findIndex((x) => x.id === c.id) : -1;
+  const next = nav && i >= 0 ? nav.list[i + 1] : undefined;
+  if (!nav || !next) return null;
+  return (
+    <a className="next-up" href={`#/case/${nav.slug}/${next.id}`}>
+      <span className="kicker">Next · {next.n} {next.short}</span>
+      <span className="next-t">{nav.teaser(next)}</span>
+      <span className="next-go" aria-hidden="true">▸</span>
+    </a>
+  );
+}
+
 export function ChapterSection({ c, title, lede, tone = 'night', last, children }: { c: Chapter; title?: string; lede?: string; tone?: Tone; last?: boolean; children: ReactNode }) {
   return (
     <section id={c.id} className={`band ${tone}${last ? ' last' : ''}`} aria-labelledby={`${c.id}-h`}>
@@ -31,6 +49,7 @@ export function ChapterSection({ c, title, lede, tone = 'night', last, children 
           <p className="lede">{lede ?? c.question}</p>
         </Reveal>
         {children}
+        <NextUp c={c} />
       </div>
     </section>
   );

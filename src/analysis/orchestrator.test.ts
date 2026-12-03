@@ -44,8 +44,31 @@ function steps(verdicts: Record<string, 'same_idea' | 'adjacent' | 'unrelated'>)
     charts: async () => ({ charts: [], failures: [] }),
     velocity: async () => ({ failures: [] }) as never,
     adTrail: async () => ({ signals: [], checked: { site: false, wayback: false }, failures: [] }),
+    named: async () => ({ candidates: [], found: [], failures: [] }),
+    links: async () => ({ failures: [] }) as never,
+    counts: async () => ({ counts: {} }),
+    field: async () => ({ counts: {}, cost: { neurons: 0, usd: 0 } }),
   };
 }
+
+describe('a competitor named for the web', () => {
+  it('is always counted, says the AI disagreed, and comes first in How they grow', async () => {
+    const s = steps({ 'cursor.com': 'unrelated' });
+    const linked: string[] = [];
+    const web: Steps = {
+      ...s,
+      named: async (seeds) => ({ candidates: seeds.map((x) => ({ source: 'named' as const, term: x, url: `https://${x}/`, title: x, sourceUrl: `https://${x}/` })), found: seeds.map((x) => ({ name: x, via: 'site' as const, url: `https://${x}/` })), failures: [] }),
+      check: async (d) => ({ peer: { id: d.id, name: d.name, kind: d.kind, url: d.url, matchedTerms: d.matchedTerms, claim: { status: 'active', rule: 'site_recent_change', explanation: 'test', evidence: [{ kind: 'http_check', date: '2026-11-13', url: 'idea-graveyard:check', source: 'Idea Graveyard check' }] } } as never, failures: [] }),
+      links: async (t) => (linked.push(t.peerId), { failures: [] }),
+    };
+    const saved = await runAnalysis(web, { idea: 'AI code editor', terms: ['ai code editor'], apps: false, seeds: ['cursor.com', 'GitHub Copilot'], today: '2026-11-13', sleep: async () => undefined });
+    const p = saved.peers.find((x) => x.id === 'cursor.com')!;
+    expect(p.relevance).toBe('same_idea');
+    expect(p.relevanceReason).toMatch(/^You named “cursor.com” as a competitor; the AI read it as unrelated/);
+    expect(saved.named?.find((n) => n.name === 'cursor.com')?.peerId).toBe('cursor.com');
+    expect(linked[0]).toBe('cursor.com');
+  });
+});
 
 describe('a page that cannot be read', () => {
   it('never sends a prohibited seller site, and one failed read does not end the dig (regression: live dig stopped at 9 min, Nov 13)', async () => {

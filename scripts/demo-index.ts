@@ -50,7 +50,7 @@ const cards = DEMOS.filter((d) => existsSync(`public/demo/${d.slug}.json`)).map(
 // from another saved case: a real record, labeled with the idea it comes from.
 const listed = cards.find((c) => c.certificate?.closure);
 const fromOthers = () =>
-  ['ai-bedtime-stories', 'bible-stories-kids']
+  ['ai-bedtime-stories']
     .filter((s) => existsSync(`public/demo/${s}.json`))
     .map((s) => {
       const r = load(s);

@@ -32,7 +32,7 @@ const ACCEPT = '.pdf,.pptx,.docx,application/pdf,application/vnd.openxmlformats-
  * Optional: your product, so the moves say where you stand (R2.1, R2.9). Either a public URL or a
  * pitch deck. The deck is read once by the Worker; we keep only the facts it quotes.
  */
-export function ProductInput({ value, onChange, disabled }: { value: YourProduct; onChange: (v: YourProduct) => void; disabled?: boolean }) {
+export function ProductInput({ value, onChange, disabled, bare }: { value: YourProduct; onChange: (v: YourProduct) => void; disabled?: boolean; bare?: boolean }) {
   const [mode, setMode] = useState<'url' | 'deck'>(value.kind === 'deck' ? 'deck' : 'url');
   const [draft, setDraft] = useState(value.kind === 'url' || value.kind === 'page' ? value.url : '');
   const [busy, setBusy] = useState(false);
@@ -69,16 +69,16 @@ export function ProductInput({ value, onChange, disabled }: { value: YourProduct
   const price = value.kind === 'deck' ? value.deck.price : undefined;
 
   return (
-    <fieldset className="card" style={{ margin: 0 }} disabled={disabled}>
+    <fieldset className={bare ? undefined : 'card'} style={bare ? { margin: 0, padding: 0, border: 0, minWidth: 0 } : { margin: 0 }} disabled={disabled}>
       <legend className="sr-only">Your product (optional)</legend>
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        <div className="kicker">Your product · optional</div>
+      <div className="row" style={{ justifyContent: bare ? 'flex-start' : 'space-between', marginBottom: bare ? 10 : 0 }}>
+        {!bare && <div className="kicker">Your product · optional</div>}
         <div className="row" role="tablist" aria-label="How to describe your product" style={{ gap: 4 }}>
           <button role="tab" aria-selected={mode === 'url'} className="tab" aria-current={mode === 'url' ? 'page' : undefined} onClick={() => setMode('url')} type="button">Public URL</button>
           <button role="tab" aria-selected={mode === 'deck'} className="tab" aria-current={mode === 'deck' ? 'page' : undefined} onClick={() => setMode('deck')} type="button">Not public yet: pitch deck</button>
         </div>
       </div>
-      <p className="muted small" style={{ margin: '6px 0 10px' }}>Add your site or pitch deck to see yourself next to them.</p>
+      {!bare && <p className="muted small" style={{ margin: '6px 0 10px' }}>Add your site or pitch deck to see yourself next to them.</p>}
 
       {mode === 'url' && value.kind === 'page' ? (
         <PageSummary url={value.url} page={value.page} onRemove={() => (setDraft(''), onChange({ kind: 'none' }))} />
@@ -112,7 +112,7 @@ export function ProductInput({ value, onChange, disabled }: { value: YourProduct
             {facts?.socialProof.map((s, i) => <li key={i}>Proof ({s.value}): “{cleanQuote(s.quote, 100)}”</li>)}
             {!facts?.promise && !price && <li className="muted">We found no promise or price we could quote from this file.</li>}
             {value.deck.competitors?.length ? (
-              <li>Competitors named: {value.deck.competitors.map((c) => c.name).join(', ')} <span className="muted">(searched by name in the App Store)</span></li>
+              <li>Competitors named: {value.deck.competitors.map((c) => c.name).join(', ')} <span className="muted">(searched as if you named them in step 3)</span></li>
             ) : null}
             {value.deck.rejected.map((r, i) => (
               <li key={`r${i}`} className="muted">
@@ -159,7 +159,7 @@ export function PageSummary({ url, page, onRemove }: { url: string; page: UserOu
           </li>
         ) : p && <li>Price: {p.status === 'free_only' ? 'Free' : 'No public price'} · {p.model.replace('_', ' ')}</li>}
         {f?.socialProof.map((s, i) => <li key={i}>Proof ({s.value}): “{cleanQuote(s.quote, 100)}”</li>)}
-        {page.competitors?.length ? <li>Competitors named: {page.competitors.map((c) => c.name).join(', ')} <span className="muted">(searched by name in the App Store)</span></li> : null}
+        {page.competitors?.length ? <li>Competitors named: {page.competitors.map((c) => c.name).join(', ')} <span className="muted">(searched as if you named them in step 3)</span></li> : null}
         {!f?.promise && !p?.entry && <li className="muted">We found no promise or price we could quote from this page.</li>}
         {page.rejected.map((r, i) => (
           <li key={`r${i}`} className="muted">

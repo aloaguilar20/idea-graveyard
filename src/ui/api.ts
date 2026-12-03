@@ -34,7 +34,8 @@ async function postWithRetry<T>(path: string, body: unknown): Promise<T> {
 export const remoteSteps: Steps = {
   search: (term, apps) => postWithRetry('/api/step/search', { term, apps }),
   check: (draft) => postWithRetry('/api/step/check', { draft }),
-  relevance: (idea, items, budgetUsd) => postWithRetry('/api/step/relevance', { idea, items, budgetUsd }),
+  relevance: (idea, items, budgetUsd, field) => postWithRetry('/api/step/relevance', { idea, items, budgetUsd, field }),
+  field: (idea, pageText, budgetUsd) => postWithRetry('/api/step/field', { idea, pageText, budgetUsd }),
   read: (target, budgetUsd) => postWithRetry('/api/step/read', { target, budgetUsd }),
   ghost: (target, budgetUsd) => postWithRetry('/api/step/ghost', { target, budgetUsd }),
   user: (url, budgetUsd) => postWithRetry('/api/step/user', { url, budgetUsd }),
@@ -43,6 +44,9 @@ export const remoteSteps: Steps = {
   charts: (store, genreIds) => postWithRetry('/api/step/charts', { store, genreIds }),
   velocity: (appId, store) => postWithRetry('/api/step/velocity', { appId, store }),
   adTrail: (target) => postWithRetry('/api/step/adtrail', { target }),
+  named: (seeds, suggested) => postWithRetry('/api/step/named', { seeds, suggested }),
+  links: (target) => postWithRetry('/api/step/links', { target }),
+  counts: (terms) => postWithRetry('/api/step/counts', { terms }),
 };
 
 export interface DeckResult extends ProvidedProduct {

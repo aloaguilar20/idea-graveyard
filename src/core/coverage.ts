@@ -39,7 +39,7 @@ export function buildCoverage(input: {
     peersFound: input.peers.length,
     peersWithProvenStatus: proven,
     peersUnknown: input.peers.length - proven,
-    excludedFromBaseRate: ex.unknown_status + ex.not_same_idea + ex.app_search_only + ex.user_product,
+    excludedFromBaseRate: ex.unknown_status + ex.not_same_idea + ex.app_search_only + ex.user_product + ex.ai_suggested,
     aiCostUsd: input.aiCostUsd ?? 0,
     aiCapUsd: input.aiCapUsd ?? 0.25,
   };

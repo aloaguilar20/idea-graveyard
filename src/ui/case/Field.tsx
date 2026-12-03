@@ -3,14 +3,17 @@ import type { ExclusionReason } from '../../core/baseRate';
 import type { Report } from '../../core/report';
 import { displayName, fmtDate } from '../format';
 import { Graveyard3D } from '../components/Graveyard3D';
-import { ChapterSection, KeyStrip, More, Reveal, Stitched } from './bits';
-import { beats, headline, storeReach, vitals, type Chapter, type FieldRow, type View } from './story';
+import { Nudge } from '../components/Nudge';
+import { emptyFieldLine } from '../nudges';
+import { ChapterSection, Ext, KeyStrip, More, Reveal, Stitched } from './bits';
+import { beats, headline, loudestQuote, storeReach, vitals, type Chapter, type FieldRow, type View } from './story';
 
 const EXCLUDED: Record<ExclusionReason, string> = {
   not_same_idea: 'Judged a different idea 🔮',
   unknown_status: 'Fate unknown',
   app_search_only: 'Found only by App Store search',
   user_product: 'Your product',
+  ai_suggested: 'Known attempts the AI named 🔮 (checked like any product, not counted)',
 };
 
 export function ViewToggle({ report, view, setView }: { report: Report; view: View; setView: (v: View) => void }) {
@@ -28,22 +31,36 @@ export function Verdict({ report, slug, view, setView, rows, focusId, onOpen }: 
   const h = headline(report, view);
   const alive = rows.filter((r) => r.state === 'alive').length;
   const you = report.userProduct && !report.userProduct.error ? (report.userProduct.app ? undefined : 'your plot') : undefined;
+  const loud = loudestQuote(report);
+  const empty = view === 'apps' ? undefined : emptyFieldLine(report.cohort.active + report.cohort.gone);
   const summary = `A 3D field of ${rows.length} products placed by launch date: ${alive} still running, shown as candles, and ${rows.length - alive} that stopped, shown as stones. The same products are listed in the chart below.`;
   return (
     <>
       <section id="verdict" className="hero3d" aria-labelledby="verdict-h">
-        <Graveyard3D plots={rows} today={report.analyzedAt} you={you} focusId={focusId} onPick={onOpen} shift={0.07} summary={summary} />
+        <Graveyard3D plots={rows} today={report.analyzedAt} you={you} focusId={focusId} onPick={onOpen} shift={0.15} summary={summary} />
         <div className="veil" />
         <div className="over wrap">
           <div className="hero-copy">
             <div className="kicker">{report.idea} · analyzed {fmtDate(report.analyzedAt)}</div>
             <h1 id="verdict-h">{h.h1}</h1>
             <p className="lede">{h.lede}</p>
+            {loud && (
+              <figure className="howl">
+                <blockquote>“{loud.quote.text}”</blockquote>
+                <figcaption>
+                  <span className="ember" aria-label={`${loud.quote.stars} of 5 stars`}>{'★'.repeat(loud.quote.stars)}<span className="muted">{'★'.repeat(5 - loud.quote.stars)}</span></span>{' '}
+                  a user of {loud.quote.appName}, {fmtDate(loud.quote.date)} · <Ext href={loud.quote.url}>review feed ↗</Ext>
+                  <br />
+                  <a href={`#/case/${slug}/voice`}>{loud.count} of {loud.of} unhappy reviews are about {loud.theme} ▸</a>
+                </figcaption>
+              </figure>
+            )}
             <div className="row" style={{ marginTop: 4 }}>
               <a className="btn primary" href={`#/case/${slug}/plan`}>See what to try ▸</a>
               <a className="btn" href={`#/case/${slug}/field`}>Walk the evidence</a>
               <ViewToggle report={report} view={view} setView={setView} />
             </div>
+            {empty && <Nudge line={empty}><a className="btn primary sm" href={`#/?idea=${encodeURIComponent(report.idea)}`}>Dig again with other words ▸</a></Nudge>}
           </div>
           <div className="scene-legend" aria-hidden="true">
             <span><i className="lg-candle" />{view === 'apps' ? 'updated in the last 12 months · taller = more ratings' : 'still running'}</span>

@@ -1,12 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { reportWithout, type SavedAnalysis } from './core/report';
+import { addGrowth } from './analysis/orchestrator';
+import { remoteSteps } from './ui/api';
+import type { GrowthOffer } from './ui/case/CasePage';
 import { DigPage } from './pages/DigPage';
 import { CasePage } from './ui/case/CasePage';
 import { chapterOf, type ChapterId } from './ui/case/story';
+import { Nudge } from './ui/components/Nudge';
+import { useDemoCards } from './ui/components/CaseCards';
+import { lostLine } from './ui/nudges';
 
 const LIVE = 'live';
 const LIVE_KEY = 'idea-graveyard:live';
 const NONE: string[] = [];
+const MISSING = 'missing';
 
 type Route = { tab: 'dig'; idea?: string } | { tab: 'case'; slug: string; chapter?: ChapterId };
 
@@ -65,29 +72,54 @@ export default function App() {
     setLoadError(undefined);
     // Listed demos and local cases (e.g. one built from a private deck with the CLI) load the same way.
     fetch(`/demo/${slug}.json`)
-      .then((r) => (r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() : Promise.reject(new Error(r.ok || r.status === 404 ? `there is no finished case called “${slug}”` : `HTTP ${r.status}`))))
+      .then((r) => (r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() : Promise.reject(new Error(r.ok || r.status === 404 ? MISSING : `HTTP ${r.status}`))))
       .then((a: SavedAnalysis) => setCases((c) => ({ ...c, [slug]: a })))
-      .catch((e: Error) => setLoadError(`Couldn't load this case: ${e.message}`));
+      .catch((e: Error) => setLoadError(e.message));
   }, [slug, cases]);
 
   const saved = slug ? cases[slug] : undefined;
   const gone = (slug && removed[slug]) || NONE;
   const report = useMemo(() => (saved ? reportWithout(saved, new Set(gone)) : undefined), [saved, gone]);
 
-  const onDone = (a: SavedAnalysis) => {
+  const keepLive = (a: SavedAnalysis) => {
     try {
       sessionStorage.setItem(LIVE_KEY, JSON.stringify(a));
     } catch {
       // Too large for session storage: the result still lives in memory for this tab.
     }
     setCases((c) => ({ ...c, [LIVE]: a }));
+  };
+  const onDone = (a: SavedAnalysis) => {
+    keepLive(a);
     setRemoved((r) => ({ ...r, [LIVE]: [] }));
+    setGrowth({});
     window.location.hash = `#/case/${LIVE}`;
   };
 
+  // "Measure how they grow" on the live case: the growth stage alone, run when the reader asks (3 to 6 minutes).
+  const [growth, setGrowth] = useState<Omit<GrowthOffer, 'run'>>({});
+  const measure = async () => {
+    const a = cases[LIVE];
+    if (!a || growth.progress) return;
+    setGrowth({ progress: { done: 0, total: 0 } });
+    try {
+      const next = await addGrowth(remoteSteps, a, {
+        today: new Date().toISOString().slice(0, 10),
+        paceMs: 1500,
+        sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+        onProgress: (p) => setGrowth({ progress: p }),
+      });
+      keepLive(next);
+      const nothing = !next.velocity?.length && !next.marketing?.length;
+      setGrowth(nothing ? { note: `Nothing to measure: ${(next.growthCoverage ?? []).map((c) => c.reason).filter(Boolean).join('; ') || 'no living products of the same idea'}.` } : {});
+    } catch (e) {
+      setGrowth({ note: `The measurement stopped: ${(e as Error).message}. Try again in a minute.` });
+    }
+  };
+
   if (route.tab === 'dig') return <DigPage key={route.idea ?? ''} prefill={route.idea} onDone={onDone} />;
-  if (loadError) return <Shell><p className="warn" role="alert">{loadError} <a href="#/">Start a dig</a></p></Shell>;
-  if (!report) return <Shell><p role="status" className="muted">{slug === LIVE ? 'This live result is gone (it only lives in this tab). ' : 'Opening the case…'}{slug === LIVE && <a href="#/">Start a new dig</a>}</p></Shell>;
+  if (loadError) return <Shell><Lost kind={loadError === MISSING ? 'missing' : 'failed'} detail={loadError === MISSING ? slug : loadError} /></Shell>;
+  if (!report) return <Shell>{slug === LIVE ? <Lost kind="live-gone" /> : <p role="status" className="muted">Opening the case…</p>}</Shell>;
   return (
     <CasePage
       key={route.slug}
@@ -95,9 +127,30 @@ export default function App() {
       slug={route.slug}
       chapter={route.chapter}
       precomputed={slug !== LIVE}
+      growthOffer={slug === LIVE ? { ...growth, run: measure } : undefined}
       removed={gone}
       onRemove={(id) => setRemoved((r) => ({ ...r, [route.slug]: [...(r[route.slug] ?? []), id] }))}
       onRestore={(ids) => setRemoved((r) => ({ ...r, [route.slug]: ids ? (r[route.slug] ?? []).filter((x) => !ids.includes(x)) : [] }))}
     />
+  );
+}
+
+/** A link that leads nowhere: a tombstone for it, and the two ways out to the two ways out. */
+function Lost({ kind, detail }: { kind: 'missing' | 'live-gone' | 'failed'; detail?: string }) {
+  const { epitaph, line } = lostLine(kind, detail);
+  const feature = useDemoCards()?.[0];
+  return (
+    <section className="lost" aria-labelledby="lost-h">
+      <div>
+        <div className="lost-stone">
+          <div className="rip" aria-hidden="true">R.I.P.</div>
+          <h1 id="lost-h">{epitaph}</h1>
+        </div>
+        <Nudge line={line} live="assertive">
+          {feature && <a className="btn primary sm" href={`#/case/${feature.slug}`}>Open a finished case ▸</a>}
+          <a className="btn sm" href="#/">Start a new dig</a>
+        </Nudge>
+      </div>
+    </section>
   );
 }

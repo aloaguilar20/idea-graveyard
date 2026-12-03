@@ -50,6 +50,18 @@ export function proposeTerms(idea: string, max = 6): string[] {
   if (audience && head) phrases.push(`${audience} ${head}`);
   const out: string[] = [];
   const add = (t: string) => out.length < max && !out.includes(t) && out.push(t);
+  // The idea's own phrase first, when it is 3 or 4 words in a row: "AI code editor" is searched as one
+  // term, not split into "ai code" (6,956 Show HN posts) and "code editor" (regression: Kiro dig, Nov 14).
+  let run: string[] = [];
+  let best: string[] = [];
+  for (const w of [...ws, '']) {
+    if (w && isContent(w)) run.push(w);
+    else {
+      if (run.length > best.length) best = run;
+      run = [];
+    }
+  }
+  if (best.length >= 3 && best.length <= 4) add(best.join(' '));
   phrases.forEach(add);
   // Single words only when phrases are not enough: each one alone is too broad
   // (live run of Nov 9: "stories", "bible" and "kids" were all flagged). Longer first.

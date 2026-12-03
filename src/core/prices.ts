@@ -139,6 +139,9 @@ export function summarizePrices(text: string, opts: { appDownloadPrice?: number;
   if (opts.appDownloadPrice === 0 && paid.length === 0) model = opts.inAppMentioned || /\bin-app (?:purchase|subscription)s?\b|\bsubscription\b/i.test(text) ? 'in_app_purchases' : 'unknown';
   else if (opts.appDownloadPrice !== undefined && opts.appDownloadPrice > 0 && paid.length === 0) model = 'paid';
   else if (paid.length === 0 && freeSignal) model = 'free';
+  // A listed $0 plan ("KIRO FREE $0 per month") is a free tier, even if the page also talks about trial
+  // credits (regression: kiro.dev read as a free trial, Nov 14).
+  else if (paid.length && mentions.some((m) => m.amount === 0 && m.period)) model = 'freemium';
   // A trial in front of any paid plan is a free trial, recurring or not (kidtalesai.com: "$89 3 day free trial").
   else if (trialSignal && paid.length) model = 'free_trial';
   else if (freeSignal && paid.length) model = 'freemium';

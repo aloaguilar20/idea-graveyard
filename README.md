@@ -58,7 +58,7 @@ npm run build
 npx wrangler dev --port 8787  # serves the SPA and the API on http://localhost:8787
 ```
 
-Open http://localhost:8787 and pick a finished case, or dig a new idea (3 to 7 minutes; keep the tab in front). Live digs from the browser skip the growth signals to stay short; add them from the CLI (below).
+Open http://localhost:8787 and pick a finished case, or dig a new idea (3 to 7 minutes; keep the tab in front). In the browser, growth signals are opt-in ("Also measure how they grow", 3 to 6 more minutes); YouTube, podcasts and Google Ads need keys, so they run from the CLI or the MCP (below).
 
 ### Environment
 
@@ -69,8 +69,8 @@ GITHUB_TOKEN=...              # read-only, raises GitHub search limits
 CONTACT_EMAIL=you@example.com # sent in the User-Agent of every request
 CLOUDFLARE_ACCOUNT_ID=...     # optional: Workers AI from the CLI and the MCP
 CLOUDFLARE_AI_TOKEN=...       # optional: token with Workers AI permission
-YOUTUBE_API_KEY=...           # optional: growth signals, CLI only
-PODCASTINDEX_KEY=...          # optional: growth signals, CLI only
+YOUTUBE_API_KEY=...           # optional: growth signals, CLI and MCP
+PODCASTINDEX_KEY=...          # optional: growth signals, CLI and MCP
 PODCASTINDEX_SECRET=...
 GOOGLE_APPLICATION_CREDENTIALS=...  # optional, later: Google Ads (EEA and Turkey) via BigQuery
 ```
@@ -85,6 +85,7 @@ For `wrangler dev`, put `GITHUB_TOKEN` in `.dev.vars`. In production use `wrangl
 npm run dig -- "Bible stories for kids" --apps --slug my-case          # full analysis → public/demo/my-case.json
 npm run dig -- "Bible stories for kids" --apps --slug my-app --deck path/to/deck.pdf
 npm run dig -- "Bible stories app for children" --apps --slug my-app --url https://your-product.com
+npm run dig -- "AI code editor" --terms "AI code editor,AI coding assistant,AI pair programmer,code completion" --url https://kiro.dev --seeds "cursor.com,zed.dev,windsurf.com" --slug kiro   # a web product: named sites, HN-link growth
 npm run growth -- my-case                                              # add review pace and promotion signals to a saved case
 npm run growth -- my-case --keyed-only                                 # only YouTube, Podcast Index (and Google Ads)
 npm run brief -- my-case                                               # market brief → market-brief-my-case.md
@@ -105,7 +106,7 @@ Idea Graveyard ships its own MCP server, so Kiro or Claude Code can review **you
 npm run power:build
 ```
 
-This writes `idea-graveyard-power/` (gitignored) with `plugin.json`, `mcp.json`, two skills, the bundled server and the public demo cases. It is **portable**: the server path is `${PLUGIN_ROOT}/server/…` and cases and cache go to the data folder Kiro gives the power, so the folder can be moved or shared.
+This writes `idea-graveyard-power/` (gitignored) with `plugin.json`, `mcp.json`, two skills, the bundled server and the demo cases committed in `public/demo/`. It is **portable**: the server path is `${PLUGIN_ROOT}/server/…` and cases and cache go to the data folder Kiro gives the power, so the folder can be moved or shared.
 
 Use `npm run power:build -- --link` instead to also read this repository: your private cases (built from a deck) and the `.env` with the optional Cloudflare keys for reading decks and judging relevance.
 
@@ -134,20 +135,22 @@ The server is local and free to run: it calls public sources from your machine a
 
 ### 3. Ask, in your app's repository
 
-> Review the paywall and the store listing against the competition, using the case bible-stories-kids.
+> Review the paywall and the store listing against the competition, using the case biblicuentos.
 
-The power activates on words like *competitors, market, paywall, pricing, app store, store listing, reviews, market brief*. Its skill `review-against-market` makes the agent read your repo first, cite every market fact as `[id]`, propose at most 5 small changes (files, test, metric, decision date), mark its own readings with 🔮, and ask before touching prices.
+The power activates on words like *competitors, market, paywall, pricing, app store, store listing, reviews, market brief, closed startups, growth, marketing, YouTube creators*. Its skill `review-against-market` makes the agent read your repo first, cite every market fact as `[id]`, propose at most 5 small changes (files, test, metric, decision date), mark its own readings with 🔮, and ask before touching prices.
 
 ### Tools
 
 | Tool | Returns | Network |
 |---|---|---|
-| `list_cases`, `get_case` | saved cases: headline, niche, your product, moves, gaps and edges | no |
+| `list_cases`, `get_case` | saved cases: headline, niche, your product (site, deck), the competitors you named, moves, gaps and edges, the playbook with the products behind it, YouTube creators | no |
+| `get_peers` | the graveyard: each same-idea product with its status, the rule, the dated evidence, the closure range and the last live capture | no |
+| `get_growth` | review pace of the top apps and the dated promotion signals near it (ad tags, campaign pages, Google Ads, YouTube, podcasts) | no |
 | `compare_apps`, `trait_quotes` | the comparison table; the exact words behind a trait | no |
 | `complaints`, `market_brief` | review themes with quotes; the brief in markdown | no |
 | `search_app_store`, `get_app` | apps for a phrase in a country; one app's ratings, version, languages, traits and stated prices | iTunes, cached 7 days |
 | `get_reviews`, `get_chart` | up to 250 recent reviews with a count per version; Apple's top charts | iTunes, paced |
-| `dig`, `dig_status` | a new analysis as a background job (3–7 min), saved in `.cache/cases/` (never published) | all sources |
+| `dig`, `dig_status` | a new analysis as a background job, with optional site `url`, pitch deck and `competitors` (3–7 min, plus 3–6 for growth signals), saved in `.cache/cases/` (never published) | all sources |
 
 Test it like a client does: `npx tsx scripts/mcp-smoke.ts` (add `--dig` for a full background analysis).
 

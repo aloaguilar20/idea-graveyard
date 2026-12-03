@@ -2,6 +2,17 @@
 
 Versión 1.1 · 9 de noviembre de 2026 · Referencia de diseño ("el norte")
 
+**2.7 (27 Nov): "scare me, then make it easy".** Judge feedback (Kiro UX) asked for a little mischief and for always knowing what to tap next. The mischief comes from the data, not from a mascot, and this changes the tone line of §1 on purpose.
+- **The omen** (landing, under the idea field): as soon as the terms have their Show HN counts, the largest one is shown as one sentence, "At least 137 Show HN posts match “habit tracker”.", with "Press Dig to see how many of them are still alive." and a link to that search on Hacker News. The largest count is a floor for distinct posts, so the sentence says "at least". With no posts it says so and points to step 4. Until the counts arrive, or when the idea came from a page or deck, the plain next-step hint is shown instead.
+- **Epitaphs** (the record of a closed or inactive site): a tombstone with the years from launch to last sign of life and, when the engine read one, the product's last words: the promise quoted from its last readable Wayback capture, with the capture's date and link (`epitaph()` in `src/ui/case/story.ts`). Apps get no tombstone: they are listed, so "Fading" is not a death.
+- **Nudges** (`src/ui/components/Nudge.tsx`, lines in `src/ui/nudges.ts`): one plain, dry line and the next action, only where the user waits, is lost or hits an error: the live dig (what is happening now with the real counts, then a patience line), dig and page-read errors (with "Dig again", "Describe it instead" or "Open a finished case"), and a web case with nothing found ("Nobody is buried here…", with "Dig again with other words").
+- **Dead links** (`#/case/<unknown>`, a live result whose tab closed, a case that fails to load) show a tombstone with the link's epitaph and two ways out.
+- **The howl** (verdict, every case with reviews): under the lede, the loudest thing competitors' users wrote: from the complaint theme with the most unhappy reviews, its lowest-rated quote of 25 to 140 characters, with the stars, the app, the date and the review feed, and a link "30 of 91 unhappy reviews are about paying or the paywall ▸" to Their users (`loudestQuote()` in `story.ts`).
+- **Still listed** (the record of a Fading app): a stone that says how many years the app has gone without an update, from its App Store listing, and that the store still lists it (`silence()` in `story.ts`). Shown from 2 years.
+- **Next up** (the end of every chapter but the last, `NextUp` in `bits.tsx`): the next chapter's number and name and one line of what it holds, with its own number when there is one ("30 of 91 unhappy reviews are about…", "First test: …"). A 16,000 px case on desktop and 29,000 on mobile is read one chapter at a time without the bar.
+- The verdict's 3D field sits further right on desktop (`shift` 0.15) and the veil covers the copy column, so the far year labels no longer run under the kicker and the headline.
+- Rules: no line states a status, date or count that is not passed in from the report, the progress or a source; errors are announced (`role="alert"`), the rotating patience line is not.
+
 **2.0 (12 Nov): "the case file".** The case is no longer four step pages; it is one story on one page (`src/ui/case/`), and this replaces §3 and the layouts of §4.3–§4.7 on purpose. The rules of §1, §2, §5 and §7 stand.
 - **Verdict** (top of `#/case/<slug>`): the field in 3D behind the one-sentence answer, then up to 5 numbers to leave with and three beats (what happened → where you stand → what to try first), each linking to the chapter that proves it.
 - **The 3D field** (`src/ui/scene/GraveyardScene.ts`, three.js loaded on demand, outside the initial bundle): time runs left to right; a candle is a product still running (taller = more ratings), a stone one that stopped, a faint stone one whose fate is not proven; the line on the ground is launch → last sign of life; a ring at "today" is your product when it is not listed yet. Hover names it, click opens its record. It is one image to assistive tech: the same products are keyboard-reachable rows in the lifelines chart. Static under `prefers-reduced-motion`; without WebGL the page reads the same. This supersedes "Cementerio 3D, F3, never the default" in §4.8.
@@ -23,6 +34,22 @@ Versión 1.1 · 9 de noviembre de 2026 · Referencia de diseño ("el norte")
 - A list you choose from (`PickRow`: rank, name with a line under it, a bar, the value) next to a `Detail` panel that sticks while the list scrolls. Every named app row highlights the same app across the charts and the 3D field (`hot` state in `CasePage`) and opens its record on click.
 - `More`: anything long opens on demand.
 - The dig form takes "Competitors you already know" (up to 5 store names, always counted, marked "You named …" when the AI disagreed), one-click "Try it live" examples, and an opt-in "Also measure how they grow".
+
+**2.6 (16 Nov): known attempts the AI names.** The field card also names up to 8 products the AI knows tried the idea, with a separate question for the ones that closed. Each is found and checked like a competitor you named (its own domain only; a platform such as github.com is looked up by name). They are drawn in the field and listed in Where you stand labeled "named by AI 🔮", with their evidence, and grouped apart under "Not counted here": the AI chose them, so they never enter the rate. The form's step 4 says which ones will be checked; How we know says which were added and which were not found.
+
+**2.5 (14 Nov): the field card and Where you stand for the web.**
+- Step 4 is filled in by the AI's field card (`src/ai/field.ts`): what the product is, the kinds of alternatives a buyer weighs, and up to 6 terms from different years. It is applied without asking, shown in `spectral` with 🔮; each term carries its Show HN count before the dig, and a term with no posts is left out and named. "How we know" repeats what the AI proposed and what the code dropped.
+- Each product gets two AI readings: same idea (the rate and the graveyard, as before) and alternative a buyer weighs (only Where you stand). Both are opinions shown on the product.
+- **Where you stand for web products** (`src/core/webCompare.ts`, `StandWeb.tsx`): your page next to the living same-idea products and the alternatives, claim by claim (price, free way in, free trial, main button, social proof), each cell the page's own words with its link or "no data". A difference is shown only when at least 3 products make the claim and at least half of those with data do. Built from the same `KeyStrip`, `PickRow` and `Detail` pieces.
+
+**2.4 (13 Nov): the dig form as numbered steps.** This replaces the flat form of 1.2 and the checkboxes of 2.2 on purpose: a live test put the user's own site (kiro.dev) among the competitors, because "Your product" sat below the 3D legend and the inputs looked like chips.
+- **1 · Your idea, or your product's address** stays in the hero, with "Try it live" examples. It is the only required step.
+- Below the hero, one sheet per step, each with its number, its title, whether it is needed ("optional", "filled in for you") and one line on what it changes: **2 · Your product** (site or pitch deck), **3 · Competitors you already know** (a real input with an Add button; your own site is refused there with a note pointing to step 2), **4 · How we'll search** (the terms with an Add button, then one line per source).
+- **App Store is decided, not asked** (`src/core/appChoice.ts`): included when your page links to an app or mentions a phone platform, left out when it does neither, included when no page was read; the line shows the reason and one link changes it.
+- **How they grow is not asked before the dig.** A live case shows "How they grow · not measured yet" in place of the chapter, with what it adds, how long it takes (3 to 6 minutes) and a button; the chapter appears when it finishes. The CLI and the MCP still measure it during the dig.
+- The form ends with a one-line summary of what will run and the Dig button.
+
+**2.3 (13 Nov): products that are not apps.** Without the App Store, "Competitors you already know" takes sites (`cursor.com`) or names (looked up as their own Show HN post or GitHub repository; a name with neither is listed under "How we know" as not added). "How they grow" also works for sites: the bars count Hacker News stories linking to each site per month, and the chapter, the verdict numbers and the record say so ("linked more often on Hacker News"), never "reviews". Dated ad tags and campaign pages are read the same way as for apps. "Try it live" adds a developer-tool example (AI code editor, with Cursor and Zed).
 
 1.1: contrato de datos (§4.0), filas de cerrados, notas de sesgo, estados de precio, modo en vivo, mapa de mercados (§4.9) y Séance bloqueada por la tarea 1.4. Categoría: Frankenstein.
 
@@ -54,7 +81,7 @@ Tres reglas que ordenan todo:
 2. **El tema codifica significado.** Cada elemento espeluznante corresponde a un dato: vela = activo, lápida = cerrado, niebla = desconocido, fantasma = última captura viva. Nada aparece solo por adorno.
 3. **Primero la respuesta, después el detalle.** En la primera pantalla de resultados se lee una frase ("Of 23 attempts, 4 are still active") antes que cualquier gráfico.
 
-**Tono:** gótico pero serio, como un archivo de un forense. Nada de calaveras caricaturescas, sangre ni sustos con sonido. Un juez tiene que poder confiar en lo que ve.
+**Tone:** gothic and serious where the evidence is, like a coroner's file; a little dry mischief where the user waits, gets lost or hits an error, and in the data itself (the omen, epitaphs; 2.7), always ending in the next action. No cartoon skulls, blood or sound. A judge must be able to trust what they see.
 
 ---
 

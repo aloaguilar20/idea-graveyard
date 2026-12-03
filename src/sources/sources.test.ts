@@ -5,7 +5,7 @@ import { runAnalysis } from '../analysis/orchestrator';
 import { localSteps } from '../analysis/local';
 import { buildReport } from '../core/report';
 import { searchGithubRepos } from './github';
-import { searchShowHn } from './hn';
+import { linkHistory, searchShowHn } from './hn';
 import { parseReviews } from './reviews';
 import { checkSite } from './site';
 import { createWaybackClient, parseCdx, WAYBACK_MIN_GAP_MS } from './wayback';
@@ -124,5 +124,23 @@ describe('runAnalysis with local steps (no network)', () => {
     expect(sites.every((p) => p.claim.status === 'closed' && p.claim.evidence.length > 0)).toBe(true);
     const r = buildReport(saved);
     expect(r.funnel.found).toBe(saved.peers.length);
+  });
+});
+
+describe('HN link history (growth for sites)', () => {
+  it('counts only stories whose URL is on the domain; Algolia also matches other hosts', async () => {
+    // Shapes from the live query for "cursor.com" on Nov 13, 2026, plus the hosts the text match lets through.
+    const hits = [
+      { objectID: '1', title: 'Cursor 1.0', url: 'https://cursor.com/changelog/1-0', created_at: '2025-06-04T16:00:00Z' },
+      { objectID: '2', title: 'Cursor forum: pricing', url: 'https://forum.cursor.com/t/pricing/1', created_at: '2025-06-20T10:00:00Z' },
+      { objectID: '3', title: 'Cursor-like editor', url: 'https://mycursor.com.example.org/', created_at: '2025-06-21T10:00:00Z' },
+      { objectID: '4', title: 'Cursor.sh launch', url: 'https://www.cursor.sh/', created_at: '2024-03-01T10:00:00Z' },
+      { objectID: '5', title: 'Ask HN: Cursor?', url: null, created_at: '2025-07-01T10:00:00Z' },
+    ];
+    const { ctx, calls } = ctxWith(() => json(JSON.stringify({ nbHits: 5, hits })));
+    const r = await linkHistory('cursor.com', '2024-11-13', ctx);
+    expect(r.dates).toEqual(['2025-06-04', '2025-06-20']);
+    expect(r.complete).toBe(true);
+    expect(calls[0]).toContain('restrictSearchableAttributes=url');
   });
 });

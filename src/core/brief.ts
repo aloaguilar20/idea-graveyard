@@ -110,8 +110,10 @@ export function buildBrief(r: Report): string {
   }
   if (r.benchmark.marketNote) push(`🔮 ${r.benchmark.marketNote.text}`, '');
 
-  push('## Limits of this brief', '', '- Not covered: Google Play, downloads and revenue figures (no public source), ads.', '- Apps removed from the store are not visible, so the app list over-represents survivors.');
+  push('## Limits of this brief', '', '- Not covered: Google Play, downloads, revenue and ad spend (no public source).', '- Apps removed from the store are not visible, so the app list over-represents survivors.');
   if (r.appSearch) push(`- App Store search: ${r.appSearch.phrases.map((p) => `"${p}"`).join(', ')} in ${r.appSearch.stores.map((s) => s.toUpperCase()).join(', ')}; ${r.appSearch.candidates} apps found, ${r.appSearch.kept} kept.`);
-  push(`- Generated ${r.generatedAt}. Sources: iTunes Search API, iTunes lookup, iTunes customer-reviews RSS, iTunes top charts RSS, Show HN, GitHub, Wayback Machine.`);
+  // The sources this case actually used, not a fixed list.
+  const used = [...new Set([...r.stitch.filter((s) => !s.failed && s.count > 0).map((s) => s.label), ...(r.growth?.apps ?? []).flatMap((a) => a.signals.map((s) => s.source)).filter((s) => s !== 'Wayback Machine' && s !== 'Idea Graveyard check')])];
+  push(`- Generated ${r.generatedAt}. Sources: ${used.join(', ')}.`);
   return out.join('\n') + '\n';
 }

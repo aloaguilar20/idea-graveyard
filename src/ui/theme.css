@@ -437,3 +437,61 @@ table.data thead th { color: var(--mist); font-weight: 500; font-size: 12px; let
   .list-head { grid-template-columns: 22px minmax(0, 1fr) 78px; }
   .list-head > :nth-child(3) { display: none; }
 }
+
+/* Dig form: numbered steps (UX_UI 2.4). Each step is a sheet with its number, title, whether it is needed, and why. */
+.step1-label { display: flex; align-items: center; gap: 10px; width: 100%; font-size: 15px; color: var(--bone); font-weight: 500; margin-bottom: 8px; }
+.steps { margin-top: 28px; max-width: 900px; display: grid; gap: 14px; }
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 0 16px; background: linear-gradient(180deg, var(--crypt-2), var(--crypt)); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; }
+.step-n { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; border: 1px solid var(--candle); color: var(--candle); font-family: var(--mono); font-size: 14px; }
+.step h2 { margin: 2px 0 0; font-family: inherit; font-size: 19px; font-weight: 600; color: var(--bone); letter-spacing: 0; }
+.step-tag { margin-left: 8px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mist); }
+.step-why { margin: 4px 0 14px; color: var(--mist); line-height: 1.5; }
+.source-line { display: grid; grid-template-columns: 130px 1fr; gap: 4px 12px; align-items: baseline; padding: 12px 0 0; margin-top: 12px; border-top: 1px solid var(--line); }
+.input.sm { font-size: 15px; padding: 10px 14px; min-width: 200px; }
+.steps-go { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 6px 4px 0; }
+@media (max-width: 640px) {
+  .step { grid-template-columns: 1fr; padding: 18px; }
+  .step > .step-n { margin-bottom: 8px; }
+  .source-line { grid-template-columns: 1fr; }
+}
+/* Nudges (UX_UI 2.7): one plain line and the next action, where the user waits, is lost or hits an error. */
+.nudge { max-width: 680px; padding: 12px 16px; border-radius: 14px; background: var(--well); border: 1px solid var(--line-2); font-size: 15px; line-height: 1.5; color: var(--bone); }
+.nudge-oops { border-color: rgba(224, 113, 90, 0.45); background: linear-gradient(0deg, var(--ember-soft), var(--ember-soft)), var(--night); }
+.nudge-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.nudge-wide { margin-top: 22px; }
+.hint { min-height: 64px; font-size: 15px; line-height: 1.5; color: var(--mist); }
+/* The scare before the dig: the real Show HN count for the user's own words. */
+.omen { display: flex; flex-direction: column; gap: 2px; }
+.omen-n { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; line-height: 1.1; color: var(--bone); }
+.omen-n b { color: var(--ember); font-variant-numeric: tabular-nums; }
+.omen-n.calm b { color: var(--candle); }
+/* A tombstone for a link that leads nowhere */
+.lost { display: grid; place-items: center; min-height: 62vh; text-align: center; }
+.lost-stone { width: min(420px, 90vw); margin: 0 auto; padding: 46px 30px 34px; border-radius: 190px 190px 14px 14px; background: linear-gradient(180deg, #2a2f37, #1a1e24); border: 1px solid var(--line-2); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.05), 0 40px 80px -40px #000; }
+.lost-stone .rip, .epitaph .rip { font-family: var(--serif); font-size: 40px; letter-spacing: 0.2em; color: var(--mist); }
+.lost-stone h1 { font-family: var(--serif); font-size: 24px; line-height: 1.2; margin-top: 10px; overflow-wrap: anywhere; }
+.lost .nudge { margin: 26px auto 0; text-align: left; }
+/* The epitaph: a closed product's own last words, engraved, with the capture they come from. */
+.epitaph { position: relative; margin: 14px 0 18px; padding: 30px 24px 20px; text-align: center; border-radius: 160px 160px 12px 12px; background: radial-gradient(120% 80% at 50% 0%, #2c323b, #1a1e24 70%); border: 1px solid var(--line-2); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.05), inset 0 -30px 40px -30px rgba(0, 0, 0, 0.6); }
+.epitaph .rip { font-size: 26px; }
+.epitaph .years { font-family: var(--mono); font-size: 15px; color: var(--mist); letter-spacing: 0.08em; margin-top: 2px; }
+.epitaph blockquote { margin: 14px auto 0; max-width: 34ch; font-family: var(--serif); font-style: italic; font-size: 23px; line-height: 1.25; color: var(--bone); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), 0 -1px 0 rgba(255, 255, 255, 0.06); overflow-wrap: anywhere; }
+.epitaph .src { margin-top: 12px; font-size: 13.5px; color: var(--mist); }
+.epitaph.quiet .rip { font-size: 15px; letter-spacing: 0.24em; text-transform: uppercase; }
+.epitaph.quiet blockquote { font-style: normal; }
+/* The verdict's howl: the loudest thing competitors' users wrote, a real review with its feed. */
+.howl { margin: 2px 0 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--ember); max-width: 62ch; }
+.howl blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.25; color: var(--bone); }
+.howl figcaption { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--mist); }
+/* The end of each chapter: the next one, with its own number. */
+.next-up { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; margin-top: clamp(40px, 5vw, 64px); padding: 18px 22px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--tint); color: var(--bone); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+.next-up:hover, .next-up:focus-visible { border-color: var(--candle); transform: translateY(-1px); }
+.next-up .kicker { grid-column: 1; }
+.next-up .next-t { grid-column: 1; font-family: var(--serif); font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; line-height: 1.2; }
+.next-up .next-go { grid-column: 2; grid-row: 1 / 3; font-size: 34px; line-height: 1; color: var(--candle); }
+.band.paper .next-up { background: rgba(0, 0, 0, 0.03); }
+.band.paper .next-up .next-go { color: var(--candle); }
+/* Desktop: the field's far year labels sat under the kicker and headline; the veil now covers the copy column. */
+@media (min-width: 981px) {
+  .hero3d .veil { background: linear-gradient(90deg, rgba(11, 13, 17, 0.97) 0%, rgba(11, 13, 17, 0.93) 42%, rgba(11, 13, 17, 0.55) 54%, rgba(11, 13, 17, 0) 68%), linear-gradient(0deg, rgba(11, 13, 17, 0.96) 0%, rgba(11, 13, 17, 0) 24%); }
+}

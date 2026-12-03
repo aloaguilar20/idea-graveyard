@@ -6,6 +6,7 @@ import type { Move } from '../../core/benchmark';
 import type { Compare } from '../../core/marketCompare';
 import type { Report, ReportPeer } from '../../core/report';
 import type { Plot } from '../scene/GraveyardScene';
+import { PARKING_PHRASES } from '../../core/hosts';
 import { displayName, youNoun } from '../format';
 
 export type View = 'apps' | 'web';
@@ -19,6 +20,8 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 /** A comparison needs a field to compare with: below 5 listed apps there are no "most-rated" to speak of. */
 export const MIN_COMPARE = 5;
 export const hasCompare = (r: Report) => Boolean(r.compare && (r.compare.rows.length >= MIN_COMPARE || r.compare.you));
+/** Web products: your page and at least 3 living products with something read from their pages. */
+export const hasWebCompare = (r: Report) => Boolean(!r.compare && r.webCompare?.you && r.webCompare.rows.length >= 3);
 
 export const defaultView = (r: Report): View => (r.appNiche && (!r.headline.enough || r.appNiche.count >= r.cohort.ids.length) ? 'apps' : 'web');
 
@@ -26,9 +29,11 @@ export function chapters(r: Report): Chapter[] {
   const you = Boolean(r.userProduct);
   const list: Array<Chapter | false | undefined> = [
     { id: 'field', n: '', short: 'The field', title: 'Who tried it, and who is still running', question: 'Every product of the same idea, from launch to its last sign of life.' },
-    hasCompare(r) && { id: 'stand', n: '', short: you ? 'Where you stand' : 'The competition', title: you ? 'Where you stand next to them' : 'What the apps that do it offer and charge', question: you ? 'What the most-rated say they do, what you say, and where the two differ.' : 'What the most-rated say they do, and what the rest do.' },
+    (hasCompare(r) || hasWebCompare(r)) && { id: 'stand', n: '', short: you ? 'Where you stand' : 'The competition', title: you ? 'Where you stand next to them' : 'What the apps that do it offer and charge', question: you ? 'What the most-rated say they do, what you say, and where the two differ.' : 'What the most-rated say they do, and what the rest do.' },
     r.voice && { id: 'voice', n: '', short: 'Their users', title: 'What their users complain about', question: 'Recent reviews with 3 stars or less: the openings competitors leave.' },
-    r.growth && { id: 'grow', n: '', short: 'How they grow', title: 'How the top apps get found', question: 'Written reviews per month, next to every promotion signal we could date.' },
+    r.growth && (r.growth.unit === 'hn_links'
+      ? { id: 'grow', n: '', short: 'How they grow', title: 'How the top products get found', question: 'Hacker News stories linking to each site per month, next to every promotion signal we could date.' }
+      : { id: 'grow', n: '', short: 'How they grow', title: 'How the top apps get found', question: 'Written reviews per month, next to every promotion signal we could date.' }),
     { id: 'plan', n: '', short: you ? 'Your plan' : 'The plan', title: 'What to try, in order', question: 'Each move with its evidence, a cheap test and a measure. Tests, not promises.' },
     { id: 'proof', n: '', short: 'How we know', title: 'How we know', question: 'What was checked, what was left out, and what the AI was caught doing.' },
   ];
@@ -93,7 +98,10 @@ export function vitals(r: Report): Vital[] {
   if (recent && recent.launched >= 3) out.push({ value: String(recent.reached100), of: String(recent.launched), label: `apps launched in ${recent.years} reached 100 ratings`, sub: 'New entrants are many; few get seen', to: 'field' });
   const theme = r.voice?.themes[0];
   if (r.voice && theme) out.push({ value: String(theme.lowReviews), of: String(r.voice.low), label: `unhappy reviews mention ${theme.label}`, sub: `from ${r.voice.read} recent reviews of ${r.voice.apps.length} apps`, tone: 'ember', to: 'voice' });
-  if (r.growth) out.push({ value: String(r.growth.counts.rising), of: String(r.growth.counts.apps), label: 'top apps gaining reviews faster than before', sub: 'written reviews, last 3 months vs the 6 before', to: 'grow' });
+  if (r.growth) {
+    const web = r.growth.unit === 'hn_links';
+    out.push({ value: String(r.growth.counts.rising), of: String(r.growth.counts.apps), label: web ? 'top products linked on Hacker News more than before' : 'top apps gaining reviews faster than before', sub: web ? 'HN stories linking to them, last 3 months vs the 6 before' : 'written reviews, last 3 months vs the 6 before', to: 'grow' });
+  }
   return out.slice(0, 5);
 }
 
@@ -187,11 +195,13 @@ export function fieldRows(r: Report, view: View): FieldRow[] {
       });
   }
   return r.peers
-    .filter((p) => p.inBaseRate && p.launchedAt)
+    // Known attempts the AI named are drawn too, labeled, with the same evidence; the rate leaves them out.
+    .filter((p) => (p.inBaseRate || p.excludedBecause === 'ai_suggested') && (p.launchedAt || p.closure?.lastAlive))
     .map((p) => {
       const state = p.status === 'active' ? 'alive' : p.status === 'unknown' ? 'fog' : 'gone';
+      const from = p.launchedAt ?? p.closure!.lastAlive;
       const to = state === 'alive' ? today : (p.closure?.lastAlive ?? today);
-      return { id: p.id, name: displayName(p), state, from: p.launchedAt!, to, weight: 0.3, months: months(p.launchedAt!, to), peer: p, kindLabel: p.kind === 'repo' ? 'repo' : undefined } as FieldRow;
+      return { id: p.id, name: displayName(p), state, from, to, weight: 0.3, months: months(from, to), peer: p, kindLabel: p.suggestedByAi ? 'named by AI 🔮' : p.kind === 'repo' ? 'repo' : undefined } as FieldRow;
     });
 }
 
@@ -250,4 +260,52 @@ export function planMarkdown(r: Report, plan: Record<string, { s: string; note?:
     lines.push(`- [${s === 'kept' || s === 'dropped' ? 'x' : ' '}] **${m.title}**${s && s !== 'todo' ? ` (${s}${log?.at ? ` ${log.at}` : ''})` : ''}${m.you?.status === 'yes' ? ' (already on your page)' : ''}`, ...(log?.note ? [`  - Notes: ${log.note}`] : []), `  - Why: ${m.why}`, `  - Test: ${m.howToTest}`, `  - Measure: ${m.measure}`);
   }
   return lines.join('\n');
+}
+
+/**
+ * A closed or inactive site's tombstone: the years from launch to last sign of life, and its last words, the
+ * promise quoted from its last readable Wayback capture (the quote is checked against the page by the engine).
+ */
+export function epitaph(p: ReportPeer): { years?: string; words?: string; url?: string; date?: string } | undefined {
+  if (p.status !== 'closed' && p.status !== 'inactive') return undefined;
+  if (p.kind === 'app') return undefined;
+  const last = p.closure?.lastAlive;
+  const years = p.launchedAt && last ? (p.launchedAt.slice(0, 4) === last.slice(0, 4) ? p.launchedAt.slice(0, 4) : `${p.launchedAt.slice(0, 4)} – ${last.slice(0, 4)}`) : undefined;
+  const f = p.facts?.via === 'wayback' ? p.facts : undefined;
+  const ts = f && /\/web\/(\d{4})(\d{2})(\d{2})/.exec(f.url);
+  // Not last words: a for-sale page captured after the product left, or a bare name ("Helix").
+  const raw = f?.promise?.quote?.trim();
+  const words = raw && raw.split(/\s+/).length >= 4 && !PARKING_PHRASES.some((x) => raw.toLowerCase().includes(x)) && !/premium domain/i.test(raw) ? raw : undefined;
+  if (!years && !words) return undefined;
+  return { years, words: words || undefined, url: words ? f!.url : undefined, date: words && ts ? `${ts[1]}-${ts[2]}-${ts[3]}` : undefined };
+}
+
+/**
+ * Still listed, gone quiet: a Fading app's stone says when it last shipped an update and how long the store has
+ * heard nothing (the App Store listing is the evidence; it is not a death).
+ */
+export function silence(p: ReportPeer, today: string): { since: string; years: number } | undefined {
+  if (p.kind !== 'app' || p.status !== 'inactive' || !p.closure?.lastAlive) return undefined;
+  const years = Math.floor((Date.parse(today) - Date.parse(p.closure.lastAlive)) / (365.25 * 864e5));
+  return years >= 2 ? { since: p.closure.lastAlive, years } : undefined;
+}
+
+/**
+ * The loudest thing competitors' users say, for the verdict: from the complaint theme with the most unhappy
+ * reviews, its lowest-rated quote that is short enough to read at a glance. A real review, with its link.
+ */
+export function loudestQuote(r: Report) {
+  const v = r.voice;
+  const theme = v?.themes[0];
+  if (!v || !theme) return undefined;
+  const q = [...theme.quotes].filter((x) => x.text.length >= 25 && x.text.length <= 140).sort((a, b) => a.stars - b.stars || a.text.length - b.text.length)[0];
+  return q ? { quote: q, theme: theme.label, count: theme.lowReviews, of: v.low } : undefined;
+}
+
+/** One line under each chapter that says what the next one holds, with its own number when there is one. */
+export function teaser(r: Report, id: ChapterId, question: string): string {
+  if (id === 'voice' && r.voice?.themes[0]) return `${r.voice.themes[0].lowReviews} of ${r.voice.low} unhappy reviews are about ${r.voice.themes[0].label}.`;
+  if (id === 'plan' && openMoves(r)[0]) return `First test: ${lower(openMoves(r)[0].title)}.`;
+  if (id === 'proof') return `Where all ${r.funnel.found} products we found went, and what we could not check.`;
+  return question;
 }

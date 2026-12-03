@@ -1,6 +1,6 @@
 # MCP servers
 
-Version 2.1 · November 9, 2026
+Version 2.2 · November 13, 2026
 
 These servers are for **developing with Kiro** (researching sources, auditing the UI, deploying). The deployed app does not depend on them: it has its own adapters in `src/sources/` (REQUIREMENTS §7).
 
@@ -114,7 +114,7 @@ Tested on November 7, 2026 with one real call per server.
 
 | Server | Phase | Note |
 |---|---|---|
-| `graveyard` (ours) | P2 | The Worker's `/mcp` endpoint (R16.1). Added as `{"url": "https://<your-worker>.workers.dev/mcp"}` |
+| `graveyard` (ours, remote) | Later | A remote `/mcp` on the Worker (R16.1). For now the product MCP is the local stdio server in `mcp/` (annex below); a remote one needs auth and per-user limits first |
 | Figma | Optional | Only if we design in Figma |
 
 ## 5. Check after pasting
@@ -138,12 +138,14 @@ The servers above are the ones we use to **develop**. This is the MCP that Idea 
 
 | Tool | Returns | Network |
 |---|---|---|
-| `list_cases`, `get_case` | Saved cases: headline, niche, your product, suggested moves, gaps and edges | No |
+| `list_cases`, `get_case` | Saved cases: headline, niche, your product (site, deck), the competitors you named, suggested moves, gaps and edges, the playbook with its supporting products, YouTube creators | No |
+| `get_peers` | Same-idea products with status, rule, dated evidence, closure range and last live capture; filter by status (`gone` = closed or inactive). A status without dated evidence is shown as unknown | No |
+| `get_growth` | Review pace of the top apps and the dated promotion signals near it | No |
 | `compare_apps`, `trait_quotes` | Table against your app, and exact quotes for each trait | No |
 | `complaints`, `market_brief` | Review complaints with quotes; the brief as markdown | No |
 | `search_app_store`, `get_app` | Search by phrase and store; listing with traits and stated prices | iTunes, cached 7 days |
 | `get_reviews`, `get_chart` | Up to 250 recent reviews with a count per version; Apple rankings | iTunes, with pauses |
-| `dig`, `dig_status` | Full analysis as a background job (3 to 7 min); the case is saved in `.cache/cases/` (gitignored) | All engine sources |
+| `dig`, `dig_status` | Full analysis as a background job, with optional `url`, `deck_path`, `competitors` (up to 5, always counted), `stores` and `growth` (on by default; keyed sources run when their keys exist). 3 to 7 min, plus 3 to 6 for growth; the case is saved in `.cache/cases/` (gitignored) | All engine sources |
 
 Every answer carries `facts` with `id`, `source`, `date` and `url`; the Power's skill requires citing them as `[id]`.
 
@@ -155,12 +157,12 @@ A case is any `<slug>.json` in `public/demo`, `.cache/cases` or the bundled `ser
 npm run power:build        # builds idea-graveyard-power/ (gitignored), portable; with -- --link it also reads this repo (private cases and .env)
 ```
 
-- **Kiro:** Powers panel → Add Custom Power → Import power from a folder → `idea-graveyard-power` (visible folder at the repo root; Kiro names the Power after the folder). It activates on words like "competitors", "paywall", "pricing", "app store", "market brief".
+- **Kiro:** Powers panel → Add Custom Power → Import power from a folder → `idea-graveyard-power` (visible folder at the repo root; Kiro names the Power after the folder). It activates on words like "competitors", "paywall", "pricing", "app store", "market brief", "closed startups", "growth", "youtube creators".
 - **After a rebuild:** Kiro installs a **copy** of the folder in `~/.kiro/powers/installed/idea-graveyard-power/`, so reconnecting the server is not enough. Run `npm run power:build`, then uninstall the Power and import the folder again.
 - **Claude Code:** the command `power:build` prints (`claude mcp add idea-graveyard -e IDEA_GRAVEYARD_HOME=… -- node …/idea-graveyard-mcp.mjs`).
 - **Without the Power:** in the app repo's `.kiro/settings/mcp.json`, `"command": "node", "args": ["…/idea-graveyard-mcp.mjs"], "env": {"IDEA_GRAVEYARD_HOME": "…/idea-graveyard"}`.
 
-It reads `CONTACT_EMAIL` and, if present, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN` (to read decks and judge relevance) from Idea Graveyard's `.env`. Without Cloudflare keys it works the same, with the rule fallbacks.
+It reads `CONTACT_EMAIL` and, if present, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN` (to read decks and judge relevance) from Idea Graveyard's `.env`, plus the optional growth keys (`YOUTUBE_API_KEY`, `PODCASTINDEX_KEY`/`PODCASTINDEX_SECRET`, `GOOGLE_APPLICATION_CREDENTIALS`). Variables set by the MCP client win over the file. Without Cloudflare keys it works the same, with the rule fallbacks.
 
 ### Test
 
@@ -168,6 +170,8 @@ It reads `CONTACT_EMAIL` and, if present, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLAR
 npx tsx scripts/mcp-smoke.ts          # real MCP client over stdio against the bundle; exits 1 on any unexpected result
 npx tsx scripts/mcp-smoke.ts --dig    # also a full dig as a background job
 ```
+
+**Result, Nov 13, 2026 (v0.2.0):** 14 tools; the portable power bundles 3 demo cases (`ai-bedtime-stories`, `biblicuentos`, `uptime-monitoring`) and its `list_cases` returns 3; `get_peers` on `ai-bedtime-stories` with `status: "gone"` returns 8 products with dated evidence; `get_growth` on `biblicuentos` returns 67 facts; every case tool answers in under 35 ms; exit code 0 in both linked and `--portable` runs.
 
 **Result, Nov 9, 2026 (after the fix below):** 12 tools; `list_cases` returns 6 cases; case tools answer in under 15 ms; `get_reviews` 1.5 s; `get_case` on a missing slug fails as expected; exit code 0. An earlier `dig` without App Store finished and its case opened with `get_case`.
 

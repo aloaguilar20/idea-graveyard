@@ -4,29 +4,33 @@
  * called through the Worker API), so both produce the same result. No I/O of its own.
  */
 import { buildAnalysis } from '../core/analysis';
-import { hostOf, isProhibited, registrableDomain } from '../core/hosts';
+import { hostOf, isNotAProduct, isProhibited, registrableDomain } from '../core/hosts';
 import type { SourceReport } from '../core/coverage';
 import { groupCandidates, type Candidate } from '../core/discovery';
 import type { ListedApp, PageFacts, ProductProfile } from '../core/facts';
 import type { SlimApp } from '../core/appNiche';
 import type { ReviewSample } from '../core/complaints';
 import type { AppSearchSummary, SavedAnalysis } from '../core/report';
-import { appPhrases, audienceTest, fold, topicStems } from '../core/terms';
+import { appPhrases, audienceTest, fold, proposeTerms, topicStems } from '../core/terms';
+import { knownLookup, pickTerms } from '../core/fieldTerms';
 import { detectTraits, type Traits } from '../core/appTraits';
 import { extractPrices } from '../core/prices';
 import type { IsoDate, Peer } from '../core/types';
 import { DEFAULT_STORES, mergeStores, type AppRecord } from '../sources/itunes';
 import type { PriceFinding } from '../sources/pricing';
-import type { AdTrailOut, AppsOut, ChartsOut, ReadOut, RelevanceOut, ReviewsOut, SearchOut, StepFailure, UserOut, VelocityOut } from './steps';
+import type { AdTrailOut, AppsOut, ChartsOut, CountsOut, FieldOut, NamedOut, ReadOut, RelevanceOut, ReviewsOut, SearchOut, StepFailure, UserOut, VelocityOut } from './steps';
 import type { GrowthCoverage, MarketingSignal } from '../core/adtrail';
 import type { VelocitySample } from '../core/velocity';
 import type { ChartSnapshot } from '../sources/charts';
-import { appPeer } from './steps';
+import { appPeer, isSiteLike } from './steps';
 
 export interface Steps {
   search(term: string, apps: boolean): Promise<SearchOut>;
   check(draft: ReturnType<typeof groupCandidates>['peers'][number]): Promise<{ peer: Peer; failures: StepFailure[] }>;
-  relevance(idea: string, items: Array<{ id: string; text: string; matchedTerms: string[] }>, budgetUsd: number): Promise<RelevanceOut>;
+  /** `field`: the field card in words (what, buyer, alternatives), so the AI also says who is an alternative. */
+  relevance(idea: string, items: Array<{ id: string; text: string; matchedTerms: string[] }>, budgetUsd: number, field?: string): Promise<RelevanceOut>;
+  /** The field card before a dig: AI-proposed terms, each counted on Show HN. */
+  field(idea: string, pageText: string | undefined, budgetUsd: number): Promise<FieldOut>;
   read(target: { id: string; kind: 'site' | 'app'; app?: AppRecord }, budgetUsd: number): Promise<ReadOut>;
   ghost(target: { id: string; timestamp: string }, budgetUsd: number): Promise<ReadOut>;
   user(url: string, budgetUsd: number): Promise<UserOut>;
@@ -34,7 +38,13 @@ export interface Steps {
   reviews(appIds: number[], stores: string[]): Promise<ReviewsOut>;
   charts(store: string, genreIds: string[]): Promise<ChartsOut>;
   velocity(appId: number, store: string): Promise<VelocityOut>;
-  adTrail(target: { appId: number; site: string }): Promise<AdTrailOut>;
+  adTrail(target: { appId?: number; peerId?: string; site: string }): Promise<AdTrailOut>;
+  /** Competitors the user named, for the web (named-competitors). */
+  named(seeds: string[], suggested?: boolean): Promise<NamedOut>;
+  /** HN stories linking to a site, per month (growth for sites). */
+  links(target: { peerId: string; domain: string }): Promise<VelocityOut>;
+  /** Show HN counts per term, for the form before a dig. */
+  counts(terms: string[]): Promise<CountsOut>;
 }
 
 export type Stage = 'search' | 'apps' | 'check' | 'relevance' | 'read' | 'ghost' | 'user' | 'reviews' | 'growth' | 'done';
@@ -75,6 +85,8 @@ export interface RunOptions {
   /** App Store storefronts (default us, mx, es, br) and phrases (default `appPhrases(idea)`). */
   stores?: string[];
   appPhrases?: string[];
+  /** The field card the terms came from (shown in How we know; its words guide the relevance call). */
+  field?: SavedAnalysis['field'];
   /** Competitor names from the user or the deck, searched by name (app-niche Req 1.3). */
   seeds?: string[];
   today: IsoDate;
@@ -82,7 +94,7 @@ export interface RunOptions {
   paceMs?: number;
   sleep: (ms: number) => Promise<void>;
   onUpdate?: (partial: SavedAnalysis, progress: Progress) => void;
-  /** Review pace and ad signals of the top apps (default on when `apps`). */
+  /** Review pace and ad signals of the top apps; without `apps`, HN links and ad signals of the top sites. Default on. */
   growth?: boolean;
 }
 
@@ -112,6 +124,148 @@ export function growthTargets(peers: readonly Peer[], apps: Readonly<Record<stri
     const site = host && !host.endsWith('apple.com') && !isProhibited(host) ? a.sellerUrl : undefined;
     return { appId: a.id, name: a.name, developer: a.developer, site };
   });
+}
+
+/** Sites for the web growth signals: the living same-idea sites you named, then the ones with most HN points, up to 8. */
+export function webGrowthTargets(peers: readonly Peer[], namedIds: ReadonlySet<string>, max = 8): Array<{ peerId: string; name: string; domain: string }> {
+  const pts = (p: Peer) => p.visibility?.hnPoints ?? 0;
+  return peers
+    .filter((p) => p.kind === 'site' && p.claim.status === 'active' && p.relevance === 'same_idea' && !p.isUserProduct)
+    .sort((a, b) => Number(namedIds.has(b.id)) - Number(namedIds.has(a.id)) || pts(b) - pts(a) || a.id.localeCompare(b.id))
+    .slice(0, max)
+    .map((p) => ({ peerId: p.id, name: p.name, domain: p.id }));
+}
+
+export interface GrowthRun {
+  peers: readonly Peer[];
+  apps: Readonly<Record<string, Pick<AppRecord, 'id' | 'name' | 'developer' | 'sellerUrl' | 'reviews' | 'releasedAt' | 'byStore'>>>;
+  withApps: boolean;
+  store: string;
+  namedIds: ReadonlySet<string>;
+  today: IsoDate;
+  paceMs?: number;
+  sleep: (ms: number) => Promise<void>;
+  onProgress?: (p: { done: number; total: number; current?: string }) => void;
+  used?: (source: StepFailure['source'], failed?: boolean) => void;
+}
+
+/**
+ * How they grow (growth-signals): review pace and ad trail of the top apps, or, without the App Store, HN
+ * links and ad trail of the top sites. Part of a dig, or run later on a finished live case ("Measure how
+ * they grow"). One source that fails for one product is a coverage gap, never the end.
+ */
+export async function measureGrowth(steps: Steps, g: GrowthRun): Promise<{ velocity: VelocitySample[]; marketing: MarketingSignal[]; growthCoverage: GrowthCoverage[] }> {
+  const velocity: VelocitySample[] = [];
+  const marketing: MarketingSignal[] = [];
+  const growthCoverage: GrowthCoverage[] = [];
+  const used = g.used ?? (() => undefined);
+  const prog = { done: 0, total: 0, current: undefined as string | undefined };
+  const tick = (current?: string, step = 0) => {
+    prog.done += step;
+    prog.current = current;
+    g.onProgress?.({ ...prog });
+  };
+  if (g.withApps) {
+    const targets = growthTargets(g.peers, g.apps, g.today);
+    prog.total = targets.length * 2;
+    tick();
+    let paceFailed: string | undefined;
+    for (const t of targets) {
+      tick(t.name);
+      // One app whose review feed cannot be read is a gap, not the end of the dig.
+      const v = await steps.velocity(t.appId, g.store).catch((e: Error) => ({ sample: undefined, failures: [{ source: 'itunes' as const, reason: `${t.name}: ${e.message}` }] }));
+      used('itunes', v.failures.length > 0);
+      if (v.sample) velocity.push(v.sample);
+      else paceFailed = v.failures[0]?.reason;
+      tick(t.name, 1);
+    }
+    growthCoverage.push(paceFailed && !velocity.length ? { source: 'review_pace', state: 'failed', reason: paceFailed } : { source: 'review_pace', state: 'checked', apps: velocity.length });
+    const sites = new Set<string>();
+    let tagSites = 0;
+    let waybackSites = 0;
+    let trailFailed: string | undefined;
+    for (const t of targets) {
+      tick(t.name);
+      const host = t.site ? hostOf(t.site) : null;
+      if (t.site && host && !sites.has(host)) {
+        sites.add(host);
+        if (g.paceMs) await g.sleep(g.paceMs);
+        const r = await steps.adTrail({ appId: t.appId, site: t.site }).catch((e: Error) => ({ signals: [], checked: { site: false, wayback: false }, failures: [{ source: 'wayback' as const, reason: `${t.name}: ${e.message}` }] }));
+        used('wayback', r.failures.some((f) => f.source === 'wayback'));
+        marketing.push(...r.signals);
+        if (r.checked.site) tagSites++;
+        if (r.checked.wayback) waybackSites++;
+        trailFailed ??= r.failures.find((f) => f.source === 'wayback')?.reason;
+      }
+      tick(t.name, 1);
+    }
+    growthCoverage.push({ source: 'ad_tags', state: sites.size ? 'checked' : 'skipped', apps: tagSites, reason: sites.size ? `${tagSites} of ${sites.size} developer sites read` : 'no developer sites listed' });
+    growthCoverage.push(trailFailed && !waybackSites ? { source: 'wayback_paths', state: 'failed', reason: trailFailed } : { source: 'wayback_paths', state: sites.size ? 'checked' : 'skipped', apps: waybackSites });
+    return { velocity, marketing, growthCoverage };
+  }
+  // Without the App Store: HN stories linking to each site per month, and dated ad tags and campaign pages
+  // on the site. Named competitors first, then the same-idea sites HN readers noticed most.
+  const targets = webGrowthTargets(g.peers, g.namedIds);
+  prog.total = targets.length * 2;
+  tick();
+  let linksFailed: string | undefined;
+  for (const t of targets) {
+    tick(t.name);
+    const v = await steps.links({ peerId: t.peerId, domain: t.domain }).catch((e: Error) => ({ sample: undefined, failures: [{ source: 'show_hn' as const, reason: `${t.name}: ${e.message}` }] }));
+    used('show_hn', v.failures.length > 0);
+    if (v.sample) velocity.push(v.sample);
+    else linksFailed = v.failures[0]?.reason;
+    tick(t.name, 1);
+  }
+  growthCoverage.push(linksFailed && !velocity.length ? { source: 'hn_links', state: 'failed', reason: linksFailed } : { source: 'hn_links', state: targets.length ? 'checked' : 'skipped', apps: velocity.length, reason: targets.length ? undefined : 'no living same-idea sites' });
+  let tagSites = 0;
+  let waybackSites = 0;
+  let trailFailed: string | undefined;
+  for (const t of targets) {
+    tick(t.name);
+    if (g.paceMs) await g.sleep(g.paceMs);
+    const r = await steps.adTrail({ peerId: t.peerId, site: `https://${t.domain}/` }).catch((e: Error) => ({ signals: [], checked: { site: false, wayback: false }, failures: [{ source: 'wayback' as const, reason: `${t.name}: ${e.message}` }] }));
+    used('wayback', r.failures.some((f) => f.source === 'wayback'));
+    marketing.push(...r.signals);
+    if (r.checked.site) tagSites++;
+    if (r.checked.wayback) waybackSites++;
+    trailFailed ??= r.failures.find((f) => f.source === 'wayback')?.reason;
+    tick(t.name, 1);
+  }
+  growthCoverage.push({ source: 'ad_tags', state: targets.length ? 'checked' : 'skipped', apps: tagSites, reason: targets.length ? `${tagSites} of ${targets.length} sites read` : 'no living same-idea sites' });
+  growthCoverage.push(trailFailed && !waybackSites ? { source: 'wayback_paths', state: 'failed', reason: trailFailed } : { source: 'wayback_paths', state: targets.length ? 'checked' : 'skipped', apps: waybackSites });
+  return { velocity, marketing, growthCoverage };
+}
+
+/** Growth for a finished analysis (the live case's "Measure how they grow"): same stage, saved fields replaced. */
+export async function addGrowth(steps: Steps, a: SavedAnalysis, o: { today: IsoDate; paceMs?: number; sleep: (ms: number) => Promise<void>; onProgress?: GrowthRun['onProgress'] }): Promise<SavedAnalysis> {
+  const g = await measureGrowth(steps, {
+    peers: a.peers,
+    apps: (a.apps ?? {}) as unknown as GrowthRun['apps'],
+    withApps: Boolean(a.appSearch),
+    store: a.appSearch?.stores[0] ?? 'us',
+    namedIds: new Set((a.named ?? []).flatMap((n) => (n.peerId ? [n.peerId] : []))),
+    today: o.today,
+    paceMs: o.paceMs,
+    sleep: o.sleep,
+    onProgress: o.onProgress,
+  });
+  return { ...a, velocity: g.velocity, marketing: g.marketing, growthCoverage: g.growthCoverage };
+}
+
+/**
+ * Terms and the saved field card from the AI's proposal (R1.2): the idea's own 3–4 word phrase first, then
+ * the proposed terms that have Show HN posts, at most 6. Without a card, the words of the idea.
+ */
+export function fieldTerms(idea: string, out?: FieldOut): { terms: string[]; field?: SavedAnalysis['field'] } {
+  const card = out?.card;
+  if (!card) return { terms: proposeTerms(idea, 4) };
+  const own = proposeTerms(idea, 1).filter((t) => t.split(' ').length >= 3);
+  const picked = pickTerms(own, card.terms.map((t) => t.term), out!.counts);
+  return {
+    terms: picked.terms,
+    field: { what: card.what, buyer: card.buyer, alternatives: card.alternatives, terms: card.terms.map((t) => ({ ...t, showHn: out!.counts[t.term] ?? null })), dropped: picked.dropped, known: card.known ?? [], by: 'ai' },
+  };
 }
 
 export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAnalysis> {
@@ -147,6 +301,10 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   const usedFor = new Set<string>();
   const aiErrors: string[] = [];
   let userProduct: SavedAnalysis['userProduct'];
+  let named: SavedAnalysis['named'];
+  let suggestedFound: NamedOut['found'] = [];
+  const suggestedBy = new Map<string, string>();
+  const namedBy = new Map<string, string>();
   let appSearch: AppSearchSummary | undefined;
   const appVerdicts = new Map<string, RelevanceOut['verdicts'][string]>();
   const reviews: ReviewSample[] = [];
@@ -186,11 +344,13 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
       apps: Object.fromEntries(
         Object.entries(apps).map(([id, a]): [string, SlimApp] => [
           id,
-          { id: a.id, name: a.name, developer: a.developer, url: a.url, rating: a.rating, reviews: a.reviews, releasedAt: a.releasedAt, lastVersionAt: a.lastVersionAt, genre: a.genre, languages: a.languages, contentRating: a.contentRating, byStore: a.byStore, genreIds: a.genreIds, traits: detectTraits(`${a.name}. ${a.description}`, a.languages ?? []), downloadPrice: a.downloadPrice, currency: a.currency, descPrices: extractPrices(a.description, 4), description: a.description.slice(0, 2000) },
+          { id: a.id, name: a.name, developer: a.developer, url: a.url, sellerUrl: a.sellerUrl, rating: a.rating, reviews: a.reviews, releasedAt: a.releasedAt, lastVersionAt: a.lastVersionAt, genre: a.genre, languages: a.languages, contentRating: a.contentRating, byStore: a.byStore, genreIds: a.genreIds, traits: detectTraits(`${a.name}. ${a.description}`, a.languages ?? []), downloadPrice: a.downloadPrice, currency: a.currency, descPrices: extractPrices(a.description, 4), description: a.description.slice(0, 2000) },
         ]),
       ),
       reviews,
       appSearch,
+      named,
+      field: o.field ? { ...o.field, knownFound: suggestedFound.map((f) => ({ ...f, peerId: [...suggestedBy].find(([, t]) => t === f.name)?.[0] })) } : undefined,
       charts,
       velocity,
       marketing,
@@ -215,6 +375,33 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
       appsById.set(app.id, e);
     }
     progress.done = i + 1;
+    emit();
+  }
+
+  // 1a. Competitors the user named, on the web: sites as given; names when there is no App Store search
+  // (with it, names go to the store search below). Always kept past the 40-peer cap and counted.
+  const webSeeds = (o.seeds ?? []).filter((x) => !o.apps || isSiteLike(x)).slice(0, 5);
+  if (webSeeds.length) {
+    progress.current = 'competitors you named';
+    const r = await steps.named(webSeeds);
+    used('show_hn', r.failures.length > 0);
+    r.failures.forEach((f) => fail(f));
+    candidates.push(...r.candidates);
+    named = r.found;
+    emit();
+  }
+
+  // 1a'. Known attempts the AI named (field card), alive or closed: found and checked like named competitors,
+  // shown with their evidence, never counted in the rate. Your own product and names you gave are skipped.
+  const yours = (x: string) => Boolean(yourDomain && x.toLowerCase().includes(yourDomain.split('.')[0]));
+  const known = (o.field?.known ?? []).map((k) => knownLookup(k, isNotAProduct)).filter((x) => !yours(x) && !(o.seeds ?? []).some((s) => s.toLowerCase() === x.toLowerCase())).filter((x, i, all) => all.indexOf(x) === i).slice(0, 8);
+  if (known.length && !o.apps) {
+    progress.current = 'known attempts the AI named';
+    const r = await steps.named(known, true);
+    used('show_hn', r.failures.length > 0);
+    r.failures.forEach((f) => fail(f));
+    candidates.push(...r.candidates);
+    suggestedFound = r.found;
     emit();
   }
 
@@ -333,6 +520,13 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
 
   // 2. Group and check each peer.
   const grouped = groupCandidates(candidates);
+  for (const d of grouped.peers) {
+    const c = d.candidates.find((x) => x.source === 'named');
+    if (c) namedBy.set(d.id, c.term);
+    const s = d.candidates.find((x) => x.source === 'suggested');
+    if (s && !c) suggestedBy.set(d.id, s.term);
+  }
+  if (named) named = named.map((n) => ({ ...n, peerId: [...namedBy].find(([, name]) => name === n.name)?.[0], note: n.note ?? ([...namedBy.values()].includes(n.name) ? undefined : 'it is not a product site we can check (for example a page on github.com)') }));
   const appEntries = [...appsById.values()]
     .sort((a, b) => b.terms.size - a.terms.size || (b.app.reviews ?? 0) - (a.app.reviews ?? 0) || a.app.id - b.app.id)
     .slice(0, Math.max(0, MAX_APP_PEERS - peers.length));
@@ -361,14 +555,23 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
   Object.assign(progress, { stage: 'relevance', done: 0, total: 1, current: undefined });
   emit();
   const toJudge = peers.filter((p) => !appVerdicts.has(p.id));
-  const rel = await steps.relevance(o.idea, toJudge.slice(0, 80).map((p) => ({ id: p.id, text: p.match?.text ?? p.name, matchedTerms: [...p.matchedTerms] })), budget());
+  const fieldText = o.field ? [o.field.what, o.field.buyer && `used by ${o.field.buyer}`, o.field.alternatives.length && `alternatives a buyer weighs: ${o.field.alternatives.join('; ')}`].filter(Boolean).join('. ') : undefined;
+  const rel = await steps.relevance(o.idea, toJudge.slice(0, 80).map((p) => ({ id: p.id, text: p.match?.text ?? p.name, matchedTerms: [...p.matchedTerms] })), budget(), fieldText);
   charge(rel.cost);
   used('ai', !rel.usedAi);
   if (rel.usedAi) usedFor.add('relevance');
   if (rel.error) aiErrors.push(`relevance: ${rel.error}`);
   for (const p of toJudge) {
     const v = rel.verdicts[p.id];
-    if (v) Object.assign(p, { relevance: v.relevance, relevanceReason: v.reason, relevanceBy: v.by });
+    if (v) Object.assign(p, { relevance: v.relevance, relevanceReason: v.reason, relevanceBy: v.by, alternative: v.alternative });
+    if (namedBy.has(p.id)) p.alternative = true;
+    const sug = suggestedBy.get(p.id);
+    if (sug) Object.assign(p, { suggestedByAi: true, relevanceReason: `Named by the AI as a known attempt (“${sug}”).${p.relevanceReason ? ` ${p.relevanceReason}` : ''}` });
+    // A competitor you named is always counted; when the AI disagreed, the reason says so (same as apps).
+    const name = namedBy.get(p.id);
+    if (name && p.relevance !== 'same_idea') {
+      Object.assign(p, { relevance: 'same_idea', relevanceReason: `You named “${name}” as a competitor${v ? `; the AI read it as ${v.relevance === 'adjacent' ? 'adjacent' : 'unrelated'}${v.reason ? ` (${v.reason})` : ''}` : ''}`, relevanceBy: 'terms' });
+    } else if (name && v) Object.assign(p, { relevanceReason: `You named “${name}” as a competitor. ${v.reason ?? ''}`.trim() });
   }
   progress.done = 1;
   emit();
@@ -385,7 +588,11 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
 
   // 4. Read the living same-idea peers (sites and apps have separate quotas).
   const limit = o.priceLimit ?? 12;
-  const active = peers.filter((p) => p.claim.status === 'active' && p.kind !== 'repo' && p.relevance === 'same_idea');
+  // Same idea first, then the alternatives a buyer weighs (field card), so "Where you stand" has their pages too.
+  const active = [
+    ...peers.filter((p) => p.claim.status === 'active' && p.kind !== 'repo' && p.relevance === 'same_idea'),
+    ...peers.filter((p) => p.claim.status === 'active' && p.kind === 'site' && p.relevance !== 'same_idea' && p.alternative),
+  ];
   const appsByReviews = active.filter((p) => p.kind === 'app').sort((a, b) => (apps[b.id]?.reviews ?? 0) - (apps[a.id]?.reviews ?? 0));
   // Apps: the 6 most-rated; their reviews (step 5b) say more than their pages, and each read takes a while.
   const toRead = [...active.filter((p) => p.kind === 'site').slice(0, limit), ...appsByReviews.slice(0, Math.min(limit, 6))];
@@ -467,46 +674,26 @@ export async function runAnalysis(steps: Steps, o: RunOptions): Promise<SavedAna
     }
   }
 
-  // 5d. How the apps grow (growth-signals G1–G3): review pace, ad tags and campaign pages. Keyless.
-  if (o.apps && o.growth !== false) {
-    const targets = growthTargets(peers, apps, o.today);
-    const store = (appSearch?.stores ?? ['us'])[0];
-    Object.assign(progress, { stage: 'growth', done: 0, total: targets.length * 2, current: undefined });
-    emit();
-    let paceFailed: string | undefined;
-    for (const t of targets) {
-      progress.current = t.name;
-      // One app whose review feed cannot be read is a gap, not the end of the dig.
-      const v = await steps.velocity(t.appId, store).catch((e: Error) => ({ sample: undefined, failures: [{ source: 'itunes' as const, reason: `${t.name}: ${e.message}` }] }));
-      used('itunes', v.failures.length > 0);
-      if (v.sample) velocity.push(v.sample);
-      else paceFailed = v.failures[0]?.reason;
-      progress.done++;
-      emit();
-    }
-    growthCoverage.push(paceFailed && !velocity.length ? { source: 'review_pace', state: 'failed', reason: paceFailed } : { source: 'review_pace', state: 'checked', apps: velocity.length });
-    const sites = new Set<string>();
-    let tagSites = 0;
-    let waybackSites = 0;
-    let trailFailed: string | undefined;
-    for (const t of targets) {
-      progress.current = t.name;
-      const host = t.site ? hostOf(t.site) : null;
-      if (t.site && host && !sites.has(host)) {
-        sites.add(host);
-        if (o.paceMs) await o.sleep(o.paceMs);
-        const r = await steps.adTrail({ appId: t.appId, site: t.site }).catch((e: Error) => ({ signals: [], checked: { site: false, wayback: false }, failures: [{ source: 'wayback' as const, reason: `${t.name}: ${e.message}` }] }));
-        used('wayback', r.failures.some((f) => f.source === 'wayback'));
-        marketing.push(...r.signals);
-        if (r.checked.site) tagSites++;
-        if (r.checked.wayback) waybackSites++;
-        trailFailed ??= r.failures.find((f) => f.source === 'wayback')?.reason;
-      }
-      progress.done++;
-      emit();
-    }
-    growthCoverage.push({ source: 'ad_tags', state: sites.size ? 'checked' : 'skipped', apps: tagSites, reason: sites.size ? `${tagSites} of ${sites.size} developer sites read` : 'no developer sites listed' });
-    growthCoverage.push(trailFailed && !waybackSites ? { source: 'wayback_paths', state: 'failed', reason: trailFailed } : { source: 'wayback_paths', state: sites.size ? 'checked' : 'skipped', apps: waybackSites });
+  // 5d–5e. How they grow: run as part of the dig unless asked not to (the web form measures it later, from the case).
+  if (o.growth !== false) {
+    const g = await measureGrowth(steps, {
+      peers,
+      apps,
+      withApps: Boolean(o.apps),
+      store: (appSearch?.stores ?? ['us'])[0],
+      namedIds: new Set(namedBy.keys()),
+      today: o.today,
+      paceMs: o.paceMs,
+      sleep: o.sleep,
+      onProgress: (p) => {
+        Object.assign(progress, { stage: 'growth', ...p });
+        emit();
+      },
+      used,
+    });
+    velocity.push(...g.velocity);
+    marketing.push(...g.marketing);
+    growthCoverage.push(...g.growthCoverage);
   }
 
   // 6. The user's product: their page, or what they provided (deck, form, coding agent).

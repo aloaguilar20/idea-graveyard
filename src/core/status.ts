@@ -1,4 +1,5 @@
 import { ageInDays, ageInMonths, maxDate } from './dates';
+import { hostOf, registrableDomain } from './hosts';
 import {
   OWN_CHECK_SOURCE,
   OWN_CHECK_URL,
@@ -34,6 +35,7 @@ export const RULE_ORDER: readonly RuleId[] = [
   'site_for_sale_stale',
   'site_down_recent',
   'site_for_sale_recent',
+  'site_shutdown_notice',
   'site_cross_domain_redirect',
   'site_parked',
   'site_repo_archived',
@@ -227,7 +229,19 @@ function decideSite(s: PeerSignals, now: IsoDate, ev: Evidence[]): StatusClaim {
   }
   if (down) return unknown('site_down_recent', 'The site does not respond today, but it was captured live in the last 90 days or never.', ev);
   if (http.forSaleRedirect) return unknown('site_for_sale_recent', 'The domain is for sale, but it was captured live in the last 90 days or never.', ev);
-  if (http.crossDomainRedirect) return unknown('site_cross_domain_redirect', 'The site redirects to another domain.', ev);
+  const notice = shutdownNotice(http);
+  if (notice) {
+    ev.push({ kind: 'announcement', date: http.checkedAt, url: notice.url, source: notice.source, note: `The site sends visitors to a shutdown notice${notice.title ? `: "${notice.title}"` : ''}` });
+    return known('closed', 'site_shutdown_notice', 'The site redirects to a page that announces it shut down.', ev, closureRange(lastAlive, http.checkedAt));
+  }
+  if (http.crossDomainRedirect) {
+    const to = http.finalUrl ? hostOf(http.finalUrl) : null;
+    // deepcode.ai → snyk.io/platform/deepcode-ai/ "DeepCode AI | … | Snyk" (Nov 23): the product lives on as a
+    // page of another company. Said in its words; still unknown without a dated announcement (R4.3).
+    const home = newHome(http);
+    if (home) return unknown('site_cross_domain_redirect', `The site now redirects to a page on ${home.host} that names it${home.title ? ` (“${home.title}”)` : ''}. That suggests it lives on as part of ${home.host}, but no dated announcement says it was acquired.`, ev);
+    return unknown('site_cross_domain_redirect', `The site now redirects to ${to ?? 'another domain'}; a redirect alone does not say whether it closed or was acquired.`, ev);
+  }
   if (http.parked) {
     return known('inactive', 'site_parked', 'The domain shows a parked-domain page.', ev, closureRange(lastAlive, http.checkedAt));
   }
@@ -249,4 +263,56 @@ function decideSite(s: PeerSignals, now: IsoDate, ev: Evidence[]): StatusClaim {
     }
   }
   return unknown('no_rule', 'The site responds, but no dated change in the last 12 months was found.', ev);
+}
+
+const SHUTDOWN_WORDS = /\b(sunset(?:s|ting)?|shut(?:ting)?[ -]?down|shutdown|farewell|discontinu(?:ed|ing)|end[ -]of[ -]life|winding[ -]down|goodbye)\b/i;
+const words = (s: string) => s.replace(/[-_/.+]+/g, ' ');
+
+/**
+ * A redirect that lands on a page announcing the end (atom.io → github.blog/…/sunsetting-atom/, live check
+ * of Nov 13). It counts as a linked shutdown announcement only when the notice names the product (the first
+ * label of its domain) and the visitor was sent there: to another domain, or from the home page to another
+ * path. A Show HN link that is itself a blog post about "sunsetting a plan" never triggers it.
+ */
+export function shutdownNotice(http: NonNullable<PeerSignals['http']>): { url: string; source: string; title?: string } | undefined {
+  if (!http.responds || !http.finalUrl || !http.requestedUrl) return undefined;
+  const from = hostOf(http.requestedUrl);
+  const to = hostOf(http.finalUrl);
+  if (!from || !to) return undefined;
+  let fromPath = '/';
+  let toPath = '/';
+  try {
+    fromPath = new URL(http.requestedUrl).pathname;
+    toPath = new URL(http.finalUrl).pathname;
+  } catch {
+    return undefined;
+  }
+  const crossDomain = registrableDomain(from) !== registrableDomain(to);
+  const homeToNotice = !crossDomain && (fromPath === '/' || fromPath === '') && toPath.length > 1;
+  if (!crossDomain && !homeToNotice) return undefined;
+  const brand = registrableDomain(from).split('.')[0].toLowerCase();
+  if (brand.length < 3) return undefined;
+  const text = `${words(toPath)} ${http.title ?? ''}`;
+  const named = new RegExp(`(^|[^a-z0-9])${brand}([^a-z0-9]|$)`, 'i').test(text);
+  if (!named || !SHUTDOWN_WORDS.test(text)) return undefined;
+  return { url: http.finalUrl, source: to.replace(/^www\./, ''), title: http.title };
+}
+
+/** A cross-domain redirect to a page whose path or title names the product (its domain's first label). */
+export function newHome(http: NonNullable<PeerSignals['http']>): { host: string; title?: string } | undefined {
+  if (!http.crossDomainRedirect || !http.finalUrl || !http.requestedUrl) return undefined;
+  const from = hostOf(http.requestedUrl);
+  const to = hostOf(http.finalUrl);
+  if (!from || !to) return undefined;
+  const brand = registrableDomain(from).split('.')[0].toLowerCase();
+  if (brand.length < 3) return undefined;
+  let path = '';
+  try {
+    path = new URL(http.finalUrl).pathname;
+  } catch {
+    return undefined;
+  }
+  const squash = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const named = squash(path).includes(brand) || squash(http.title ?? '').includes(brand);
+  return named ? { host: to.replace(/^www\./, ''), title: http.title } : undefined;
 }

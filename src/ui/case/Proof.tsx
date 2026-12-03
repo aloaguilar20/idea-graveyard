@@ -15,6 +15,7 @@ export function Proof({ c, report, removed, precomputed, onRestore }: { c: Chapt
     { n: f.shown, label: 'web products and repos with a proven fate', color: 'var(--candle)' },
     { n: f.appSearchOnly, label: 'apps found only through App Store search (live apps only, so not in any rate)', color: 'var(--bone)' },
     { n: f.notSameIdea, label: 'judged a different idea 🔮', color: 'var(--spectral)' },
+    { n: f.aiSuggested ?? 0, label: 'known attempts the AI named 🔮 (checked, shown, not counted)', color: 'var(--moss)' },
     { n: f.unknownFate, label: 'with no clear fate', color: 'var(--stone)' },
     { n: f.yourProduct, label: 'your own product', color: 'var(--link)' },
   ].filter((p) => p.n > 0);
@@ -102,6 +103,16 @@ export function Proof({ c, report, removed, precomputed, onRestore }: { c: Chapt
               <p className="small" style={{ marginTop: 10, lineHeight: 1.6 }}>
                 App Store: {s.phrases.length} phrases{s.seeds.length ? ` and ${s.seeds.length} named competitors` : ''} in the {s.stores.map((x) => x.toUpperCase()).join(', ')} stores returned <b>{s.candidates}</b> apps; {s.offTopic} never mention the topic, {s.unrelated} were judged a different idea 🔮, and <b className="candle">{s.kept} were kept</b>.
                 {report.voice && ` Reviews: the ${report.voice.read} most recent of ${report.voice.apps.length} apps.`}
+              </p>
+            )}
+            {report.field && (
+              <p className="small spectral" style={{ marginTop: 10, lineHeight: 1.6 }}>
+                🔮 The AI proposed the field: {report.field.what ?? 'this kind of product'}{report.field.alternatives.length ? `; alternatives a buyer weighs: ${report.field.alternatives.join('; ')}` : ''}. Terms it proposed: {report.field.terms.map((t) => `“${t.term}”${t.era ? ` (${t.era})` : ''}`).join(', ')}.
+                {report.field.dropped.length > 0 && <span className="muted"> The code left out {report.field.dropped.map((d) => `“${d.term}” (${d.reason})`).join(', ')}.</span>}
+                {(report.field.knownFound?.length ?? 0) > 0 && (
+                  <span className="muted"> Known attempts it named, checked like any product and left out of the rate: {report.field.knownFound!.map((k) => `${k.name}${k.peerId ? '' : ` (not added: ${k.note ?? 'not found'})`}`).join(', ')}.</span>
+                )}
+                <span className="muted"> Whether a product is the same idea, or an alternative a buyer weighs, is the AI's reading, shown on each product; every status, date and count comes from written rules.</span>
               </p>
             )}
             {s && <details style={{ marginTop: 6 }}><summary className="small">The phrases</summary><p className="small mono muted" style={{ marginTop: 6, lineHeight: 1.7 }}>{s.phrases.map((p) => `“${p}”`).join(' · ')}</p></details>}

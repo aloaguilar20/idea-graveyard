@@ -43,11 +43,14 @@ export async function checkSite(url: string, ctx: SourceContext): Promise<HttpSi
   const fromHost = hostOf(url);
   const toHost = hostOf(finalUrl);
   const html = await readSome(res).catch(() => '');
+  const title = /<title[^>]*>([^<]{1,300})<\/title>/i.exec(html)?.[1].replace(/\s+/g, ' ').trim() || undefined;
   return {
     ...base,
     responds: true,
     statusCode: res.status,
     finalUrl,
+    title,
+    requestedUrl: url,
     crossDomainRedirect: Boolean(fromHost && toHost && registrableDomain(fromHost) !== registrableDomain(toHost)),
     forSaleRedirect: Boolean(toHost && isDomainMarketplace(toHost)),
     parked: looksParked(html),

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-13T04:01:16.674Z",
+ "generatedAt": "2026-12-03T13:09:56.426Z",
  "cards": [
   {
    "slug": "biblicuentos",
@@ -216,6 +216,316 @@
      },
      {
       "date": "2026-11-09",
+      "source": "Idea Graveyard check",
+      "note": "No response: fetch failed"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "read-later",
+   "title": "Read-it-later apps",
+   "idea": "read-it-later app",
+   "line": "40 listed apps; the top two hold 61% of ratings",
+   "analyzedAt": "2026-12-02",
+   "stitch": [
+    "Show HN",
+    "GitHub",
+    "Wayback",
+    "DNS + HTTP",
+    "App Store",
+    "Reviews",
+    "Workers AI"
+   ],
+   "lifelines": [
+    {
+     "s": "g",
+     "from": "2012-12-01",
+     "to": "2024-08-11"
+    },
+    {
+     "s": "a",
+     "from": "2013-04-03",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "g",
+     "from": "2014-07-11",
+     "to": "2015-04-21"
+    },
+    {
+     "s": "a",
+     "from": "2015-01-15",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "g",
+     "from": "2016-09-19",
+     "to": "2018-11-25"
+    },
+    {
+     "s": "g",
+     "from": "2018-09-25",
+     "to": "2018-09-25"
+    },
+    {
+     "s": "a",
+     "from": "2019-04-07",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2020-02-06",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "g",
+     "from": "2020-07-28",
+     "to": "2022-05-21"
+    },
+    {
+     "s": "a",
+     "from": "2022-02-11",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2023-10-02",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2024-09-23",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2024-11-11",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2025-04-01",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2025-05-23",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2026-02-28",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2026-03-06",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2026-03-21",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2026-08-01",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2026-11-25",
+     "to": "2026-12-02"
+    }
+   ],
+   "certificate": {
+    "name": "pocket.sveder.com",
+    "status": "Closed",
+    "closure": {
+     "lastAlive": "2024-08-11",
+     "start": "2024-08-11",
+     "end": "2026-12-02"
+    },
+    "lastAlive": "2024-08-11",
+    "rows": [
+     {
+      "date": "2012-12-01",
+      "source": "Hacker News",
+      "note": "Show HN: Alternate Pocket (Read it Later) Reading List That Skips \"Article View\""
+     },
+     {
+      "date": "2024-08-11",
+      "source": "Wayback Machine",
+      "note": "Last live capture"
+     },
+     {
+      "date": "2026-12-02",
+      "source": "Idea Graveyard check",
+      "note": "Domain does not resolve (rcode 3)"
+     },
+     {
+      "date": "2026-12-02",
+      "source": "Idea Graveyard check",
+      "note": "No response: fetch failed"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "habit-tracker",
+   "title": "Habit tracker apps",
+   "idea": "habit tracker app",
+   "line": "40 listed apps; the top two hold 53% of ratings",
+   "analyzedAt": "2026-12-02",
+   "stitch": [
+    "Show HN",
+    "GitHub",
+    "Wayback",
+    "DNS + HTTP",
+    "App Store",
+    "Reviews",
+    "Workers AI"
+   ],
+   "lifelines": [
+    {
+     "s": "g",
+     "from": "2011-11-13",
+     "to": "2021-07-04"
+    },
+    {
+     "s": "a",
+     "from": "2012-03-02",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2012-06-06",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2014-11-08",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2015-02-20",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2015-02-20",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2015-03-02",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2017-03-11",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "g",
+     "from": "2017-11-17",
+     "to": "2023-11-28"
+    },
+    {
+     "s": "a",
+     "from": "2018-06-07",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "g",
+     "from": "2018-09-16",
+     "to": "2024-04-19"
+    },
+    {
+     "s": "g",
+     "from": "2019-03-17",
+     "to": "2019-03-17"
+    },
+    {
+     "s": "a",
+     "from": "2020-05-02",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "g",
+     "from": "2020-07-01",
+     "to": "2024-08-13"
+    },
+    {
+     "s": "a",
+     "from": "2020-07-19",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2020-10-11",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2020-12-24",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "a",
+     "from": "2022-04-02",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "g",
+     "from": "2023-02-20",
+     "to": "2026-11-24"
+    },
+    {
+     "s": "a",
+     "from": "2023-05-29",
+     "to": "2026-12-02"
+    },
+    {
+     "s": "g",
+     "from": "2023-08-05",
+     "to": "2026-07-20"
+    },
+    {
+     "s": "a",
+     "from": "2023-11-14",
+     "to": "2026-12-02"
+    }
+   ],
+   "certificate": {
+    "name": "routinetap.com",
+    "status": "Closed",
+    "closure": {
+     "lastAlive": "2021-07-04",
+     "start": "2021-07-04",
+     "end": "2026-12-02"
+    },
+    "lastAlive": "2021-07-04",
+    "rows": [
+     {
+      "date": "2011-11-13",
+      "source": "Hacker News",
+      "note": "Show HN: Routinetap, my weekend project to track daily habits"
+     },
+     {
+      "date": "2021-07-04",
+      "source": "Wayback Machine",
+      "note": "Last live capture"
+     },
+     {
+      "date": "2026-12-02",
+      "source": "Idea Graveyard check",
+      "note": "Domain does not resolve (rcode 3)"
+     },
+     {
+      "date": "2026-12-02",
       "source": "Idea Graveyard check",
       "note": "No response: fetch failed"
      }

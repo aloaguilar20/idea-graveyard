@@ -42,11 +42,14 @@ async function call(name: string, args: Record<string, unknown>, expectError = f
 }
 
 await call('list_cases', {});
-await call('get_case', { case: 'bible-stories-kids' });
-await call('compare_apps', { case: 'bible-stories-kids', limit: 5 });
-await call('trait_quotes', { case: 'bible-stories-kids', trait: 'devotional' });
-await call('complaints', { case: 'bible-stories-kids', theme: 'paywall' });
-await call('market_brief', { case: 'bible-stories-kids' });
+await call('get_case', { case: 'biblicuentos' });
+await call('get_peers', { case: 'ai-bedtime-stories', status: 'gone', limit: 5 });
+await call('get_peers', { case: 'biblicuentos' });
+await call('get_growth', { case: 'biblicuentos' });
+await call('compare_apps', { case: 'biblicuentos', limit: 5 });
+await call('trait_quotes', { case: 'biblicuentos', trait: 'devotional' });
+await call('complaints', { case: 'biblicuentos', theme: 'paywall' });
+await call('market_brief', { case: 'biblicuentos' });
 await call('search_app_store', { phrase: 'biblia para niños', store: 'mx', limit: 5 });
 await call('get_app', { app_id: 705286113, stores: ['us', 'mx'] });
 await call('get_reviews', { app_id: 705286113, store: 'us', pages: 2, max_stars: 3, contains: 'pay' });

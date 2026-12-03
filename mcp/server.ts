@@ -3,7 +3,9 @@
  * Idea Graveyard MCP server (stdio). The coding agent (Kiro, Claude Code, Claude Desktop) brings the
  * model and the user's subscription; this server only brings dated, cited market facts.
  * Author: Alonso Aguilar (https://github.com/aloaguilar20). MIT license.
- * Sources: saved cases, iTunes Search/lookup/reviews/charts (allowed, cached 7 days, paced).
+ * Sources: saved cases; live tools read iTunes Search/lookup/reviews/charts (allowed, cached 7 days, paced).
+ * dig also reads Show HN, GitHub, Wayback, DNS/HTTP, the product's site, and with keys YouTube,
+ * Podcast Index and Google Ads Transparency.
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -11,13 +13,13 @@ import { z } from 'zod';
 import { answer, fail } from './facts';
 import { digStatus, startDig } from './jobs';
 import { loadEnv, makeContext } from './runtime';
-import { briefTool, compareTool, complaintsTool, getCaseTool, listCasesTool, traitQuotesTool } from './tools-case';
+import { briefTool, compareTool, complaintsTool, getCaseTool, growthTool, listCasesTool, peersTool, traitQuotesTool } from './tools-case';
 import { getAppTool, getChartTool, getReviewsTool, searchStoreTool } from './tools-live';
 
-const server = new McpServer({ name: 'idea-graveyard', version: '0.1.0' });
+const server = new McpServer({ name: 'idea-graveyard', version: '0.2.0' });
 const ctx = () => makeContext(loadEnv());
 const store = z.string().regex(/^[a-z]{2}$/).default('us').describe('Two-letter App Store country, e.g. us, mx, es, br');
-const caseSlug = z.string().regex(/^[a-z0-9-]{1,60}$/).describe('Case slug from list_cases, e.g. "bible-stories-kids"');
+const caseSlug = z.string().regex(/^[a-z0-9-]{1,60}$/).describe('Case slug from list_cases, e.g. "biblicuentos"');
 const readOnly = { readOnlyHint: true, openWorldHint: false } as const;
 const research = { readOnlyHint: true, openWorldHint: true } as const;
 
@@ -34,8 +36,20 @@ server.registerTool('list_cases', { title: 'List saved market cases', descriptio
 
 server.registerTool(
   'get_case',
-  { title: 'Read a market case', description: 'Headline, App Store niche, your product (if a deck or page was given), suggested moves with their evidence, gaps and edges against the most-rated apps.', inputSchema: { case: caseSlug }, annotations: readOnly },
+  { title: 'Read a market case', description: 'Headline, App Store niche, your product (from your site, deck or page: promise, audience, plans, platforms), the competitors you named and the apps they matched, suggested moves with their evidence, gaps and edges against the most-rated apps, traits the living products share (playbook, with the products behind each), and YouTube channels that cover the top apps.', inputSchema: { case: caseSlug }, annotations: readOnly },
   safe(({ case: c }) => answer(getCaseTool(c))),
+);
+
+server.registerTool(
+  'get_peers',
+  { title: 'Who tried this before, and what happened', description: 'The graveyard: each product with the same idea, its status (active, inactive, closed, unknown), the rule that decided it and the dated evidence behind it (Wayback captures, GitHub, Show HN, DNS/HTTP checks, App Store versions), the closure date range, the last live capture, and similar ideas launched later. Filter by status ("gone" = closed or inactive).', inputSchema: { case: caseSlug, status: z.enum(['active', 'inactive', 'closed', 'acquired', 'unknown', 'gone']).optional(), include_other_ideas: z.boolean().default(false).describe('Also list adjacent and unrelated products found by the search'), limit: z.number().int().min(1).max(100).default(25) }, annotations: readOnly },
+  safe(({ case: c, status, include_other_ideas, limit }) => answer(peersTool(c, { status, all: include_other_ideas, limit }))),
+);
+
+server.registerTool(
+  'get_growth',
+  { title: 'How the top products grow', description: 'Pace per top product (written App Store reviews for apps, Hacker News stories linking to the site for web products; last 3 months against the 6 before), and the dated promotion signals seen near it: ad tags on their sites and since when, campaign pages, Google Ads, YouTube videos and creators, podcast episodes. Observed habits, not causes.', inputSchema: { case: caseSlug }, annotations: readOnly },
+  safe(({ case: c }) => answer(growthTool(c))),
 );
 
 server.registerTool(
@@ -88,9 +102,9 @@ server.registerTool(
 
 server.registerTool(
   'dig',
-  { title: 'Run a new market analysis', description: 'Starts a full analysis (3 to 7 minutes) and returns a job id; poll dig_status. Optional pitch deck (PDF, PPTX, DOCX path on this machine) to compare your product. The case is saved locally, never published.', inputSchema: { idea: z.string().min(3).max(200), case: caseSlug, deck_path: z.string().max(500).optional(), apps: z.boolean().default(true), terms: z.array(z.string().min(2).max(60)).max(6).optional() }, annotations: research },
-  safe(({ idea, case: c, deck_path, apps, terms }) => {
-    const job = startDig({ idea, slug: c, deckPath: deck_path, apps, terms });
+  { title: 'Run a new market analysis', description: 'Starts a full analysis and returns a job id; poll dig_status. 3 to 7 minutes; growth signals add 3 to 6 more. To compare your product, give its site (url) and/or a pitch deck (PDF, PPTX, DOCX path on this machine). Competitors you name (a site such as cursor.com, or a name) are always counted; with apps: false, give developer tools and web products their sites. The case is saved locally, never published.', inputSchema: { idea: z.string().min(3).max(200).describe('What it is, the way users search for it; no brand names'), case: caseSlug, url: z.string().url().max(300).optional().describe("Your product's site"), deck_path: z.string().max(500).optional(), competitors: z.array(z.string().min(2).max(60)).max(5).optional().describe('Competitor names you already know'), stores: z.array(z.string().regex(/^[a-z]{2}$/)).max(6).optional().describe('App Store countries; default us, mx, es, br'), apps: z.boolean().default(true), growth: z.boolean().default(true).describe('How the top products grow: review pace (apps) or Hacker News links per month (sites), plus dated ad tags; YouTube, podcasts and Google Ads need keys in .env'), terms: z.array(z.string().min(2).max(60)).max(6).optional() }, annotations: research },
+  safe(({ idea, case: c, url, deck_path, competitors, stores, apps, growth, terms }) => {
+    const job = startDig({ idea, slug: c, url, deckPath: deck_path, competitors, stores, apps, growth, terms });
     return answer({ summary: `Started. Poll dig_status("${job}") every 30 to 60 seconds.`, facts: [{ id: `job:${job}`, source: 'Idea Graveyard', date: new Date().toISOString().slice(0, 10), job }] });
   }),
 );

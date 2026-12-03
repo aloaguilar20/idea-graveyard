@@ -8,7 +8,7 @@ Revisa lo que Idea Graveyard entregó para "Bible stories for kids" (con el pitc
 - **Opiniones** marcadas con 🔮.
 
 Datos crudos:
-- `public/demo/bible-stories-kids.json` (la misma corrida, hecha desde la CLI).
+- `public/demo/bible-stories-kids.json` (la misma corrida, hecha desde la CLI). Removed on Nov 13, 2026 in favor of `public/demo/biblicuentos.json`; the reviewed run is in git history (commit 32652348).
 - Scripts en `/tmp/niche-*.mjs` (no versionados).
 
 ---

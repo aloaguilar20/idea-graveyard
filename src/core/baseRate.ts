@@ -6,7 +6,7 @@ export const MIN_KNOWN_FOR_RATE = 8;
 /** A median of 1 or 2 lifespans is an anecdote, not a pattern (live run: "14.9 years (1 case)"). */
 export const MIN_LIFESPAN_SAMPLE = 3;
 
-export type ExclusionReason = 'unknown_status' | 'user_product' | 'not_same_idea' | 'app_search_only';
+export type ExclusionReason = 'unknown_status' | 'user_product' | 'not_same_idea' | 'app_search_only' | 'ai_suggested';
 
 export interface BaseRate {
   /** Peers with a known status included in the rate. */
@@ -26,6 +26,8 @@ export function exclusionReason(p: Peer): ExclusionReason | null {
   if (p.isUserProduct) return 'user_product';
   if (p.appSearchOnly) return 'app_search_only';
   if (p.relevance && p.relevance !== 'same_idea') return 'not_same_idea';
+  // A product the AI chose to name could tilt the rate (it may know the dead better than the living).
+  if (p.suggestedByAi) return 'ai_suggested';
   if (p.claim.status === 'unknown') return 'unknown_status';
   return null;
 }
@@ -38,7 +40,7 @@ function median(values: number[]): number | null {
 }
 
 export function computeBaseRate(peers: readonly Peer[]): BaseRate {
-  const excluded: Record<ExclusionReason, number> = { unknown_status: 0, user_product: 0, not_same_idea: 0, app_search_only: 0 };
+  const excluded: Record<ExclusionReason, number> = { unknown_status: 0, user_product: 0, not_same_idea: 0, app_search_only: 0, ai_suggested: 0 };
   const counts = { active: 0, inactive: 0, closed: 0, acquired: 0 };
   const lifespans: number[] = [];
   for (const p of peers) {
@@ -89,6 +91,7 @@ export function describeExclusions(r: BaseRate): string | null {
   const parts: string[] = [];
   if (r.excluded.unknown_status) parts.push(`${r.excluded.unknown_status} with unknown status`);
   if (r.excluded.not_same_idea) parts.push(`${r.excluded.not_same_idea} not the same idea`);
+  if (r.excluded.ai_suggested) parts.push(`${r.excluded.ai_suggested} named by the AI as known attempts (shown, not counted)`);
   if (r.excluded.app_search_only) parts.push(`${r.excluded.app_search_only} found only through App Store search, which lists live apps only`);
   if (r.excluded.user_product) parts.push('your product');
   return parts.length ? `Not counted: ${parts.join(', ')}.` : null;

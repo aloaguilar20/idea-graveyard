@@ -12,11 +12,11 @@ Status is decided by deterministic code in `src/core/status.ts`, never by an LLM
 
 | Status | Rule |
 |---|---|
-| `closed` | Linked shutdown announcement, OR domain does not resolve / refuses connections today AND last 200 capture in Wayback is older than 90 days |
+| `closed` | Linked shutdown announcement (including a redirect to a page that names the product and announces its end, e.g. atom.io → github.blog "Sunsetting Atom"), OR domain does not resolve / refuses connections today AND last 200 capture in Wayback is older than 90 days |
 | `inactive` | Site responds today BUT repo archived, OR last commit > 24 months, OR no Wayback content change in > 24 months, OR parked domain |
 | `active` | Site responds today (same-domain redirects followed) AND a commit or Wayback content change in the last 12 months |
-| `acquired` | Linked acquisition announcement (phase 2) |
-| `unknown` | Anything else, including cross-domain redirects |
+| `acquired` | Linked acquisition announcement: only for a site that redirects to another domain today, with the first Hacker News headline that says the product was bought by the company it now redirects to (`src/core/announcements.ts`) |
+| `unknown` | Anything else, including other cross-domain redirects (the explanation names the target domain) |
 
 A 403 or bot challenge counts as "responds". Our own HTTP/DNS checks are evidence, dated, with source "Idea Graveyard check".
 
@@ -44,5 +44,10 @@ Tests must import production code from `src/core/`. A test that only exercises h
 Planned (see `docs/ROADMAP.md`): a tone check on `src/ui/**` (task 1.20). There is intentionally no `Stop` hook.
 
 ## AI output
+
+- **Field card (R1.2)** (`src/ai/field.ts`): before a dig the AI proposes what the product is, the kinds of alternatives and up to 6 search terms; the code counts each term on Show HN and drops terms with no posts. Applied without asking the user, shown as 🔮, saved in the case.
+- **Known attempts** (`src/ai/field.ts`, `src/core/fieldTerms.ts`): the AI may name products it knows tried the idea, living or closed. The code checks each one with the same status rules; they are shown with their evidence and excluded from the rate (`ai_suggested`), because the AI chose them (`tests/pbt/alternative.pbt.test.ts`).
+- **Terms** (`src/core/fieldTerms.ts`): a proposed term with no Show HN posts is dropped; one with more than 1,000 is dropped when 3 useful ones remain; out-of-range terms get one more AI call for replacements.
+- **Two readings per product** (`src/ai/relevance.ts`): same idea (base rate, cohort, graveyard) and alternative a buyer weighs (Where you stand only). The alternative label never changes the rate, the cohort or the plan (`tests/pbt/alternative.pbt.test.ts`).
 
 The LLM may extract (message, audience) and phrase text. It never decides status, dates, counts, gaps or playbook order. Its output goes through the same evidence types; anything without direct evidence is an `Opinion` marked 🔮.

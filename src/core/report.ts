@@ -12,6 +12,7 @@ import { buildVoice, complaintMoves, type ReviewSample, type Voice } from './com
 import { exclusionReason, MIN_KNOWN_FOR_RATE, type BaseRate, type ExclusionReason } from './baseRate';
 import { buildBenchmark, type Benchmark, type BenchPrice, type Move } from './benchmark';
 import { growthMoves } from './growthMoves';
+import { buildWebCompare, webMoves, type WebCompare } from './webCompare';
 import type { Coverage, SourceReport } from './coverage';
 import type { ListedApp, PageFacts, ProductProfile } from './facts';
 import type { PriceMention, PricingModel } from './prices';
@@ -38,6 +39,10 @@ export interface SavedAnalysis {
   /** Recent customer reviews of the top same-idea apps: counts read, low ones kept (app-niche Req 4). */
   reviews?: ReviewSample[];
   appSearch?: AppSearchSummary;
+  /** The field card the dig used (AI-proposed, 🔮), with the terms the code dropped and why. */
+  field?: { what?: string; buyer?: string; alternatives: string[]; terms: Array<{ term: string; era?: string; showHn?: number | null }>; dropped: Array<{ term: string; reason: string }>; known?: Array<{ name: string; site?: string }>; knownFound?: Array<{ name: string; via?: string; url?: string; peerId?: string; note?: string }>; by: 'ai' };
+  /** Competitors the user named, for the web search: where each was found (`peerId`), or why not. */
+  named?: Array<{ name: string; via?: 'site' | 'show_hn' | 'github'; url?: string; peerId?: string; note?: string }>;
   /** Apple's top charts for the niche's genres, on the analysis date. */
   charts?: Array<{ store: string; genreId: string; genreName?: string; list: string; date: string; url: string; ids: number[] }>;
   /** Growth signals (growth-signals): review pace per month and how the top apps promote themselves. */
@@ -87,6 +92,10 @@ export interface ReportPeer {
   matchedTerms: readonly string[];
   /** 🔮 when by === 'ai'. */
   relevance?: { value: Relevance; reason?: string; by: 'ai' | 'terms' };
+  /** 🔮 A buyer would weigh it instead (Where you stand); never in the base rate. */
+  alternative?: boolean;
+  /** 🔮 Named by the AI as a known attempt; shown with its evidence, not in the rate. */
+  suggestedByAi?: boolean;
   launch?: Peer['launch'];
   visibility?: Peer['visibility'];
   price?: { model: PricingModel; entry?: PriceMention; status: 'found' | 'free_only' | 'not_public'; sourceUrl?: string; byAi: boolean };
@@ -118,7 +127,7 @@ export interface Report {
    * Where every found product went. The parts always add up to `found` (property in tests):
    * shown = the cohort; the rest is why each other product is not counted.
    */
-  funnel: { found: number; shown: number; notSameIdea: number; unknownFate: number; appSearchOnly: number; yourProduct: number };
+  funnel: { found: number; shown: number; notSameIdea: number; unknownFate: number; appSearchOnly: number; yourProduct: number; aiSuggested: number };
   /**
    * "Seen alive for": launch → last live capture, in months, for closed and inactive sites in the cohort.
    * A lower bound of the real life (we don't know the exact closing day). Repos left out (R5.4 note).
@@ -133,8 +142,13 @@ export interface Report {
   /** What users of the top same-idea apps complain about (app-niche Req 4). */
   voice?: Voice;
   appSearch?: AppSearchSummary;
+  field?: SavedAnalysis['field'];
+  /** Competitors the user named for the web search (SavedAnalysis.named). */
+  named?: SavedAnalysis['named'];
   /** Your product next to the listed apps (prices, approach, charts, review pace). */
   compare?: Compare;
+  /** Where you stand, for web products (no App Store comparison). */
+  webCompare?: WebCompare;
   /** Review pace and promotion signals of the top apps. */
   growth?: Growth;
   /** What each stitched source contributed to this case, in the order they are used (the Frankenstein ribbon). */
@@ -191,6 +205,8 @@ export function buildReport(a: SavedAnalysis): Report {
       match: p.match,
       matchedTerms: p.matchedTerms,
       relevance: p.relevance ? { value: p.relevance, reason: p.relevanceReason, by: p.relevanceBy ?? 'ai' } : undefined,
+      alternative: p.alternative,
+      suggestedByAi: p.suggestedByAi,
       launch: p.launch,
       visibility: p.visibility,
       price: pr ? { model: pr.model, entry: pr.entry, status: pr.status, sourceUrl: pr.source?.url, byAi: pr.source?.by === 'ai' } : undefined,
@@ -238,7 +254,19 @@ export function buildReport(a: SavedAnalysis): Report {
     ? buildVoice({ apps: (appNiche?.apps ?? []).map((x) => ({ id: Number(x.id.replace(/^app:/, '')), name: x.name, rating: x.rating, ratings: x.ratings })), samples: a.reviews })
     : undefined;
   const youLabel = up ? (up.label === 'your pitch deck' ? 'Your deck' : up.label === 'your page' ? 'Your page' : 'What you told us') : '';
-  const growth = buildGrowth({ velocity: a.velocity ?? [], signals: a.marketing ?? [], apps: a.apps ?? {}, coverage: a.growthCoverage ?? [], today: a.coverage.analyzedAt });
+  const sites = Object.fromEntries(a.peers.filter((p) => p.kind !== 'app').map((p) => [p.id, { name: p.name, url: p.url, launchedAt: p.launchedAt }]));
+  const growth = buildGrowth({ velocity: a.velocity ?? [], signals: a.marketing ?? [], apps: a.apps ?? {}, sites, coverage: a.growthCoverage ?? [], today: a.coverage.analyzedAt });
+  // Web products (no App Store comparison): your page next to the living same-idea products and alternatives.
+  const webCompare = appNiche
+      ? undefined
+      : buildWebCompare({
+          peers: a.peers
+            .filter((p) => p.kind === 'site' && p.claim.status === 'active' && !p.isUserProduct && (p.relevance === undefined || p.relevance === 'same_idea' || p.alternative))
+            .map((p) => ({ id: p.id, name: p.name, url: p.url, kind: p.relevance === undefined || p.relevance === 'same_idea' ? ('same_idea' as const) : ('alternative' as const), named: (a.named ?? []).some((n) => n.peerId === p.id), facts: facts[p.id], price: prices[p.id] ? { entry: prices[p.id].entry, model: prices[p.id].model, url: prices[p.id].source?.url } : undefined })),
+          you: up && !up.app ? { url: up.url, facts: up.facts, price: up.price ? { entry: up.price.entry, model: up.price.model, url: up.price.source?.url } : undefined } : undefined,
+        });
+  const fromWeb = webCompare ? webMoves(webCompare).filter((m) => !benchmark.moves.some((x) => x.id === m.id.replace(/^web_/, ''))) : [];
+  if (fromWeb.length) benchmark.moves = [...fromWeb, ...benchmark.moves];
   if (voice || growth) {
     const order = { this_week: 0, next: 1, stop: 2 } as const;
     const fromVoice = voice ? complaintMoves(voice, up ? { label: youLabel, traits: up.traits } : undefined) : [];
@@ -257,6 +285,10 @@ export function buildReport(a: SavedAnalysis): Report {
   if (a.baseRate.excluded.app_search_only > 0) {
     notes.push('Apps found only through App Store search are left out of the rate: the App Store lists live apps only.');
   }
+  // Competitors named for the web search: always counted, so they are not a random sample of the market.
+  const namedFound = (a.named ?? []).filter((n) => n.peerId);
+  if (namedFound.length) notes.push(`${namedFound.length} ${namedFound.length === 1 ? 'product was' : 'products were'} added because you named ${namedFound.length === 1 ? 'it' : 'them'} (${namedFound.map((n) => n.name).join(', ')}); they count like the rest, so the rate also reflects who you chose to name.`);
+  for (const n of (a.named ?? []).filter((x) => !x.peerId)) notes.push(`You named “${n.name}”, but it was not added: ${n.note ?? 'it is not a product site we can check'}.`);
 
   // Rejected AI facts are a sign the quote check works, not a source failure.
   const aiNotes = (a.ai?.errors ?? []).filter(Boolean);
@@ -296,13 +328,14 @@ export function buildReport(a: SavedAnalysis): Report {
       })(),
     },
     funnel: (() => {
-      const f = { found: a.peers.length, shown: 0, notSameIdea: 0, unknownFate: 0, appSearchOnly: 0, yourProduct: 0 };
+      const f = { found: a.peers.length, shown: 0, notSameIdea: 0, unknownFate: 0, appSearchOnly: 0, yourProduct: 0, aiSuggested: 0 };
       for (const p of a.peers) {
         const r = exclusionReason(p);
         if (r === null) f.shown++;
         else if (r === 'not_same_idea') f.notSameIdea++;
         else if (r === 'unknown_status') f.unknownFate++;
         else if (r === 'app_search_only') f.appSearchOnly++;
+        else if (r === 'ai_suggested') f.aiSuggested++;
         else f.yourProduct++;
       }
       return f;
@@ -338,6 +371,8 @@ export function buildReport(a: SavedAnalysis): Report {
     appNiche,
     voice,
     appSearch: a.appSearch,
+    named: a.named,
+    field: a.field,
     stitch: (() => {
       const failed = (id: string) => sources.some((x) => x.source === id && x.state === 'failed');
       const sum = (k: 'showHnTotal' | 'githubTotal') => a.terms.reduce((n, t) => n + (t[k] ?? 0), 0);
@@ -368,6 +403,7 @@ export function buildReport(a: SavedAnalysis): Report {
           you: up ? { label: up.label ?? 'your page', traits: up.traits, price: up.price, app: up.app, siteLanguages: up.profile?.languages.map((l) => l.value) } : undefined,
         })
       : undefined,
+    webCompare,
     coverage: {
       analyzedAt: a.coverage.analyzedAt,
       sources,

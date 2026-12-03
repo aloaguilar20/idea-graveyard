@@ -4,6 +4,7 @@ import { TRAIT_LABEL } from '../../core/appTraits';
 import { OWN_CHECK_URL, type Evidence } from '../../core/types';
 import { cleanQuote, displayName, fmtDate, months, priceText } from '../format';
 import { Candle, Count, Ext, Tomb } from './bits';
+import { epitaph, silence } from './story';
 
 const KIND_TEXT: Record<Evidence['kind'], string> = {
   snapshot: 'Captured by the Wayback Machine.',
@@ -52,8 +53,10 @@ export function Record({ report, peer, onClose, onOpen, onRemove }: { report: Re
   const later = peer.laterPeers.map((id) => byId.get(id)).filter((p): p is ReportPeer => Boolean(p));
   const app = isApp ? report.appNiche?.apps.find((x) => x.id === peer.id) : undefined;
   const row = isApp ? report.compare?.rows.find((x) => x.id === peer.id) : undefined;
-  const grow = isApp ? report.growth?.apps.find((x) => x.id === peer.id) : undefined;
+  const grow = report.growth?.apps.find((x) => x.id === peer.id);
   const kicker = gone ? (isApp ? 'Fading record' : 'Death certificate') : peer.status === 'active' ? 'Still standing' : peer.status === 'acquired' ? 'Passed on' : 'In the fog';
+  const ep = epitaph(peer);
+  const quiet = silence(peer, report.analyzedAt);
   const color = gone ? 'var(--ember)' : peer.status === 'active' ? 'var(--candle)' : 'var(--mist)';
 
   return (
@@ -73,6 +76,21 @@ export function Record({ report, peer, onClose, onOpen, onRemove }: { report: Re
           {gone && peer.closure && <>{peer.launchedAt ? `Seen alive for ${months(peer.launchedAt, peer.closure.lastAlive)} months · ` : ''}{isApp ? `last update ${fmtDate(peer.closure.lastAlive, 'month')}` : `closed between ${fmtDate(peer.closure.start, 'month')} and ${fmtDate(peer.closure.end, 'month')}`}</>}
           {peer.status === 'active' && peer.launchedAt && <>Running since {fmtDate(peer.launchedAt, 'month')}</>}
         </p>
+        {ep && (
+          <figure className="epitaph" aria-label={`Tombstone of ${displayName(peer)}${ep.years ? `, ${ep.years}` : ''}`}>
+            <div className="rip" aria-hidden="true">R.I.P.</div>
+            {ep.years && <div className="years">{ep.years}</div>}
+            {ep.words && <blockquote>“{ep.words}”</blockquote>}
+            {ep.words && ep.url && <figcaption className="src">Its last words: its own headline in the last capture we could read{ep.date ? `, ${fmtDate(ep.date)}` : ''}. <Ext href={ep.url}>Wayback ↗</Ext></figcaption>}
+          </figure>
+        )}
+        {quiet && (
+          <figure className="epitaph quiet" aria-label={`Still listed, no update since ${fmtDate(quiet.since, 'month')}`}>
+            <div className="rip" aria-hidden="true">Still listed</div>
+            <blockquote>{quiet.years} years without an update.</blockquote>
+            <figcaption className="src">Last version {fmtDate(quiet.since)}, from its App Store listing. Fading, not closed: the store still lists it.</figcaption>
+          </figure>
+        )}
         <p className="small" style={{ margin: '12px 0 16px', lineHeight: 1.5, padding: '10px 12px', borderRadius: 10, background: 'rgba(255,255,255,.03)', border: '1px solid var(--line)' }}>
           <span className="kicker" style={{ display: 'block', marginBottom: 3 }}>Rule applied</span>
           {peer.explanation}
@@ -127,6 +145,13 @@ export function Record({ report, peer, onClose, onOpen, onRemove }: { report: Re
             </ul>
             {grow && grow.signals.length > 0 && <p className="small muted" style={{ marginTop: 4 }}>{grow.signals.length} dated promotion {grow.signals.length === 1 ? 'signal' : 'signals'} in “How they grow”.</p>}
           </section>
+        )}
+        {!isApp && grow && report.growth?.unit === 'hn_links' && (
+          <p className="small muted">
+            Hacker News stories linking to it · <span className="mono">{grow.last3 ?? '—'}</span> in the last 3 months{grow.prev6 !== null ? <>, <span className="mono">{grow.prev6}</span> in the 6 before</> : null}
+            {grow.rising && <b className="candle"> · rising</b>}
+            {grow.signals.length > 0 ? ` · ${grow.signals.length} dated promotion ${grow.signals.length === 1 ? 'signal' : 'signals'} in “How they grow”` : ''}.
+          </p>
         )}
 
         {peer.facts?.promise && (

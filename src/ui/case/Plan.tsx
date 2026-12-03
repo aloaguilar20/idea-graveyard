@@ -200,7 +200,7 @@ export function Plan({ c, report, slug, plan, setPlan }: { c: Chapter; report: R
     read.active ? `the pages of ${read.active} products still running` : '',
     read.gone ? `the last captures of ${read.gone} that closed` : '',
     v ? `${v.read} App Store reviews of ${v.apps.length} same-idea apps` : '',
-    report.growth ? `the review pace and promotion signals of ${report.growth.counts.apps} top apps` : '',
+    report.growth ? (report.growth.unit === 'hn_links' ? `the Hacker News links and promotion signals of ${report.growth.counts.apps} top products` : `the review pace and promotion signals of ${report.growth.counts.apps} top apps`) : '',
   ].filter(Boolean);
   let n = 0;
   // The headline is the move; the count behind it opens the paragraph.

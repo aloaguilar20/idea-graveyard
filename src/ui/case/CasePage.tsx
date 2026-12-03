@@ -7,14 +7,23 @@ import { Plan, usePlan } from './Plan';
 import { Proof } from './Proof';
 import { Record } from './Record';
 import { Stand } from './Stand';
+import { StandWeb } from './StandWeb';
 import { Voice } from './Voice';
-import { chapters, defaultView, fieldRows, openMoves, type ChapterId, type View } from './story';
+import { chapters, defaultView, fieldRows, openMoves, teaser, type ChapterId, type View } from './story';
+import { CaseNav } from './bits';
 
 /**
  * A finished case as one story, top to bottom: the verdict over the field, then the evidence chapter by
  * chapter, ending in a plan the reader can work through. The bar keeps the chapters one click away.
  */
-export function CasePage({ report, slug, chapter, precomputed, removed, onRemove, onRestore }: { report: Report; slug: string; chapter?: ChapterId; precomputed: boolean; removed: string[]; onRemove: (id: string) => void; onRestore: (ids?: string[]) => void }) {
+/** A live case can measure how they grow after the dig (App.tsx); finished public cases cannot. */
+export interface GrowthOffer {
+  run: () => void;
+  progress?: { done: number; total: number; current?: string };
+  note?: string;
+}
+
+export function CasePage({ report, slug, chapter, precomputed, removed, onRemove, onRestore, growthOffer }: { report: Report; slug: string; chapter?: ChapterId; precomputed: boolean; removed: string[]; onRemove: (id: string) => void; onRestore: (ids?: string[]) => void; growthOffer?: GrowthOffer }) {
   const [view, setView] = useState<View>(() => defaultView(report));
   const [openId, setOpenId] = useState<string>();
   // The app under the pointer anywhere in the field: highlighted in every chart and in the 3D field at once.
@@ -23,6 +32,7 @@ export function CasePage({ report, slug, chapter, precomputed, removed, onRemove
   const [at, setAt] = useState<ChapterId>('verdict');
   const [plan, setPlan] = usePlan(slug);
   const list = useMemo(() => chapters(report), [report]);
+  const nav = useMemo(() => ({ slug, list, teaser: (c: (typeof list)[number]) => teaser(report, c.id, c.question) }), [slug, list, report]);
   const rows = useMemo(() => fieldRows(report, view), [report, view]);
   const peer = openId ? report.peers.find((p) => p.id === openId) : undefined;
   const by = (id: ChapterId) => list.find((c) => c.id === id);
@@ -81,13 +91,16 @@ export function CasePage({ report, slug, chapter, precomputed, removed, onRemove
         </div>
       </header>
       <main>
+        <CaseNav.Provider value={nav}>
         <Verdict report={report} slug={slug} view={view} setView={setView} rows={rows} focusId={hot ?? openId} onOpen={open} />
         <Field c={by('field')!} report={report} view={view} setView={setView} rows={rows} focusId={openId} onOpen={open} hot={hot} onHot={setHot} />
-        {by('stand') && <Stand c={by('stand')!} report={report} hot={hot} onHot={setHot} onOpen={open} />}
+        {by('stand') && (report.compare ? <Stand c={by('stand')!} report={report} hot={hot} onHot={setHot} onOpen={open} /> : report.webCompare && <StandWeb c={by('stand')!} report={report} hot={hot} onHot={setHot} onOpen={open} />)}
         {report.voice && by('voice') && <Voice c={by('voice')!} report={report} slug={slug} hot={hot} onHot={setHot} onOpen={open} />}
         {report.growth && by('grow') && <Grow c={by('grow')!} report={report} hot={hot} onHot={setHot} onOpen={open} />}
+        {!report.growth && growthOffer && <GrowthOfferCard report={report} offer={growthOffer} />}
         <Plan c={by('plan')!} report={report} slug={slug} plan={plan} setPlan={setPlan} />
         <Proof c={by('proof')!} report={report} removed={removed.length} precomputed={precomputed} onRestore={() => onRestore()} />
+        </CaseNav.Provider>
         <footer className="foot wrap">Every status is backed by a dated source. We describe what happened; we don't predict. <a href="#/">Dig another idea ▸</a></footer>
       </main>
       {peer && <Record report={report} peer={peer} onClose={close} onOpen={open} onRemove={remove} />}
@@ -98,5 +111,30 @@ export function CasePage({ report, slug, chapter, precomputed, removed, onRemove
         </div>
       )}
     </div>
+  );
+}
+
+/** In place of "How they grow" on a live case: what measuring adds, how long it takes, and its progress. */
+function GrowthOfferCard({ report, offer }: { report: Report; offer: GrowthOffer }) {
+  const apps = Boolean(report.appSearch);
+  const p = offer.progress;
+  return (
+    <section className="wrap" style={{ margin: '48px auto' }} aria-labelledby="grow-offer">
+      <div className="card">
+        <div className="kicker">How they grow · not measured yet</div>
+        <h2 id="grow-offer" className="h-card" style={{ marginTop: 6 }}>See how the {apps ? 'top apps' : 'top products'} get found</h2>
+        <p className="muted" style={{ lineHeight: 1.55, maxWidth: 680 }}>
+          {apps ? 'Written App Store reviews per month' : 'Hacker News stories linking to each site per month'}, with the ad tags and campaign pages we can date on their sites. About 3 to 6 minutes; keep this tab open. It adds a chapter and may add moves to your plan.
+        </p>
+        {p ? (
+          <p className="small" role="status" style={{ marginTop: 10 }}>
+            Measuring{p.total ? ` ${Math.min(p.done + 1, p.total)} of ${p.total}` : ''}{p.current ? `: ${p.current}` : ''}…
+          </p>
+        ) : (
+          <button className="btn primary" type="button" style={{ marginTop: 10 }} onClick={offer.run}>Measure how they grow ▸</button>
+        )}
+        {offer.note && <p className="small candle" role="status" style={{ marginTop: 10 }}>{offer.note}</p>}
+      </div>
+    </section>
   );
 }

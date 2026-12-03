@@ -18,12 +18,20 @@ const KIND: Record<MarketingSignal['kind'], { label: string; mark: string; cls: 
 };
 const SOURCE_LABEL: Record<Growth['coverage'][number]['source'], string> = {
   review_pace: 'Review pace (App Store RSS)',
+  hn_links: 'Hacker News links (Algolia HN search)',
   ad_tags: 'Ad tags (developer sites)',
   wayback_paths: 'Campaign pages (Wayback)',
   google_ads: 'Google Ads (BigQuery, EEA)',
   youtube: 'YouTube',
   podcast_index: 'Podcast Index',
 };
+
+/** What the bars count: App Store reviews for apps, Hacker News stories linking to the site for web products. */
+const WORDS = {
+  reviews: { item: 'app', items: 'apps', one: 'written review', many: 'written reviews', short: 'reviews', rising: 'rising in written reviews', gaining: 'gaining reviews faster than before', head: (store: string) => `The top apps · ${store.toUpperCase()} store, 24 months`, choose: 'Choose an app to see when it gained reviews, and how it gets found.', lede: 'When each one gained written reviews, with every promotion signal we could date pinned to its month. Seen together is not cause: the moves that come from this are tests, not recipes.', na: 'older than the feed shows', none: 'No review data.', col: 'App', quiet: 'No written reviews and no promotion seen in these 24 months' },
+  hn_links: { item: 'product', items: 'products', one: 'Hacker News story linking to it', many: 'Hacker News stories linking to it', short: 'stories', rising: 'linked more often on Hacker News', gaining: 'linked on Hacker News more often than before', head: () => 'The top products · Hacker News, 24 months', choose: 'Choose a product to see when Hacker News linked to it, and how it gets found.', lede: 'Hacker News stories that link to each site, per month, with every promotion signal we could date pinned to its month. Attention on HN is not users or revenue, and seen together is not cause.', na: 'not covered', none: 'No Hacker News data.', col: 'Product', quiet: 'No Hacker News links and no promotion seen in these 24 months' },
+} as const;
+type Words = (typeof WORDS)[keyof typeof WORDS];
 
 /** Strongest first: what they pay for, what they run themselves, then what others say, by reach. */
 const weight = (s: MarketingSignal) =>
@@ -53,15 +61,15 @@ function Signal({ s }: { s: MarketingSignal }) {
 }
 
 /** 24 monthly bars with every dated signal pinned to its month: pace and promotion on one time axis. */
-function Pace({ row, months }: { row: Row; months: string[] }) {
-  if (!row.counts.length) return <span className="muted small">No review data.</span>;
+function Pace({ row, months, w }: { row: Row; months: string[]; w: Words }) {
+  if (!row.counts.length) return <span className="muted small">{w.none}</span>;
   const max = Math.max(1, ...row.counts.map((c) => c ?? 0));
   const idx = (iso?: string) => (iso ? months.indexOf(iso.slice(0, 7)) : -1);
   const pinned = row.signals.map((s) => ({ s, i: idx(s.date) })).filter((x) => x.i >= 0);
   const earlier = row.signals.filter((s) => s.date && s.date.slice(0, 7) < months[0]).length;
   const byMonth = new Map<number, MarketingSignal[]>();
   for (const p of pinned) byMonth.set(p.i, [...(byMonth.get(p.i) ?? []), p.s]);
-  const summary = `${row.name}: peak ${max} written reviews in a month${row.last3 !== null ? `, ${row.last3} in the last 3 full months` : ''}${row.prev6 !== null ? ` and ${row.prev6} in the 6 before` : ''}. ${pinned.length} dated promotion signals in this period.`;
+  const summary = `${row.name}: peak ${max} ${w.many} in a month${row.last3 !== null ? `, ${row.last3} in the last 3 full months` : ''}${row.prev6 !== null ? ` and ${row.prev6} in the 6 before` : ''}. ${pinned.length} dated promotion signals in this period.`;
   return (
     <div>
       <div className="pace" role="img" aria-label={summary}>
@@ -74,8 +82,8 @@ function Pace({ row, months }: { row: Row; months: string[] }) {
         <div className="pace-bars">
           {months.map((m, i) => {
             const c = row.counts[i];
-            if (c === null || c === undefined) return <i key={m} className="na" title={`${m}: older than the feed shows`} />;
-            return <i key={m} className={`${row.rising ? 'rise' : ''}${i === months.length - 1 ? ' now' : ''}`} style={{ height: `${Math.max(c ? 4 : 1, (100 * c) / max)}%`, opacity: c ? undefined : 0.3 }} title={`${m}: ${c} written ${c === 1 ? 'review' : 'reviews'}${i === months.length - 1 ? ' (month in progress)' : ''}`} />;
+            if (c === null || c === undefined) return <i key={m} className="na" title={`${m}: ${w.na}`} />;
+            return <i key={m} className={`${row.rising ? 'rise' : ''}${i === months.length - 1 ? ' now' : ''}`} style={{ height: `${Math.max(c ? 4 : 1, (100 * c) / max)}%`, opacity: c ? undefined : 0.3 }} title={`${m}: ${c} ${c === 1 ? w.one : w.many}${i === months.length - 1 ? ' (month in progress)' : ''}`} />;
           })}
         </div>
       </div>
@@ -138,10 +146,11 @@ const quiet = (r: Row) => r.signals.length === 0 && r.counts.every((c) => !c);
 
 export function Grow({ c, report, hot, onHot, onOpen }: { c: Chapter; report: Report; hot?: string; onHot: (id?: string) => void; onOpen: (id: string) => void }) {
   const g = report.growth!;
+  const w: Words = WORDS[g.unit ?? 'reviews'];
   const n = g.counts;
   const checked = (src: Growth['coverage'][number]['source']) => g.coverage.some((x) => x.source === src && x.state === 'checked');
   const tiles = [
-    { n: n.rising, label: 'rising in written reviews', show: true, tone: 'candle' },
+    { n: n.rising, label: w.rising, show: true, tone: 'candle' },
     { n: n.withYoutube, label: 'on YouTube (own channel or mentions)', show: checked('youtube') },
     { n: n.withCreators ?? 0, label: 'covered by independent YouTube channels', show: checked('youtube') },
     { n: n.withPodcast, label: 'named in podcast episodes', show: checked('podcast_index') },
@@ -154,16 +163,16 @@ export function Grow({ c, report, hot, onHot, onOpen }: { c: Chapter; report: Re
   const sel = loud.find((r) => r.id === pick);
   const maxSignals = Math.max(1, ...loud.map((r) => r.signals.length));
   const selSignals = sel ? ordered(sel.signals) : [];
-  const h1 = n.rising ? `${n.rising} of the ${n.apps} top apps ${n.rising === 1 ? 'is' : 'are'} gaining reviews faster than before.` : `None of the ${n.apps} top apps is gaining reviews faster than before.`;
+  const h1 = n.rising ? `${n.rising} of the ${n.apps} top ${w.items} ${n.rising === 1 ? 'is' : 'are'} ${w.gaining}.` : `None of the ${n.apps} top ${w.items} is ${w.gaining}.`;
   return (
-    <ChapterSection c={c} tone="paper" title={h1} lede="When each one gained written reviews, with every promotion signal we could date pinned to its month. Seen together is not cause: the moves that come from this are tests, not recipes.">
-      <KeyStrip label="How many of the top apps show each habit" items={tiles.map((t) => ({ value: t.n, of: n.apps, label: t.label, tone: t.n ? ('candle' as const) : ('mist' as const) }))} />
+    <ChapterSection c={c} tone="paper" title={h1} lede={w.lede}>
+      <KeyStrip label={`How many of the top ${w.items} show each habit`} items={tiles.map((t) => ({ value: t.n, of: n.apps, label: t.label, tone: t.n ? ('candle' as const) : ('mist' as const) }))} />
       <div className="master">
         <Reveal>
           <div className="card">
-            <div className="kicker">The top apps · {g.store.toUpperCase()} store, 24 months</div>
-            <div className="h-card">Choose an app to see when it gained reviews, and how it gets found.</div>
-            <div className="list-head" aria-hidden="true"><span /><span>App</span><span>Promotion seen</span><span>Last 3 mo</span></div>
+            <div className="kicker">{w.head(g.store)}</div>
+            <div className="h-card">{w.choose}</div>
+            <div className="list-head" aria-hidden="true"><span /><span>{w.col}</span><span>Promotion seen</span><span>Last 3 mo</span></div>
             {loud.map((r, i) => (
               <PickRow
                 key={r.id}
@@ -173,22 +182,22 @@ export function Grow({ c, report, hot, onHot, onOpen }: { c: Chapter; report: Re
                 bar={r.signals.length / maxSignals}
                 tone={r.rising ? 'var(--candle)' : 'var(--stone)'}
                 value={r.last3 ?? '—'}
-                valueSub={r.prev6 !== null ? `vs ${r.prev6} before` : 'reviews'}
+                valueSub={r.prev6 !== null ? `vs ${r.prev6} before` : w.short}
                 selected={r.id === pick}
                 hot={r.id === hot}
                 onHover={(on) => onHot(on ? r.id : undefined)}
                 onClick={() => setPick(r.id)}
-                label={`${r.name}: ${r.signals.length} promotion signals, ${r.last3 ?? 0} written reviews in the last 3 months. Show its pace.`}
+                label={`${r.name}: ${r.signals.length} promotion signals, ${r.last3 ?? 0} ${w.many} in the last 3 months. Show its pace.`}
               />
             ))}
-            {g.apps.some(quiet) && <p className="small muted" style={{ marginTop: 12 }}>No written reviews and no promotion seen in these 24 months: {g.apps.filter(quiet).map((r, i) => <span key={r.id}>{i > 0 && ', '}<button className="linklike" onClick={() => onOpen(r.id)}>{r.name}</button></span>)}.</p>}
+            {g.apps.some(quiet) && <p className="small muted" style={{ marginTop: 12 }}>{w.quiet}: {g.apps.filter(quiet).map((r, i) => <span key={r.id}>{i > 0 && ', '}<button className="linklike" onClick={() => onOpen(r.id)}>{r.name}</button></span>)}.</p>}
           </div>
         </Reveal>
         <Reveal delay={60}>
           {sel && (
-            <Detail kicker={sel.rising ? '↑ Rising in written reviews' : 'Written reviews per month'} title={<button className="linklike" style={{ color: 'inherit', textDecoration: 'none', fontFamily: 'inherit', fontSize: 'inherit' }} onClick={() => onOpen(sel.id)}>{sel.name} ▸</button>}>
-              <p className="small muted" style={{ marginBottom: 10 }}>{[sel.ratings ? `${sel.ratings.toLocaleString('en-US')} ratings` : null, sel.last3 !== null ? `${sel.last3} reviews in the last 3 months, ${sel.prev6 ?? 0} in the 6 before` : null].filter(Boolean).join(' · ')}</p>
-              <Pace row={sel} months={g.months} />
+            <Detail kicker={sel.rising ? `↑ ${w.rising[0].toUpperCase()}${w.rising.slice(1)}` : `${w.many[0].toUpperCase()}${w.many.slice(1)}, per month`} title={<button className="linklike" style={{ color: 'inherit', textDecoration: 'none', fontFamily: 'inherit', fontSize: 'inherit' }} onClick={() => onOpen(sel.id)}>{sel.name} ▸</button>}>
+              <p className="small muted" style={{ marginBottom: 10 }}>{[sel.ratings ? `${sel.ratings.toLocaleString('en-US')} ratings` : null, sel.last3 !== null ? `${sel.last3} ${w.short} in the last 3 months, ${sel.prev6 ?? 0} in the 6 before` : null].filter(Boolean).join(' · ')}</p>
+              <Pace row={sel} months={g.months} w={w} />
               <div className="row small muted" style={{ gap: '6px 14px', margin: '10px 0 4px' }} aria-hidden="true">
                 <span><span className="mk mk-yt">Y</span>YouTube</span>
                 <span><span className="mk mk-pod">P</span>podcast</span>
@@ -217,8 +226,8 @@ export function Grow({ c, report, hot, onHot, onOpen }: { c: Chapter; report: Re
             <summary>Monthly counts as a table, and the sources behind this chapter</summary>
             <div style={{ overflowX: 'auto', marginTop: 8 }}>
               <table className="small mono" style={{ borderCollapse: 'collapse' }}>
-                <caption className="sr-only">Written reviews per month, by app</caption>
-                <thead><tr><th scope="col" style={{ textAlign: 'left', padding: '2px 6px' }}>App</th>{g.months.map((m) => <th key={m} scope="col" style={{ padding: '2px 4px' }}>{m.slice(2)}</th>)}</tr></thead>
+                <caption className="sr-only">{`${w.many} per month, by ${w.item}`}</caption>
+                <thead><tr><th scope="col" style={{ textAlign: 'left', padding: '2px 6px' }}>{w.col}</th>{g.months.map((m) => <th key={m} scope="col" style={{ padding: '2px 4px' }}>{m.slice(2)}</th>)}</tr></thead>
                 <tbody>
                   {g.apps.filter((r) => r.counts.length).map((r) => (
                     <tr key={r.id}><th scope="row" style={{ textAlign: 'left', padding: '2px 6px', fontWeight: 400, whiteSpace: 'nowrap' }}>{r.name}</th>{r.counts.map((x, i) => <td key={i} style={{ padding: '2px 4px', textAlign: 'right' }}>{x === null ? '·' : x}</td>)}</tr>

@@ -5,4 +5,7 @@ export const DEMOS: ReadonlyArray<{ slug: string; title: string }> = [
   { slug: 'biblicuentos', title: 'Biblicuentos · Bible stories app for kids' },
   // An idea with a real graveyard: closed sites with their last captures (analyzed Nov 9, before growth signals existed).
   { slug: 'ai-bedtime-stories', title: 'AI bedtime stories for kids' },
+  // Dec 2: two ideas everyone has had, with growth signals: a read-it-later field and a crowded habit-tracker market.
+  { slug: 'read-later', title: 'Read-it-later apps' },
+  { slug: 'habit-tracker', title: 'Habit tracker apps' },
 ];

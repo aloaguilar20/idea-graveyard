@@ -5,7 +5,10 @@ import { appPhrases, proposeTerms } from './terms';
 
 describe('proposeTerms', () => {
   it('keeps specific two-word phrases first', () => {
-    expect(proposeTerms('AI bedtime stories for kids')).toEqual(['ai bedtime', 'bedtime stories', 'kids bedtime']);
+    expect(proposeTerms('AI bedtime stories for kids')).toEqual(['ai bedtime stories', 'ai bedtime', 'bedtime stories', 'kids bedtime']);
+  });
+  it('keeps a 3-word idea whole (regression: "AI code editor" became "ai code" and "code editor", Kiro dig, Nov 14)', () => {
+    expect(proposeTerms('AI code editor')[0]).toBe('ai code editor');
   });
   it('no single words when there are phrases (regression: "stories", "bible", "kids" all too broad, Nov 9)', () => {
     expect(proposeTerms('Bible stories for kids')).toEqual(['bible stories', 'kids bible']);
@@ -68,5 +71,27 @@ describe('groupCandidates', () => {
     const r = groupCandidates(many);
     expect(r.peers).toHaveLength(40);
     expect(r).toMatchObject({ found: 45, capped: true });
+  });
+  it('GitHub stars count like HN points, so a starred repo is not pushed out by small Show HN posts (regression: Kiro dig, Nov 14)', () => {
+    const posts = Array.from({ length: 45 }, (_, i) => c({ url: `https://p${i}.com`, date: '2024-01-01', points: 9 + (i % 5) }));
+    const starred = c({ source: 'github', url: 'https://github.com/continuedev/continue', date: '2023-05-01', repo: { fullName: 'continuedev/continue', url: 'https://github.com/continuedev/continue', archived: false, stars: 30000 } });
+    const r = groupCandidates([...posts, starred]);
+    expect(r.peers.map((p) => p.id)).toContain('repo:continuedev/continue');
+  });
+  it('every launch era keeps places, and GitHub-only repos fill at most half (regression: Kiro dig, Nov 16, 33 of 40 were 2025–26 repos)', () => {
+    const repo = (i: number) => c({ source: 'github', url: `https://github.com/agents/r${i}`, date: '2026-02-01', repo: { fullName: `agents/r${i}`, url: `https://github.com/agents/r${i}`, archived: false, stars: 50000 + i } });
+    const old = (i: number) => c({ url: `https://old${i}.com`, date: `201${4 + (i % 5)}-06-01`, points: 5 });
+    const r = groupCandidates([...Array.from({ length: 60 }, (_, i) => repo(i)), ...Array.from({ length: 10 }, (_, i) => old(i))]);
+    expect(r.peers).toHaveLength(30);
+    expect(r.peers.filter((p) => p.kind === 'repo')).toHaveLength(20);
+    expect(r.peers.filter((p) => p.id.startsWith('old'))).toHaveLength(10);
+  });
+  it('a competitor you named is never cut by the cap, and HN points beat age for the other places', () => {
+    const many = Array.from({ length: 45 }, (_, i) => c({ url: `https://p${i}.com`, date: `2014-01-${String((i % 28) + 1).padStart(2, '0')}` }));
+    const noticed = c({ url: 'https://noticed.dev', date: '2025-06-01', points: 400 });
+    const named = c({ source: 'named', url: 'https://cursor.com/', term: 'cursor.com', title: 'cursor.com', date: undefined });
+    const r = groupCandidates([...many, noticed, named]);
+    expect(r.peers[0].id).toBe('cursor.com');
+    expect(r.peers.map((p) => p.id)).toContain('noticed.dev');
   });
 });

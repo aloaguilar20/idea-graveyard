@@ -6,7 +6,12 @@
 import type { IsoDate } from './types';
 
 export interface VelocitySample {
+  /** 0 for a site. */
   appId: number;
+  /** Set for a site peer (its peer id); apps are keyed by `app:<appId>`. */
+  peerId?: string;
+  /** What is counted: written App Store reviews (default) or Hacker News stories linking to the site. */
+  unit?: 'reviews' | 'hn_links';
   store: string;
   /** "2026-03" → written reviews dated that month. */
   months: Record<string, number>;

@@ -10,6 +10,8 @@ describe('summarizePrices on real-world formats', () => {
     ['faithfulkids.app', 'Monthly $ 12.99 /mo or Yearly $ 97 /year. Start your 7-day free trial', 12.99, 'month', 'free_trial'],
     ['bedtimebiblekids.com', 'Weekly $3.99 a week · Annual $39.99 a year', 3.99, 'week', 'subscription'],
     ['openstatus.dev', 'Hobby $0/mo Starter $30/mo per user / month', 30, 'month', 'freemium'],
+    // A $0 plan beats trial words elsewhere on the page (regression: kiro.dev read as a free trial, Nov 14).
+    ['kiro.dev', 'If you upgrade to Pro, you get the rest of the month free, plus 500 trial credits to use within 12 months. KIRO FREE $0 per month 50 credits Open-weight models. You can upgrade to paid tiers ranging from Pro ($20/month), Pro+ ($40/month)', 20, 'month', 'freemium'],
     // Spanish periods, and other apps' prices said on the page to compare ("$40 y $70 al año" was taken as ours, Nov 11).
     ['biblicuentos.com', 'Mensual $4.99 al mes Prueba gratis por 7 días Anual $19.99 al año De por vida $49 un solo pago. Otras apps de historias bíblicas cobran entre $40 y $70 al año.', 4.99, 'month', 'free_trial'],
     ['trydreamtime.com', 'A year of stories for £10', 10, undefined, 'paid'],

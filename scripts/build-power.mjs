@@ -34,7 +34,7 @@ cpSync('power/plugin.json', resolve(out, 'plugin.json'));
 cpSync('power/skills', resolve(out, 'skills'), { recursive: true });
 
 // Only committed demos go in the power: private cases (gitignored) never leave this machine.
-const tracked = execFileSync('git', ['ls-files', 'public/demo'], { encoding: 'utf8' }).split('\n').filter((f) => /\/[a-z0-9-]+\.json$/.test(f) && !f.endsWith('.report.json'));
+const tracked = execFileSync('git', ['ls-files', 'public/demo'], { encoding: 'utf8' }).split('\n').filter((f) => /\/[a-z0-9-]+\.json$/.test(f) && !f.endsWith('.report.json') && !f.endsWith('/index.json'));
 for (const f of tracked) cpSync(f, resolve(out, 'server/cases', f.split('/').pop()));
 
 const server = { type: 'stdio', command: 'node', args: ['${PLUGIN_ROOT}/server/idea-graveyard-mcp.mjs'], ...(link ? { env: { IDEA_GRAVEYARD_HOME: root } } : {}) };

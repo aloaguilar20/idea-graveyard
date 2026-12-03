@@ -6,22 +6,26 @@
 import { classifyRelevance, type RelevanceVerdict } from '../ai/relevance';
 import { extractPageFacts, type RejectedQuote } from '../ai/facts';
 import { extractProfile } from '../ai/profile';
+import { checkKnown, proposeClosed, proposeField, refineTerms, type FieldCard } from '../ai/field';
+import { inRange } from '../core/fieldTerms';
+import { proposeTerms } from '../core/terms';
 import { detectTraits, type Traits } from '../core/appTraits';
 import { CostMeter } from '../ai/meter';
 import type { AiClient } from '../ai/client';
 import type { Candidate, PeerDraft } from '../core/discovery';
 import type { ListedApp, PageFacts, ProductProfile } from '../core/facts';
 import { summarizePrices } from '../core/prices';
-import { decideStatus } from '../core/status';
-import type { Peer, PeerSignals } from '../core/types';
+import { decideStatus, shutdownNotice } from '../core/status';
+import { acquisitionFromTitles, buyerNames } from '../core/announcements';
+import type { IsoDate, Peer, PeerSignals } from '../core/types';
 import { SourceError, type SourceContext } from '../sources/context';
 import { searchGithubRepos } from '../sources/github';
-import { searchShowHn } from '../sources/hn';
+import { countShowHn, linkHistory, searchShowHn, searchStories } from '../sources/hn';
 import { DEFAULT_STORES, lookupApps, searchApps, searchNiche, type AppRecord } from '../sources/itunes';
 import { fetchReviewHistory, fetchReviews, reviewsUrl } from '../sources/reviews';
 import { toSample, type VelocitySample } from '../core/velocity';
 import { AD_TAG_LABEL, campaignPaths, detectAdTags, type AdTag, type MarketingSignal } from '../core/adtrail';
-import { hostOf } from '../core/hosts';
+import { hostOf, registrableDomain } from '../core/hosts';
 import { fetchChart, type ChartList, type ChartSnapshot } from '../sources/charts';
 import type { ReviewSample } from '../core/complaints';
 import { createPageReader, isPageRead, productLinks, storeLinks, type PageRead } from '../sources/page';
@@ -135,6 +139,59 @@ export async function searchStep(term: string, withApps: boolean, { ctx }: StepD
   return out;
 }
 
+export interface NamedOut {
+  candidates: Candidate[];
+  /** One row per name: where it was found, or why not. */
+  found: Array<{ name: string; via?: 'site' | 'show_hn' | 'github'; url?: string; note?: string }>;
+  failures: StepFailure[];
+}
+
+/** "cursor.com", "https://zed.dev/": a site, not a name to search. */
+export const isSiteLike = (s: string) => /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(s.trim());
+const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/**
+ * Competitors the user named, for the web (named-competitors): a site is taken as given; a name is looked
+ * up as its own Show HN post ("Show HN: Zed – …") or a GitHub repository with that name. Nothing else is
+ * guessed: a name with neither is reported, so the user can give its site. At most 2 requests per name.
+ */
+export async function namedStep(seeds: readonly string[], { ctx }: StepDeps, source: 'named' | 'suggested' = 'named'): Promise<NamedOut> {
+  const out: NamedOut = { candidates: [], found: [], failures: [] };
+  for (const raw of seeds.slice(0, source === 'named' ? 5 : 8)) {
+    const name = raw.trim();
+    if (!name) continue;
+    if (isSiteLike(name)) {
+      const url = /^https?:\/\//i.test(name) ? name : `https://${name.replace(/\/+$/, '')}/`;
+      out.candidates.push({ source, term: name, url, title: name, sourceUrl: url });
+      out.found.push({ name, via: 'site', url });
+      continue;
+    }
+    try {
+      // Its own launch post: "Show HN: Zed – A high-performance…". The name must end the title or be followed by a
+      // separator: "Show HN: GitHub Copilot => OpenAI API Proxy" is someone else's project (live check, Nov 13).
+      const own = new RegExp(`^show hn:\\s*${escRe(name)}\\s*(?:[–—:|,(-]|$)`, 'i');
+      const hn = (await searchShowHn(name, ctx, 20)).candidates.filter((c) => own.test(c.title)).sort((a, b) => (b.points ?? 0) - (a.points ?? 0))[0];
+      if (hn) {
+        out.candidates.push({ ...hn, source, term: name });
+        out.found.push({ name, via: 'show_hn', url: hn.sourceUrl });
+        continue;
+      }
+      const gh = (await searchGithubRepos(name, ctx)).candidates.filter((c) => c.repo && squash(c.repo.fullName.split('/')[1] ?? '') === squash(name)).sort((a, b) => (b.repo?.stars ?? 0) - (a.repo?.stars ?? 0))[0];
+      if (gh) {
+        out.candidates.push({ ...gh, source, term: name });
+        out.found.push({ name, via: 'github', url: gh.sourceUrl });
+        continue;
+      }
+      out.found.push({ name, note: 'no Show HN post or GitHub repository with this name; give its site instead (e.g. cursor.com)' });
+    } catch (e) {
+      out.failures.push({ source: 'show_hn', reason: `${name}: ${reasonOf(e)}` });
+      out.found.push({ name, note: 'the search failed' });
+    }
+  }
+  return out;
+}
+
 /** One storefront: the niche phrases, then the seeds (competitors named by the user or the deck). About 12 requests. */
 export async function appsStep(phrases: readonly string[], store: string, seeds: readonly string[], { ctx }: StepDeps): Promise<AppsOut> {
   const out: AppsOut = { store, totals: {}, apps: [], failures: [] };
@@ -239,6 +296,18 @@ export async function checkStep(d: PeerDraft, { ctx }: StepDeps): Promise<{ peer
     }
     const { html: _html, ...httpSignals } = http;
     signals = { kind: 'site', dns, http: httpSignals, wayback, repo, posts };
+    // A site that now sends visitors to another company's domain: look for a dated headline that says it was
+    // bought by that company (core/announcements). One HN request, only for these peers.
+    const toHost = http.finalUrl ? hostOf(http.finalUrl) : null;
+    if (http.crossDomainRedirect && toHost && !shutdownNotice(httpSignals)) {
+      const brand = registrableDomain(host).split('.')[0];
+      try {
+        const hit = acquisitionFromTitles(brand, buyerNames(toHost, http.title), await searchStories(`${brand} acqui`, ctx));
+        if (hit) signals.announcements = [{ kind: 'acquisition', date: hit.date, url: hit.url, source: 'Hacker News' }];
+      } catch (e) {
+        failures.push({ source: 'show_hn', reason: reasonOf(e) });
+      }
+    }
   }
   const best = d.candidates.find((c) => c.source === 'show_hn') ?? d.candidates[0];
   const peer: Peer = {
@@ -248,7 +317,7 @@ export async function checkStep(d: PeerDraft, { ctx }: StepDeps): Promise<{ peer
     url: d.url,
     launchedAt: d.launchedAt,
     matchedTerms: d.matchedTerms,
-    match: { text: best.title, url: best.sourceUrl, source: best.source === 'show_hn' ? 'Hacker News' : 'GitHub' },
+    match: { text: best.title, url: best.sourceUrl, source: best.source === 'show_hn' ? 'Hacker News' : best.source === 'named' ? 'You named it' : 'GitHub' },
     ...launchAndVisibility(d),
     claim: decideStatus(signals, ctx.today),
   };
@@ -277,9 +346,10 @@ export async function relevanceStep(
   items: Array<{ id: string; text: string; matchedTerms: string[] }>,
   budgetUsd: number,
   { ai }: StepDeps,
+  field?: string,
 ): Promise<RelevanceOut> {
   const meter = new CostMeter(budgetUsd);
-  const r = await classifyRelevance(idea, items, ai, meter);
+  const r = await classifyRelevance(idea, items, ai, meter, field);
   return { verdicts: Object.fromEntries(r.verdicts), usedAi: r.usedAi, error: r.error, cost: costOf(meter) };
 }
 
@@ -418,6 +488,20 @@ export async function velocityStep(appId: number, store: string, { ctx }: StepDe
   }
 }
 
+/**
+ * Growth for a site (growth-signals, web): Hacker News stories linking to its domain, per month, over the
+ * last 24 months. One request. It measures attention on HN, not users or revenue.
+ */
+export async function linksStep(target: { peerId: string; domain: string }, { ctx }: StepDeps): Promise<VelocityOut> {
+  const since = new Date(Date.parse(ctx.today) - 730 * 86_400_000).toISOString().slice(0, 10) as IsoDate;
+  try {
+    const h = await linkHistory(target.domain, since, ctx);
+    return { sample: { ...toSample(0, 'hn', h.dates, since, h.complete, h.url), peerId: target.peerId, unit: 'hn_links' }, failures: [] };
+  } catch (e) {
+    return { failures: [{ source: 'show_hn', reason: reasonOf(e) }] };
+  }
+}
+
 export interface AdTrailOut {
   signals: MarketingSignal[];
   /** Which parts ran: the live site, the Wayback index. */
@@ -429,7 +513,7 @@ export interface AdTrailOut {
  * Ad and attribution tags on a competitor's site today and in one capture per year, plus campaign
  * pages and UTM sources from the Wayback index (growth-signals G2, G3). About 6 requests, Wayback paced.
  */
-export async function adTrailStep(target: { appId: number; site: string }, { ctx }: StepDeps): Promise<AdTrailOut> {
+export async function adTrailStep(target: { appId?: number; peerId?: string; site: string }, { ctx }: StepDeps): Promise<AdTrailOut> {
   const out: AdTrailOut = { signals: [], checked: { site: false, wayback: false }, failures: [] };
   const host = hostOf(target.site);
   if (!host) return out;
@@ -458,12 +542,12 @@ export async function adTrailStep(target: { appId: number; site: string }, { ctx
     }
     const iso = (ts: string) => `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}`;
     for (const [tag, v] of seen) {
-      out.signals.push({ appId: target.appId, kind: 'ad_tag', tag, label: AD_TAG_LABEL[tag], date: iso(v.ts), notBefore: before.get(tag) ? iso(before.get(tag)!) : undefined, url: `https://web.archive.org/web/${v.ts}/https://${host}/`, quote: v.quote, source: 'Wayback Machine' });
+      out.signals.push({ appId: target.appId ?? 0, peerId: target.peerId, kind: 'ad_tag', tag, label: AD_TAG_LABEL[tag], date: iso(v.ts), notBefore: before.get(tag) ? iso(before.get(tag)!) : undefined, url: `https://web.archive.org/web/${v.ts}/https://${host}/`, quote: v.quote, source: 'Wayback Machine' });
     }
     // Recent campaigns only (last 3 years): the question is how apps grow now.
     const recent = `${Number(ctx.today.slice(0, 4)) - 3}${ctx.today.slice(4)}`;
     for (const c of campaignPaths(await wb.paths(host), host).filter((x) => x.firstSeen >= recent)) {
-      out.signals.push({ appId: target.appId, kind: c.kind, label: c.label, date: c.firstSeen, url: c.url, source: 'Wayback Machine' });
+      out.signals.push({ appId: target.appId ?? 0, peerId: target.peerId, kind: c.kind, label: c.label, date: c.firstSeen, url: c.url, source: 'Wayback Machine' });
     }
     out.checked.wayback = true;
   } catch (e) {
@@ -472,7 +556,52 @@ export async function adTrailStep(target: { appId: number; site: string }, { ctx
   // Tags on the live site that no yearly capture had: dated by our own check today.
   for (const t of today) {
     if (out.signals.some((s) => s.kind === 'ad_tag' && s.tag === t.tag)) continue;
-    out.signals.push({ appId: target.appId, kind: 'ad_tag', tag: t.tag, label: AD_TAG_LABEL[t.tag], date: ctx.today, url: isPageRead(page) ? page.url : target.site, quote: t.quote, source: 'Idea Graveyard check' });
+    out.signals.push({ appId: target.appId ?? 0, peerId: target.peerId, kind: 'ad_tag', tag: t.tag, label: AD_TAG_LABEL[t.tag], date: ctx.today, url: isPageRead(page) ? page.url : target.site, quote: t.quote, source: 'Idea Graveyard check' });
   }
   return out;
+}
+
+export interface CountsOut {
+  /** Show HN posts per term; null when the count failed. */
+  counts: Record<string, number | null>;
+}
+
+/** Show HN counts for the terms on the dig form, before the dig (one request each, no hits). */
+export async function countsStep(terms: readonly string[], { ctx }: StepDeps): Promise<CountsOut> {
+  const counts: Record<string, number | null> = {};
+  for (const t of terms.slice(0, 8)) counts[t] = await countShowHn(t, ctx).catch(() => null);
+  return { counts };
+}
+
+export interface FieldOut {
+  card?: FieldCard;
+  /** Show HN posts per proposed term (the code's check on the AI). */
+  counts: Record<string, number | null>;
+  error?: string;
+  cost: StepCost;
+}
+
+/** The field card (R1.2), with every proposed term counted on Show HN. One AI call and up to 6 counts. */
+export async function fieldStep(idea: string, pageText: string | undefined, budgetUsd: number, { ctx, ai }: StepDeps): Promise<FieldOut> {
+  const meter = new CostMeter(budgetUsd);
+  const r = await proposeField(idea, pageText, ai, meter);
+  const counts: Record<string, number | null> = {};
+  const count = async (t: string) => {
+    if (!(t in counts)) counts[t] = await countShowHn(t, ctx).catch(() => null);
+  };
+  // The idea's own phrase is counted too: the code may drop it when it is too broad.
+  for (const t of proposeTerms(idea, 1).filter((x) => x.split(' ').length >= 3)) await count(t);
+  for (const t of r.card?.terms ?? []) await count(t.term);
+  // Terms outside the useful range get one more AI call for replacements, which are counted the same way.
+  const bad = (r.card?.terms ?? []).filter((t) => typeof counts[t.term] === 'number' && !inRange(counts[t.term] as number)).map((t) => ({ term: t.term, showHn: counts[t.term] as number }));
+  if (r.card && bad.length) {
+    const more = await refineTerms(idea, bad, ai, meter);
+    for (const t of more) await count(t.term);
+    r.card.terms = [...r.card.terms, ...more.filter((t) => !r.card!.terms.some((x) => x.term === t.term))].slice(0, 12);
+  }
+  if (r.card) {
+    const closed = await proposeClosed(idea, r.card.what, ai, meter);
+    r.card.known = checkKnown([...closed, ...r.card.known], 10);
+  }
+  return { card: r.card, counts, error: r.error, cost: costOf(meter) };
 }

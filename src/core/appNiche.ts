@@ -53,6 +53,8 @@ export interface SlimApp {
   name: string;
   developer: string;
   url: string;
+  /** Developer site from the store listing; lets "How they grow" run later on a saved case. */
+  sellerUrl?: string;
   rating?: number;
   reviews?: number;
   releasedAt?: IsoDate;

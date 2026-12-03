@@ -251,7 +251,7 @@ const TRAITS: readonly TraitDef[] = [
  * and not apps found only by App Store search, which lists live apps only and would bias any
  * living-vs-dead comparison. One rule for every screen (review of Nov 9).
  */
-export const inCohort = (p: Peer) => !p.isUserProduct && !p.appSearchOnly && (p.relevance === undefined || p.relevance === 'same_idea');
+export const inCohort = (p: Peer) => !p.isUserProduct && !p.appSearchOnly && !p.suggestedByAi && (p.relevance === undefined || p.relevance === 'same_idea');
 const counts = inCohort;
 const isActive = (p: Peer) => p.claim.status === 'active';
 const isGone = (p: Peer) => p.claim.status === 'closed' || p.claim.status === 'inactive';

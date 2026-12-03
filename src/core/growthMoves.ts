@@ -23,10 +23,13 @@ export interface GrowthMoveInput {
 
 export function growthMoves({ growth: g, you }: GrowthMoveInput): Move[] {
   const moves: Move[] = [];
-  const of = `of the ${g.counts.apps} top apps`;
+  // Web products (no App Store): the bars count Hacker News links, and the only habit read is ad tags.
+  const web = g.unit === 'hn_links';
+  const of = `of the ${g.counts.apps} top ${web ? 'products' : 'apps'}`;
   const pace = (ids: string[]) => {
     const rising = g.apps.filter((a) => ids.includes(a.id) && a.rising).length;
-    return rising ? ` ${rising} of them ${rising === 1 ? 'is' : 'are'} rising in reviews.` : ' None of them is rising in reviews right now, so read it as a habit, not a result.';
+    const what = web ? 'linked more often on Hacker News' : 'rising in reviews';
+    return rising ? ` ${rising} of them ${rising === 1 ? 'is' : 'are'} ${what}.` : ` None of them is ${what} right now, so read it as a habit, not a result.`;
   };
   const supporters = (test: (s: MarketingSignal) => boolean, max = 4): Supporter[] =>
     g.apps.flatMap((a) =>
@@ -38,7 +41,7 @@ export function growthMoves({ growth: g, you }: GrowthMoveInput): Move[] {
     ).slice(0, max);
   const said = (re: RegExp) => (you ? (re.test(you.text) ? { status: 'yes' as const, note: `${you.label} already mentions it.` } : { status: 'no' as const, note: `${you.label} doesn't mention it.` }) : undefined);
 
-  const withChannel = g.apps.filter((a) => a.signals.some(ownChannel));
+  const withChannel = web ? [] : g.apps.filter((a) => a.signals.some(ownChannel));
   if (withChannel.length) {
     const detail = withChannel
       .map((a) => {
@@ -61,7 +64,7 @@ export function growthMoves({ growth: g, you }: GrowthMoveInput): Move[] {
     });
   }
 
-  const indie = (g.creators ?? []).filter((c) => !c.ownOf);
+  const indie = web ? [] : (g.creators ?? []).filter((c) => !c.ownOf);
   if (indie.length) {
     const ids = [...new Set(indie.flatMap((c) => c.apps.map((a) => a.id)))];
     const detail = indie
@@ -84,7 +87,7 @@ export function growthMoves({ growth: g, you }: GrowthMoveInput): Move[] {
     });
   }
 
-  const withPodcast = g.apps.filter((a) => a.signals.some(podcast));
+  const withPodcast = web ? [] : g.apps.filter((a) => a.signals.some(podcast));
   if (withPodcast.length) {
     moves.push({
       id: 'grow_podcast_guest',
@@ -99,7 +102,7 @@ export function growthMoves({ growth: g, you }: GrowthMoveInput): Move[] {
     });
   }
 
-  const withChurches = g.apps.filter((a) => a.signals.some(churches));
+  const withChurches = web ? [] : g.apps.filter((a) => a.signals.some(churches));
   if (withChurches.length) {
     moves.push({
       id: 'grow_churches',
@@ -126,7 +129,7 @@ export function growthMoves({ growth: g, you }: GrowthMoveInput): Move[] {
       title: 'Run one small, capped ad test before scaling anything',
       why: `${withAds.length} ${of} have ad or install-tracking tags on their site (${detail}). A tag shows the channel is set up, not what they spend or what works.${pace(withAds.map((a) => a.id))}`,
       howToTest: 'Set a fixed budget on the channel they use, with an attribution link, for 2 weeks; change only the ad, not the price.',
-      measure: 'Cost per install and day-7 retention of paid installs against organic ones. Stop if day-7 retention is lower.',
+      measure: web ? 'Cost per sign-up and how many paid sign-ups are still active after 7 days, against organic ones. Stop if fewer stay.' : 'Cost per install and day-7 retention of paid installs against organic ones. Stop if day-7 retention is lower.',
       effort: 'M',
       strength: 'growth_signal',
       supporters: supporters(adTag),

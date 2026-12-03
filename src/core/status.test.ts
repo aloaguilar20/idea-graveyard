@@ -123,3 +123,40 @@ describe('closureRange', () => {
     expect(closureRange('2026-05-01', '2026-01-01')).toEqual({ lastAlive: '2026-05-01', start: '2026-05-01', end: '2026-05-01' });
   });
 });
+
+// Redirects recorded on 2026-11-13 (live check for the Kiro case).
+describe('decideStatus: redirects', () => {
+  const T = '2026-11-13';
+  const site = (http: Partial<NonNullable<PeerSignals['http']>>, lastLive = '2022-12-14'): PeerSignals => ({
+    kind: 'site',
+    dns: { checkedAt: T, resolves: true, rcode: 0 },
+    http: { checkedAt: T, responds: true, statusCode: 200, crossDomainRedirect: true, forSaleRedirect: false, parked: false, ...http },
+    wayback: { captures: 900, firstLive: '2014-02-26', lastLive, lastChange: lastLive },
+  });
+  it('atom.io → github.blog "Sunsetting Atom": closed, with the notice as the linked announcement', () => {
+    const c = decideStatus(site({ requestedUrl: 'https://atom.io/', finalUrl: 'https://github.blog/news-insights/product-news/sunsetting-atom/', title: 'Sunsetting Atom - The GitHub Blog' }), T);
+    expect(c.status).toBe('closed');
+    expect(c.rule).toBe('site_shutdown_notice');
+    if (c.status === 'unknown') throw new Error('unreachable');
+    expect(c.evidence.find((e) => e.kind === 'announcement')?.url).toBe('https://github.blog/news-insights/product-news/sunsetting-atom/');
+    expect(c.closure?.start).toBe('2022-12-14');
+  });
+  it('windsurf.com → devin.ai/desktop: unknown, and the explanation names where it goes', () => {
+    const c = decideStatus(site({ requestedUrl: 'https://windsurf.com/', finalUrl: 'https://devin.ai/desktop' }, '2026-11-01'), T);
+    expect(c.status).toBe('unknown');
+    expect(c.explanation).toContain('devin.ai');
+  });
+  it('a notice that does not name the product is not its shutdown (tabnine.com → tricentis.com)', () => {
+    const c = decideStatus(site({ requestedUrl: 'https://tabnine.com/', finalUrl: 'https://www.tricentis.com/products?utm_source=www.tabnine.com', title: 'Agentic Quality Engineering Platform - Tricentis' }, '2026-10-01'), T);
+    expect(c.status).toBe('unknown');
+  });
+  it('a Show HN link to its own blog post about sunsetting a plan is not a shutdown', () => {
+    const c = decideStatus(site({ requestedUrl: 'https://acme.dev/blog/sunsetting-our-free-plan', finalUrl: 'https://acme.dev/blog/sunsetting-our-free-plan', title: 'Acme is sunsetting its free plan', crossDomainRedirect: false }, '2026-11-01'), T);
+    expect(c.rule).not.toBe('site_shutdown_notice');
+  });
+  it('deepcode.ai → a Snyk page that names it: still unknown, and the record says where it lives now', () => {
+    const c = decideStatus(site({ requestedUrl: 'https://deepcode.ai/', finalUrl: 'https://snyk.io/platform/deepcode-ai/', title: 'DeepCode AI | AI Code Review | AI Security for SAST | Snyk AI | Snyk' }, '2026-11-01'), T);
+    expect(c.status).toBe('unknown');
+    expect(c.explanation).toContain('a page on snyk.io that names it');
+  });
+});

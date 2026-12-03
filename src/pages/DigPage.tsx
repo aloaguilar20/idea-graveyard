@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { runAnalysis, type Progress } from '../analysis/orchestrator';
+import { fieldTerms, runAnalysis, type Progress } from '../analysis/orchestrator';
 import { buildReport, type Report, type SavedAnalysis } from '../core/report';
 import { appPhrases, proposeTerms } from '../core/terms';
+import { chooseAppSearch } from '../core/appChoice';
+import type { FieldOut } from '../analysis/steps';
+import { hostOf, registrableDomain } from '../core/hosts';
 import { DEFAULT_STORES } from '../sources/itunes';
 import { ApiError, asUrl, remoteSteps } from '../ui/api';
 import { DigProgress } from '../ui/components/DigProgress';
@@ -9,13 +12,17 @@ import { ProductInput, readPage, type YourProduct } from '../ui/components/Produ
 import { CaseCards, SampleCertificate, useDemoIndex } from '../ui/components/CaseCards';
 import { Graveyard3D } from '../ui/components/Graveyard3D';
 import type { Plot } from '../ui/scene/GraveyardScene';
+import { Nudge } from '../ui/components/Nudge';
+import { digErrorLine, landingLine, omen, TOO_BROAD, type DigFailure } from '../ui/nudges';
 
 const today = () => new Date().toISOString().slice(0, 10);
 /** The engine searches at most 5 competitor names per store (Worker: 8 phrases + 5 names per call). */
 const MAX_RIVALS = 5;
 /** One-click examples for a first live dig (judges, first visitors): they fill the form; Dig still starts it. */
-const EXAMPLES: ReadonlyArray<{ label: string; idea: string; rivals?: string[] }> = [
+const EXAMPLES: ReadonlyArray<{ label: string; idea: string; rivals?: string[]; apps?: boolean; terms?: string[] }> = [
   { label: 'AI bedtime stories for kids', idea: 'AI bedtime stories for kids' },
+  // A developer tool, not an app: the web search with named rivals and terms from two eras (Kite and TabNine were "code completion").
+  { label: 'AI code editor, with Cursor and Zed as known rivals', idea: 'AI code editor', rivals: ['cursor.com', 'zed.dev'], apps: false, terms: ['AI code editor', 'AI coding assistant', 'AI pair programmer', 'code completion'] },
   { label: 'Bible stories app for kids, with Theo as a known rival', idea: 'illustrated Bible stories app for children', rivals: ['Theo'] },
   { label: 'Habit tracker', idea: 'habit tracker app' },
 ];
@@ -30,13 +37,31 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
   const [newRival, setNewRival] = useState('');
   const addRival = () => {
     // Commas let someone paste a list: "Theo, Minno, Superbook".
-    const add = newRival.split(',').map((x) => x.trim().slice(0, 60)).filter(Boolean);
+    const all = newRival.split(',').map((x) => x.trim().slice(0, 60)).filter(Boolean);
+    // Your own site typed here (it happened with kiro.dev): it belongs in step 2, not among the competitors.
+    const isYours = (x: string) => {
+      const h = hostOf(/^https?:\/\//i.test(x) ? x : `https://${x}`);
+      return Boolean(yourDomain && h && registrableDomain(h) === yourDomain);
+    };
+    const add = all.filter((x) => !isYours(x));
+    setRivalNote(add.length < all.length ? `${all.filter(isYours).join(', ')} is your product (step 2), so it is not added as a competitor.` : undefined);
     setRivals((r) => [...r, ...add.filter((x) => !r.some((y) => y.toLowerCase() === x.toLowerCase()))].slice(0, MAX_RIVALS));
     setNewRival('');
   };
-  const [apps, setApps] = useState(true);
-  const [grow, setGrow] = useState(false);
+  // The App Store is decided from your product (core/appChoice), shown with its reason; one click changes it.
+  const [appsOverride, setAppsOverride] = useState<boolean | null>(null);
+  const [overrideBy, setOverrideBy] = useState<'you' | 'example'>('you');
+  const [rivalNote, setRivalNote] = useState<string>();
   const [product, setProductState] = useState<YourProduct>({ kind: 'none' });
+  const appChoice = chooseAppSearch(
+    product.kind === 'page' ? { page: { appId: product.page.app?.id, googlePlay: product.page.googlePlay, profile: product.page.profile } } : { deck: product.kind === 'deck' },
+  );
+  const apps = appsOverride ?? appChoice.include;
+  const yourDomain = (() => {
+    const u = product.kind === 'page' || product.kind === 'url' ? product.url : undefined;
+    const h = u ? hostOf(u) : null;
+    return h ? registrableDomain(h) : undefined;
+  })();
   const [ideaFrom, setIdeaFrom] = useState<'deck' | 'page' | 'headline' | null>(null);
   const [reading, setReading] = useState(false);
   // A deck or page with a suggested idea fills the idea field (empty, or holding the URL); the user can still edit it.
@@ -68,6 +93,7 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
   const [progress, setProgress] = useState<Progress>();
   const [partial, setPartial] = useState<Report>();
   const [error, setError] = useState<string>();
+  const [failure, setFailure] = useState<DigFailure>();
   const [tried, setTried] = useState(false);
   const { cards, example: cert } = useDemoIndex();
   // The landing's backdrop is the featured case itself: its real lifelines, drawn as the field.
@@ -84,8 +110,52 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
   const [seconds, setSeconds] = useState(0);
   const started = useRef(0);
 
-  const terms = useMemo(() => (asUrl(idea) ? [] : (edited ?? proposeTerms(idea, 4))), [edited, idea]);
+  // The field card (R1.2): the AI proposes what the product is, its alternatives and terms from every era; the
+  // code counts each term on Show HN and drops the ones with no posts. Applied without asking; editable.
+  const pageText = product.kind === 'page' ? [product.page.page?.title, product.page.page?.description, product.page.page?.h1, product.page.facts?.promise?.quote, product.page.profile?.what?.value, ...(product.page.profile?.features ?? []).map((f) => f.value)].filter(Boolean).join('. ').slice(0, 3000) : undefined;
+  const fieldKey = asUrl(idea) || !idea.trim() ? '' : `${idea.trim().toLowerCase()}|${pageText ?? ''}`;
+  const [field, setField] = useState<{ key: string; loading?: boolean; out?: FieldOut; failed?: string }>({ key: '' });
+  useEffect(() => {
+    if (!fieldKey || running || field.key === fieldKey) return;
+    const t = setTimeout(() => {
+      setField({ key: fieldKey, loading: true });
+      remoteSteps
+        .field(idea.trim(), pageText, 0.05)
+        .then((out) => setField((f) => (f.key === fieldKey ? { key: fieldKey, out, failed: out.card ? undefined : out.error } : f)))
+        .catch((e: Error) => setField((f) => (f.key === fieldKey ? { key: fieldKey, failed: e.message } : f)));
+    }, 1200);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fieldKey, running]);
+  const card = field.key === fieldKey ? field.out?.card : undefined;
+  const fieldCounts = field.key === fieldKey ? (field.out?.counts ?? {}) : {};
+  const fromField = useMemo(() => (field.key === fieldKey && field.out?.card ? fieldTerms(idea, field.out) : undefined), [field, fieldKey, idea]);
+  const aiTerms = fromField?.terms;
+  const dropped = fromField?.field?.dropped ?? [];
+  const terms = useMemo(() => (asUrl(idea) ? [] : (edited ?? aiTerms ?? proposeTerms(idea, 4))), [edited, idea, aiTerms]);
   const counts = new Map(partial?.terms.map((t) => [t.term, t]) ?? []);
+  // Show HN counts before the dig, so a term that is too broad or finds nothing shows it before anything runs.
+  const [pre, setPre] = useState<Record<string, number | null>>({});
+  const termKey = terms.join('\n');
+  useEffect(() => {
+    if (running) return;
+    const missing = terms.filter((t) => !(t in pre) && !(t in fieldCounts));
+    if (!missing.length) return;
+    const t = setTimeout(() => {
+      remoteSteps
+        .counts(missing)
+        .then((r) => setPre((p) => ({ ...p, ...r.counts })))
+        .catch(() => setPre((p) => ({ ...p, ...Object.fromEntries(missing.map((m) => [m, null])) })));
+    }, 700);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [termKey, running]);
+  const preOf = (t: string) => (t in fieldCounts ? fieldCounts[t] : pre[t]);
+  // The scare before the dig (UX_UI 2.7): the largest real Show HN count among the terms, linked to the search.
+  const known = terms.map((t) => ({ term: t, n: preOf(t) })).filter((x): x is { term: string; n: number } => typeof x.n === 'number');
+  const counting = terms.some((t) => preOf(t) === undefined);
+  const sign = !ideaUrl && idea.trim() && !counting ? omen(known) : undefined;
+  const countOf = (t: string) => counts.get(t) ?? (typeof preOf(t) === 'number' ? { showHnTotal: preOf(t) as number, tooBroad: (preOf(t) as number) > TOO_BROAD } : undefined);
 
   useEffect(() => {
     if (!running) return;
@@ -96,6 +166,7 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
   const dig = async () => {
     if (!idea.trim() || !terms.length) return;
     setError(undefined);
+    setFailure(undefined);
     setRunning(true);
     setPartial(undefined);
     // Show the source rows at once, before the first step returns (live run: 50 s of a blank screen).
@@ -107,11 +178,11 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         idea: idea.trim(),
         terms,
         apps,
+        field: fromField?.field,
         today: today(),
         paceMs: 1500,
-        // Review pace and ad tags (no keys needed) add 3 to 6 minutes, so they are asked for. YouTube and
-        // podcasts need keys and stay in the CLI (npm run growth).
-        growth: apps && grow,
+        // How they grow adds 3 to 6 minutes: it is offered on the finished case, once the field is worth it.
+        growth: false,
         sleep,
         userUrl: product.kind === 'url' ? product.url : undefined,
         provided:
@@ -131,13 +202,16 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
       });
       onDone(saved);
     } catch (e) {
-      setError(
+      setFailure(
         e instanceof ApiError && e.status === 429
-          ? 'Live digs are paused for now (daily limit reached). Try a finished case below.'
+          ? { kind: 'limit' }
           : e instanceof ApiError && e.status === 400
-            ? e.message
-            : `The dig stopped: ${(e as Error).message}. Try again in a minute, or open a finished case.`,
+            ? { kind: 'refused', message: e.message }
+            : { kind: 'stopped', message: (e as Error).message },
       );
+      // Nothing was decided: the hero goes back to the finished case's field instead of an empty live one.
+      setProgress(undefined);
+      setPartial(undefined);
     } finally {
       setRunning(false);
     }
@@ -172,13 +246,13 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
           <div className="veil" />
           <div className="over wrap">
             <div className="hero-copy">
-              <div className="kicker">Who tried this before, and what happened to them?</div>
+              <div className="kicker">Has someone already built your idea? Let's dig them up.</div>
               <h1>Before you build it, see who already tried.</h1>
               <p className="lede">
                 We find the products that tried your idea, prove from dated sources which are still running, put yours next to them, and leave you with a short plan of tests. Every claim links to its source. No predictions.
               </p>
               <form className="row" style={{ marginTop: 8 }} onSubmit={(e) => (e.preventDefault(), setTried(true), ideaUrl ? readFromField() : dig())}>
-                <label htmlFor="idea" className="sr-only">Your idea, or your product's URL</label>
+                <label htmlFor="idea" className="step1-label"><span className="step-n" aria-hidden="true">1</span>Your idea in a few words, or your product's address</label>
                 <input id="idea" className="input" placeholder="AI bedtime stories for kids, or https://your-product.com" value={idea} disabled={running || reading} aria-describedby="idea-hint" onChange={(e) => (setIdea(e.target.value), setEdited(null), setIdeaFrom(null))} />
                 {ideaUrl ? (
                   <button className="btn primary" type="submit" disabled={reading}>{reading ? 'Reading your page…' : 'Read page ▸'}</button>
@@ -190,87 +264,25 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
                 <div className="row small" style={{ gap: 8 }} aria-label="Try it live with an example">
                   <span className="muted">Try it live:</span>
                   {EXAMPLES.map((x) => (
-                    <button key={x.label} type="button" className="chip" style={{ cursor: 'pointer', color: 'var(--bone)' }} onClick={() => (setIdea(x.idea), setEdited(null), setIdeaFrom(null), setRivals(x.rivals ?? []), setTried(false))}>
+                    <button key={x.label} type="button" className="chip" style={{ cursor: 'pointer', color: 'var(--bone)' }} onClick={() => (setIdea(x.idea), setEdited(x.terms ? [...x.terms] : null), setIdeaFrom(null), setRivals(x.rivals ?? []), setAppsOverride(x.apps ?? null), setOverrideBy('example'), setTried(false))}>
                       {x.label}
                     </button>
                   ))}
                   <span className="muted">· about 5 minutes; {feature ? <a href={`#/case/${feature.slug}`}>a finished case opens at once</a> : 'finished cases open at once'}</span>
                 </div>
               )}
-              <div id="idea-hint" className="small" style={{ minHeight: 20 }}>
-                {!running && !idea.trim() && (
-                  <span style={{ color: tried ? 'var(--candle)' : 'var(--mist)' }}>
-                    {product.kind === 'deck' || product.kind === 'page' ? 'Describe the idea in a few words to start the dig: what it is and who it is for.' : "Describe the idea in a few words, or paste your product's URL to start from your page."}
-                  </span>
-                )}
-                {!running && idea.trim() && !terms.length && !ideaUrl && <span className="candle">Add at least one search term below.</span>}
-                {!running && ideaUrl && !reading && <span className="muted">We'll read this page first and suggest what to search for. Nothing is searched yet.</span>}
-                {!running && !ideaUrl && (ideaFrom === 'deck' || ideaFrom === 'page') && idea.trim() && (
-                  <span className="spectral">🔮 Suggested from your {ideaFrom === 'deck' ? 'deck' : 'page'}. Edit it if it doesn't describe your product, then press Dig.</span>
-                )}
-                {!running && !ideaUrl && ideaFrom === 'headline' && idea.trim() && (
-                  <span className="candle">Taken from your page's description. Rewrite it as what the product is and who it's for, then press Dig.</span>
-                )}
-              </div>
-              {terms.length > 0 && (
-                <div>
-                  <div className="kicker" id="terms-label">We'll search for</div>
-                  <div className="row" style={{ marginTop: 8 }} aria-labelledby="terms-label">
-                    {terms.map((t) => {
-                      const c = counts.get(t);
-                      return (
-                        <span key={t} className="chip" style={c?.tooBroad ? { borderColor: 'var(--ember)' } : undefined}>
-                          {t}
-                          {c?.showHnTotal !== undefined && <span className="muted">{c.showHnTotal} on Show HN</span>}
-                          {c?.tooBroad && <span className="ember">too broad, try a narrower phrase</span>}
-                          {!running && <button type="button" aria-label={`Remove ${t}`} onClick={() => removeTerm(t)}>×</button>}
-                        </span>
-                      );
-                    })}
-                    {!running && (
-                      <form className="row" style={{ gap: 6 }} onSubmit={(e) => (e.preventDefault(), addTerm())}>
-                        <label htmlFor="new-term" className="sr-only">Add a search term</label>
-                        <input id="new-term" className="chip" style={{ color: 'var(--bone)', width: 170 }} placeholder="+ add a term" value={newTerm} onChange={(e) => setNewTerm(e.target.value)} />
-                      </form>
-                    )}
+              <div id="idea-hint" className="hint" aria-live="polite">
+                {!running && (sign && !ideaFrom ? (
+                  <div className="omen">
+                    <span className={`omen-n${sign.n === 0 ? ' calm' : ''}`}>
+                      {sign.n > 0 ? <>{sign.n === 1 ? 'One' : <>At least <b>{sign.n.toLocaleString('en-US')}</b></>} Show HN {sign.n === 1 ? 'post matches' : 'posts match'} “{sign.term}”.</> : sign.lead}
+                    </span>
+                    <span>{sign.next} <a href={`https://hn.algolia.com/?dateRange=all&type=show_hn&query=${encodeURIComponent(sign.term)}`} target="_blank" rel="noreferrer">See them on Hacker News ↗</a></span>
                   </div>
-                  <label className="row small muted" style={{ marginTop: 10, gap: 8 }}>
-                    <input type="checkbox" checked={apps} disabled={running} onChange={(e) => setApps(e.target.checked)} /> Also search the App Store (listed apps are described apart: removed apps can't be seen there)
-                  </label>
-                  {apps && (
-                    <label className="row small muted" style={{ marginTop: 6, gap: 8, flexWrap: 'nowrap', alignItems: 'flex-start' }}>
-                      <input type="checkbox" style={{ marginTop: 3 }} checked={grow} disabled={running} onChange={(e) => setGrow(e.target.checked)} /> Also measure how they grow: written reviews per month and dated ad tags of the top apps (adds 3 to 6 minutes)
-                    </label>
-                  )}
-                  {apps && idea.trim() && (
-                    <p className="small muted" style={{ margin: '6px 0 0 26px' }}>
-                      App Store phrases: {appPhrases(idea).map((p) => `“${p}”`).join(' · ')}
-                      {product.kind === 'deck' && product.deck.competitors?.length ? ` · plus competitors named in your deck: ${product.deck.competitors.map((c) => c.name).join(', ')}` : ''}
-                      {product.kind === 'page' && product.page.competitors?.length ? ` · plus competitors named on your page: ${product.page.competitors.map((c) => c.name).join(', ')}` : ''} · stores {DEFAULT_STORES.map((s) => s.toUpperCase()).join(', ')}
-                    </p>
-                  )}
-                  {apps && (
-                    <div style={{ marginTop: 18 }}>
-                      <div className="kicker" id="rivals-label">Competitors you already know · optional</div>
-                      <p className="small muted" style={{ margin: '4px 0 8px' }}>Their App Store names. Each one is searched by name in every store and always counted, even if the search phrases miss it. Up to {MAX_RIVALS}.</p>
-                      <div className="row" aria-labelledby="rivals-label">
-                        {rivals.map((r) => (
-                          <span key={r} className="chip" style={{ borderColor: 'var(--candle)' }}>
-                            {r}
-                            {!running && <button type="button" aria-label={`Remove ${r}`} onClick={() => setRivals(rivals.filter((x) => x !== r))}>×</button>}
-                          </span>
-                        ))}
-                        {!running && rivals.length < MAX_RIVALS && (
-                          <form className="row" style={{ gap: 6 }} onSubmit={(e) => (e.preventDefault(), addRival())}>
-                            <label htmlFor="new-rival" className="sr-only">Add a competitor by its App Store name</label>
-                            <input id="new-rival" className="chip" style={{ color: 'var(--bone)', width: 210 }} placeholder="+ e.g. Theo, Minno" value={newRival} onChange={(e) => setNewRival(e.target.value)} />
-                          </form>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
+                ) : (
+                  <LandingHint line={landingLine({ idea, isUrl: Boolean(ideaUrl), reading, tried, terms: terms.length, counting, hasProduct: product.kind === 'deck' || product.kind === 'page', ideaFrom })} />
+                ))}
+              </div>
             </div>
             {progress && (
               <div className="scene-legend" role="status">
@@ -292,12 +304,120 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         </section>
 
         <div className="wrap">
-          {error && <p className="warn" role="alert" style={{ marginTop: 22 }}>{error}</p>}
+          {error && (
+            <Nudge line={{ mood: 'oops', say: `${error.replace(/\s*Describe it in a sentence instead\.?$/, '').replace(/\.?$/, '.')} Pages can be shy. Describe the product in a few words and I'll dig from that.` }} live="assertive" className="nudge-wide">
+              <button className="btn sm" type="button" onClick={() => (setError(undefined), setIdea(''), document.getElementById('idea')?.focus())}>Describe it instead</button>
+            </Nudge>
+          )}
+          {failure && !running && (
+            <Nudge line={digErrorLine(failure)} live="assertive" className="nudge-wide">
+              {failure.kind !== 'limit' && <button className="btn primary sm" type="button" onClick={() => dig()} disabled={!idea.trim() || !terms.length}>Dig again ▸</button>}
+              {feature && <a className="btn sm" href={`#/case/${feature.slug}`}>Open a finished case ▸</a>}
+            </Nudge>
+          )}
           {progress && <DigProgress progress={progress} report={partial} seconds={seconds} withApps={apps} />}
 
           {!running && (
-            <section style={{ marginTop: 28, maxWidth: 900 }}>
-              <ProductInput value={product} onChange={setProduct} disabled={running} />
+            <section className="steps" aria-label="Set up the dig">
+              <p className="muted" style={{ margin: 0 }}>Only step 1 is needed. Steps 2 to 4 are filled in or optional; each one says what it changes.</p>
+              <Step n={2} title="Your product" tag="optional" why="Your site or pitch deck. Every finding then says where you stand next to them, and your own site is never counted as a competitor.">
+                <ProductInput value={product} onChange={setProduct} disabled={running} bare />
+              </Step>
+              <Step
+                n={3}
+                title="Competitors you already know"
+                tag="optional"
+                why={apps ? 'Their App Store names, or their sites. Each one is searched and always counted, even if the search terms miss it.' : 'Their sites (cursor.com), or names. A site is checked like any other product; a name is looked up as its own Show HN post or GitHub repository. Each one is always counted.'}
+              >
+                {rivals.length > 0 && (
+                  <div className="row" style={{ marginBottom: 10 }} aria-label="Competitors you named">
+                    {rivals.map((r) => (
+                      <span key={r} className="chip" style={{ borderColor: 'var(--candle)' }}>
+                        {r}
+                        <button type="button" aria-label={`Remove ${r}`} onClick={() => setRivals(rivals.filter((x) => x !== r))}>×</button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {rivals.length < MAX_RIVALS ? (
+                  <form className="row" onSubmit={(e) => (e.preventDefault(), addRival())}>
+                    <label htmlFor="new-rival" className="sr-only">Add a competitor: its site or its name</label>
+                    <input id="new-rival" className="input sm" placeholder={apps ? 'e.g. Theo, Minno, or theirsite.com' : 'e.g. cursor.com, zed.dev'} value={newRival} onChange={(e) => setNewRival(e.target.value)} />
+                    <button className="btn" type="submit" disabled={!newRival.trim()}>Add</button>
+                  </form>
+                ) : (
+                  <p className="small muted">{MAX_RIVALS} is the most a dig searches by name.</p>
+                )}
+                <p className="small muted" style={{ marginTop: 8 }}>Up to {MAX_RIVALS}; separate several with commas.</p>
+                {rivalNote && <p className="small candle" role="status">{rivalNote}</p>}
+              </Step>
+              <Step n={4} title="How we'll search" tag="filled in for you" why="Proposed from your idea and your page: the kinds of products a buyer weighs, and the words people used for them over the years. You don't need to change anything.">
+                {field.key === fieldKey && field.loading && <p className="small muted" role="status">Working out the field: what was tried before, and how people described it…</p>}
+                {card && !edited && (
+                  <div className="small spectral" style={{ marginBottom: 10, lineHeight: 1.5 }}>
+                    🔮 {card.what ? `${card.what}${card.buyer ? `, for ${card.buyer}` : ''}.` : ''}
+                    {card.alternatives.length > 0 && ` Alternatives a buyer weighs: ${card.alternatives.join('; ')}.`}
+                    {card.known?.length > 0 && !apps && ` Known attempts we'll also check, shown but not counted: ${card.known.map((k) => k.name).join(', ')}.`}
+                    {dropped.length > 0 && <span className="muted"> Left out, no Show HN posts: {dropped.map((d) => `“${d.term}”`).join(', ')}.</span>}
+                  </div>
+                )}
+                {field.key === fieldKey && field.failed && !edited && <p className="small muted">The AI could not propose terms ({field.failed}); these come from the words of your idea.</p>}
+                {terms.length > 0 ? (
+                  <>
+                    <div className="row" aria-label="Search terms">
+                      {terms.map((t) => {
+                        const c = countOf(t);
+                        return (
+                          <span key={t} className="chip" style={c?.tooBroad || c?.showHnTotal === 0 ? { borderColor: 'var(--ember)' } : undefined}>
+                            {t}
+                            {c?.showHnTotal !== undefined && <span className="muted">{c.showHnTotal.toLocaleString('en-US')} on Show HN</span>}
+                            {c?.tooBroad && <span className="ember">too broad, try a narrower phrase</span>}
+                            {c?.showHnTotal === 0 && <span className="ember">no Show HN posts; GitHub is still searched</span>}
+                            <button type="button" aria-label={`Remove ${t}`} onClick={() => removeTerm(t)}>×</button>
+                          </span>
+                        );
+                      })}
+                    </div>
+                    <form className="row" style={{ marginTop: 10 }} onSubmit={(e) => (e.preventDefault(), addTerm())}>
+                      <label htmlFor="new-term" className="sr-only">Add a search term</label>
+                      <input id="new-term" className="input sm" placeholder="Add a term, e.g. a synonym people used years ago" value={newTerm} onChange={(e) => setNewTerm(e.target.value)} />
+                      <button className="btn" type="submit" disabled={!newTerm.trim()}>Add</button>
+                    </form>
+                  </>
+                ) : (
+                  <p className="small muted">{ideaUrl ? 'Read your page in step 1 first; the terms come from what it says.' : 'Type your idea in step 1 to see the terms.'}</p>
+                )}
+                <div className="source-line">
+                  <span className="kicker">Always</span>
+                  <span className="small">Show HN, GitHub, the Wayback Machine, and our own DNS and HTTP checks of every product found.</span>
+                </div>
+                <div className="source-line">
+                  <span className="kicker">App Store</span>
+                  <span className="small">
+                    <b style={{ color: 'var(--bone)' }}>{apps ? 'Included' : 'Left out'}</b>
+                    <span className="muted">{appsOverride === null ? `: ${appChoice.reason}.` : overrideBy === 'example' ? ': set by the example you picked.' : ': your choice.'} </span>
+                    <button type="button" className="linklike" onClick={() => (setAppsOverride(!apps), setOverrideBy('you'))}>{apps ? 'Leave apps out' : 'Include apps'}</button>
+                    {apps && idea.trim() && !ideaUrl && (
+                      <span className="muted" style={{ display: 'block', marginTop: 4 }}>
+                        Phrases {appPhrases(idea).map((x) => `“${x}”`).join(' · ')} in {DEFAULT_STORES.map((x) => x.toUpperCase()).join(', ')}. Apps found only there are described apart: the store lists live apps only.
+                      </span>
+                    )}
+                  </span>
+                </div>
+                <div className="source-line">
+                  <span className="kicker">How they grow</span>
+                  <span className="small muted">Measured from the finished case, if you ask for it there: {apps ? 'written reviews per month' : 'Hacker News links per month'} and dated ad tags of the top {apps ? 'apps' : 'products'} (3 to 6 more minutes).</span>
+                </div>
+              </Step>
+              <div className="steps-go">
+                <p className="small muted" style={{ margin: 0 }}>
+                  {idea.trim() && !ideaUrl
+                    ? [`“${idea.trim()}”`, `${terms.length} ${terms.length === 1 ? 'term' : 'terms'}`, apps ? 'web and App Store' : 'web only', rivals.length ? `${rivals.length} ${rivals.length === 1 ? 'competitor' : 'competitors'} you named` : null, product.kind === 'page' || product.kind === 'url' ? 'your page' : product.kind === 'deck' ? 'your deck' : null].filter(Boolean).join(' · ')
+                    : 'Start with step 1.'}
+                  {' · about 5 minutes; keep this tab open.'}
+                </p>
+                <button className="btn primary" type="button" disabled={!idea.trim() || !terms.length || Boolean(ideaUrl)} onClick={() => (setTried(true), dig())}>Dig ▸</button>
+              </div>
             </section>
           )}
 
@@ -325,5 +445,24 @@ export function DigPage({ prefill, onDone }: { prefill?: string; onDone: (a: Sav
         </div>
       </main>
     </>
+  );
+}
+
+/** The plain hint under the idea field; errors in its color, AI suggestions in spectral. */
+function LandingHint({ line }: { line: import('../ui/nudges').NudgeLine }) {
+  return <span className={line.spectral ? 'spectral' : line.mood === 'oops' ? 'candle' : undefined}>{line.say}</span>;
+}
+
+/** One numbered step of the dig form: what it is, whether it is needed, and what it changes. */
+function Step({ n, title, tag, why, children }: { n: number; title: string; tag: string; why: string; children: React.ReactNode }) {
+  return (
+    <section className="step" aria-labelledby={`step-${n}`}>
+      <span className="step-n" aria-hidden="true">{n}</span>
+      <div>
+        <h2 id={`step-${n}`}>{title} <span className="step-tag">{tag}</span></h2>
+        <p className="step-why">{why}</p>
+        {children}
+      </div>
+    </section>
   );
 }
