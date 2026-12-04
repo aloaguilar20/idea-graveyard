@@ -57,6 +57,9 @@ export const Cover: React.FC = () => (
     <div style={{ position: 'absolute', right: 120, top: 100, textAlign: 'right' }}>
       <div style={{ fontFamily: serif, fontSize: 46, fontWeight: 600 }}>Idea Graveyard</div>
       <div style={{ fontFamily: sans, fontSize: 22, color: C.mist, marginTop: 6 }}>Before you build it, see who already tried.</div>
+      <div style={{ fontFamily: sans, fontSize: 20, color: C.bone, opacity: 0.8, marginTop: 14, letterSpacing: '0.03em' }}>
+        Built by <b>Alonso Aguilar</b>
+      </div>
     </div>
   </AbsoluteFill>
 );
