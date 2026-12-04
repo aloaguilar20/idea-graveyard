@@ -54,7 +54,7 @@ One product's record is stitched from sources never meant to work together: Hack
 
 Full write-up: [docs/KIRO.md](https://github.com/aloaguilar20/idea-graveyard/blob/main/docs/KIRO.md). In short:
 
-- **Spec-driven:** 4 specs (`evidence-core`, `peer-discovery`, `app-niche`, `growth-signals`), requirements → design → tasks, 42 of 43 tasks done. After a vibe-coded first prototype, the engine was re-planned and built spec first. The product's rules became types and properties before code.
+- **Spec-driven:** 4 specs (`evidence-core`, `peer-discovery`, `app-niche`, `growth-signals`), requirements → design → tasks, 42 of 43 tasks done. No code until the idea was firm: the requirements document came first (allowed sources by their terms, infrastructure, product rules), and Kiro started from it. The product's rules became types and properties before code.
 - **Steering:** 6 files. The product and evidence rules are always included, and each rule points to what enforces it. UX rules load only on UI files (`fileMatch`).
 - **Hooks:** a `PreToolUse` hook blocks any agent tool call that touches a prohibited source (Devpost, Product Hunt web, Reddit, X, App Store and Google Play pages), including URLs nested in Wayback links. A `PostFileSave` hook runs the property tests on every save to the core. Another `PostFileSave` hook runs the engine's tone rule over every UI string, so no screen predicts success.
 - **MCP while building:** Wayback, Hacker News, an App Store server of our own, Chrome DevTools, Puppeteer, a11y and Cloudflare servers.
