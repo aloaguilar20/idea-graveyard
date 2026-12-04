@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "UI tone check on save",
+      "trigger": "PostFileSave",
+      "description": "When a UI file is saved, runs the engine's tone rule (src/core/tone.ts) over every UI string so no screen predicts success, failure or probabilities. Same rule as property tests P6 and P10.",
+      "matcher": "src/(ui|pages)/.*\\.tsx?$",
+      "action": {
+        "type": "command",
+        "command": "npx tsx .kiro/scripts/check-ui-tone.ts",
+        "timeout": 30
+      }
+    }
+  ]
+}

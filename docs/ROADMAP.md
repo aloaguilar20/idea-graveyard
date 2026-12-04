@@ -1,9 +1,17 @@
 # Idea Graveyard: roadmap
 
-Version 2.2 · Dec 3, 2026 · Deadline: **Friday Dec 4, 2026, 2:00 PM PT** (submit by Thursday Dec 3 night).
+Version 2.3 · Dec 4, 2026 · Deadline: **Friday Dec 4, 2026, 2:00 PM PT**.
 Sources: [REQUIREMENTS.md](./REQUIREMENTS.md), [UX_UI.md](./UX_UI.md), [UI_REVIEW.md](./UI_REVIEW.md).
 
 Status: ✅ done · ◐ partly done · ⬜ to do · ✂ cut (declared as "next" in the submission, never shown as done).
+
+## Done on Dec 4 (submission day)
+
+- **Public deploy (N.1 ✅):** https://idea-graveyard.aiagencycr.workers.dev. A live dig ("Bible stories app for kids, with Theo") finished in 111 s on the public Worker.
+- **Repo ready to go public:** internal Spanish notes (some with private deck figures) moved to `docs/private/`, which is gitignored (N.8 ✅); stricter secret patterns in `.gitignore`; unused Tauri dependencies removed.
+- **Kiro (K.2, K.3 ✅):** third hook, a UI tone check on save (`.kiro/hooks/ui-tone-on-save.json`) that reuses the engine's tone rule; [KIRO.md](./KIRO.md), the full write-up (E.4 ✅).
+- **Video v2 (E.2):** AI voice per beat, captions that follow the voice, five chapters, real screen recordings of the deployed app, a new Kiro Power slide, thumbnail. 2:48.
+- **Judging period:** Dec 16, 2026 – Jan 29, 2027 (not Nov 30 – Dec 18 as N.13 said). The Worker must stay up and within its daily AI cap until then.
 
 ## Where we are (Dec 3)
 

@@ -41,7 +41,9 @@ Tests must import production code from `src/core/`. A test that only exercises h
 - **Block prohibited data sources** (`PreToolUse`): `.kiro/scripts/check-prohibited-domains.js` exits 2 for any URL on devpost.com, producthunt.com (except `api.producthunt.com`), reddit.com, redd.it, twitter.com, x.com, apps.apple.com or play.google.com, including URLs nested in Wayback links. If it blocks a call, do not retry it.
 - **Test evidence core on save** (`PostFileSave` on `src/core/**` and `src/sources/**`): runs `vitest` on `src/core` and `tests/pbt`.
 
-Planned (see `docs/ROADMAP.md`): a tone check on `src/ui/**` (task 1.20). There is intentionally no `Stop` hook.
+- **UI tone check on save** (`PostFileSave` on `src/ui/**` and `src/pages/**`): `.kiro/scripts/check-ui-tone.ts` runs the engine's tone rule (`src/core/tone.ts`) over UI text and fails on predictive language ("will succeed", "probability", "guaranteed"). If it fails, rewrite the sentence as what happened, with its source.
+
+There is intentionally no `Stop` hook.
 
 ## AI output
 

@@ -1,7 +1,7 @@
 {
   "name": "idea-graveyard",
   "version": "0.1.0",
-  "description": "Evidence-based product lifecycle analyzer with vertical packs framework",
+  "description": "Who tried your idea before, and what happened to them? Dated evidence from Hacker News, GitHub, the Wayback Machine, DNS and the App Store, stitched into one record per product.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,9 +11,6 @@
     "test:pbt": "vitest run tests/pbt",
     "lint": "eslint src --ext ts,tsx",
     "format": "prettier --write \"src/**/*.{ts,tsx,json,md}\"",
-    "tauri": "tauri",
-    "tauri:dev": "tauri dev",
-    "tauri:build": "tauri build",
     "typecheck:worker": "tsc -p tsconfig.worker.json",
     "deploy": "npm run build && node scripts/strip-private.mjs && wrangler deploy",
     "deploy:dry": "npm run build && node scripts/strip-private.mjs && wrangler deploy --dry-run --outdir .wrangler/dry",
@@ -45,8 +42,6 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261108.1",
-    "@tauri-apps/api": "^1.5.3",
-    "@tauri-apps/cli": "^1.5.9",
     "@types/node": "^24.19.2",
     "@types/react": "^18.2.48",
     "@types/react-dom": "^18.2.18",
@@ -75,10 +70,10 @@
     "vertical-framework",
     "startup-graveyard"
   ],
-  "author": { "name": "Alonso Aguilar", "url": "https://github.com/aloaguilar20" },
+  "author": "Alonso Aguilar",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aloaguilar20/idea-graveyard"
+    "url": "https://github.com/aloaguilar20/idea-graveyard.git"
   }
 }

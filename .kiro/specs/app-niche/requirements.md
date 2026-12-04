@@ -1,6 +1,6 @@
 # Requirements: app-niche
 
-For consumer apps (Biblicuentos and similar), the analysis must come from the App Store niche, not from Show HN and GitHub. Source: `docs/ANALISIS_BIBLICUENTOS.md` (manual review of Nov 9, 2026), REQUIREMENTS R20, R22, R23.
+For consumer apps (Biblicuentos and similar), the analysis must come from the App Store niche, not from Show HN and GitHub. Source: a manual review of Nov 9, 2026 (internal, not published), REQUIREMENTS R20, R22, R23.
 
 Only allowed sources: iTunes Search API, iTunes lookup and the iTunes customer-reviews RSS (all on `itunes.apple.com`). No apps.apple.com pages, no Google Play (hook-blocked; stated as a coverage gap).
 

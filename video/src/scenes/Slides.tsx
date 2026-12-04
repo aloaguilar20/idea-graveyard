@@ -119,42 +119,60 @@ export const Stitch: React.FC = () => {
   );
 };
 
-/** My market in three numbers, then what my page says that few of the most-rated say. */
+/** My market: how crowded it is, what the most-rated do well, and what my page says that few of them say. */
 export const Market: React.FC = () => {
   const t = useT();
   const b = DATA.bib;
+  const Dots: React.FC<{ have: number; of: number; color: string }> = ({ have, of, color }) => (
+    <div style={{ display: 'flex', gap: 7, marginTop: 10 }}>
+      {Array.from({ length: of }, (_, k) => (
+        <div key={k} style={{ width: 20, height: 20, borderRadius: '50%', background: k < have ? color : 'transparent', border: `2px solid ${k < have ? color : C.line}` }} />
+      ))}
+    </div>
+  );
+  const Col: React.FC<{ at: number; head: string; children: React.ReactNode }> = ({ at, head, children }) => (
+    <div style={{ flex: 1, ...enter(t, at) }}>
+      <div style={{ fontFamily: sans, fontSize: 19, letterSpacing: '0.14em', color: C.mist, textTransform: 'uppercase' }}>{head}</div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 16 }}>{children}</div>
+    </div>
+  );
+  const Card: React.FC<{ at: number; children: React.ReactNode }> = ({ at, children }) => (
+    <div style={{ background: C.panel, border: `1px solid ${C.line}`, borderRadius: 14, padding: '14px 20px', ...enter(t, at) }}>{children}</div>
+  );
   return (
     <Slide>
-      <Kicker t={t} chapter="My app · Biblicuentos" criterion="Potential impact · a real launch" />
-      <div style={{ display: 'flex', gap: 80, marginTop: 60 }}>
-        <div style={enter(t, 0.4)}>
-          <Big value={count(t, 0.5, b.apps)} size={190} />
-          <div style={{ fontFamily: sans, fontSize: 30, marginTop: 12 }}>apps already do this</div>
-          <Src style={{ marginTop: 8 }}>App Store, {b.storefronts} storefronts</Src>
+      <Kicker t={t} chapter="My app · Biblicuentos" criterion="Potential impact · research before launch" />
+      <div style={{ display: 'flex', gap: 90, marginTop: 34, alignItems: 'flex-end' }}>
+        <div style={enter(t, 0.3)}>
+          <Big value={count(t, 0.4, b.apps)} size={150} />
+          <div style={{ fontFamily: sans, fontSize: 27, marginTop: 8 }}>apps already do this</div>
+          <Src style={{ marginTop: 6 }}>App Store, {b.storefronts} storefronts</Src>
         </div>
-        <div style={enter(t, 2.6)}>
-          <Big value={`${count(t, 2.7, b.share)}%`} size={190} color={C.candle} />
-          <div style={{ fontFamily: sans, fontSize: 30, marginTop: 12 }}>of all ratings held by the top two</div>
-          <Src style={{ marginTop: 8 }}>{b.top.join(' · ')}</Src>
+        <div style={enter(t, 2.2)}>
+          <Big value={`${count(t, 2.3, b.share)}%`} size={150} color={C.candle} />
+          <div style={{ fontFamily: sans, fontSize: 27, marginTop: 8 }}>of all ratings held by the top two</div>
+          <Src style={{ marginTop: 6 }}>{b.top.join(' · ')}</Src>
         </div>
       </div>
-      <div style={{ marginTop: 64, ...enter(t, 6.2) }}>
-        <div style={{ fontFamily: sans, fontSize: 20, letterSpacing: '0.14em', color: C.mist }}>MY PAGE SAYS IT · FEW OF THE 8 MOST-RATED DO</div>
-        <div style={{ display: 'flex', gap: 28, marginTop: 20 }}>
-          {b.edges.map((e, i) => (
-            <div key={e.label} style={{ flex: 1, background: C.panel, border: `1px solid ${C.line}`, borderRadius: 16, padding: '20px 24px', ...enter(t, 6.6 + i * 0.5) }}>
-              <div style={{ fontFamily: serif, fontSize: 38, fontWeight: 600 }}>{e.label}</div>
-              <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
-                {Array.from({ length: e.of }, (_, k) => (
-                  <div key={k} style={{ width: 26, height: 26, borderRadius: '50%', background: k < e.have ? C.candle : 'transparent', border: `2px solid ${k < e.have ? C.candle : C.line}` }} />
-                ))}
-              </div>
-              <Src style={{ marginTop: 10 }}>
-                {e.have} of {e.of} most-rated say it · I do
-              </Src>
-            </div>
+      <div style={{ display: 'flex', gap: 50, marginTop: 50 }}>
+        <Col at={5.2} head="What the 8 most-rated do well">
+          {b.doWell.map((d, i) => (
+            <Card key={d.label} at={5.5 + i * 0.4}>
+              <div style={{ fontFamily: serif, fontSize: 32, fontWeight: 600 }}>{d.label}</div>
+              <Dots have={d.have} of={d.of} color={C.bone} />
+              <Src style={{ marginTop: 8 }}>{d.have} of {d.of} most-rated · {d.rest}% of the rest</Src>
+            </Card>
           ))}
-        </div>
+        </Col>
+        <Col at={8.6} head="My page says it · few of them do">
+          {b.edges.map((e, i) => (
+            <Card key={e.label} at={8.9 + i * 0.4}>
+              <div style={{ fontFamily: serif, fontSize: 32, fontWeight: 600, color: C.candle }}>{e.label}</div>
+              <Dots have={e.have} of={e.of} color={C.candle} />
+              <Src style={{ marginTop: 8 }}>{e.have} of {e.of} most-rated say it · I do</Src>
+            </Card>
+          ))}
+        </Col>
       </div>
     </Slide>
   );
@@ -173,7 +191,7 @@ export const Decisions: React.FC = () => {
     <Slide glow="#1a170f">
       <Kicker t={t} chapter="What changed in my launch" criterion="Potential impact" />
       <H t={t} at={0.3} size={76} style={{ marginTop: 22 }}>
-        Three decisions, each with its count.
+        Fixed before launch, not after.
       </H>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 22, marginTop: 40 }}>
         {cards.map((c) => (
@@ -238,10 +256,10 @@ export const KiroSpec: React.FC = () => {
 export const Recap: React.FC = () => {
   const t = useT();
   const rows: Array<[string, string]> = [
-    ['Potential impact', `A founder's launch plan, changed by dated evidence: ${DATA.bib.paywall} of ${DATA.bib.low} reviews, ${DATA.bib.apps} apps, ${DATA.bedtime.gone} of ${DATA.bedtime.known} gone.`],
-    ['Innovation', 'The living compared with the dead, each fate proven by written rules, the AI kept to reading.'],
+    ['Potential impact', `Exhaustive market research in minutes: what the survivors do well, what ${DATA.bib.low} unhappy reviews say, the market by date. A founder fixes the product before launch.`],
+    ['Innovation', `The living next to the dead (${DATA.bedtime.gone} of ${DATA.bedtime.known} gone), each fate proven by written rules, the AI kept to reading.`],
     ['Frankenstein', `${DATA.bib.sources} sources stitched into one record per product: ${DATA.bib.sourceLabels.join(', ')}.`],
-    ['Implementation', `Kiro: ${KIRO.specs.length} specs, ${KIRO.steering.length} steering files, ${KIRO.hooks.length} hooks, ${KIRO.agents.length} custom agents, property tests, our own MCP server and Power.`],
+    ['Implementation', `Kiro: ${KIRO.specs.length} specs, ${KIRO.steering.length} steering files, ${KIRO.hooks.length} hooks, ${KIRO.agents.length} custom agents, property tests, and a Kiro Power with our own MCP server for any idea.`],
     ['Design', 'One story page per case: a verdict, six chapters, every claim one click from its source.'],
   ];
   return (

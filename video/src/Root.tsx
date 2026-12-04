@@ -1,13 +1,16 @@
-import { Composition } from 'remotion';
-import { DURATION, FPS } from './script';
+import { Composition, Still } from 'remotion';
+import { FPS, TOTAL } from './script';
 import { Submission, type SubmissionProps } from './Submission';
+import { Thumbnail } from './Thumbnail';
 
 const defaults: SubmissionProps = {
-  publicUrl: '',
+  publicUrl: 'idea-graveyard.aiagencycr.workers.dev',
   repoUrl: 'github.com/aloaguilar20/idea-graveyard',
-  voice: '',
 };
 
 export const Root: React.FC = () => (
-  <Composition id="Submission" component={Submission} fps={FPS} width={1920} height={1080} durationInFrames={DURATION * FPS} defaultProps={defaults} />
+  <>
+    <Composition id="Submission" component={Submission} fps={FPS} width={1920} height={1080} durationInFrames={TOTAL} defaultProps={defaults} />
+    <Still id="Thumbnail" component={Thumbnail} width={1920} height={1080} />
+  </>
 );

@@ -2,3 +2,5 @@ node_modules/
 out/
 src/generated.ts
 public/voice.*
+public/clips/*.webm
+__pycache__/

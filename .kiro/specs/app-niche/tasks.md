@@ -10,7 +10,7 @@
 - [x] 8. Deck: market-size filter, competitor names (Req 5)
 - [x] 9. Worker routes, `remoteSteps`, `localSteps` (Req 6.1)
 - [x] 10. UI: app niche on Graveyard, complaints card on What to do, coverage (Req 6.2–6.4)
-- [x] 11. Live run "Bible stories for kids" with the deck; compare with `docs/ANALISIS_BIBLICUENTOS.md`
+- [x] 11. Live run "Bible stories for kids" with the deck; compare with the manual review of Nov 9 (internal)
 - [x] 12. Research: an AppKittie-like layer with free, allowed sources (`docs/`)
 
 Next (not in this spec): market map R23 (task 1.6h) on top of `byStore`.

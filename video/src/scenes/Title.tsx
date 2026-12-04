@@ -40,9 +40,9 @@ export const Title: React.FC = () => {
         </div>
         <div style={{ fontFamily: serif, fontWeight: 600, fontSize: 150, lineHeight: 1, marginTop: 24, opacity: fade(t, 0.5, 0.9) }}>Idea Graveyard</div>
         <div style={{ fontFamily: serif, fontSize: 52, lineHeight: 1.15, marginTop: 28, color: C.bone, opacity: fade(t, 1.4) }}>
-          Who tried your idea before,
+          Exhaustive market research for founders,
           <br />
-          and what happened to them?
+          <span style={{ color: C.candle }}>in minutes.</span>
         </div>
         <div style={{ fontFamily: sans, fontSize: 22, color: C.mist, marginTop: 70, opacity: fade(t, 3) }}>Stitched from sources that were never meant to work together</div>
         <div style={{ display: 'flex', alignItems: 'center', marginTop: 18, width: 1700 }}>

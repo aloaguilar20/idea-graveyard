@@ -7,6 +7,9 @@
     "snapshot": "node scripts/snapshot.mjs",
     "studio": "npm run snapshot && remotion studio",
     "render": "npm run snapshot && remotion render Submission out/idea-graveyard.mp4",
+    "thumbnail": "remotion still Thumbnail out/thumbnail.png",
+    "voice": "python3 scripts/voice.py all",
+    "record": "node scripts/record.mjs && sh scripts/cut-clips.sh",
     "still": "remotion still Submission out/still.png --frame"
   },
   "dependencies": {

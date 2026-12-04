@@ -12,7 +12,7 @@ inclusion: always
   settings/      mcp.json (public: no secrets)
   specs/         one folder per spec: requirements.md, design.md, tasks.md
   steering/      this folder
-docs/            REQUIREMENTS, UX_UI, ROADMAP, MCP_SETUP, ASSESSMENT (Spanish, internal)
+docs/            REQUIREMENTS, UX_UI, ROADMAP, MCP_SETUP, KIRO, HOOKS, VIDEO; docs/private/ is gitignored
 worker/          Cloudflare Worker entry (Hono app, API routes)
 src/
   core/          pure evidence engine: types, status rules, closure range,

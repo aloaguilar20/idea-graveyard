@@ -62,3 +62,16 @@ market-brief-*.md
 # Installable Kiro Power built by npm run power:build (absolute paths of this machine)
 kiro-power/
 idea-graveyard-power/
+
+# Internal notes (Spanish, some with private deck figures): kept locally, never published
+docs/private/
+
+# Secrets of any kind
+*.pem
+*.key
+.env.*
+!.env.example
+service-account*.json
+
+# Video renders and voice clips built locally
+video/out/

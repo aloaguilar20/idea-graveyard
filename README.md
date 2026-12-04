@@ -1,10 +1,12 @@
 # Idea Graveyard
 
-**Who tried your idea before, and what happened to them?**
+**Exhaustive market research for founders, in minutes: who tried your idea before, and what happened to them?**
 
 Describe an idea, paste your product's URL or upload your pitch deck. Idea Graveyard finds the products that tried it, decides from dated evidence which are still alive and which closed, compares the survivors with the dead, and puts your product next to the apps that already do it: what they charge, what they say they offer, what their users complain about, and how the ones that grow promote themselves. Then it hands that evidence to the coding agent in your app's repository.
 
-Every status, date, price and quote links to its source. No predictions: only what can be seen.
+A founder gets, before launch, what the surviving apps do well, what their users complain about, and the market by date, so the product can be fixed before the budget is spent. Every status, date, price and quote links to its source. No predictions: only what can be seen.
+
+It also ships as a **Kiro Power** (our own MCP server plus two skills), so Kiro can dig any idea from a sentence and review your app's repository against its market.
 
 ![The Biblicuentos case: 40 apps already do this, the top two hold 62% of all ratings, over a 3D field of every app placed by launch date](./docs/images/case-biblicuentos.jpg)
 
@@ -12,9 +14,10 @@ Every status, date, price and quote links to its source. No predictions: only wh
 
 ## For judges
 
-- **Try it:** <PUBLIC_URL> (no login). Open the **Biblicuentos** case first: it opens instantly. Then dig one of the "Try it live" examples (3 to 7 minutes).
+- **Try it:** https://idea-graveyard.aiagencycr.workers.dev (no login). Open the **Biblicuentos** case first: it opens instantly. Then dig one of the "Try it live" examples (3 to 7 minutes).
 - **Video (3 min):** <VIDEO_URL>
-- **How Kiro was used:** [Kiro in this repository](#kiro-in-this-repository) below, and [docs/HOOKS.md](./docs/HOOKS.md) for the two hooks (2-minute read, with a command to test the blocking hook yourself).
+- **How Kiro was used:** [docs/KIRO.md](./docs/KIRO.md): specs, steering, three hooks, MCP while building and as the product, the Kiro Power, property tests, custom agents. [docs/HOOKS.md](./docs/HOOKS.md) has a command to test each hook yourself.
+- **Kiro Power:** `npm install && npm run power:build`, then in Kiro **Powers → Add Custom Power → Import power from a folder** → `idea-graveyard-power/`. Ask *"Review the paywall against the competition, using the case biblicuentos"* or *"Dig the market for a habit tracker app"*.
 - **Run it locally without keys:** `npm install && npm run build && npx wrangler dev`. The saved cases need no keys; a new dig needs a free Cloudflare account.
 
 ---
@@ -198,11 +201,13 @@ CLI only: src/analysis/keyed.ts (YouTube, Podcast Index, Google Ads) with keys f
 
 ## Kiro in this repository
 
+The full write-up, with what each feature did for the project: [docs/KIRO.md](./docs/KIRO.md).
+
 | Kiro feature | Where |
 |---|---|
 | Specs (requirements → design → tasks) | `.kiro/specs/evidence-core`, `peer-discovery`, `app-niche`, `growth-signals` |
 | Steering | `.kiro/steering/` (product rules, evidence rules, tech, structure, UX, working agreement) |
-| Hooks | `.kiro/hooks/` (block prohibited domains before any tool call; run tests on save), explained in [docs/HOOKS.md](./docs/HOOKS.md) |
+| Hooks | `.kiro/hooks/` (block prohibited domains before any tool call; property tests on save; UI tone check on save), explained in [docs/HOOKS.md](./docs/HOOKS.md) |
 | Custom agents | `.kiro/agents/` (forensic, devils-advocate, idea-amplifier, mvp-evaluator) |
 | MCP (development) | `.kiro/settings/mcp.json`: Wayback, Hacker News, Chrome DevTools, a11y, Cloudflare docs |
 | MCP (product) + Power | `mcp/` and `power/` (see above) |
@@ -238,7 +243,7 @@ npm run typecheck:worker && npm run typecheck:mcp
 
 ## Docs
 
-In English: [hooks](./docs/HOOKS.md), [roadmap](./docs/ROADMAP.md), [MCP setup](./docs/MCP_SETUP.md), [growth signals setup](./docs/GROWTH_SETUP.md), [video plan](./docs/VIDEO.md).
+In English: [how Kiro was used](./docs/KIRO.md), [hooks](./docs/HOOKS.md), [roadmap](./docs/ROADMAP.md), [MCP setup](./docs/MCP_SETUP.md), [growth signals setup](./docs/GROWTH_SETUP.md), [video plan](./docs/VIDEO.md).
 
 Partly in Spanish (written during the build): [requirements](./docs/REQUIREMENTS.md), [UX/UI](./docs/UX_UI.md).
 

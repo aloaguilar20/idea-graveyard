@@ -1,11 +1,12 @@
 # Hooks
 
-Idea Graveyard has two Kiro hooks in [`.kiro/hooks/`](../.kiro/hooks/). Each one enforces, while the app is being built, a rule the app itself follows when it runs.
+Idea Graveyard has three Kiro hooks in [`.kiro/hooks/`](../.kiro/hooks/). Each one enforces, while the app is being built, a rule the app itself follows when it runs.
 
 | Hook | Trigger | What it does | Product rule it enforces |
 |---|---|---|---|
 | [Block prohibited data sources](../.kiro/hooks/block-prohibited-sources.json) | `PreToolUse` | Stops any agent tool call whose input contains a URL on a prohibited source | Only sources whose terms permit it |
 | [Test evidence core on save](../.kiro/hooks/test-core-on-save.json) | `PostFileSave` on `src/core/**` and `src/sources/**` | Runs the evidence-core unit tests and the property-based tests | No evidence, no display |
+| [UI tone check on save](../.kiro/hooks/ui-tone-on-save.json) | `PostFileSave` on `src/ui/**` and `src/pages/**` | Runs the engine's own tone rule (`src/core/tone.ts`) over every UI string; fails on "will succeed", "probability", "guaranteed" | No predictions |
 
 ## 1. Block prohibited data sources
 
@@ -58,6 +59,24 @@ npx vitest run src/core tests/pbt --passWithNoTests --reporter=dot
 - products the AI suggested never change the rate.
 
 The full list is in [`.kiro/steering/evidence-rules.md`](../.kiro/steering/evidence-rules.md). A change that breaks one of these rules fails on save, before it reaches the app.
+
+## 3. UI tone check on save
+
+When a file under `src/ui/` or `src/pages/` is saved, Kiro runs:
+
+```bash
+npx tsx .kiro/scripts/check-ui-tone.ts
+```
+
+It applies the same tone rule the engine's property tests use (`src/core/tone.ts`, P6 and P10) to every line of UI text and fails on predictive language. Try it:
+
+```bash
+echo 'const x = "Your idea will succeed";' > src/ui/__probe.ts
+npx tsx .kiro/scripts/check-ui-tone.ts   # src/ui/__probe.ts:1  "will succeed" … exit 1
+rm src/ui/__probe.ts
+```
+
+Only predictive language is checked in the UI: buttons such as "Copy brief" are legitimate, so the copy-language rule stays in the engine tests.
 
 ## What is intentionally not a hook
 

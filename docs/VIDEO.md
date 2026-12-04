@@ -34,28 +34,31 @@ The video is what most judges will judge. It must tell one story in under 3 minu
 
 Cut rule: if it runs long, shorten 0:55–1:20 (the live dig) first. Never cut the record drawer or the Kiro beat.
 
-## Built (Dec 3)
+## Built (Dec 4)
 
-The video is in `video/` (Remotion 4, its own `package.json`). The storyboard above was the plan. The shipped version tells the story from the founder's side (Biblicuentos is the author's own app) and lasts 2:48. It alternates text slides built in Remotion (the question, 8 of 19 gone, the stitched record, the market, three launch decisions, the MCP call, spec first, the Kiro files, a recap) with screenshots of the app. Each slide's kicker names the judging question it answers: potential impact, innovation, Frankenstein, implementation, design.
+The video is in `video/` (Remotion 4, its own `package.json`), 2:48, 1920×1080, in five chapters: the question, the graveyard, my launch, into my repo, built with Kiro. The story is told from the founder's side (Biblicuentos is the author's app): exhaustive market research in minutes, used to fix the product before launch, then the same evidence in the repository through the **Kiro Power**.
+
+- **Voice:** AI voice (Gemini TTS, voice Elio), one clip per beat (`scripts/voice.py`). Each beat lasts as long as its clip; `src/voice.json` holds where the voice speaks, so captions and on-screen cues (`cueAt`) follow the real audio.
+- **Real footage:** `scripts/record.mjs` records the deployed app with Chrome: a real live dig (sped up 14×, labelled), the field and a death certificate, and the AI quote caught on "How we know". Text slides built in Remotion carry the numbers; screenshots with camera moves fill the rest.
+- **Data, not typed numbers:** `scripts/snapshot.mjs` checks every number said against the saved cases, reads the real `.kiro` files and `power/`, and calls the real MCP server. Output: `src/generated.ts`.
+- **No music, no third-party logos.** App names appear only as data.
 
 | File | What it is |
 |---|---|
-| `video/src/scenes/Slides.tsx`, `kit.tsx` | The text slides; every number comes from `src/generated.ts` |
-| `video/src/script.ts` | Single source: each beat's voice-over, what the screen shows, the camera moves and the highlights |
-| [`docs/VOICE_SCRIPT.md`](./VOICE_SCRIPT.md) | The voice-over to read, with times. Generated from `script.ts` (`node scripts/voice-doc.mjs`) |
-| `video/scripts/capture.mjs` | Takes the app screenshots (2×) from `dist/` and the committed cases |
-| `video/scripts/snapshot.mjs` | Checks every number in the voice-over against the saved cases, reads the real `.kiro` files and calls the real MCP server. Writes `src/generated.ts` |
+| `video/src/script.ts` | Single source: each beat's voice-over, chapter, what the screen shows, camera moves |
+| `video/src/Submission.tsx` | Beats with crossfades, captions that follow the voice, chapter bar, grain |
+| `video/src/scenes/` | Slides (`Slides.tsx`, `Power.tsx`, `Mcp.tsx`, `Kiro.tsx`), title, close, `Shot.tsx` for screenshots and recordings |
+| `video/src/Thumbnail.tsx` | YouTube thumbnail |
+| [`docs/VOICE_SCRIPT.md`](./VOICE_SCRIPT.md) | The voice-over with times, generated from `script.ts` |
 
 ```bash
-npm run build                      # in the repo root: the app the screenshots come from
+npm run build && npm run deploy          # in the repo root
 cd video && npm install
-node scripts/capture.mjs           # about 3 minutes
-npm run studio                     # preview with captions
-npm run render                     # out/idea-graveyard.mp4, captions only
-npx remotion render Submission out/idea-graveyard.mp4 --props='{"voice":"voice.wav","publicUrl":"<URL>","repoUrl":"github.com/aloaguilar20/idea-graveyard"}'
+npm run record                           # screen recordings of the deployed app (a live dig takes 2 to 7 min)
+npm run voice                            # needs GEMINI_API_KEY in the root .env (gitignored) and ffmpeg
+npm run render                           # out/idea-graveyard.mp4
+npm run thumbnail                        # out/thumbnail.png
 ```
-
-Still open: the author's voice recording (`video/public/voice.wav`), the public URL on the end card, and optionally a real screen recording of Kiro in the Biblicuentos repo. The MCP scene currently shows the real tool call and answer, not the Kiro window.
 
 ## Remotion project (plan)
 

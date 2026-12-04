@@ -2,7 +2,7 @@
 
 Versión 0.4 · 7 de noviembre de 2026 (0.3: benchmark y playbook en fase 1 · 0.4: ajustes de la validación con datos reales, ver [demo-validation.md](./demo-validation.md) · 0.5: relevancia con IA en F1, producto sin página pública y demos nuevas · 0.6: prompt para el agente de código, pitch deck y Plausible como caso exitoso · 0.7: búsqueda de precios en cadena para apps · 0.8: IA con Cloudflare Workers AI en lugar de Bedrock · 0.9: Frankenstein, lectura de los cerrados en Wayback y mapa de mercados R23) · Kiroween 2026 (entrega hasta el viernes 4 de diciembre de 2026, 2:00 p. m., hora del Pacífico)
 
-Reemplaza a la versión 0.1 del 30 de octubre (recuperable en el commit `ccbcbb05`). La evaluación que motivó el cambio está en [ASSESSMENT_2026-11-07.md](./ASSESSMENT_2026-11-07.md). El diseño está en [UX_UI.md](./UX_UI.md) y el plan de trabajo en [ROADMAP.md](./ROADMAP.md).
+Reemplaza a la versión 0.1 del 30 de octubre (recuperable en el commit `ccbcbb05`). La evaluación que motivó el cambio es interna. El diseño está en [UX_UI.md](./UX_UI.md) y el plan de trabajo en [ROADMAP.md](./ROADMAP.md).
 
 **En una frase:** escribes una idea o pegas la dirección de un producto, y la herramienta encuentra a quienes ya lo intentaron, vivos y muertos. Muestra con evidencia fechada cómo les fue y qué cambiaron los que sobrevivieron. Solo describe el pasado; no predice.
 

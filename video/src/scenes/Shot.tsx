@@ -1,4 +1,4 @@
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
 import { FPS, type Cam, type Mark } from '../script';
 import { C, mono } from '../theme';
 
@@ -21,7 +21,8 @@ function camAt(cams: Cam[], t: number): Cam {
 }
 
 /** A screenshot of the app, moved by the camera, with highlights that appear when the voice names them. */
-export const Shot: React.FC<{ shot: string; label: string; cams: Cam[]; marks?: Mark[] }> = ({ shot, label, cams, marks = [] }) => {
+/** `video`: a screen recording in public/clips/ instead of a screenshot. */
+export const Shot: React.FC<{ shot?: string; video?: string; label: string; cams: Cam[]; marks?: Mark[] }> = ({ shot, video, label, cams, marks = [] }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const raw = camAt(cams, t);
@@ -32,7 +33,11 @@ export const Shot: React.FC<{ shot: string; label: string; cams: Cam[]; marks?: 
     <AbsoluteFill style={{ backgroundColor: C.void }}>
       <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: VIEW_H, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', width: W, height: 1080, transformOrigin: '0 0', transform: `scale(${s}) translate(${-cam.x}px, ${-cam.y}px)` }}>
-        <Img src={staticFile(`shots/${shot}.png`)} style={{ width: W, height: 1080, display: 'block' }} />
+        {video ? (
+          <OffthreadVideo src={staticFile(`clips/${video}.mp4`)} muted style={{ width: W, height: 1080, display: 'block' }} />
+        ) : (
+          <Img src={staticFile(`shots/${shot}.png`)} style={{ width: W, height: 1080, display: 'block' }} />
+        )}
         {marks.map((m, i) => {
           const o = interpolate(t, [m.at, m.at + 0.35], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
           return (
@@ -54,7 +59,8 @@ export const Shot: React.FC<{ shot: string; label: string; cams: Cam[]; marks?: 
         })}
       </div>
       </div>
-      <div style={{ position: 'absolute', left: 40, top: 896, fontFamily: mono, fontSize: 18, color: C.mist }}>
+      <div style={{ position: 'absolute', left: 40, top: 896, fontFamily: mono, fontSize: 18, color: C.mist, display: 'flex', alignItems: 'center', gap: 10 }}>
+        {video && <span style={{ width: 10, height: 10, borderRadius: '50%', background: C.ember, display: 'inline-block' }} />}
         {label}
       </div>
     </AbsoluteFill>
