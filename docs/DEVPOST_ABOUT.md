@@ -55,7 +55,10 @@ _Stack: TypeScript, React, three.js, Hono on Cloudflare Workers, Workers AI._
 
 ## What we learned
 
-When the product's rules are enforced while you build, they don't get broken under deadline pressure: they fail on save. AI made building cheap; **knowing what to build is now the expensive part.**
+- **Don't rely on the AI to remember the rules.** Steering and specs guide it, but a hook is a deterministic stop. The rules that mattered most (allowed sources, no predictions) became hooks and tests, not reminders.
+- **Research before code pays off.** Checking which sources I was allowed to use, before writing anything, shaped the whole architecture and saved me from building on data I couldn't keep.
+- **Honest beats impressive.** Showing counts instead of percentages, and the AI's rejected quotes instead of hiding them, made the results easier to trust.
+- **AI made building cheap; knowing what to build is now the expensive part.**
 
 ## What's next for Idea Graveyard: Who Tried Your Idea Before You?
 
