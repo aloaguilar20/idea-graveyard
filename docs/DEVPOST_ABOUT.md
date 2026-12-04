@@ -42,6 +42,7 @@ _Stack: TypeScript, React, three.js, Hono on Cloudflare Workers, Workers AI._
 
 ## Challenges we ran into
 
+- **Only free, allowed sources.** Every source had to be public and its terms had to permit our use. That ruled out a lot of signal: Google Play has no public API, App Store web pages (where in-app prices live) are off-limits, Reddit and X are restricted, and Product Hunt's API needs permission. There are no public download or revenue figures either. With licensed data such as Sensor Tower, Appfigures, Crunchbase or Meta's Ad Library, the same engine would get much more powerful, and every fact would still carry its date and source.
 - **Free plan limits:** 50 outbound requests per call, so each dig runs as many small steps.
 - **Telling "dead" from "quiet" honestly:** fewer than 8 known cases means counts, never percentages.
 - **The first Power install:** Kiro silently skipped my server over one extra field in `mcp.json`. Now the build writes only what Kiro accepts.
@@ -58,4 +59,4 @@ When the product's rules are enforced while you build, they don't get broken und
 
 ## What's next for Idea Graveyard: Who Tried Your Idea Before You?
 
-Google Play coverage, weekly App Store snapshots to date when apps die, a remote MCP so the Power needs nothing installed, and **launching Biblicuentos** with the plan it gave me.
+Licensed data sources (downloads, revenue, ad spend), Google Play coverage, weekly App Store snapshots to date when apps die, a remote MCP so the Power needs nothing installed, and **launching Biblicuentos** with the plan it gave me.
