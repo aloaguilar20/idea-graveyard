@@ -1,6 +1,6 @@
 # Devpost submission (text to paste)
 
-Fields of the Kiroween 2026 submission form, ready to paste. Placeholders: `<SOCIAL_URL>`, `<LINKEDIN_URL>`.
+Fields of the Kiroween 2026 submission form, ready to paste. Placeholder: `<SOCIAL_URL>`.
 
 ## Basics
 
@@ -87,7 +87,7 @@ Google Play coverage once its terms allow it, weekly store snapshots to date app
 
 - **I am the founder of:** Biblicuentos
 - **Startup website:** https://biblicuentos.com
-- **LinkedIn:** `<LINKEDIN_URL>`
+- **LinkedIn:** https://www.linkedin.com/in/alonso-aguilar-araya/
 - **Relation to the project:** I built Idea Graveyard as a founder, to decide Biblicuentos' launch with evidence. The Biblicuentos case in the app is that analysis, and the video shows the decisions it changed.
 
 ## Bonus links
