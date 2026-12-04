@@ -67,7 +67,7 @@ There is deliberately no `Stop` hook: the full suite (117 tests) runs on demand,
 - Skill **`dig-a-market`**: for any idea, from a sentence, a URL or a pitch deck. It runs a dig and reads the case.
 - Skill **`review-against-market`**: reads your repository first, then compares its listing, onboarding, paywall and pricing with the case. It cites every market fact as `[id]`, proposes at most 5 small changes (files, a test, a metric, a decision date), marks its own readings with 🔮, and asks before touching prices.
 
-In Kiro: **Powers → Add Custom Power → Import power from a folder**. The first install taught us something: Kiro silently skipped the server when `mcp.json` carried fields other than `type`, `command`, `args`, `env` and `cwd` (an `autoApprove` field). The build now writes only those fields, and the server path uses `${PLUGIN_ROOT}`, so the folder is portable.
+In Kiro: **Powers → Add Custom Power → Import power from a repository URL** → `https://github.com/aloaguilar20/idea-graveyard/tree/main/idea-graveyard-power`, with no clone and no keys (or **Import power from a folder** for your own build). The first install taught us something: Kiro silently skipped the server when `mcp.json` carried fields other than `type`, `command`, `args`, `env` and `cwd` (an `autoApprove` field). The build now writes only those fields, and the server path uses `${PLUGIN_ROOT}`, so the folder is portable.
 
 ## Property-based testing
 

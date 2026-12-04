@@ -17,7 +17,7 @@ It also ships as a **Kiro Power** (our own MCP server plus two skills), so Kiro 
 - **Try it:** https://idea-graveyard.aiagencycr.workers.dev (no login). Open the **Biblicuentos** case first: it opens instantly. Then dig one of the "Try it live" examples (3 to 7 minutes).
 - **Video (2:51):** https://youtu.be/DyevenU0wQY
 - **How Kiro was used:** [docs/KIRO.md](./docs/KIRO.md): specs, steering, three hooks, MCP while building and as the product, the Kiro Power, property tests, custom agents. [docs/HOOKS.md](./docs/HOOKS.md) has a command to test each hook yourself.
-- **Kiro Power:** `npm install && npm run power:build`, then in Kiro **Powers → Add Custom Power → Import power from a folder** → `idea-graveyard-power/`. Ask *"Review the paywall against the competition, using the case biblicuentos"* or *"Dig the market for a habit tracker app"*.
+- **Kiro Power, no clone needed:** in Kiro, **Powers → Add Custom Power → Import power from a repository URL** → `https://github.com/aloaguilar20/idea-graveyard/tree/main/idea-graveyard-power` (needs Node.js 20+). Ask *"Review the paywall against the competition, using the case biblicuentos"* or *"Dig the market for a habit tracker app"*.
 - **Run it locally without keys:** `npm install && npm run build && npx wrangler dev`. The saved cases need no keys; a new dig needs a free Cloudflare account.
 
 ---
@@ -126,13 +126,13 @@ npm run power:build
 
 This writes `idea-graveyard-power/` (gitignored) with `plugin.json`, `mcp.json`, two skills, the bundled server and the demo cases committed in `public/demo/`. It is **portable**: the server path is `${PLUGIN_ROOT}/server/…` and cases and cache go to the data folder Kiro gives the power, so the folder can be moved or shared.
 
-Use `npm run power:build -- --link` instead to also read this repository: your private cases (built from a deck) and the `.env` with the optional Cloudflare keys for reading decks and judging relevance.
+Use `npm run power:build -- --link` instead (it writes `idea-graveyard-power-dev/`, gitignored) to also read this repository: your private cases (built from a deck) and the `.env` with the optional Cloudflare keys for reading decks and judging relevance.
 
 ### 2. Install it in your client
 
 It works **in any repository**, not only this one: the server is a separate program, and your cases, cache and `.env` stay in this repository (`IDEA_GRAVEYARD_HOME`). Run `npm run power:build` once; it prints every line below with your machine's paths.
 
-**Kiro** (IDE): **Powers** panel → **Add Custom Power** → **Import power from a folder** → select `idea-graveyard-power` inside this repository → **Install**. Kiro names the power after the folder. Then open your app's repository. Kiro asks before each tool call; choose to trust the server if you don't want to approve every call.
+**Kiro** (IDE), no clone needed: **Powers** panel → **Add Custom Power** → **Import power from a repository URL** → `https://github.com/aloaguilar20/idea-graveyard/tree/main/idea-graveyard-power` → **Install**. It needs Node.js 20+ on your machine and no API keys. To use your own build instead: **Import power from a folder** → `idea-graveyard-power` (or `idea-graveyard-power-dev` after `--link`). Kiro names the power after the folder. Then open your app's repository. Kiro asks before each tool call; choose to trust the server if you don't want to approve every call.
 
 **Claude Code** (terminal or IDE, with your Claude subscription; no API key):
 

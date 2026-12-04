@@ -1,0 +1,3713 @@
+{
+  "schema": "idea-graveyard/analysis@1",
+  "idea": "AI coding agent and IDE",
+  "generatedAt": "2026-11-23T20:59:01.061Z",
+  "terms": [
+    {
+      "term": "ai pair programmer",
+      "showHnTotal": 27,
+      "githubTotal": 309,
+      "tooBroad": false
+    },
+    {
+      "term": "autocomplete code completion",
+      "showHnTotal": 13,
+      "githubTotal": 51,
+      "tooBroad": false
+    },
+    {
+      "term": "autonomous coding agent",
+      "showHnTotal": 120,
+      "githubTotal": 7963,
+      "tooBroad": false
+    },
+    {
+      "term": "llm powered ide",
+      "showHnTotal": 148,
+      "githubTotal": 138,
+      "tooBroad": false
+    }
+  ],
+  "peers": [
+    {
+      "id": "agenticseek.tech",
+      "name": "agenticseek.tech",
+      "kind": "site",
+      "url": "http://agenticseek.tech",
+      "launchedAt": "2025-02-19",
+      "matchedTerms": [
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "Fosowl/agenticSeek: Fully Local Manus AI. No APIs, No $200 monthly bills. Enjoy an autonomous agent that thinks, browses the web, and code f",
+        "url": "https://github.com/Fosowl/agenticSeek",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2025-02-19",
+        "url": "https://github.com/Fosowl/agenticSeek"
+      },
+      "visibility": {
+        "githubStars": 27691
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "site_cross_domain_redirect",
+        "explanation": "The site now redirects to fosowl.github.io; a redirect alone does not say whether it closed or was acquired.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2026-11-17",
+            "url": "https://github.com/Fosowl/agenticSeek",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://fosowl.github.io/agenticSeek.html)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Autonomous coding agent.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "amazon.com",
+      "name": "amazon.com",
+      "kind": "site",
+      "url": "https://amazon.com/",
+      "matchedTerms": [
+        "amazon.com"
+      ],
+      "match": {
+        "text": "amazon.com",
+        "url": "https://amazon.com/",
+        "source": "GitHub"
+      },
+      "visibility": {},
+      "claim": {
+        "status": "unknown",
+        "rule": "no_rule",
+        "explanation": "The site responds, but no dated change in the last 12 months was found.",
+        "evidence": [
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://www.amazon.com/)"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Named by the AI as a known attempt (“amazon.com”). E-commerce platform.",
+      "relevanceBy": "ai",
+      "alternative": false,
+      "suggestedByAi": true
+    },
+    {
+      "id": "calliope.ai",
+      "name": "calliope.ai",
+      "kind": "site",
+      "url": "https://calliope.ai/download/",
+      "launchedAt": "2025-12-26",
+      "matchedTerms": [
+        "autocomplete code completion",
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "Show HN: Calliope AI – Free AI IDE and AI Data Lab BYOK",
+        "url": "https://news.ycombinator.com/item?id=46396545",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-12-26",
+        "url": "https://news.ycombinator.com/item?id=46396545"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-12-26",
+            "url": "https://news.ycombinator.com/item?id=46396545",
+            "source": "Hacker News",
+            "note": "Show HN: Calliope AI – Free AI IDE and AI Data Lab BYOK"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-05-04",
+            "url": "https://web.archive.org/web/20260504100602/calliope.ai",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 403 (https://calliope.ai/download/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI IDE and data lab.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "capeprivacy.com",
+      "name": "capeprivacy.com",
+      "kind": "site",
+      "url": "https://capeprivacy.com",
+      "launchedAt": "2023-06-27",
+      "matchedTerms": [
+        "llm powered ide"
+      ],
+      "match": {
+        "text": "Show HN: Cape API – Keep your sensitive data private while using GPT-4",
+        "url": "https://news.ycombinator.com/item?id=36492149",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-06-27",
+        "url": "https://news.ycombinator.com/item?id=36492149"
+      },
+      "visibility": {
+        "hnPoints": 29
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "site_cross_domain_redirect",
+        "explanation": "The site now redirects to cape.ai; a redirect alone does not say whether it closed or was acquired.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-06-27",
+            "url": "https://news.ycombinator.com/item?id=36492149",
+            "source": "Hacker News",
+            "note": "Show HN: Cape API – Keep your sensitive data private while using GPT-4"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2025-02-24",
+            "url": "https://web.archive.org/web/20250224121150/capeprivacy.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://cape.ai/)"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Data privacy API for LLMs.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "charlielabs.ai",
+      "name": "charlielabs.ai",
+      "kind": "site",
+      "url": "https://charlielabs.ai/",
+      "launchedAt": "2026-04-21",
+      "matchedTerms": [
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "Show HN: Daemons – we pivoted from building agents to cleaning up after them",
+        "url": "https://news.ycombinator.com/item?id=47850907",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-04-21",
+        "url": "https://news.ycombinator.com/item?id=47850907"
+      },
+      "visibility": {
+        "hnPoints": 70
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2026-04-21",
+            "url": "https://news.ycombinator.com/item?id=47850907",
+            "source": "Hacker News",
+            "note": "Show HN: Daemons – we pivoted from building agents to cleaning up after them"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-10-10",
+            "url": "https://web.archive.org/web/20261010132008/charlielabs.ai",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://charlielabs.ai/)"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Agent cleanup tools, not coding agents.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "cline.bot",
+      "name": "cline.bot",
+      "kind": "site",
+      "url": "https://cline.bot",
+      "launchedAt": "2024-07-06",
+      "matchedTerms": [
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "cline/cline: Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+        "url": "https://github.com/cline/cline",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2024-07-06",
+        "url": "https://github.com/cline/cline"
+      },
+      "visibility": {
+        "githubStars": 71852
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2026-11-16",
+            "url": "https://web.archive.org/web/20261116185219/cline.bot",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "commit",
+            "date": "2026-11-23",
+            "url": "https://github.com/cline/cline",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://cline.bot/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Autonomous coding agent and IDE extension.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "code.tfss.live",
+      "name": "code.tfss.live",
+      "kind": "site",
+      "url": "https://code.tfss.live",
+      "launchedAt": "2022-08-31",
+      "matchedTerms": [
+        "ai pair programmer"
+      ],
+      "match": {
+        "text": "anuragts/codeAI: Your AI pair programmer",
+        "url": "https://github.com/anuragts/codeAI",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2022-08-31",
+        "url": "https://github.com/anuragts/codeAI"
+      },
+      "visibility": {
+        "githubStars": 16
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2023-03-28",
+            "url": "https://web.archive.org/web/20230328081751/code.tfss.live",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "commit",
+            "date": "2023-07-06",
+            "url": "https://github.com/anuragts/codeAI",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain does not resolve (rcode 3)"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2023-07-06",
+          "start": "2023-07-06",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI pair programmer.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "codeium.com",
+      "name": "codeium.com",
+      "kind": "site",
+      "url": "https://codeium.com/",
+      "matchedTerms": [
+        "codeium.com"
+      ],
+      "match": {
+        "text": "codeium.com",
+        "url": "https://codeium.com/",
+        "source": "GitHub"
+      },
+      "visibility": {},
+      "claim": {
+        "status": "unknown",
+        "rule": "site_cross_domain_redirect",
+        "explanation": "The site now redirects to devin.ai; a redirect alone does not say whether it closed or was acquired.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2025-04-02",
+            "url": "https://web.archive.org/web/20250402093311/codeium.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://devin.ai/desktop)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Named by the AI as a known attempt (“codeium.com”). AI coding assistant and completion tool.",
+      "relevanceBy": "ai",
+      "alternative": true,
+      "suggestedByAi": true
+    },
+    {
+      "id": "codepilot.dev",
+      "name": "codepilot.dev",
+      "kind": "site",
+      "url": "https://www.codepilot.dev",
+      "launchedAt": "2024-04-07",
+      "matchedTerms": [
+        "CodePilot"
+      ],
+      "match": {
+        "text": "Show HN: Codepilot – The Ultimate SaaS Starter Kit",
+        "url": "https://news.ycombinator.com/item?id=39958373",
+        "source": "GitHub"
+      },
+      "visibility": {
+        "hnPoints": 8
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "no_rule",
+        "explanation": "The site responds, but no dated change in the last 12 months was found.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2025-05-21",
+            "url": "https://web.archive.org/web/20250521024847/codepilot.dev",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://www.codepilot.dev/)"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Named by the AI as a known attempt (“CodePilot”). SaaS starter kit, not an IDE or coding agent.",
+      "relevanceBy": "ai",
+      "alternative": false,
+      "suggestedByAi": true
+    },
+    {
+      "id": "cognitum.one",
+      "name": "cognitum.one",
+      "kind": "site",
+      "url": "https://cognitum.one/ruPro",
+      "launchedAt": "2025-06-02",
+      "matchedTerms": [
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "ruvnet/ruflo: 🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conver",
+        "url": "https://github.com/ruvnet/ruflo",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2025-06-02",
+        "url": "https://github.com/ruvnet/ruflo"
+      },
+      "visibility": {
+        "githubStars": 82323
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2026-11-09",
+            "url": "https://web.archive.org/web/20261109070107/cognitum.one",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "commit",
+            "date": "2026-11-23",
+            "url": "https://github.com/ruvnet/ruflo",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://cognitum.one/ruPro)"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Agent harness for multi-player swarms, not specifically coding.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "cursor.com",
+      "name": "cursor.com",
+      "kind": "site",
+      "url": "https://cursor.com/",
+      "matchedTerms": [
+        "cursor.com"
+      ],
+      "match": {
+        "text": "cursor.com",
+        "url": "https://cursor.com/",
+        "source": "You named it"
+      },
+      "visibility": {},
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2026-11-23",
+            "url": "https://web.archive.org/web/20261123055008/cursor.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://cursor.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "You named “cursor.com” as a competitor. AI-powered IDE.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "deepcode.ai",
+      "name": "deepcode.ai",
+      "kind": "site",
+      "url": "https://deepcode.ai/",
+      "matchedTerms": [
+        "deepcode.ai"
+      ],
+      "match": {
+        "text": "deepcode.ai",
+        "url": "https://deepcode.ai/",
+        "source": "GitHub"
+      },
+      "visibility": {},
+      "claim": {
+        "status": "unknown",
+        "rule": "site_cross_domain_redirect",
+        "explanation": "The site now redirects to snyk.io; a redirect alone does not say whether it closed or was acquired.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2023-09-20",
+            "url": "https://web.archive.org/web/20230920230413/deepcode.ai",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://snyk.io/platform/deepcode-ai/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Named by the AI as a known attempt (“deepcode.ai”). AI-powered code analysis and completion.",
+      "relevanceBy": "ai",
+      "alternative": true,
+      "suggestedByAi": true
+    },
+    {
+      "id": "domainotron.com",
+      "name": "domainotron.com",
+      "kind": "site",
+      "url": "https://domainotron.com/",
+      "launchedAt": "2023-05-21",
+      "matchedTerms": [
+        "ai pair programmer"
+      ],
+      "match": {
+        "text": "Show HN: Domainotron.com uses GPT3 to help you find a great domain name",
+        "url": "https://news.ycombinator.com/item?id=36024641",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-05-21",
+        "url": "https://news.ycombinator.com/item?id=36024641"
+      },
+      "visibility": {
+        "hnPoints": 8
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-05-21",
+            "url": "https://news.ycombinator.com/item?id=36024641",
+            "source": "Hacker News",
+            "note": "Show HN: Domainotron.com uses GPT3 to help you find a great domain name"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2025-03-17",
+            "url": "https://web.archive.org/web/20250317182706/domainotron.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2025-03-17",
+          "start": "2025-03-17",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Domain name finder.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "forgecode.dev",
+      "name": "forgecode.dev",
+      "kind": "site",
+      "url": "https://forgecode.dev",
+      "launchedAt": "2024-12-08",
+      "matchedTerms": [
+        "ai pair programmer"
+      ],
+      "match": {
+        "text": "tailcallhq/forgecode: AI enabled pair programmer for Claude, GPT, O Series, Grok, Deepseek, Gemini and 300+ models",
+        "url": "https://github.com/tailcallhq/forgecode",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2024-12-08",
+        "url": "https://github.com/tailcallhq/forgecode"
+      },
+      "visibility": {
+        "githubStars": 7636
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2026-10-29",
+            "url": "https://web.archive.org/web/20261029080643/forgecode.dev",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "commit",
+            "date": "2026-11-21",
+            "url": "https://github.com/tailcallhq/forgecode",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://forgecode.dev/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI pair programmer.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "kodu.ai",
+      "name": "kodu.ai",
+      "kind": "site",
+      "url": "https://www.kodu.ai",
+      "launchedAt": "2024-09-01",
+      "matchedTerms": [
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "kodu-ai/claude-coder: Kodu is an autonomous coding agent that lives in your IDE. It is a VSCode extension that can help you build your dream p",
+        "url": "https://github.com/kodu-ai/claude-coder",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2024-09-01",
+        "url": "https://github.com/kodu-ai/claude-coder"
+      },
+      "visibility": {
+        "githubStars": 5190
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_for_sale_stale",
+        "explanation": "The domain redirects to a domain marketplace and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2025-04-30",
+            "url": "https://github.com/kodu-ai/claude-coder",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-06-06",
+            "url": "https://web.archive.org/web/20260606074844/kodu.ai",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 403 (https://www.atom.com/name/Kodu.ai)"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2026-06-06",
+          "start": "2026-06-06",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Autonomous coding agent in IDE.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "marketplace.visualstudio.com",
+      "name": "marketplace.visualstudio.com",
+      "kind": "site",
+      "url": "https://marketplace.visualstudio.com/items?itemName=NeoResearchInc.heyneo",
+      "launchedAt": "2023-03-20",
+      "matchedTerms": [
+        "ai pair programmer",
+        "autocomplete code completion",
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "Show HN: First autonomous ML and AI engineering Agent",
+        "url": "https://news.ycombinator.com/item?id=46724298",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-01-22",
+        "url": "https://news.ycombinator.com/item?id=46724298"
+      },
+      "visibility": {
+        "hnPoints": 5,
+        "githubStars": 1271
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2026-01-22",
+            "url": "https://news.ycombinator.com/item?id=46724298",
+            "source": "Hacker News",
+            "note": "Show HN: First autonomous ML and AI engineering Agent"
+          },
+          {
+            "kind": "commit",
+            "date": "2026-10-08",
+            "url": "https://github.com/ai-genie/chatgpt-vscode",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-11-23",
+            "url": "https://web.archive.org/web/20261123091139/marketplace.visualstudio.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://marketplace.visualstudio.com/items?itemName=NeoResearchInc.heyneo)"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Extension marketplace for an IDE.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "openai.com",
+      "name": "openai.com",
+      "kind": "site",
+      "url": "https://openai.com/index/open-source-codex-orchestration-symphony/",
+      "launchedAt": "2026-02-26",
+      "matchedTerms": [
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "openai/symphony: Symphony turns project work into isolated, autonomous implementation runs, allowing teams to manage work instead of supe",
+        "url": "https://github.com/openai/symphony",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-02-26",
+        "url": "https://github.com/openai/symphony"
+      },
+      "visibility": {
+        "githubStars": 28136
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2026-09-15",
+            "url": "https://github.com/openai/symphony",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-11-22",
+            "url": "https://web.archive.org/web/20261122092700/openai.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://openai.com/index/open-source-codex-orchestration-symphony/)"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "AI model provider, not a coding agent/IDE.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "phind.com",
+      "name": "phind.com",
+      "kind": "site",
+      "url": "https://www.phind.com/hn",
+      "launchedAt": "2023-08-07",
+      "matchedTerms": [
+        "ai pair programmer"
+      ],
+      "match": {
+        "text": "Show HN: Phind V2 – A GPT-4 agent that’s connected to the internet and your code",
+        "url": "https://news.ycombinator.com/item?id=37034951",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-08-07",
+        "url": "https://news.ycombinator.com/item?id=37034951"
+      },
+      "visibility": {
+        "hnPoints": 221
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-08-07",
+            "url": "https://news.ycombinator.com/item?id=37034951",
+            "source": "Hacker News",
+            "note": "Show HN: Phind V2 – A GPT-4 agent that’s connected to the internet and your code"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-01-30",
+            "url": "https://web.archive.org/web/20260130142325/phind.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 403 (https://www.phind.com/hn)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI coding agent and search engine.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "replit.com",
+      "name": "replit.com",
+      "kind": "site",
+      "url": "https://replit.com/",
+      "matchedTerms": [
+        "replit.com"
+      ],
+      "match": {
+        "text": "replit.com",
+        "url": "https://replit.com/",
+        "source": "GitHub"
+      },
+      "visibility": {},
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2026-11-22",
+            "url": "https://web.archive.org/web/20261122145350/replit.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://replit.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Named by the AI as a known attempt (“replit.com”). Cloud-based IDE with AI capabilities.",
+      "relevanceBy": "ai",
+      "alternative": true,
+      "suggestedByAi": true
+    },
+    {
+      "id": "repo:aessoft/vscode-class-autocomplete-for-html",
+      "name": "AESSoft/vscode-class-autocomplete-for-html",
+      "kind": "repo",
+      "url": "https://github.com/AESSoft/vscode-class-autocomplete-for-html",
+      "launchedAt": "2016-07-28",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "AESSoft/vscode-class-autocomplete-for-html: Auto completion for HTML class attribute for Visual Studio Code Editor",
+        "url": "https://github.com/AESSoft/vscode-class-autocomplete-for-html",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2016-07-28",
+        "url": "https://github.com/AESSoft/vscode-class-autocomplete-for-html"
+      },
+      "visibility": {
+        "githubStars": 4
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2016-09-21",
+            "url": "https://github.com/AESSoft/vscode-class-autocomplete-for-html",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2016-09-21",
+          "start": "2016-09-21",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "HTML class autocomplete for VS Code.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:bobbylight/autocomplete",
+      "name": "bobbylight/AutoComplete",
+      "kind": "repo",
+      "url": "https://github.com/bobbylight/AutoComplete",
+      "launchedAt": "2013-08-08",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "bobbylight/AutoComplete: A code completion library for Swing text components, with special support for RSyntaxTextArea.",
+        "url": "https://github.com/bobbylight/AutoComplete",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2013-08-08",
+        "url": "https://github.com/bobbylight/AutoComplete"
+      },
+      "visibility": {
+        "githubStars": 185
+      },
+      "claim": {
+        "status": "active",
+        "rule": "repo_recent_commit",
+        "explanation": "A commit was pushed in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2026-10-04",
+            "url": "https://github.com/bobbylight/AutoComplete",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Swing text component library, not for software engineering.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:cap-ntu/autocomplete",
+      "name": "cap-ntu/autocomplete",
+      "kind": "repo",
+      "url": "https://github.com/cap-ntu/autocomplete",
+      "launchedAt": "2020-02-20",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "cap-ntu/autocomplete: code completion using neural network",
+        "url": "https://github.com/cap-ntu/autocomplete",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2020-02-20",
+        "url": "https://github.com/cap-ntu/autocomplete"
+      },
+      "visibility": {
+        "githubStars": 2
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2023-01-05",
+            "url": "https://github.com/cap-ntu/autocomplete",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2023-01-05",
+          "start": "2023-01-05",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Neural network code completion research.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:cashcoin123/cashcoin123",
+      "name": "Cashcoin123/Cashcoin123",
+      "kind": "repo",
+      "url": "https://github.com/Cashcoin123",
+      "launchedAt": "2022-02-23",
+      "matchedTerms": [
+        "llm powered ide"
+      ],
+      "match": {
+        "text": "Cashcoin123/Cashcoin123: # Application card: GitHub Copilot Chat  Learn how to use GitHub Copilot Chat responsibly by understanding its purposes,",
+        "url": "https://github.com/Cashcoin123/Cashcoin123",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2022-02-23",
+        "url": "https://github.com/Cashcoin123/Cashcoin123"
+      },
+      "visibility": {
+        "githubStars": 8
+      },
+      "claim": {
+        "status": "active",
+        "rule": "repo_recent_commit",
+        "explanation": "A commit was pushed in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2026-10-05",
+            "url": "https://github.com/Cashcoin123/Cashcoin123",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Educational content about GitHub Copilot.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:copilot-eval-replication-package/copilotevaluation",
+      "name": "Copilot-Eval-Replication-Package/CopilotEvaluation",
+      "kind": "repo",
+      "url": "https://github.com/Copilot-Eval-Replication-Package/CopilotEvaluation",
+      "launchedAt": "2022-06-27",
+      "matchedTerms": [
+        "ai pair programmer"
+      ],
+      "match": {
+        "text": "Copilot-Eval-Replication-Package/CopilotEvaluation: The Replication Package of the paper \"GitHub Copilot AI pair programmer: Asset or Liability?\" submitted to the Journal o",
+        "url": "https://github.com/Copilot-Eval-Replication-Package/CopilotEvaluation",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2022-06-27",
+        "url": "https://github.com/Copilot-Eval-Replication-Package/CopilotEvaluation"
+      },
+      "visibility": {
+        "githubStars": 6
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2023-02-06",
+            "url": "https://github.com/Copilot-Eval-Replication-Package/CopilotEvaluation",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2023-02-06",
+          "start": "2023-02-06",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Research evaluation package for Copilot.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:ianhattendorf/autocomplete-ruby",
+      "name": "ianhattendorf/autocomplete-ruby",
+      "kind": "repo",
+      "url": "https://github.com/ianhattendorf/autocomplete-ruby",
+      "launchedAt": "2015-02-24",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "ianhattendorf/autocomplete-ruby: Provides intelligent code completion for Ruby in the Atom editor. Requires RSense.",
+        "url": "https://github.com/ianhattendorf/autocomplete-ruby",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2015-02-24",
+        "url": "https://github.com/ianhattendorf/autocomplete-ruby"
+      },
+      "visibility": {
+        "githubStars": 50
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2018-04-20",
+            "url": "https://github.com/ianhattendorf/autocomplete-ruby",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2018-04-20",
+          "start": "2018-04-20",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Specific language autocomplete for Atom editor.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:jacqueslucke/code_autocomplete",
+      "name": "JacquesLucke/code_autocomplete",
+      "kind": "repo",
+      "url": "https://github.com/JacquesLucke/code_autocomplete",
+      "launchedAt": "2014-11-30",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "JacquesLucke/code_autocomplete: Auto Completion and more in Blenders text editor.",
+        "url": "https://github.com/JacquesLucke/code_autocomplete",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2014-11-30",
+        "url": "https://github.com/JacquesLucke/code_autocomplete"
+      },
+      "visibility": {
+        "githubStars": 139
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2019-11-19",
+            "url": "https://github.com/JacquesLucke/code_autocomplete",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2019-11-19",
+          "start": "2019-11-19",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Autocomplete for Blender's text editor.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:klonnet23/helloy-word",
+      "name": "klonnet23/helloy-word",
+      "kind": "repo",
+      "url": "https://github.com/klonnet23/helloy-word",
+      "launchedAt": "2019-06-13",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "klonnet23/helloy-word:     {   \"releases\": {     \"2.0.4\": [       \"[Fixed] Refresh for Enterprise repositories did not handle API error queryin",
+        "url": "https://github.com/klonnet23/helloy-word",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2019-06-13",
+        "url": "https://github.com/klonnet23/helloy-word"
+      },
+      "visibility": {
+        "githubStars": 94
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2022-08-29",
+            "url": "https://github.com/klonnet23/helloy-word",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2022-08-29",
+          "start": "2022-08-29",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Enterprise repository error handling code.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:matteomeli/st3-csharp-autocomplete-plugin",
+      "name": "matteomeli/st3-csharp-autocomplete-plugin",
+      "kind": "repo",
+      "url": "https://github.com/matteomeli/st3-csharp-autocomplete-plugin",
+      "launchedAt": "2014-10-07",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "matteomeli/st3-csharp-autocomplete-plugin: The starting point for a Roslyn-based Mono-powered C# code completion plugin for Sublime Text.",
+        "url": "https://github.com/matteomeli/st3-csharp-autocomplete-plugin",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2014-10-07",
+        "url": "https://github.com/matteomeli/st3-csharp-autocomplete-plugin"
+      },
+      "visibility": {
+        "githubStars": 4
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2014-10-20",
+            "url": "https://github.com/matteomeli/st3-csharp-autocomplete-plugin",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2014-10-20",
+          "start": "2014-10-20",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "C# autocomplete for Sublime Text.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:primeintellect-ai/prime-agent",
+      "name": "PrimeIntellect-ai/prime-agent",
+      "kind": "repo",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent",
+      "launchedAt": "2026-05-08",
+      "matchedTerms": [
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "PrimeIntellect-ai/prime-agent: A self-improving RLM agent for coding workflows and long-running autonomous tasks.",
+        "url": "https://github.com/PrimeIntellect-ai/prime-agent",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-05-08",
+        "url": "https://github.com/PrimeIntellect-ai/prime-agent"
+      },
+      "visibility": {
+        "githubStars": 22891
+      },
+      "claim": {
+        "status": "active",
+        "rule": "repo_recent_commit",
+        "explanation": "A commit was pushed in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2026-11-23",
+            "url": "https://github.com/PrimeIntellect-ai/prime-agent",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Agent for coding workflows.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "repo:symbench/spice-completion",
+      "name": "symbench/spice-completion",
+      "kind": "repo",
+      "url": "https://github.com/symbench/spice-completion",
+      "launchedAt": "2020-10-21",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "symbench/spice-completion: Exploratory code for learning to autocomplete spice netlists",
+        "url": "https://github.com/symbench/spice-completion",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2020-10-21",
+        "url": "https://github.com/symbench/spice-completion"
+      },
+      "visibility": {
+        "githubStars": 1
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2021-04-27",
+            "url": "https://github.com/symbench/spice-completion",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2021-04-27",
+          "start": "2021-04-27",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Autocomplete for spice netlists.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:wilsonmichaelc/autocomplete-pml",
+      "name": "wilsonmichaelc/autocomplete-pml",
+      "kind": "repo",
+      "url": "https://github.com/wilsonmichaelc/autocomplete-pml",
+      "launchedAt": "2016-02-19",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "wilsonmichaelc/autocomplete-pml: Code completion for Phoenix Modeling Language",
+        "url": "https://github.com/wilsonmichaelc/autocomplete-pml",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2016-02-19",
+        "url": "https://github.com/wilsonmichaelc/autocomplete-pml"
+      },
+      "visibility": {
+        "githubStars": 0
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2016-03-04",
+            "url": "https://github.com/wilsonmichaelc/autocomplete-pml",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2016-03-04",
+          "start": "2016-03-04",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Specific language autocomplete for Phoenix.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "repo:yavork/netbeans_codeigniter_hmvc_autocomplete",
+      "name": "YavorK/netbeans_codeigniter_hmvc_autocomplete",
+      "kind": "repo",
+      "url": "https://github.com/YavorK/netbeans_codeigniter_hmvc_autocomplete",
+      "launchedAt": "2013-06-25",
+      "matchedTerms": [
+        "autocomplete code completion"
+      ],
+      "match": {
+        "text": "YavorK/netbeans_codeigniter_hmvc_autocomplete: Netbeans autocomplete / code completion for Codeigniter With HMVC",
+        "url": "https://github.com/YavorK/netbeans_codeigniter_hmvc_autocomplete",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2013-06-25",
+        "url": "https://github.com/YavorK/netbeans_codeigniter_hmvc_autocomplete"
+      },
+      "visibility": {
+        "githubStars": 1
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2013-06-25",
+            "url": "https://github.com/YavorK/netbeans_codeigniter_hmvc_autocomplete",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2013-06-25",
+          "start": "2013-06-25",
+          "end": "2026-11-23"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Specific framework autocomplete for Netbeans.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "reporoast.fun",
+      "name": "reporoast.fun",
+      "kind": "site",
+      "url": "https://www.reporoast.fun/",
+      "launchedAt": "2025-04-09",
+      "matchedTerms": [
+        "llm powered ide"
+      ],
+      "match": {
+        "text": "Show HN: Repo Roast – a real-time feed of the funniest comments on GitHub",
+        "url": "https://news.ycombinator.com/item?id=43636330",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-04-09",
+        "url": "https://news.ycombinator.com/item?id=43636330"
+      },
+      "visibility": {
+        "hnPoints": 14
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-04-09",
+            "url": "https://news.ycombinator.com/item?id=43636330",
+            "source": "Hacker News",
+            "note": "Show HN: Repo Roast – a real-time feed of the funniest comments on GitHub"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-07-11",
+            "url": "https://web.archive.org/web/20260711172427/reporoast.fun",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://www.reporoast.fun/)"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "GitHub comment feed.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "resolvd.ai",
+      "name": "resolvd.ai",
+      "kind": "site",
+      "url": "https://www.resolvd.ai/",
+      "launchedAt": "2023-11-16",
+      "matchedTerms": [
+        "llm powered ide"
+      ],
+      "match": {
+        "text": "Show HN: Automated bug fixing powered by LLMs",
+        "url": "https://news.ycombinator.com/item?id=38291755",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-11-16",
+        "url": "https://news.ycombinator.com/item?id=38291755"
+      },
+      "visibility": {
+        "hnPoints": 9
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-11-16",
+            "url": "https://news.ycombinator.com/item?id=38291755",
+            "source": "Hacker News",
+            "note": "Show HN: Automated bug fixing powered by LLMs"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-08-10",
+            "url": "https://web.archive.org/web/20260810200545/resolvd.ai",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://www.resolvd.ai/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Automated bug fixing using LLMs.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "shortbreadapp.com",
+      "name": "shortbreadapp.com",
+      "kind": "site",
+      "url": "https://www.shortbreadapp.com/",
+      "launchedAt": "2024-06-04",
+      "matchedTerms": [
+        "llm powered ide"
+      ],
+      "match": {
+        "text": "Show HN: Shortbread App – AI-powered, romantic comics for women",
+        "url": "https://news.ycombinator.com/item?id=40575538",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-06-04",
+        "url": "https://news.ycombinator.com/item?id=40575538"
+      },
+      "visibility": {
+        "hnPoints": 62
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "site_cross_domain_redirect",
+        "explanation": "The site now redirects to shortbread.ai; a redirect alone does not say whether it closed or was acquired.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2024-06-04",
+            "url": "https://news.ycombinator.com/item?id=40575538",
+            "source": "Hacker News",
+            "note": "Show HN: Shortbread App – AI-powered, romantic comics for women"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2025-08-01",
+            "url": "https://web.archive.org/web/20250801132540/shortbreadapp.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://shortbread.ai/)"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "AI-powered romantic comics.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "tabnine.com",
+      "name": "tabnine.com",
+      "kind": "site",
+      "url": "https://tabnine.com/",
+      "matchedTerms": [
+        "tabnine.com"
+      ],
+      "match": {
+        "text": "tabnine.com",
+        "url": "https://tabnine.com/",
+        "source": "GitHub"
+      },
+      "visibility": {},
+      "claim": {
+        "status": "unknown",
+        "rule": "site_down_recent",
+        "explanation": "The site does not respond today, but it was captured live in the last 90 days or never.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2026-09-15",
+            "url": "https://web.archive.org/web/20260915233556/tabnine.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Named by the AI as a known attempt (“tabnine.com”). AI code completion tool.",
+      "relevanceBy": "ai",
+      "alternative": true,
+      "suggestedByAi": true
+    },
+    {
+      "id": "traceformer.io",
+      "name": "traceformer.io",
+      "kind": "site",
+      "url": "https://traceformer.io/",
+      "launchedAt": "2026-01-04",
+      "matchedTerms": [
+        "llm powered ide"
+      ],
+      "match": {
+        "text": "Show HN: An LLM-Powered PCB Schematic Checker (Major Update)",
+        "url": "https://news.ycombinator.com/item?id=46492601",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-01-04",
+        "url": "https://news.ycombinator.com/item?id=46492601"
+      },
+      "visibility": {
+        "hnPoints": 55
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2026-01-04",
+            "url": "https://news.ycombinator.com/item?id=46492601",
+            "source": "Hacker News",
+            "note": "Show HN: An LLM-Powered PCB Schematic Checker (Major Update)"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-08-11",
+            "url": "https://web.archive.org/web/20260811235900/traceformer.io",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://traceformer.io/)"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "PCB schematic checker.",
+      "relevanceBy": "ai",
+      "alternative": false
+    },
+    {
+      "id": "windsurf.com",
+      "name": "windsurf.com",
+      "kind": "site",
+      "url": "https://windsurf.com/",
+      "matchedTerms": [
+        "windsurf.com"
+      ],
+      "match": {
+        "text": "windsurf.com",
+        "url": "https://windsurf.com/",
+        "source": "You named it"
+      },
+      "visibility": {},
+      "claim": {
+        "status": "acquired",
+        "rule": "announcement_acquired",
+        "explanation": "A linked announcement says it was acquired.",
+        "evidence": [
+          {
+            "kind": "announcement",
+            "date": "2025-07-14",
+            "url": "https://news.ycombinator.com/item?id=44563290",
+            "source": "Hacker News",
+            "note": "Acquisition announcement"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "You named “windsurf.com” as a competitor. AI-powered coding agent and IDE.",
+      "relevanceBy": "ai",
+      "alternative": true
+    },
+    {
+      "id": "zed.dev",
+      "name": "zed.dev",
+      "kind": "site",
+      "url": "https://zed.dev/",
+      "matchedTerms": [
+        "zed.dev"
+      ],
+      "match": {
+        "text": "zed.dev",
+        "url": "https://zed.dev/",
+        "source": "You named it"
+      },
+      "visibility": {},
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "snapshot",
+            "date": "2026-11-23",
+            "url": "https://web.archive.org/web/20261123144818/zed.dev",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://zed.dev/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "You named “zed.dev” as a competitor; the AI read it as adjacent (High-performance code editor, but not primarily an AI agent.)",
+      "relevanceBy": "terms",
+      "alternative": true
+    },
+    {
+      "id": "zencoder.ai",
+      "name": "zencoder.ai",
+      "kind": "site",
+      "url": "https://zencoder.ai/zenflow",
+      "launchedAt": "2025-12-16",
+      "matchedTerms": [
+        "autonomous coding agent"
+      ],
+      "match": {
+        "text": "Show HN: Zenflow – orchestrate coding agents without \"you're right\" loops",
+        "url": "https://news.ycombinator.com/item?id=46290617",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-12-16",
+        "url": "https://news.ycombinator.com/item?id=46290617"
+      },
+      "visibility": {
+        "hnPoints": 33
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-12-16",
+            "url": "https://news.ycombinator.com/item?id=46290617",
+            "source": "Hacker News",
+            "note": "Show HN: Zenflow – orchestrate coding agents without \"you're right\" loops"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-11-02",
+            "url": "https://web.archive.org/web/20261102180805/zencoder.ai",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-23",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://zencoder.ai/zenflow)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Orchestration for coding agents.",
+      "relevanceBy": "ai",
+      "alternative": true
+    }
+  ],
+  "baseRate": {
+    "known": 12,
+    "active": 9,
+    "inactive": 0,
+    "closed": 2,
+    "acquired": 1,
+    "medianLifespanYears": 1.3,
+    "lifespanSample": 2,
+    "enough": true,
+    "excluded": {
+      "unknown_status": 1,
+      "user_product": 0,
+      "not_same_idea": 23,
+      "app_search_only": 0,
+      "ai_suggested": 4
+    }
+  },
+  "baseRateText": "Of 12 attempts with a known status, 9 are still active (75%).",
+  "exclusionsText": "Not counted: 1 with unknown status, 23 not the same idea, 4 named by the AI as known attempts (shown, not counted).",
+  "coverage": {
+    "analyzedAt": "2026-11-23",
+    "sources": [
+      {
+        "source": "ai",
+        "state": "checked"
+      },
+      {
+        "source": "dns",
+        "state": "checked"
+      },
+      {
+        "source": "github",
+        "state": "checked"
+      },
+      {
+        "source": "http",
+        "state": "checked"
+      },
+      {
+        "source": "pages",
+        "state": "checked"
+      },
+      {
+        "source": "show_hn",
+        "state": "checked"
+      },
+      {
+        "source": "wayback",
+        "state": "failed",
+        "reason": "invalid JSON",
+        "peersAffected": 1
+      }
+    ],
+    "peersFound": 40,
+    "peersWithProvenStatus": 32,
+    "peersUnknown": 8,
+    "excludedFromBaseRate": 28,
+    "aiCostUsd": 0.0024172999448776244,
+    "aiCapUsd": 0.25
+  },
+  "prices": {
+    "cursor.com": {
+      "model": "freemium",
+      "entry": {
+        "amount": 8,
+        "currency": "USD",
+        "period": "month",
+        "quote": "Features ✓ Post, reply, and follow Plus $8 /month Get Plus Our introduct"
+      },
+      "mentions": [
+        {
+          "amount": 0,
+          "currency": "USD",
+          "period": "month",
+          "quote": "Download Pricing Individual Teams Free $0 /month Get started Get starte"
+        },
+        {
+          "amount": 8,
+          "currency": "USD",
+          "period": "month",
+          "quote": "Features ✓ Post, reply, and follow Plus $8 /month Get Plus Our introduct"
+        },
+        {
+          "amount": 30,
+          "currency": "USD",
+          "period": "month",
+          "quote": "lable on this plan Premium Most popular $30 /month Get Premium Everything"
+        },
+        {
+          "amount": 100,
+          "currency": "USD",
+          "period": "month",
+          "quote": "ursor, billed separately by usage Super $100 /month Get Super Everything i"
+        },
+        {
+          "amount": 200,
+          "currency": "USD",
+          "period": "month",
+          "quote": "ursor, billed separately by usage Ultra $200 /month Get Ultra Everything i"
+        },
+        {
+          "amount": 30,
+          "currency": "USD",
+          "quote": "Super Ultra $200 /month Get Ultra Teams $30 +/user/month Get Teams Enterp"
+        }
+      ],
+      "source": {
+        "url": "https://cursor.com/pricing",
+        "via": "live",
+        "step": "pricing_link",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://cursor.com/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://cursor.com/pricing",
+          "outcome": "price 8 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "replit.com": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 18,
+        "currency": "USD",
+        "period": "month",
+        "quote": "Monthly Yearly Save 10% Replit Core $20 $18 per month billed annually For"
+      },
+      "mentions": [
+        {
+          "amount": 20,
+          "currency": "USD",
+          "quote": "le. Monthly Yearly Save 10% Replit Core $20 $18 per month billed annually"
+        },
+        {
+          "amount": 18,
+          "currency": "USD",
+          "period": "month",
+          "quote": "Monthly Yearly Save 10% Replit Core $20 $18 per month billed annually For"
+        },
+        {
+          "amount": 120,
+          "currency": "USD",
+          "quote": "ations Join Replit Core Replit Pro Save $120 $100 $90 per month billed ann"
+        },
+        {
+          "amount": 100,
+          "currency": "USD",
+          "quote": "s Join Replit Core Replit Pro Save $120 $100 $90 per month billed annually"
+        },
+        {
+          "amount": 90,
+          "currency": "USD",
+          "period": "month",
+          "quote": "n Replit Core Replit Pro Save $120 $100 $90 per month billed annually For"
+        }
+      ],
+      "source": {
+        "url": "https://replit.com/",
+        "via": "live",
+        "step": "home",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://replit.com/",
+          "outcome": "price 18 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "zed.dev": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 10,
+        "currency": "USD",
+        "period": "month",
+        "quote": "I, and more Download Now Pro Free Trial $10 per month The next-generation"
+      },
+      "mentions": [
+        {
+          "amount": 0,
+          "currency": "USD",
+          "quote": "s that level up how you build. Personal $0 forever The next-generation c"
+        },
+        {
+          "amount": 10,
+          "currency": "USD",
+          "period": "month",
+          "quote": "I, and more Download Now Pro Free Trial $10 per month The next-generation"
+        },
+        {
+          "amount": 30,
+          "currency": "USD",
+          "quote": "billing beyond $5 Get Started Business $30 per seat, per month The edito"
+        },
+        {
+          "amount": 5,
+          "currency": "USD",
+          "quote": "e offer a 14-day free trial of Pro with $5 of GPT-6 Luna usage and unlim"
+        },
+        {
+          "amount": 10,
+          "currency": "USD",
+          "quote": "nd of the month or for every additional $10 incurred, whichever comes fir"
+        }
+      ],
+      "source": {
+        "url": "https://zed.dev/pricing",
+        "via": "live",
+        "step": "pricing_path",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://zed.dev/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://zed.dev/pricing",
+          "outcome": "price 10 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "calliope.ai": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 9.99,
+        "currency": "USD",
+        "period": "month",
+        "quote": "Download Chat Studio Chat Studio Plus · $9.99 /mo 1 GB of hosted brain stor"
+      },
+      "mentions": [
+        {
+          "amount": 29,
+          "currency": "USD",
+          "quote": "us onboard you Annual SAVE 15% Monthly $ 29 /seat · mo $290 / month · bil"
+        },
+        {
+          "amount": 290,
+          "currency": "USD",
+          "period": "month",
+          "quote": "Annual SAVE 15% Monthly $ 29 /seat · mo $290 / month · billed annually Buy"
+        },
+        {
+          "amount": 9.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "Download Chat Studio Chat Studio Plus · $9.99 /mo 1 GB of hosted brain stor"
+        },
+        {
+          "amount": 9,
+          "currency": "USD",
+          "quote": "operated Custom deployment Price $29 → $9 /seat (10 –5,000+); less at v"
+        },
+        {
+          "amount": 199,
+          "currency": "USD",
+          "period": "year",
+          "quote": "→ $9 /seat (10 –5,000+); less at volume $199 annual / $229 monthly Custom"
+        },
+        {
+          "amount": 229,
+          "currency": "USD",
+          "period": "month",
+          "quote": "–5,000+); less at volume $199 annual / $229 monthly Custom Deployment You"
+        }
+      ],
+      "source": {
+        "url": "https://calliope.ai/pricing/",
+        "via": "live",
+        "step": "pricing_path",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://calliope.ai/",
+          "outcome": "no price (wayback)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://calliope.ai/pricing",
+          "outcome": "price 9.99 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "phind.com": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://phind.com/",
+          "outcome": "http_error 403"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://phind.com/pricing",
+          "outcome": "http_error 403"
+        }
+      ],
+      "status": "not_public"
+    },
+    "cline.bot": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://cline.bot/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://cline.bot/pricing",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "ai",
+          "url": "https://cline.bot/",
+          "outcome": "no plans (1 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "forgecode.dev": {
+      "model": "paid",
+      "entry": {
+        "amount": 0.2,
+        "currency": "USD",
+        "quote": "eds a factory. Pay as you go Self-serve $0.20 per agent-hour on a Small mac"
+      },
+      "mentions": [
+        {
+          "amount": 0.2,
+          "currency": "USD",
+          "quote": "eds a factory. Pay as you go Self-serve $0.20 per agent-hour on a Small mac"
+        }
+      ],
+      "source": {
+        "url": "https://forgecode.dev/pricing/",
+        "via": "live",
+        "step": "pricing_link",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://forgecode.dev/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://forgecode.dev/pricing/",
+          "outcome": "price 0.2 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "zencoder.ai": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 40,
+        "currency": "USD",
+        "quote": "ed it Monthly Yearly Pro Free trial $45 $40 /user/month /user/month, bill"
+      },
+      "mentions": [
+        {
+          "amount": 45,
+          "currency": "USD",
+          "quote": "u need it Monthly Yearly Pro Free trial $45 $40 /user/month /user/month,"
+        },
+        {
+          "amount": 40,
+          "currency": "USD",
+          "quote": "ed it Monthly Yearly Pro Free trial $45 $40 /user/month /user/month, bill"
+        },
+        {
+          "amount": 95,
+          "currency": "USD",
+          "quote": "& IDE plugins Start free trial Pro Plus $95 $85 /user/month /user/month,"
+        },
+        {
+          "amount": 85,
+          "currency": "USD",
+          "quote": "E plugins Start free trial Pro Plus $95 $85 /user/month /user/month, bill"
+        },
+        {
+          "amount": 195,
+          "currency": "USD",
+          "quote": "r comes first. Start free trial Pro Max $195 $175 /user/month /user/month,"
+        },
+        {
+          "amount": 175,
+          "currency": "USD",
+          "quote": "es first. Start free trial Pro Max $195 $175 /user/month /user/month, bill"
+        }
+      ],
+      "source": {
+        "url": "https://zencoder.ai/pricing",
+        "via": "live",
+        "step": "pricing_link",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://zencoder.ai/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://zencoder.ai/pricing",
+          "outcome": "price 40 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "resolvd.ai": {
+      "model": "freemium",
+      "entry": {
+        "amount": 3,
+        "currency": "USD",
+        "quote": "ready under contract LARGE REGIONAL IDN $3.2–5.4M Annual recovery identi"
+      },
+      "mentions": [
+        {
+          "amount": 3,
+          "currency": "USD",
+          "quote": "ready under contract LARGE REGIONAL IDN $3.2–5.4M Annual recovery identi"
+        },
+        {
+          "amount": 0,
+          "currency": "USD",
+          "quote": "urcharge $12,480.00 Authorized by MSA − $0.00 Prior credits − $0.00 Amount"
+        },
+        {
+          "amount": 148,
+          "currency": "USD",
+          "quote": "and chase the variance. BILLED 412 h @ $148 RATE CARD $132 $6,592 over →"
+        },
+        {
+          "amount": 132,
+          "currency": "USD",
+          "quote": "variance. BILLED 412 h @ $148 RATE CARD $132 $6,592 over → View all workfl"
+        }
+      ],
+      "source": {
+        "url": "https://resolvd.ai/",
+        "via": "live",
+        "step": "home",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://resolvd.ai/",
+          "outcome": "price 3 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "kodu.ai": {
+      "model": "free",
+      "mentions": [],
+      "source": {
+        "url": "https://web.archive.org/web/20260606074844/https://kodu.ai/",
+        "via": "wayback",
+        "step": "last_capture"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20260606074844/https://kodu.ai/",
+          "outcome": "no price"
+        }
+      ],
+      "status": "free_only"
+    },
+    "code.tfss.live": {
+      "model": "unknown",
+      "mentions": [],
+      "source": {
+        "url": "https://web.archive.org/web/20230328081751/https://code.tfss.live/",
+        "via": "wayback",
+        "step": "last_capture"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20230328081751/https://code.tfss.live/",
+          "outcome": "no price"
+        }
+      ],
+      "status": "not_public"
+    }
+  },
+  "facts": {
+    "cursor.com": {
+      "url": "https://cursor.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Download",
+        "quote": "Download",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "logos",
+          "quote": "ard Develop enduring software Trusted by over half of the Fortune 500",
+          "by": "patterns"
+        },
+        {
+          "value": "testimonials",
+          "quote": "Trusted every day by teams that build world-class software",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Turn ideas into code and accelerate development by handing off tasks to Cursor.",
+        "quote": "Agents turn ideas into code. Accelerate development by handing off tasks to Cursor.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Teams that build world-class software",
+        "quote": "Trusted every day by teams that build world-class software",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "replit.com": {
+      "url": "https://replit.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Sign up",
+        "quote": "Sign up",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "testimonials",
+          "quote": "s Endorsed by innovators Next Testimonial Previous Testimonial Endorsed",
+          "by": "patterns"
+        },
+        {
+          "value": "logos",
+          "quote": "ara Director SMFL Digital Lab Trusted by builders Endorsed by innovato",
+          "by": "patterns"
+        }
+      ],
+      "promise": {
+        "value": "Turn ideas into apps in minutes without needing to code.",
+        "quote": "Turn ideas into apps in minutes — no coding needed",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Founders, Product Managers, Designers, Engineers, and Operations.",
+        "quote": "BY ROLE Founders Product Managers Designers Engineers Operations",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "zed.dev": {
+      "url": "https://zed.dev/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Download",
+        "quote": "Download",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": ": SummaryCache T :: Summary , 25 children : Vec SumTree T , 26 } , 27 L",
+          "by": "patterns"
+        },
+        {
+          "value": "logos",
+          "quote": "Atom and Tree-sitter",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "The world's fastest IDE that is open source and AI optional.",
+        "quote": "The world s fastest IDE. Open source. AI optional.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "collaborative software developers",
+        "quote": "Advancing the state of the art for collaborative software development.",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "calliope.ai": {
+      "url": "https://web.archive.org/web/20260504100602id_/https://calliope.ai/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "See It in Action",
+        "quote": "See It in Action",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "support hundreds of users across multiple departments",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Purpose-built AI tools plus curated add-ons in one secured Workbench.",
+        "quote": "Purpose-built AI tools plus curated add-ons. One secured Workbench.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Teams across multiple industries and departments.",
+        "quote": "built to handle extensive datasets and support hundreds of users across multiple departments.",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "cline.bot": {
+      "url": "https://cline.bot/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Download for Mac",
+        "quote": "Download for Mac",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "logos",
+          "quote": "mbed it in your own products. Trusted by 11M + developers. Desktop New",
+          "by": "patterns"
+        },
+        {
+          "value": "user_counts",
+          "quote": "Trusted by 11M + developers.",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "An open source agent runtime for editors, terminals, or embedded in products.",
+        "quote": "One open source agent runtime. Use it in your editor, your terminal, or embed it in your own products.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Developers and leaders",
+        "quote": "Trusted by developers and leaders",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "forgecode.dev": {
+      "url": "https://forgecode.dev/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Sign up",
+        "quote": "Sign up",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "212 missions 1,486 PRs merged",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "A software factory that builds, tests, ships, and monitors work automatically.",
+        "quote": "the factory builds, tests, ships and monitors that work for months.",
+        "by": "ai"
+      }
+    },
+    "zencoder.ai": {
+      "url": "https://zencoder.ai/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Download brand assets",
+        "quote": "Download brand assets",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "testimonials",
+          "quote": "point directly from your IDE. Loved By Professional Developers Zen A",
+          "by": "patterns"
+        }
+      ],
+      "promise": {
+        "value": "AI orchestration for code and work using every frontier model.",
+        "quote": "AI orchestration for code and work",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "whole teams",
+        "quote": "collaborative AI for your whole team",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "resolvd.ai": {
+      "url": "https://resolvd.ai/",
+      "via": "live",
+      "primaryCta": {
+        "value": "See Resolvd work →",
+        "quote": "See Resolvd work →",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "logos",
+          "quote": "etaworks DIFFERENTIAL STEM AI FEATURED IN AP Forbes Fortune Axios What",
+          "by": "patterns"
+        }
+      ],
+      "promise": {
+        "value": "Healthcare supply chain work. Done end-to-end.",
+        "quote": "Healthcare supply chain work. Done end-to-end.",
+        "by": "patterns"
+      }
+    },
+    "kodu.ai": {
+      "url": "https://web.archive.org/web/20260606074844/https://kodu.ai/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Install the extension now",
+        "quote": "Install the extension now",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Build your product autonomously by just describing your software idea.",
+        "quote": "Just describe your software idea and our advanced AI will autonomously build it for you.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "People without coding expertise.",
+        "quote": "Build Your Product Without Coding Expertise",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "code.tfss.live": {
+      "url": "https://web.archive.org/web/20230328081751/https://code.tfss.live/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Get Started",
+        "quote": "Get Started",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "codeAI - Your AI pair programmer.",
+        "quote": "codeAI - Your AI pair programmer.",
+        "by": "patterns"
+      }
+    }
+  },
+  "userProduct": {
+    "url": "https://kiro.dev/",
+    "facts": {
+      "url": "https://kiro.dev/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Download Kiro Crew",
+        "quote": "Download Kiro Crew",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "ons of memories for more than 100M customers. ” Don MacAskill CEO & Founde",
+          "by": "patterns"
+        },
+        {
+          "value": "logos",
+          "quote": "pricing . Kiro for enterprise Trusted by engineers and enterprises wor",
+          "by": "patterns"
+        }
+      ],
+      "promise": {
+        "value": "Kiro agents plan, build, review, and verify real engineering work.",
+        "quote": "Kiro agents plan, build, review, and verify real engineering work on your machine or in the cloud, from Crew, Web, Mobile, IDE, and CLI.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Engineers performing real engineering work.",
+        "quote": "real engineering work",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "price": {
+      "model": "freemium",
+      "entry": {
+        "amount": 20,
+        "currency": "USD",
+        "period": "month",
+        "quote": "upgrade to paid tiers ranging from Pro ($20/month), Pro+ ($40/month), Pro"
+      },
+      "mentions": [
+        {
+          "amount": 0,
+          "currency": "USD",
+          "period": "month",
+          "quote": "dits to use within 12 months. KIRO FREE $0 per month 50 credits Open-wei"
+        },
+        {
+          "amount": 20,
+          "currency": "USD",
+          "quote": "Claude Sonnet 4.5 Download now KIRO PRO $20 per user / month 1,000 credit"
+        },
+        {
+          "amount": 0.04,
+          "currency": "USD",
+          "perUnit": true,
+          "quote": "credits Premium models Add-on credits ($0.04/credit) Sign up / upgrade KIR"
+        },
+        {
+          "amount": 40,
+          "currency": "USD",
+          "quote": ".04/credit) Sign up / upgrade KIRO PRO+ $40 per user / month 2,000 credit"
+        },
+        {
+          "amount": 100,
+          "currency": "USD",
+          "quote": "/credit) Sign up / upgrade KIRO PRO MAX $100 per user / month 5,000 credit"
+        },
+        {
+          "amount": 200,
+          "currency": "USD",
+          "quote": "04/credit) Sign up / upgrade KIRO POWER $200 per user / month 10,000 credi"
+        }
+      ],
+      "source": {
+        "url": "https://kiro.dev/pricing/",
+        "via": "live",
+        "step": "pricing_link",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://kiro.dev",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://kiro.dev/pricing/",
+          "outcome": "price 20 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "traits": {
+      "has": {
+        "stories": {
+          "quote": "…ur lines into a spec, Kiro was able to write user stories like a product manager and capture so many detail…"
+        },
+        "audio": {
+          "quote": "…er “ Kiro is just more than code. Aside from just listening to prompts and doing things, it can actually work…"
+        },
+        "games": {
+          "quote": "…ified proofs-of-concept in a matter of hours is a game-changer. ” Sahil Gupta Director , Appian “ I use…"
+        },
+        "subscription": {
+          "quote": "…ial credits to use within 12 months. KIRO FREE $0 per month 50 credits Open-weight models and Claude Sonnet 4…"
+        },
+        "free_trial": {
+          "quote": "…. Pricing Pricing - Kiro Skip to main content Free trial: when you first upgrade to Pro, you’ll get the re…"
+        },
+        "ai": {
+          "quote": "…rite a single line. ” FA Farah Abdirahman Cloud & AI Engineer “ In a very short time, our team transit…"
+        }
+      }
+    },
+    "profile": {
+      "what": {
+        "value": "AI agents that plan, build, review, and verify engineering work on machines or in the cloud.",
+        "quote": "Kiro agents plan, build, review, and verify real engineering work on your machine or in the cloud",
+        "url": "https://kiro.dev/"
+      },
+      "idea": {
+        "value": "AI software engineering agents for developers",
+        "quote": "Kiro agents plan, build, review, and verify real engineering work",
+        "url": "https://kiro.dev/"
+      },
+      "features": [
+        {
+          "value": "Persistent agents that work while you are away",
+          "quote": "Persistent agents that pick up work and keep going while you’re away.",
+          "url": "https://kiro.dev/"
+        },
+        {
+          "value": "Deterministic workflows with isolated steps",
+          "quote": "Deterministic workflows Isolated steps, no model shortcutting",
+          "url": "https://kiro.dev/"
+        },
+        {
+          "value": "Automated software delivery primitives",
+          "quote": "Kiro gives you the primitives to turn the software lifecycle into a loop",
+          "url": "https://kiro.dev/"
+        },
+        {
+          "value": "Integration with CI/CD and Slack",
+          "quote": "Run Kiro in CI/CD",
+          "url": "https://kiro.dev/"
+        },
+        {
+          "value": "Property-based testing for verification",
+          "quote": "Property-based tests across hundreds of cases",
+          "url": "https://kiro.dev/"
+        },
+        {
+          "value": "Context-aware memory across sessions",
+          "quote": "Persistent memory across sessions",
+          "url": "https://kiro.dev/"
+        }
+      ],
+      "platforms": [
+        {
+          "value": "Web|iOS|Android|Mac|Windows|Linux|CLI|ID",
+          "quote": "Crew, Web, Mobile, IDE, and CLI",
+          "url": "https://kiro.dev/"
+        }
+      ],
+      "audiences": [],
+      "differentiators": [
+        {
+          "value": "Agents that self-correct and validate work without human intervention",
+          "quote": "the agent can test, find failures, and fix them without you in the loop.",
+          "url": "https://kiro.dev/topics/frontier-engineering/fast-feedback-loop/"
+        }
+      ],
+      "plans": [
+        {
+          "value": "Free: 50 credits per month with open-weight models",
+          "quote": "KIRO FREE $0 per month 50 credits",
+          "url": "https://kiro.dev/pricing/"
+        },
+        {
+          "value": "Pro: $20/month for 1,000 credits and premium models",
+          "quote": "KIRO PRO $20 per user / month 1,000 credits",
+          "url": "https://kiro.dev/pricing/"
+        },
+        {
+          "value": "Pro+: $40/month for 2,000 credits and premium models",
+          "quote": "KIRO PRO+ $40 per user / month 2,000 credits",
+          "url": "https://kiro.dev/pricing/"
+        },
+        {
+          "value": "Power: $200/month for 10,000 credits and premium models",
+          "quote": "KIRO POWER $200 per user / month 10,000 credits",
+          "url": "https://kiro.dev/pricing/"
+        }
+      ],
+      "languages": [
+        {
+          "value": "English",
+          "quote": "Sign up / in",
+          "url": "https://kiro.dev/"
+        }
+      ],
+      "competitors": [],
+      "pages": [
+        "https://kiro.dev/",
+        "https://kiro.dev/downloads/",
+        "https://kiro.dev/topics/frontier-engineering/fast-feedback-loop/",
+        "https://kiro.dev/downloads/ide/",
+        "https://kiro.dev/pricing/"
+      ]
+    },
+    "label": "your page"
+  },
+  "ai": {
+    "usedFor": [
+      "relevance",
+      "page_facts"
+    ],
+    "costUsd": 0.0024172999448776244,
+    "neurons": 219.7545404434204,
+    "capUsd": 0.25,
+    "skipped": 0,
+    "errors": [
+      "2 AI facts rejected: quote not found on the page"
+    ],
+    "rejected": [
+      {
+        "peerId": "code.tfss.live",
+        "field": "promise",
+        "quote": "Your AI pair programmer. CodeAI uses openAI codex api to provide full explanation of code and many more.",
+        "url": "https://web.archive.org/web/20230328081751/https://code.tfss.live/"
+      },
+      {
+        "peerId": "your-product",
+        "field": "audience",
+        "quote": "Frontier engineering teams",
+        "url": "https://kiro.dev/"
+      }
+    ]
+  },
+  "apps": {},
+  "reviews": [],
+  "named": [
+    {
+      "name": "cursor.com",
+      "via": "site",
+      "url": "https://cursor.com/",
+      "peerId": "cursor.com"
+    },
+    {
+      "name": "zed.dev",
+      "via": "site",
+      "url": "https://zed.dev/",
+      "peerId": "zed.dev"
+    },
+    {
+      "name": "windsurf.com",
+      "via": "site",
+      "url": "https://windsurf.com/",
+      "peerId": "windsurf.com"
+    }
+  ],
+  "field": {
+    "what": "AI-powered integrated development environment and autonomous coding agent",
+    "buyer": "software engineers and technical founders",
+    "alternatives": [
+      "GitHub Copilot",
+      "Cursor",
+      "Replit",
+      "Windsurf",
+      "Tabnine"
+    ],
+    "terms": [
+      {
+        "term": "ai pair programmer",
+        "era": "2021-2023",
+        "showHn": 27
+      },
+      {
+        "term": "autocomplete code completion",
+        "era": "2015-2020",
+        "showHn": 15
+      },
+      {
+        "term": "autonomous coding agent",
+        "era": "2023-present",
+        "showHn": 166
+      },
+      {
+        "term": "llm powered ide",
+        "era": "2023-present",
+        "showHn": 171
+      }
+    ],
+    "dropped": [
+      {
+        "term": "ai coding agent",
+        "reason": "too broad (1,701 Show HN posts)"
+      }
+    ],
+    "known": [
+      {
+        "name": "Tabnine Composer"
+      },
+      {
+        "name": "CodePilot"
+      },
+      {
+        "name": "Amazon CodeWhisperer",
+        "site": "amazon.com"
+      },
+      {
+        "name": "Cursor",
+        "site": "cursor.com"
+      },
+      {
+        "name": "GitHub Copilot",
+        "site": "github.com"
+      },
+      {
+        "name": "Replit Ghostwriter",
+        "site": "replit.com"
+      },
+      {
+        "name": "Codeium",
+        "site": "codeium.com"
+      },
+      {
+        "name": "Tabnine",
+        "site": "tabnine.com"
+      },
+      {
+        "name": "DeepCode",
+        "site": "deepcode.ai"
+      },
+      {
+        "name": "Codiga"
+      }
+    ],
+    "by": "ai",
+    "knownFound": [
+      {
+        "name": "Tabnine Composer",
+        "note": "no Show HN post or GitHub repository with this name; give its site instead (e.g. cursor.com)"
+      },
+      {
+        "name": "CodePilot",
+        "via": "show_hn",
+        "url": "https://news.ycombinator.com/item?id=39958373",
+        "peerId": "codepilot.dev"
+      },
+      {
+        "name": "amazon.com",
+        "via": "site",
+        "url": "https://amazon.com/",
+        "peerId": "amazon.com"
+      },
+      {
+        "name": "GitHub Copilot",
+        "note": "no Show HN post or GitHub repository with this name; give its site instead (e.g. cursor.com)"
+      },
+      {
+        "name": "replit.com",
+        "via": "site",
+        "url": "https://replit.com/",
+        "peerId": "replit.com"
+      },
+      {
+        "name": "codeium.com",
+        "via": "site",
+        "url": "https://codeium.com/",
+        "peerId": "codeium.com"
+      },
+      {
+        "name": "tabnine.com",
+        "via": "site",
+        "url": "https://tabnine.com/",
+        "peerId": "tabnine.com"
+      },
+      {
+        "name": "deepcode.ai",
+        "via": "site",
+        "url": "https://deepcode.ai/",
+        "peerId": "deepcode.ai"
+      }
+    ]
+  },
+  "charts": [],
+  "velocity": [
+    {
+      "appId": 0,
+      "store": "hn",
+      "months": {
+        "2026-11": 3,
+        "2026-10": 5,
+        "2026-09": 10,
+        "2026-08": 18,
+        "2026-07": 15,
+        "2026-06": 14,
+        "2026-05": 10,
+        "2026-04": 12,
+        "2026-03": 22,
+        "2026-02": 22,
+        "2026-01": 15,
+        "2025-12": 13,
+        "2025-11": 7,
+        "2025-10": 12,
+        "2025-09": 11,
+        "2025-08": 8,
+        "2025-07": 5,
+        "2025-06": 18,
+        "2025-05": 5,
+        "2025-04": 3,
+        "2025-03": 10,
+        "2025-02": 1,
+        "2025-01": 5,
+        "2024-12": 1,
+        "2024-11": 1
+      },
+      "visibleFrom": "2024-11-23",
+      "read": 246,
+      "url": "https://hn.algolia.com/?type=story&dateRange=all&query=cursor.com",
+      "peerId": "cursor.com",
+      "unit": "hn_links"
+    },
+    {
+      "appId": 0,
+      "store": "hn",
+      "months": {
+        "2026-09": 4,
+        "2026-08": 3,
+        "2026-06": 2,
+        "2026-05": 9,
+        "2026-04": 5,
+        "2026-03": 6,
+        "2026-02": 3,
+        "2026-01": 8,
+        "2025-12": 3,
+        "2025-11": 4,
+        "2025-10": 7,
+        "2025-09": 8,
+        "2025-08": 8,
+        "2025-07": 6,
+        "2025-06": 7,
+        "2025-05": 3,
+        "2025-04": 2,
+        "2025-03": 5,
+        "2025-02": 3,
+        "2025-01": 4,
+        "2024-12": 1,
+        "2024-11": 1
+      },
+      "visibleFrom": "2024-11-23",
+      "read": 102,
+      "url": "https://hn.algolia.com/?type=story&dateRange=all&query=zed.dev",
+      "peerId": "zed.dev",
+      "unit": "hn_links"
+    },
+    {
+      "appId": 0,
+      "store": "hn",
+      "months": {
+        "2026-01": 2,
+        "2025-11": 1,
+        "2025-02": 2
+      },
+      "visibleFrom": "2024-11-23",
+      "read": 5,
+      "url": "https://hn.algolia.com/?type=story&dateRange=all&query=phind.com",
+      "peerId": "phind.com",
+      "unit": "hn_links"
+    },
+    {
+      "appId": 0,
+      "store": "hn",
+      "months": {
+        "2026-01": 1,
+        "2025-12": 2,
+        "2025-09": 1,
+        "2025-03": 1
+      },
+      "visibleFrom": "2024-11-23",
+      "read": 5,
+      "url": "https://hn.algolia.com/?type=story&dateRange=all&query=zencoder.ai",
+      "peerId": "zencoder.ai",
+      "unit": "hn_links"
+    },
+    {
+      "appId": 0,
+      "store": "hn",
+      "months": {},
+      "visibleFrom": "2024-11-23",
+      "read": 0,
+      "url": "https://hn.algolia.com/?type=story&dateRange=all&query=resolvd.ai",
+      "peerId": "resolvd.ai",
+      "unit": "hn_links"
+    },
+    {
+      "appId": 0,
+      "store": "hn",
+      "months": {
+        "2025-12": 1
+      },
+      "visibleFrom": "2024-11-23",
+      "read": 1,
+      "url": "https://hn.algolia.com/?type=story&dateRange=all&query=calliope.ai",
+      "peerId": "calliope.ai",
+      "unit": "hn_links"
+    },
+    {
+      "appId": 0,
+      "store": "hn",
+      "months": {
+        "2026-06": 1,
+        "2026-04": 1,
+        "2026-03": 2,
+        "2026-02": 3,
+        "2025-11": 3,
+        "2025-10": 1,
+        "2025-09": 2,
+        "2025-08": 5,
+        "2025-06": 3,
+        "2025-05": 2,
+        "2025-04": 2,
+        "2025-03": 1,
+        "2025-02": 1
+      },
+      "visibleFrom": "2024-11-23",
+      "read": 27,
+      "url": "https://hn.algolia.com/?type=story&dateRange=all&query=cline.bot",
+      "peerId": "cline.bot",
+      "unit": "hn_links"
+    },
+    {
+      "appId": 0,
+      "store": "hn",
+      "months": {
+        "2026-03": 1,
+        "2025-08": 1,
+        "2025-07": 3,
+        "2025-06": 4,
+        "2025-05": 1
+      },
+      "visibleFrom": "2024-11-23",
+      "read": 10,
+      "url": "https://hn.algolia.com/?type=story&dateRange=all&query=forgecode.dev",
+      "peerId": "forgecode.dev",
+      "unit": "hn_links"
+    }
+  ],
+  "marketing": [
+    {
+      "appId": 0,
+      "peerId": "cursor.com",
+      "kind": "ad_tag",
+      "tag": "gtm",
+      "label": "Google Tag Manager (can load other tags we cannot see)",
+      "date": "2026-01-01",
+      "notBefore": "2025-01-01",
+      "url": "https://web.archive.org/web/20260101160715/https://cursor.com/",
+      "quote": "nc=true;j.src=\\\\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insert",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "zencoder.ai",
+      "kind": "ad_tag",
+      "tag": "gtm",
+      "label": "Google Tag Manager (can load other tags we cannot see)",
+      "date": "2025-01-13",
+      "notBefore": "2024-05-26",
+      "url": "https://web.archive.org/web/20250113174811/https://zencoder.ai/",
+      "quote": "=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insert",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "resolvd.ai",
+      "kind": "utm",
+      "label": "utm_source dropyourai / affiliate",
+      "date": "2024-08-11",
+      "url": "https://web.archive.org/web/20240811015751/https://www.resolvd.ai/?utm_source=dropyourai&utm_medium=affiliate",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "resolvd.ai",
+      "kind": "utm",
+      "label": "utm_source spaceofai / referral",
+      "date": "2025-01-15",
+      "url": "https://web.archive.org/web/20250115232815/https://www.resolvd.ai/?ref=spaceofai&utm_source=spaceofai&utm_medium=referral",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "calliope.ai",
+      "kind": "ad_tag",
+      "tag": "gtm",
+      "label": "Google Tag Manager (can load other tags we cannot see)",
+      "date": "2026-05-04",
+      "notBefore": "2025-02-20",
+      "url": "https://web.archive.org/web/20260504100602/https://calliope.ai/",
+      "quote": "sync=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insert",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "ad_tag",
+      "tag": "meta_pixel",
+      "label": "Meta pixel (Facebook and Instagram ads)",
+      "date": "2026-01-01",
+      "notBefore": "2025-01-23",
+      "url": "https://web.archive.org/web/20260101075140/https://cline.bot/",
+      "quote": "\\\\n\\\\t\\\\t\\\\t\\\\t\\\\t\\\\t'https://connect.facebook.net/en_US/fbevents.js');\\\\n\\\\t\\\\t\\\\t\\\\t\\\\t\\\\tfbq('i",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "ad_tag",
+      "tag": "google_ads",
+      "label": "Google Ads tag",
+      "date": "2026-01-01",
+      "notBefore": "2025-01-23",
+      "url": "https://web.archive.org/web/20260101075140/https://cline.bot/",
+      "quote": "\\\\t\\\\t\\\\t\\\\t\\\\tgtag('config', 'AW-16871503112');\\\\n\\\\t\\\\t\\\\t\\\\t\\\\t\\\"}],[\\\"$\\",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "ad_tag",
+      "tag": "gtm",
+      "label": "Google Tag Manager (can load other tags we cannot see)",
+      "date": "2026-01-01",
+      "notBefore": "2025-01-23",
+      "url": "https://web.archive.org/web/20260101075140/https://cline.bot/",
+      "quote": "\",null,{\\\"src\\\":\\\"https://www.googletagmanager.com/gtm.js?id=GTM-T922VDG6\\\",\\\"strategy\\",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "utm",
+      "label": "utm_source www.morgan.xyz / referral",
+      "date": "2025-02-14",
+      "url": "https://web.archive.org/web/20250214060401/https://cline.bot/?utm_source=www.morgan.xyz&utm_medium=referral&utm_campaign=morgan-xyz-issue-2-how-to-use-deepseek-for-coding-safely-why-cline-bot-is-now-on-my-radar-supabase-gets-supa-generous",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "utm",
+      "label": "utm_source www.cpatocybersecurity.com / referral",
+      "date": "2025-03-26",
+      "url": "https://web.archive.org/web/20250326001243/https://cline.bot/?utm_source=www.cpatocybersecurity.com&utm_medium=referral&utm_campaign=grcnewsassistant-py-how-you-can-use-it-and-better-yet-create-something-like-it-with-cline-ai-coding-assistant",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "utm",
+      "label": "utm_source newsletter.danielmiessler.com / referral",
+      "date": "2025-03-26",
+      "url": "https://web.archive.org/web/20250326015319/https://cline.bot/?utm_source=newsletter.danielmiessler.com&utm_medium=referral&utm_campaign=ul-no-466-my-analysis-and-prediction-on-the-deepseek-situation",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "utm",
+      "label": "utm_source trendsvc / email",
+      "date": "2025-04-05",
+      "url": "https://web.archive.org/web/20250405233401/https://cline.bot/?utm_source=trendsvc&utm_medium=email",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "utm",
+      "label": "utm_source www.microempires.cc / referral",
+      "date": "2025-04-23",
+      "url": "https://web.archive.org/web/20250423112713/https://cline.bot/?utm_source=www.microempires.cc&utm_medium=referral&utm_campaign=how-ai-is-powering-the-5-person-startup",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "utm",
+      "label": "utm_source chatgpt.com",
+      "date": "2025-05-21",
+      "url": "https://web.archive.org/web/20250521204040/https://cline.bot/?utm_source=chatgpt.com",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "utm",
+      "label": "utm_source ainsider.beehiiv.com / newsletter",
+      "date": "2025-07-18",
+      "url": "https://web.archive.org/web/20250718154713/https://cline.bot/?utm_source=ainsider.beehiiv.com&utm_medium=newsletter&utm_campaign=april-ai-toolkit-new-ai-tools-agents-and-models&_bhlid=0f4d8899d47f5a80d6d73bd00e4b2f091357488d",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "cline.bot",
+      "kind": "utm",
+      "label": "utm_source ailib.ru",
+      "date": "2025-07-18",
+      "url": "https://web.archive.org/web/20250718170505/https://cline.bot/?utm_source=ailib.ru",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "forgecode.dev",
+      "kind": "utm",
+      "label": "utm_source startupspells / referral",
+      "date": "2025-06-23",
+      "url": "https://web.archive.org/web/20250623093108/https://forgecode.dev/blog/ai-agent-best-practices/?utm_source=startupspells&utm_medium=referral&utm_campaign=how-kat-s-low-follower-tiktoks-rack-up-a-million-views-weekly-using-aspirational-slideshows",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "forgecode.dev",
+      "kind": "utm",
+      "label": "utm_source devto / blog",
+      "date": "2025-06-25",
+      "url": "https://web.archive.org/web/20250625082033/https://forgecode.dev/blog/index-vs-no-index-ai-code-agents/?utm_content=canonical_link&utm_source=devto&utm_medium=blog&utm_campaign=canonical_url",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "forgecode.dev",
+      "kind": "utm",
+      "label": "utm_source changelog-news",
+      "date": "2025-07-20",
+      "url": "https://web.archive.org/web/20250720131109/https://forgecode.dev/?utm_source=changelog-news",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "forgecode.dev",
+      "kind": "utm",
+      "label": "utm_source toolquestor.com / referral",
+      "date": "2026-01-23",
+      "url": "https://web.archive.org/web/20260123200942/https://forgecode.dev/?utm_source=toolquestor.com&utm_medium=referral&utm_campaign=alternative-tools",
+      "source": "Wayback Machine"
+    },
+    {
+      "appId": 0,
+      "peerId": "forgecode.dev",
+      "kind": "utm",
+      "label": "utm_source www.theaistack.dev / referral",
+      "date": "2026-04-13",
+      "url": "https://web.archive.org/web/20260413112243/https://forgecode.dev/blog/prevent-attacks-on-mcp-part2/?utm_source=www.theaistack.dev&utm_medium=referral&utm_campaign=the-ai-dev-tools-market-is-broken",
+      "source": "Wayback Machine"
+    }
+  ],
+  "growthCoverage": [
+    {
+      "source": "hn_links",
+      "state": "checked",
+      "apps": 8
+    },
+    {
+      "source": "ad_tags",
+      "state": "checked",
+      "apps": 6,
+      "reason": "6 of 8 sites read"
+    },
+    {
+      "source": "wayback_paths",
+      "state": "checked",
+      "apps": 3
+    }
+  ]
+}

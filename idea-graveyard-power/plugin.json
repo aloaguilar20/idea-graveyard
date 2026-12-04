@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "idea-graveyard",
+  "version": "0.2.0",
+  "description": "Review your app against its market with dated evidence: who tried the idea and what happened to them (active, inactive, closed, with the proof), which apps are listed, what they charge and say they offer, what their users complain about, how the top apps grow (review pace, ad tags, YouTube creators), and Apple's charts. Reads your site or pitch deck and counts the competitors you name. Facts with sources, no predictions.",
+  "author": {
+    "name": "Alonso Aguilar",
+    "url": "https://github.com/aloaguilar20"
+  },
+  "keywords": [
+    "idea graveyard",
+    "market",
+    "competitors",
+    "competition",
+    "app store",
+    "paywall",
+    "pricing",
+    "store listing",
+    "benchmark",
+    "reviews",
+    "who tried this",
+    "market brief",
+    "closed startups",
+    "growth",
+    "marketing",
+    "promotion",
+    "youtube creators"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aloaguilar20/idea-graveyard",
+  "repository": "https://github.com/aloaguilar20/idea-graveyard"
+}

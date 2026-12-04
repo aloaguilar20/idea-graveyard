@@ -20,7 +20,7 @@ No login. Open https://idea-graveyard.aiagencycr.workers.dev, then:
 1. Open the **Biblicuentos** case. It opens instantly and is a real founder's case: what the most-rated apps do well, what their users complain about, the market by date, and a plan.
 2. Open **AI bedtime stories for kids**, the graveyard: 8 of 19 products are gone. Click a stone to see its death certificate, stitched from Hacker News, GitHub, the Wayback Machine and DNS.
 3. Dig one of the **Try it live** examples. It takes 2 to 7 minutes; keep the tab in front.
-4. Kiro Power: `git clone`, `npm install`, `npm run power:build`, then in Kiro **Powers → Add Custom Power → Import power from a folder** → `idea-graveyard-power/`. Ask: *"Dig the market for a habit tracker app"* or *"Review the paywall against the competition, using the case biblicuentos"*.
+4. Kiro Power, no clone needed: in Kiro, **Powers → Add Custom Power → Import power from a repository URL** → https://github.com/aloaguilar20/idea-graveyard/tree/main/idea-graveyard-power (needs Node.js 20+, no API keys). Ask: *"Dig the market for a habit tracker app"* or *"Review the paywall against the competition, using the case biblicuentos"*.
 
 Run locally without keys: `npm install && npm run build && npx wrangler dev`.
 

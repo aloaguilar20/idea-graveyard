@@ -1,5 +1,6 @@
 // Builds the installable Kiro Power (npm run power:build).
-//   power/ (templates, committed) → idea-graveyard-power/ (gitignored, installable)
+//   power/ (templates, committed) → idea-graveyard-power/ (committed, portable: Kiro can import it from the GitHub URL)
+//   --link writes idea-graveyard-power-dev/ instead (gitignored: it holds this machine's paths)
 //
 // Portable by default: Kiro's Agent Plugins loader (checked in Kiro's extension, Nov 9) expands
 // ${PLUGIN_ROOT} in args, runs the server with cwd = the installed power, and passes PLUGIN_DATA,
@@ -15,7 +16,7 @@ import { resolve } from 'node:path';
 
 const link = process.argv.includes('--link');
 const root = resolve('.');
-const out = resolve('idea-graveyard-power');
+const out = resolve(link ? 'idea-graveyard-power-dev' : 'idea-graveyard-power');
 const bundle = resolve(out, 'server/idea-graveyard-mcp.mjs');
 
 rmSync(out, { recursive: true, force: true });

@@ -59,9 +59,10 @@ scripts/validation/out/raw/
 public/demo/*-private*.json
 market-brief-*.md
 
-# Installable Kiro Power built by npm run power:build (absolute paths of this machine)
+# Kiro Power: idea-graveyard-power/ (portable, committed so Kiro can import it from the GitHub URL).
+# The --link build holds this machine's paths and is never committed.
 kiro-power/
-idea-graveyard-power/
+idea-graveyard-power-dev/
 
 # Internal notes (Spanish, some with private deck figures): kept locally, never published
 docs/private/

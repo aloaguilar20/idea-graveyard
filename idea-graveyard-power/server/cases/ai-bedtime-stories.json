@@ -1,0 +1,4396 @@
+{
+  "schema": "idea-graveyard/analysis@1",
+  "idea": "AI bedtime stories for kids",
+  "generatedAt": "2026-11-09T14:56:19.999Z",
+  "terms": [
+    {
+      "term": "bedtime stories",
+      "showHnTotal": 39,
+      "githubTotal": 1860,
+      "appStoreTotal": 23,
+      "tooBroad": false
+    },
+    {
+      "term": "kids stories",
+      "showHnTotal": 137,
+      "githubTotal": 1650,
+      "appStoreTotal": 20,
+      "tooBroad": false
+    },
+    {
+      "term": "children stories AI",
+      "showHnTotal": 49,
+      "githubTotal": 516,
+      "appStoreTotal": 25,
+      "tooBroad": false
+    },
+    {
+      "term": "story generator kids",
+      "showHnTotal": 6,
+      "githubTotal": 203,
+      "appStoreTotal": 25,
+      "tooBroad": false
+    }
+  ],
+  "peers": [
+    {
+      "id": "app:1109543953",
+      "name": "Slumber－Calm Stories for Sleep",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/slumber-calm-stories-for-sleep/id1109543953?uo=4",
+      "launchedAt": "2016-12-15",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Slumber－Calm Stories for Sleep by Slumber Studios, LLC",
+        "url": "https://apps.apple.com/us/app/slumber-calm-stories-for-sleep/id1109543953?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2016-12-15",
+        "url": "https://apps.apple.com/us/app/slumber-calm-stories-for-sleep/id1109543953?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.70881,
+        "appReviews": 27473
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-09-22",
+            "url": "https://apps.apple.com/us/app/slumber-calm-stories-for-sleep/id1109543953?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Calm stories for sleep, but not specifically AI-generated.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:1244690083",
+      "name": "Sleepiest Meditation for Sleep",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/sleepiest-meditation-for-sleep/id1244690083?uo=4",
+      "launchedAt": "2018-08-04",
+      "matchedTerms": [
+        "bedtime stories"
+      ],
+      "match": {
+        "text": "Sleepiest Meditation for Sleep by Happiest LTD",
+        "url": "https://apps.apple.com/us/app/sleepiest-meditation-for-sleep/id1244690083?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2018-08-04",
+        "url": "https://apps.apple.com/us/app/sleepiest-meditation-for-sleep/id1244690083?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.64438,
+        "appReviews": 31494
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-10-19",
+            "url": "https://apps.apple.com/us/app/sleepiest-meditation-for-sleep/id1244690083?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Meditation for sleep, likely for adults.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:1306719339",
+      "name": "Moshi Kids: Sleep, Relax, Play",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/moshi-kids-sleep-relax-play/id1306719339?uo=4",
+      "launchedAt": "2017-11-24",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Moshi Kids: Sleep, Relax, Play by Mind Candy Ltd",
+        "url": "https://apps.apple.com/us/app/moshi-kids-sleep-relax-play/id1306719339?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2017-11-24",
+        "url": "https://apps.apple.com/us/app/moshi-kids-sleep-relax-play/id1306719339?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.72603,
+        "appReviews": 70588
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-08-17",
+            "url": "https://apps.apple.com/us/app/moshi-kids-sleep-relax-play/id1306719339?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Sleep and relaxation specifically for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:1412039719",
+      "name": "Yoto: Music, Stories, Sleep",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/yoto-music-stories-sleep/id1412039719?uo=4",
+      "launchedAt": "2018-10-17",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Yoto: Music, Stories, Sleep by Yoto Ltd",
+        "url": "https://apps.apple.com/us/app/yoto-music-stories-sleep/id1412039719?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2018-10-17",
+        "url": "https://apps.apple.com/us/app/yoto-music-stories-sleep/id1412039719?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.7596,
+        "appReviews": 30786
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-11-02",
+            "url": "https://apps.apple.com/us/app/yoto-music-stories-sleep/id1412039719?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Audio stories and music for kids via hardware.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:1435813450",
+      "name": "Vooks: Read-Aloud Kids' Books",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/vooks-read-aloud-kids-books/id1435813450?uo=4",
+      "launchedAt": "2018-10-23",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Vooks: Read-Aloud Kids' Books by Vooks Inc",
+        "url": "https://apps.apple.com/us/app/vooks-read-aloud-kids-books/id1435813450?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2018-10-23",
+        "url": "https://apps.apple.com/us/app/vooks-read-aloud-kids-books/id1435813450?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.54322,
+        "appReviews": 9869
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-10-27",
+            "url": "https://apps.apple.com/us/app/vooks-read-aloud-kids-books/id1435813450?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Read-aloud digital books for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:1504496868",
+      "name": "tonies",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/tonies/id1504496868?uo=4",
+      "launchedAt": "2020-09-21",
+      "matchedTerms": [
+        "story generator kids"
+      ],
+      "match": {
+        "text": "tonies by tonies GmbH",
+        "url": "https://apps.apple.com/us/app/tonies/id1504496868?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2020-09-21",
+        "url": "https://apps.apple.com/us/app/tonies/id1504496868?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.59732,
+        "appReviews": 8811
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-11-08",
+            "url": "https://apps.apple.com/us/app/tonies/id1504496868?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Audio story player hardware for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:1534413894",
+      "name": "Zoog: Magical Storytime",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4",
+      "launchedAt": "2021-02-17",
+      "matchedTerms": [
+        "story generator kids"
+      ],
+      "match": {
+        "text": "Zoog: Magical Storytime by ZOOG.A.I LTD",
+        "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2021-02-17",
+        "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.89215,
+        "appReviews": 20457
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-10-26",
+            "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-driven magical storytime for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:1670723178",
+      "name": "Book Creator: Author AI",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/book-creator-author-ai/id1670723178?uo=4",
+      "launchedAt": "2023-03-02",
+      "matchedTerms": [
+        "children stories AI"
+      ],
+      "match": {
+        "text": "Book Creator: Author AI by Murphy Brantley",
+        "url": "https://apps.apple.com/us/app/book-creator-author-ai/id1670723178?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2023-03-02",
+        "url": "https://apps.apple.com/us/app/book-creator-author-ai/id1670723178?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.52614,
+        "appReviews": 3883
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-11-04",
+            "url": "https://apps.apple.com/us/app/book-creator-author-ai/id1670723178?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "AI authoring tool for general book creation.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:314498713",
+      "name": "BetterSleep: Relax and Sleep",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bettersleep-relax-and-sleep/id314498713?uo=4",
+      "launchedAt": "2009-05-07",
+      "matchedTerms": [
+        "bedtime stories"
+      ],
+      "match": {
+        "text": "BetterSleep: Relax and Sleep by Ipnos Software Inc.",
+        "url": "https://apps.apple.com/us/app/bettersleep-relax-and-sleep/id314498713?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2009-05-07",
+        "url": "https://apps.apple.com/us/app/bettersleep-relax-and-sleep/id314498713?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.74146,
+        "appReviews": 390895
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-11-05",
+            "url": "https://apps.apple.com/us/app/bettersleep-relax-and-sleep/id314498713?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Sleep and relaxation app for adults.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:467067115",
+      "name": "Bedtime Stories: Learn To Read",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/bedtime-stories-learn-to-read/id467067115?uo=4",
+      "launchedAt": "2011-12-21",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Bedtime Stories: Learn To Read by KidloLand Kids & Toddler Games",
+        "url": "https://apps.apple.com/us/app/bedtime-stories-learn-to-read/id467067115?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2011-12-21",
+        "url": "https://apps.apple.com/us/app/bedtime-stories-learn-to-read/id467067115?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.45674,
+        "appReviews": 16933
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-10-27",
+            "url": "https://apps.apple.com/us/app/bedtime-stories-learn-to-read/id467067115?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Educational reading app for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:474207297",
+      "name": "Kids A-Z",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/kids-a-z/id474207297?uo=4",
+      "launchedAt": "2011-11-01",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Kids A-Z by Lazel Inc.",
+        "url": "https://apps.apple.com/us/app/kids-a-z/id474207297?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2011-11-01",
+        "url": "https://apps.apple.com/us/app/kids-a-z/id474207297?uo=4"
+      },
+      "visibility": {
+        "appRating": 3.61058,
+        "appReviews": 6656
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-11-05",
+            "url": "https://apps.apple.com/us/app/kids-a-z/id474207297?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Educational reading app for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:493145008",
+      "name": "Headspace: Sleep & Meditation",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008?uo=4",
+      "launchedAt": "2012-02-02",
+      "matchedTerms": [
+        "bedtime stories"
+      ],
+      "match": {
+        "text": "Headspace: Sleep & Meditation by Headspace Inc.",
+        "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2012-02-02",
+        "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.84212,
+        "appReviews": 973749
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-11-06",
+            "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Meditation and sleep app for adults.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:571800810",
+      "name": "Calm",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/calm/id571800810?uo=4",
+      "launchedAt": "2013-02-22",
+      "matchedTerms": [
+        "bedtime stories"
+      ],
+      "match": {
+        "text": "Calm by Calm.com",
+        "url": "https://apps.apple.com/us/app/calm/id571800810?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2013-02-22",
+        "url": "https://apps.apple.com/us/app/calm/id571800810?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.77189,
+        "appReviews": 1993195
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-10-26",
+            "url": "https://apps.apple.com/us/app/calm/id571800810?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Meditation and sleep app for adults.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:6451038161",
+      "name": "Kindroid: Your Personal AI",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161?uo=4",
+      "launchedAt": "2023-08-02",
+      "matchedTerms": [
+        "children stories AI"
+      ],
+      "match": {
+        "text": "Kindroid: Your Personal AI by Beautifully Incorporated",
+        "url": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2023-08-02",
+        "url": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.74631,
+        "appReviews": 10777
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-10-28",
+            "url": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "General personal AI companion.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:6478595172",
+      "name": "Novel Writing, AI Story Writer",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/novel-writing-ai-story-writer/id6478595172?uo=4",
+      "launchedAt": "2024-03-03",
+      "matchedTerms": [
+        "children stories AI",
+        "story generator kids"
+      ],
+      "match": {
+        "text": "Novel Writing, AI Story Writer by Nitish Rokade",
+        "url": "https://apps.apple.com/us/app/novel-writing-ai-story-writer/id6478595172?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2024-03-03",
+        "url": "https://apps.apple.com/us/app/novel-writing-ai-story-writer/id6478595172?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.31606,
+        "appReviews": 193
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-09-30",
+            "url": "https://apps.apple.com/us/app/novel-writing-ai-story-writer/id6478595172?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "General AI writing tool for novels.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:6757948021",
+      "name": "Popia - AI Stories & Creators",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4",
+      "launchedAt": "2026-01-29",
+      "matchedTerms": [
+        "children stories AI",
+        "story generator kids"
+      ],
+      "match": {
+        "text": "Popia - AI Stories & Creators by METASTONE PTE. LTD.",
+        "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2026-01-29",
+        "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.45336,
+        "appReviews": 1930
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-10-07",
+            "url": "https://apps.apple.com/us/app/popia-ai-stories-creators/id6757948021?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "AI story creator, but not specifically for kids' bedtime.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:719219382",
+      "name": "Epic - Kids' Books & Reading",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/epic-kids-books-reading/id719219382?uo=4",
+      "launchedAt": "2013-12-01",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Epic - Kids' Books & Reading by Epic Creations, Inc.",
+        "url": "https://apps.apple.com/us/app/epic-kids-books-reading/id719219382?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2013-12-01",
+        "url": "https://apps.apple.com/us/app/epic-kids-books-reading/id719219382?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.71919,
+        "appReviews": 519393
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-11-06",
+            "url": "https://apps.apple.com/us/app/epic-kids-books-reading/id719219382?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Digital library of books for kids, but not AI-generated.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:909110675",
+      "name": "Dr. Seuss Treasury Kids Books",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/dr-seuss-treasury-kids-books/id909110675?uo=4",
+      "launchedAt": "2014-10-16",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Dr. Seuss Treasury Kids Books by Oceanhouse Media",
+        "url": "https://apps.apple.com/us/app/dr-seuss-treasury-kids-books/id909110675?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2014-10-16",
+        "url": "https://apps.apple.com/us/app/dr-seuss-treasury-kids-books/id909110675?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.63277,
+        "appReviews": 16529
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-08-31",
+            "url": "https://apps.apple.com/us/app/dr-seuss-treasury-kids-books/id909110675?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Curated collection of classic kids' books.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:947235578",
+      "name": "Fairy Tales ~ Bedtime Stories",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/fairy-tales-bedtime-stories/id947235578?uo=4",
+      "launchedAt": "2014-12-11",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Fairy Tales ~ Bedtime Stories by MATH GAMES FOR TODDLERS AND KIDS, MChJ",
+        "url": "https://apps.apple.com/us/app/fairy-tales-bedtime-stories/id947235578?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2014-12-11",
+        "url": "https://apps.apple.com/us/app/fairy-tales-bedtime-stories/id947235578?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.50933,
+        "appReviews": 9328
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-07-08",
+            "url": "https://apps.apple.com/us/app/fairy-tales-bedtime-stories/id947235578?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Fairy tales for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "app:977016099",
+      "name": "Little Stories: Bedtime Books",
+      "kind": "app",
+      "url": "https://apps.apple.com/us/app/little-stories-bedtime-books/id977016099?uo=4",
+      "launchedAt": "2015-08-07",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Little Stories: Bedtime Books by Diveo Media",
+        "url": "https://apps.apple.com/us/app/little-stories-bedtime-books/id977016099?uo=4",
+        "source": "App Store"
+      },
+      "launch": {
+        "channel": "app_store",
+        "date": "2015-08-07",
+        "url": "https://apps.apple.com/us/app/little-stories-bedtime-books/id977016099?uo=4"
+      },
+      "visibility": {
+        "appRating": 4.64806,
+        "appReviews": 46720
+      },
+      "appSearchOnly": true,
+      "claim": {
+        "status": "active",
+        "rule": "app_recent_version",
+        "explanation": "A new App Store version was released in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "app_store",
+            "date": "2026-10-27",
+            "url": "https://apps.apple.com/us/app/little-stories-bedtime-books/id977016099?uo=4",
+            "source": "App Store",
+            "note": "Latest version released"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bedtime books for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "bedtime-ai.nokk.io",
+      "name": "bedtime-ai.nokk.io",
+      "kind": "site",
+      "url": "https://bedtime-ai.nokk.io/",
+      "launchedAt": "2023-12-16",
+      "matchedTerms": [
+        "bedtime stories"
+      ],
+      "match": {
+        "text": "Show HN: Tonight's Bedtime Story – AI generated stories with images and audio",
+        "url": "https://news.ycombinator.com/item?id=38817509",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-12-30",
+        "url": "https://news.ycombinator.com/item?id=38817509"
+      },
+      "visibility": {
+        "hnPoints": 3,
+        "githubStars": 11
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-12-30",
+            "url": "https://news.ycombinator.com/item?id=38817509",
+            "source": "Hacker News",
+            "note": "Show HN: Tonight's Bedtime Story – AI generated stories with images and audio"
+          },
+          {
+            "kind": "commit",
+            "date": "2025-02-09",
+            "url": "https://github.com/bradleyboy/bedtime-ai",
+            "source": "GitHub",
+            "note": "Last push; repository archived"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2025-11-10",
+            "url": "https://web.archive.org/web/20251110014654/bedtime-ai.nokk.io",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain does not resolve (rcode 2)"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2025-11-10",
+          "start": "2025-11-10",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated bedtime stories with audio/images.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "bedtimefable.ai",
+      "name": "bedtimefable.ai",
+      "kind": "site",
+      "url": "https://www.bedtimefable.ai",
+      "launchedAt": "2024-07-01",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: I outsourced my child's bedtime stories to AI (Don't Judge Me)",
+        "url": "https://news.ycombinator.com/item?id=40843507",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-07-01",
+        "url": "https://news.ycombinator.com/item?id=40843507"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2024-07-01",
+            "url": "https://news.ycombinator.com/item?id=40843507",
+            "source": "Hacker News",
+            "note": "Show HN: I outsourced my child's bedtime stories to AI (Don't Judge Me)"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-04-16",
+            "url": "https://web.archive.org/web/20260416133031/bedtimefable.ai",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain does not resolve (rcode 3)"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2026-04-16",
+          "start": "2026-04-16",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated bedtime stories for children.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "bedtimestories.ai",
+      "name": "bedtimestories.ai",
+      "kind": "site",
+      "url": "https://bedtimestories.ai",
+      "launchedAt": "2023-01-25",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Make your own Kids Stories using AI",
+        "url": "https://news.ycombinator.com/item?id=34518875",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-01-25",
+        "url": "https://news.ycombinator.com/item?id=34518875"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "no_rule",
+        "explanation": "The site responds, but no dated change in the last 12 months was found.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-01-25",
+            "url": "https://news.ycombinator.com/item?id=34518875",
+            "source": "Hacker News",
+            "note": "Show HN: Make your own Kids Stories using AI"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2025-08-13",
+            "url": "https://web.archive.org/web/20250813201419/bedtimestories.ai",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://bedtimestories.ai/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated kids' stories.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "bedtimestories.pro",
+      "name": "bedtimestories.pro",
+      "kind": "site",
+      "url": "https://bedtimestories.pro/",
+      "launchedAt": "2025-08-26",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI",
+        "story generator kids"
+      ],
+      "match": {
+        "text": "Show HN: I Turned a Claude Artifact into a SaaS – Lessons from an LLM Wrapper",
+        "url": "https://news.ycombinator.com/item?id=45032269",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-08-26",
+        "url": "https://news.ycombinator.com/item?id=45032269"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-08-26",
+            "url": "https://news.ycombinator.com/item?id=45032269",
+            "source": "Hacker News",
+            "note": "Show HN: I Turned a Claude Artifact into a SaaS – Lessons from an LLM Wrapper"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2025-10-07",
+            "url": "https://web.archive.org/web/20251007220330/bedtimestories.pro",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2025-10-07",
+          "start": "2025-10-07",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated bedtime stories.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "beru-bedtime-stories.vercel.app",
+      "name": "beru-bedtime-stories.vercel.app",
+      "kind": "site",
+      "url": "https://beru-bedtime-stories.vercel.app/",
+      "launchedAt": "2025-03-16",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "tigerabrodi/beru: Let AI generate and read bedtime stories for your kids.",
+        "url": "https://github.com/tigerabrodi/beru",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2025-03-16",
+        "url": "https://github.com/tigerabrodi/beru"
+      },
+      "visibility": {
+        "githubStars": 18
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "no_rule",
+        "explanation": "The site responds, but no dated change in the last 12 months was found.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2025-03-29",
+            "url": "https://github.com/tigerabrodi/beru",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://beru-bedtime-stories.vercel.app/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated and read bedtime stories for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "bravekids.app",
+      "name": "bravekids.app",
+      "kind": "site",
+      "url": "https://bravekids.app/",
+      "launchedAt": "2025-03-09",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Create AI-Generated and Customized Bedtime Stories for Your Kids",
+        "url": "https://news.ycombinator.com/item?id=43306490",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-03-09",
+        "url": "https://news.ycombinator.com/item?id=43306490"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-03-09",
+            "url": "https://news.ycombinator.com/item?id=43306490",
+            "source": "Hacker News",
+            "note": "Show HN: Create AI-Generated and Customized Bedtime Stories for Your Kids"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-06-15",
+            "url": "https://web.archive.org/web/20260615090019/bravekids.app",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2026-06-15",
+          "start": "2026-06-15",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Customized AI-generated bedtime stories for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "crazystory.xyz",
+      "name": "crazystory.xyz",
+      "kind": "site",
+      "url": "https://www.crazystory.xyz/",
+      "launchedAt": "2025-03-19",
+      "matchedTerms": [
+        "children stories AI",
+        "kids stories",
+        "story generator kids"
+      ],
+      "match": {
+        "text": "Show HN: AI-Powered Storybook Generator for Kids with Audio Narration",
+        "url": "https://news.ycombinator.com/item?id=43411848",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-03-19",
+        "url": "https://news.ycombinator.com/item?id=43411848"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-03-19",
+            "url": "https://news.ycombinator.com/item?id=43411848",
+            "source": "Hacker News",
+            "note": "Show HN: AI-Powered Storybook Generator for Kids with Audio Narration"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-02-19",
+            "url": "https://web.archive.org/web/20260219101641/crazystory.xyz",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2026-02-19",
+          "start": "2026-02-19",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-powered storybook generator for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "doggobo.com",
+      "name": "doggobo.com",
+      "kind": "site",
+      "url": "https://www.doggobo.com/",
+      "launchedAt": "2025-06-30",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Doggobo – Animated tales for kids and parents [iPad Beta]",
+        "url": "https://news.ycombinator.com/item?id=44423077",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-06-30",
+        "url": "https://news.ycombinator.com/item?id=44423077"
+      },
+      "visibility": {
+        "hnPoints": 2
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-06-30",
+            "url": "https://news.ycombinator.com/item?id=44423077",
+            "source": "Hacker News",
+            "note": "Show HN: Doggobo – Animated tales for kids and parents [iPad Beta]"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2025-10-08",
+            "url": "https://web.archive.org/web/20251008063919/doggobo.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain does not resolve (rcode 3)"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2025-10-08",
+          "start": "2025-10-08",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Animated tales for kids and parents.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "fantasaur.com",
+      "name": "fantasaur.com",
+      "kind": "site",
+      "url": "https://www.fantasaur.com",
+      "launchedAt": "2023-09-07",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI"
+      ],
+      "match": {
+        "text": "Show HN: Choose-your-own-adventure bedtime stories by AI",
+        "url": "https://news.ycombinator.com/item?id=38786294",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-09-07",
+        "url": "https://news.ycombinator.com/item?id=37422725"
+      },
+      "visibility": {
+        "hnPoints": 11
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-09-07",
+            "url": "https://news.ycombinator.com/item?id=37422725",
+            "source": "Hacker News",
+            "note": "Show HN: Personalized bedtime stories created by AI"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-02-15",
+            "url": "https://web.archive.org/web/20260215230604/fantasaur.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://www.fantasaur.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-driven choose-your-own-adventure bedtime stories.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "getsunrise.us",
+      "name": "getsunrise.us",
+      "kind": "site",
+      "url": "http://getsunrise.us/",
+      "launchedAt": "2016-10-03",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Sunrise – Write Stories to Your Kids",
+        "url": "https://news.ycombinator.com/item?id=12631033",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2016-10-03",
+        "url": "https://news.ycombinator.com/item?id=12631033"
+      },
+      "visibility": {
+        "hnPoints": 6
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2016-10-03",
+            "url": "https://news.ycombinator.com/item?id=12631033",
+            "source": "Hacker News",
+            "note": "Show HN: Sunrise – Write Stories to Your Kids"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2020-10-20",
+            "url": "https://web.archive.org/web/20201020164310/getsunrise.us",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain does not resolve (rcode 3)"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2020-10-20",
+          "start": "2020-10-20",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Writing stories to kids, not specified AI.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "greatbookshomeschool.com",
+      "name": "greatbookshomeschool.com",
+      "kind": "site",
+      "url": "https://www.greatbookshomeschool.com/story-multiplier",
+      "launchedAt": "2023-06-07",
+      "matchedTerms": [
+        "children stories AI",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Learn multiplication with goofy AI-generated stories",
+        "url": "https://news.ycombinator.com/item?id=36227222",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-06-07",
+        "url": "https://news.ycombinator.com/item?id=36227222"
+      },
+      "visibility": {
+        "hnPoints": 2
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "site_cross_domain_redirect",
+        "explanation": "The site redirects to another domain.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-06-07",
+            "url": "https://news.ycombinator.com/item?id=36227222",
+            "source": "Hacker News",
+            "note": "Show HN: Learn multiplication with goofy AI-generated stories"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2024-05-28",
+            "url": "https://web.archive.org/web/20240528041932/greatbookshomeschool.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 404 (https://www.nautilushomeschool.com/story-multiplier)"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "AI stories for learning math.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "hushwillow.com",
+      "name": "hushwillow.com",
+      "kind": "site",
+      "url": "https://www.hushwillow.com/",
+      "launchedAt": "2026-07-09",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Personalized, narrated bedtime stories for kids",
+        "url": "https://news.ycombinator.com/item?id=48845945",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-07-09",
+        "url": "https://news.ycombinator.com/item?id=48845945"
+      },
+      "visibility": {
+        "hnPoints": 4
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "no_rule",
+        "explanation": "The site responds, but no dated change in the last 12 months was found.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2026-07-09",
+            "url": "https://news.ycombinator.com/item?id=48845945",
+            "source": "Hacker News",
+            "note": "Show HN: Personalized, narrated bedtime stories for kids"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 403 (https://www.hushwillow.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Personalized, narrated bedtime stories for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "justprecious.net",
+      "name": "justprecious.net",
+      "kind": "site",
+      "url": "http://justprecious.net",
+      "launchedAt": "2013-07-04",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN : Parents start collecting your kids stories from everywhere",
+        "url": "https://news.ycombinator.com/item?id=5991650",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2013-07-04",
+        "url": "https://news.ycombinator.com/item?id=5991650"
+      },
+      "visibility": {
+        "hnPoints": 12
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2013-07-04",
+            "url": "https://news.ycombinator.com/item?id=5991650",
+            "source": "Hacker News",
+            "note": "Show HN : Parents start collecting your kids stories from everywhere"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2023-10-30",
+            "url": "https://web.archive.org/web/20231030022939/justprecious.net",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain does not resolve (rcode 3)"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2023-10-30",
+          "start": "2023-10-30",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Collection tool for kids' stories.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "kidcast.fm",
+      "name": "kidcast.fm",
+      "kind": "site",
+      "url": "https://kidcast.fm",
+      "launchedAt": "2023-04-02",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Kidcast.fm – personalised audio stories for kids (not AI generated)",
+        "url": "https://news.ycombinator.com/item?id=35406965",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-04-02",
+        "url": "https://news.ycombinator.com/item?id=35406965"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "no_rule",
+        "explanation": "The site responds, but no dated change in the last 12 months was found.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-04-02",
+            "url": "https://news.ycombinator.com/item?id=35406965",
+            "source": "Hacker News",
+            "note": "Show HN: Kidcast.fm – personalised audio stories for kids (not AI generated)"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2025-02-27",
+            "url": "https://web.archive.org/web/20250227173949/kidcast.fm",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://kidcast.fm/)"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Personalized audio stories for kids, but not AI.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "kiddiegpt.vercel.app",
+      "name": "kiddiegpt.vercel.app",
+      "kind": "site",
+      "url": "https://kiddiegpt.vercel.app/",
+      "launchedAt": "2025-06-08",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI",
+        "kids stories"
+      ],
+      "match": {
+        "text": "priyansh-narang2308/KiddieGPT:  KiddieGPT is a fun and interactive web app that generates personalized stories for children using AI. Kids can choose s",
+        "url": "https://github.com/priyansh-narang2308/KiddieGPT",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2025-06-08",
+        "url": "https://github.com/priyansh-narang2308/KiddieGPT"
+      },
+      "visibility": {
+        "githubStars": 17
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "site_down_recent",
+        "explanation": "The site does not respond today, but it was captured live in the last 90 days or never.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2025-09-10",
+            "url": "https://github.com/priyansh-narang2308/KiddieGPT",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated personalized stories for children.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "kidsbook.connelly.casa",
+      "name": "kidsbook.connelly.casa",
+      "kind": "site",
+      "url": "https://kidsbook.connelly.casa/",
+      "launchedAt": "2024-04-14",
+      "matchedTerms": [
+        "kids stories",
+        "story generator kids"
+      ],
+      "match": {
+        "text": "Show HN: AI Kids Book Generator",
+        "url": "https://news.ycombinator.com/item?id=40029145",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-04-14",
+        "url": "https://news.ycombinator.com/item?id=40029145"
+      },
+      "visibility": {
+        "hnPoints": 2
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2024-04-14",
+            "url": "https://news.ycombinator.com/item?id=40029145",
+            "source": "Hacker News",
+            "note": "Show HN: AI Kids Book Generator"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-02-16",
+            "url": "https://web.archive.org/web/20260216194426/kidsbook.connelly.casa",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://kidsbook.connelly.casa/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI kids' book generator.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "kidstelltales.com",
+      "name": "kidstelltales.com",
+      "kind": "site",
+      "url": "https://kidstelltales.com/",
+      "launchedAt": "2025-01-03",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Kids Tell Tales – interactive bedtime stories for your kids with AI",
+        "url": "https://news.ycombinator.com/item?id=42585311",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-01-03",
+        "url": "https://news.ycombinator.com/item?id=42585311"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-01-03",
+            "url": "https://news.ycombinator.com/item?id=42585311",
+            "source": "Hacker News",
+            "note": "Show HN: Kids Tell Tales – interactive bedtime stories for your kids with AI"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-02-06",
+            "url": "https://web.archive.org/web/20260206205418/kidstelltales.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://kidstelltales.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Interactive AI bedtime stories for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "kidtalesai.com",
+      "name": "kidtalesai.com",
+      "kind": "site",
+      "url": "https://www.kidtalesai.com/",
+      "launchedAt": "2024-12-27",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI"
+      ],
+      "match": {
+        "text": "Show HN: KidTales – Generate children's stories with AI",
+        "url": "https://news.ycombinator.com/item?id=42525679",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-12-27",
+        "url": "https://news.ycombinator.com/item?id=42525679"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2024-12-27",
+            "url": "https://news.ycombinator.com/item?id=42525679",
+            "source": "Hacker News",
+            "note": "Show HN: KidTales – Generate children's stories with AI"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2025-04-02",
+            "url": "https://web.archive.org/web/20250402201830/kidtalesai.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2025-04-02",
+          "start": "2025-04-02",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated children's stories.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "koroworld.com",
+      "name": "koroworld.com",
+      "kind": "site",
+      "url": "https://koroworld.com",
+      "launchedAt": "2025-03-10",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI"
+      ],
+      "match": {
+        "text": "Show HN: Studio-quality children stories by AI",
+        "url": "https://news.ycombinator.com/item?id=43322599",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-03-10",
+        "url": "https://news.ycombinator.com/item?id=43322599"
+      },
+      "visibility": {
+        "hnPoints": 6
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-03-10",
+            "url": "https://news.ycombinator.com/item?id=43322599",
+            "source": "Hacker News",
+            "note": "Show HN: Studio-quality children stories by AI"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-06-16",
+            "url": "https://web.archive.org/web/20260616151208/koroworld.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://koroworld.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated children's stories.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "musings-mr.net",
+      "name": "musings-mr.net",
+      "kind": "site",
+      "url": "https://musings-mr.net/experiments/campfire-storytelling",
+      "launchedAt": "2025-05-22",
+      "matchedTerms": [
+        "kids stories",
+        "story generator kids"
+      ],
+      "match": {
+        "text": "Show HN: Little Golden Books' Interactive GenAI Experience",
+        "url": "https://news.ycombinator.com/item?id=44059128",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-05-22",
+        "url": "https://news.ycombinator.com/item?id=44059128"
+      },
+      "visibility": {
+        "hnPoints": 1
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "site_cross_domain_redirect",
+        "explanation": "The site redirects to another domain.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-05-22",
+            "url": "https://news.ycombinator.com/item?id=44059128",
+            "source": "Hacker News",
+            "note": "Show HN: Little Golden Books' Interactive GenAI Experience"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-05-15",
+            "url": "https://web.archive.org/web/20260515023835/musings-mr.net",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://hungermountaini.com/writing/)"
+          }
+        ]
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Interactive GenAI experience for kids' books.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "oscarstories.com",
+      "name": "oscarstories.com",
+      "kind": "site",
+      "url": "https://oscarstories.com/",
+      "launchedAt": "2024-04-21",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Oscar Stories – personalized bedtime stories for kids",
+        "url": "https://news.ycombinator.com/item?id=40104023",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-04-21",
+        "url": "https://news.ycombinator.com/item?id=40104023"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2024-04-21",
+            "url": "https://news.ycombinator.com/item?id=40104023",
+            "source": "Hacker News",
+            "note": "Show HN: Oscar Stories – personalized bedtime stories for kids"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-09-03",
+            "url": "https://web.archive.org/web/20260903162149/oscarstories.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://oscarstories.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Personalized bedtime stories for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "repo:ballance/wedlib",
+      "name": "ballance/WedLib",
+      "kind": "repo",
+      "url": "https://github.com/ballance/WedLib",
+      "launchedAt": "2015-10-03",
+      "matchedTerms": [
+        "story generator kids"
+      ],
+      "match": {
+        "text": "ballance/WedLib: WedLib is a flavor of the MadLib write-your-own-story books you might remember from when you were a kid. It is specific ",
+        "url": "https://github.com/ballance/WedLib",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2015-10-03",
+        "url": "https://github.com/ballance/WedLib"
+      },
+      "visibility": {
+        "githubStars": 2
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2015-10-06",
+            "url": "https://github.com/ballance/WedLib",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2015-10-06",
+          "start": "2015-10-06",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Matched 1 search term",
+      "relevanceBy": "terms"
+    },
+    {
+      "id": "repo:glaforge/bedtimestories",
+      "name": "glaforge/bedtimestories",
+      "kind": "repo",
+      "url": "https://github.com/glaforge/bedtimestories",
+      "launchedAt": "2023-05-31",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "glaforge/bedtimestories: Generate kid stories with the PaLM API",
+        "url": "https://github.com/glaforge/bedtimestories",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2023-05-31",
+        "url": "https://github.com/glaforge/bedtimestories"
+      },
+      "visibility": {
+        "githubStars": 16
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2023-10-17",
+            "url": "https://github.com/glaforge/bedtimestories",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2023-10-17",
+          "start": "2023-10-17",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Generates kid stories using AI API.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "repo:markipthemudkip/in-class-project-2",
+      "name": "MarkipTheMudkip/in-class-project-2",
+      "kind": "repo",
+      "url": "https://github.com/MarkipTheMudkip/in-class-project-2",
+      "launchedAt": "2017-05-05",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "MarkipTheMudkip/in-class-project-2: According to all known laws of aviation,     there is no way a bee should be able to fly.     Its wings are too small to",
+        "url": "https://github.com/MarkipTheMudkip/in-class-project-2",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2017-05-05",
+        "url": "https://github.com/MarkipTheMudkip/in-class-project-2"
+      },
+      "visibility": {
+        "githubStars": 97
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2022-06-04",
+            "url": "https://github.com/MarkipTheMudkip/in-class-project-2",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2022-06-04",
+          "start": "2022-06-04",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "In-class project text about bees.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "repo:qhvssonic/mommy-story-on-device",
+      "name": "qhvssonic/mommy-story-on-device",
+      "kind": "repo",
+      "url": "https://github.com/qhvssonic/mommy-story-on-device",
+      "launchedAt": "2026-08-29",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "qhvssonic/mommy-story-on-device: On-device AI bedtime story app for kids. Generates stories with Qwen3.5 (MNN) and reads aloud using cloned voice (ZipVoi",
+        "url": "https://github.com/qhvssonic/mommy-story-on-device",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-08-29",
+        "url": "https://github.com/qhvssonic/mommy-story-on-device"
+      },
+      "visibility": {
+        "githubStars": 10
+      },
+      "claim": {
+        "status": "active",
+        "rule": "repo_recent_commit",
+        "explanation": "A commit was pushed in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2026-08-30",
+            "url": "https://github.com/qhvssonic/mommy-story-on-device",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "On-device AI bedtime story app for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "repo:qixuanhou/mapping-my-break",
+      "name": "qixuanHou/Mapping-My-Break",
+      "kind": "repo",
+      "url": "https://github.com/qixuanHou/Mapping-My-Break",
+      "launchedAt": "2016-01-25",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "qixuanHou/Mapping-My-Break: Please Read Me First. This is a set of java file of my final version of electronic artifacts. This is a game to map my e",
+        "url": "https://github.com/qixuanHou/Mapping-My-Break",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2016-01-25",
+        "url": "https://github.com/qixuanHou/Mapping-My-Break"
+      },
+      "visibility": {
+        "githubStars": 35
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2016-01-25",
+            "url": "https://github.com/qixuanHou/Mapping-My-Break",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2016-01-25",
+          "start": "2016-01-25",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Java files for an electronic artifact game.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "repo:theapo/aistories",
+      "name": "TheApo/aiStories",
+      "kind": "repo",
+      "url": "https://github.com/TheApo/aiStories",
+      "launchedAt": "2026-02-25",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI"
+      ],
+      "match": {
+        "text": "TheApo/aiStories: AI-powered children's bedtime story generator. Pick characters, worlds and themes — GPT or Gemini writes the story, Elev",
+        "url": "https://github.com/TheApo/aiStories",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2026-02-25",
+        "url": "https://github.com/TheApo/aiStories"
+      },
+      "visibility": {
+        "githubStars": 6
+      },
+      "claim": {
+        "status": "active",
+        "rule": "repo_recent_commit",
+        "explanation": "A commit was pushed in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2026-04-27",
+            "url": "https://github.com/TheApo/aiStories",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-powered children's bedtime story generator.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "repo:tpdorsey/rubystory",
+      "name": "tpdorsey/RubyStory",
+      "kind": "repo",
+      "url": "https://github.com/tpdorsey/RubyStory",
+      "launchedAt": "2014-01-15",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "tpdorsey/RubyStory: Teach kids just enough Ruby to tell an interactive story.",
+        "url": "https://github.com/tpdorsey/RubyStory",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2014-01-15",
+        "url": "https://github.com/tpdorsey/RubyStory"
+      },
+      "visibility": {
+        "githubStars": 6
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2014-02-01",
+            "url": "https://github.com/tpdorsey/RubyStory",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2014-02-01",
+          "start": "2014-02-01",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Interactive story for teaching Ruby.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "repo:xantipo/hexxit-modpack",
+      "name": "Xantipo/Hexxit-ModPack",
+      "kind": "repo",
+      "url": "https://github.com/Xantipo/Hexxit-ModPack",
+      "launchedAt": "2015-02-13",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Xantipo/Hexxit-ModPack:  var ender = 0; var mon = 0; var ninja = 0; var DwarfS = 0; var Wind = 0; var Dg = 0; var Zen = 0; var Inf = 0; var min ",
+        "url": "https://github.com/Xantipo/Hexxit-ModPack",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2015-02-13",
+        "url": "https://github.com/Xantipo/Hexxit-ModPack"
+      },
+      "visibility": {
+        "githubStars": 7
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "repo_stale",
+        "explanation": "No commit in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2015-02-13",
+            "url": "https://github.com/Xantipo/Hexxit-ModPack",
+            "source": "GitHub",
+            "note": "Last push"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2015-02-13",
+          "start": "2015-02-13",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Minecraft modpack code.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "shkspr.mobi",
+      "name": "shkspr.mobi",
+      "kind": "site",
+      "url": "http://shkspr.mobi/blog/2012/11/python-pals-write-a-worry/",
+      "launchedAt": "2012-11-06",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: I'm writing short stories to help teach kids Python",
+        "url": "https://news.ycombinator.com/item?id=4747765",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2012-11-06",
+        "url": "https://news.ycombinator.com/item?id=4747765"
+      },
+      "visibility": {
+        "hnPoints": 7
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2012-11-06",
+            "url": "https://news.ycombinator.com/item?id=4747765",
+            "source": "Hacker News",
+            "note": "Show HN: I'm writing short stories to help teach kids Python"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-10-15",
+            "url": "https://web.archive.org/web/20261015100309/shkspr.mobi",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://shkspr.mobi/blog/2012/11/python-pals-write-a-worry/)"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Stories for teaching kids Python.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "soozie.xyz",
+      "name": "soozie.xyz",
+      "kind": "site",
+      "url": "https://www.soozie.xyz/",
+      "launchedAt": "2023-06-05",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI"
+      ],
+      "match": {
+        "text": "0alfred00/storyai: Bespoke AI-generated bedtime stories to read to your children.",
+        "url": "https://github.com/0alfred00/storyai",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2023-06-05",
+        "url": "https://github.com/0alfred00/storyai"
+      },
+      "visibility": {
+        "githubStars": 5
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2023-06-25",
+            "url": "https://github.com/0alfred00/storyai",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2024-07-16",
+            "url": "https://web.archive.org/web/20240716162026/soozie.xyz",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain does not resolve (rcode 3)"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2024-07-16",
+          "start": "2024-07-16",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "Bespoke AI-generated bedtime stories for children.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "stefanom.github.io",
+      "name": "stefanom.github.io",
+      "kind": "site",
+      "url": "https://stefanom.github.io/fably/",
+      "launchedAt": "2024-04-14",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "stefanom/fably: A device that tells bedtime stories to kids",
+        "url": "https://github.com/stefanom/fably",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2024-04-14",
+        "url": "https://github.com/stefanom/fably"
+      },
+      "visibility": {
+        "githubStars": 94
+      },
+      "claim": {
+        "status": "inactive",
+        "rule": "site_stale",
+        "explanation": "The site responds, but nothing changed in more than 24 months.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2024-07-18",
+            "url": "https://github.com/stefanom/fably",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://stefanom.github.io/fably/)"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2024-07-18",
+          "start": "2024-07-18",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Hardware device for telling bedtime stories.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "storybee.app",
+      "name": "storybee.app",
+      "kind": "site",
+      "url": "https://storybee.app",
+      "launchedAt": "2023-11-11",
+      "matchedTerms": [
+        "children stories AI",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Stories for Kids Using AI",
+        "url": "https://news.ycombinator.com/item?id=38228672",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-11-11",
+        "url": "https://news.ycombinator.com/item?id=38228672"
+      },
+      "visibility": {
+        "hnPoints": 18
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-11-11",
+            "url": "https://news.ycombinator.com/item?id=38228672",
+            "source": "Hacker News",
+            "note": "Show HN: Stories for Kids Using AI"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-10-10",
+            "url": "https://web.archive.org/web/20261010222638/storybee.app",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://storybee.app/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated stories for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "storybooks.app",
+      "name": "storybooks.app",
+      "kind": "site",
+      "url": "https://www.storybooks.app/",
+      "launchedAt": "2023-06-01",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Storybooks – AI-generated bedtime stories for kids",
+        "url": "https://news.ycombinator.com/item?id=37969956",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-06-01",
+        "url": "https://news.ycombinator.com/item?id=36153110"
+      },
+      "visibility": {
+        "hnPoints": 8
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-06-01",
+            "url": "https://news.ycombinator.com/item?id=36153110",
+            "source": "Hacker News",
+            "note": "Show HN: StoryBooks – AI-generated stories for kids"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-04-16",
+            "url": "https://web.archive.org/web/20260416101236/storybooks.app",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://www.storybooks.app/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated bedtime stories for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "talebotai.com",
+      "name": "talebotai.com",
+      "kind": "site",
+      "url": "https://talebotai.com/",
+      "launchedAt": "2023-09-09",
+      "matchedTerms": [
+        "bedtime stories",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: TaleBot – AI-Generated Personalized Bedtime Stories for Kids",
+        "url": "https://news.ycombinator.com/item?id=37443790",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-09-09",
+        "url": "https://news.ycombinator.com/item?id=37443790"
+      },
+      "visibility": {
+        "hnPoints": 17
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "site_cross_domain_redirect",
+        "explanation": "The site redirects to another domain.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-09-09",
+            "url": "https://news.ycombinator.com/item?id=37443790",
+            "source": "Hacker News",
+            "note": "Show HN: TaleBot – AI-Generated Personalized Bedtime Stories for Kids"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-02-18",
+            "url": "https://web.archive.org/web/20260218015609/talebotai.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 403 (https://www.giardino-d-italia.com/over-ons)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-generated personalized bedtime stories for kids.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "tba",
+      "name": "tba",
+      "kind": "site",
+      "url": "https://TBA",
+      "launchedAt": "2010-08-18",
+      "matchedTerms": [
+        "bedtime stories"
+      ],
+      "match": {
+        "text": "nimboids/bedtime-story: Byte Night Bedtime Story site",
+        "url": "https://github.com/nimboids/bedtime-story",
+        "source": "GitHub"
+      },
+      "launch": {
+        "channel": "github",
+        "date": "2010-08-18",
+        "url": "https://github.com/nimboids/bedtime-story"
+      },
+      "visibility": {
+        "githubStars": 3
+      },
+      "claim": {
+        "status": "closed",
+        "rule": "site_down_stale",
+        "explanation": "The site does not respond today and its last live capture is more than 90 days old.",
+        "evidence": [
+          {
+            "kind": "commit",
+            "date": "2010-10-14",
+            "url": "https://github.com/nimboids/bedtime-story",
+            "source": "GitHub",
+            "note": "Last push"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2013-08-09",
+            "url": "https://web.archive.org/web/20130809042847/tba",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain does not resolve (rcode 3)"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "No response: fetch failed"
+          }
+        ],
+        "closure": {
+          "lastAlive": "2013-08-09",
+          "start": "2013-08-09",
+          "end": "2026-11-09"
+        }
+      },
+      "relevance": "adjacent",
+      "relevanceReason": "Bedtime story site, not specified as AI.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "tendollaradventure.com",
+      "name": "tendollaradventure.com",
+      "kind": "site",
+      "url": "https://tendollaradventure.com",
+      "launchedAt": "2025-07-01",
+      "matchedTerms": [
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: A 'Choose Your Own Adventure' written in Emacs Org Mode",
+        "url": "https://news.ycombinator.com/item?id=44587248",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2025-07-01",
+        "url": "https://news.ycombinator.com/item?id=44434140"
+      },
+      "visibility": {
+        "hnPoints": 155
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2025-07-01",
+            "url": "https://news.ycombinator.com/item?id=44434140",
+            "source": "Hacker News",
+            "note": "Show HN: Ten Dollar Adventure, an interactive kids' book on entrepreneurship"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-08-11",
+            "url": "https://web.archive.org/web/20260811115644/tendollaradventure.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://tendollaradventure.com/)"
+          }
+        ]
+      },
+      "relevance": "unrelated",
+      "relevanceReason": "Choose-your-own-adventure text in Emacs.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "trydreamtime.com",
+      "name": "trydreamtime.com",
+      "kind": "site",
+      "url": "https://trydreamtime.com",
+      "launchedAt": "2026-04-21",
+      "matchedTerms": [
+        "bedtime stories",
+        "children stories AI"
+      ],
+      "match": {
+        "text": "Show HN: Dreamtime – A fresh bedtime story for your children every night",
+        "url": "https://news.ycombinator.com/item?id=47847287",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2026-04-21",
+        "url": "https://news.ycombinator.com/item?id=47847287"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2026-04-21",
+            "url": "https://news.ycombinator.com/item?id=47847287",
+            "source": "Hacker News",
+            "note": "Show HN: Dreamtime – A fresh bedtime story for your children every night"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-05-14",
+            "url": "https://web.archive.org/web/20260514043639/trydreamtime.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://trydreamtime.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "New AI bedtime stories for children.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "trystorytime.com",
+      "name": "trystorytime.com",
+      "kind": "site",
+      "url": "https://trystorytime.com",
+      "launchedAt": "2024-07-18",
+      "matchedTerms": [
+        "children stories AI",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Turn family photos into illustrated kids' stories",
+        "url": "https://news.ycombinator.com/item?id=40998238",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2024-07-18",
+        "url": "https://news.ycombinator.com/item?id=40998238"
+      },
+      "visibility": {
+        "hnPoints": 3
+      },
+      "claim": {
+        "status": "active",
+        "rule": "site_recent_change",
+        "explanation": "The site responds, and it had a commit or a content change in the last 12 months.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2024-07-18",
+            "url": "https://news.ycombinator.com/item?id=40998238",
+            "source": "Hacker News",
+            "note": "Show HN: Turn family photos into illustrated kids' stories"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-06-18",
+            "url": "https://web.archive.org/web/20260618043539/trystorytime.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://trystorytime.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-illustrated kids' stories from photos.",
+      "relevanceBy": "ai"
+    },
+    {
+      "id": "whimsyapp.com",
+      "name": "whimsyapp.com",
+      "kind": "site",
+      "url": "https://www.whimsyapp.com/audio-stories",
+      "launchedAt": "2023-08-30",
+      "matchedTerms": [
+        "children stories AI",
+        "kids stories"
+      ],
+      "match": {
+        "text": "Show HN: Whimsy Audio – Personalized Stories for Kids, Narrated by AI Voices",
+        "url": "https://news.ycombinator.com/item?id=37321924",
+        "source": "Hacker News"
+      },
+      "launch": {
+        "channel": "show_hn",
+        "date": "2023-08-30",
+        "url": "https://news.ycombinator.com/item?id=37321924"
+      },
+      "visibility": {
+        "hnPoints": 2
+      },
+      "claim": {
+        "status": "unknown",
+        "rule": "site_cross_domain_redirect",
+        "explanation": "The site redirects to another domain.",
+        "evidence": [
+          {
+            "kind": "post",
+            "date": "2023-08-30",
+            "url": "https://news.ycombinator.com/item?id=37321924",
+            "source": "Hacker News",
+            "note": "Show HN: Whimsy Audio – Personalized Stories for Kids, Narrated by AI Voices"
+          },
+          {
+            "kind": "snapshot",
+            "date": "2026-02-12",
+            "url": "https://web.archive.org/web/20260212154746/whimsyapp.com",
+            "source": "Wayback Machine",
+            "note": "Last live capture"
+          },
+          {
+            "kind": "dns_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Domain resolves"
+          },
+          {
+            "kind": "http_check",
+            "date": "2026-11-09",
+            "url": "idea-graveyard:check",
+            "source": "Idea Graveyard check",
+            "note": "Responds with HTTP 200 (https://www.whimsyaudio.com/)"
+          }
+        ]
+      },
+      "relevance": "same_idea",
+      "relevanceReason": "AI-narrated personalized stories for kids.",
+      "relevanceBy": "ai"
+    }
+  ],
+  "baseRate": {
+    "known": 19,
+    "active": 11,
+    "inactive": 1,
+    "closed": 7,
+    "acquired": 0,
+    "medianLifespanYears": 1.1,
+    "lifespanSample": 7,
+    "enough": true,
+    "excluded": {
+      "unknown_status": 6,
+      "user_product": 0,
+      "not_same_idea": 15,
+      "app_search_only": 20
+    }
+  },
+  "baseRateText": "Of 19 attempts with a known status, 11 are still active (58%). Median lifespan of closed or inactive attempts: 1.1 years (7 cases).",
+  "exclusionsText": "Not counted: 6 with unknown status, 15 not the same idea, 20 found only through App Store search, which lists live apps only.",
+  "coverage": {
+    "analyzedAt": "2026-11-09",
+    "sources": [
+      {
+        "source": "ai",
+        "state": "checked"
+      },
+      {
+        "source": "dns",
+        "state": "checked"
+      },
+      {
+        "source": "github",
+        "state": "checked"
+      },
+      {
+        "source": "http",
+        "state": "checked"
+      },
+      {
+        "source": "itunes",
+        "state": "checked"
+      },
+      {
+        "source": "pages",
+        "state": "checked"
+      },
+      {
+        "source": "show_hn",
+        "state": "checked"
+      },
+      {
+        "source": "wayback",
+        "state": "failed",
+        "reason": "Workers AI 429: AiError: AiError: Capacity temporarily exceeded, please try again. (f978d268-7c11-463f-9555-b8381f491dfd)",
+        "peersAffected": 1
+      }
+    ],
+    "peersFound": 60,
+    "peersWithProvenStatus": 51,
+    "peersUnknown": 9,
+    "excludedFromBaseRate": 41,
+    "aiCostUsd": 0.002967599940657615,
+    "aiCapUsd": 0.25
+  },
+  "prices": {
+    "kidstelltales.com": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://kidstelltales.com/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://kidstelltales.com/pricing",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "ai",
+          "url": "https://kidstelltales.com/",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "storybooks.app": {
+      "model": "subscription",
+      "entry": {
+        "amount": 4.99,
+        "currency": "USD",
+        "period": "month",
+        "quote": "ary Daily reading reminders Storyteller $4.99 / month Inspire a love for re"
+      },
+      "mentions": [
+        {
+          "amount": 4.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "ary Daily reading reminders Storyteller $4.99 / month Inspire a love for re"
+        }
+      ],
+      "source": {
+        "url": "https://www.storybooks.app/pricing",
+        "via": "live",
+        "step": "pricing_link",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://storybooks.app/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://www.storybooks.app/pricing",
+          "outcome": "price 4.99 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "fantasaur.com": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 4.95,
+        "currency": "USD",
+        "period": "month",
+        "quote": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
+      },
+      "mentions": [
+        {
+          "amount": 4.95,
+          "currency": "USD",
+          "period": "month",
+          "quote": "a story Read a story 7 days free, then $4.95 USD/month. Payment method req"
+        }
+      ],
+      "source": {
+        "url": "https://www.fantasaur.com/",
+        "via": "live",
+        "step": "home",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://fantasaur.com/",
+          "outcome": "price 4.95 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "storybee.app": {
+      "model": "subscription",
+      "entry": {
+        "amount": 7,
+        "currency": "USD",
+        "period": "month",
+        "quote": ". Bee Lite Starter for curious families $ 7 / month Billed monthly 40 sto"
+      },
+      "mentions": [
+        {
+          "amount": 20.83,
+          "currency": "USD",
+          "period": "month",
+          "quote": "Monthly Yearly Yearly: Bee Supreme from $20.83 a month, billed once a year."
+        },
+        {
+          "amount": 7,
+          "currency": "USD",
+          "period": "month",
+          "quote": ". Bee Lite Starter for curious families $ 7 / month Billed monthly 40 sto"
+        },
+        {
+          "amount": 15,
+          "currency": "USD",
+          "period": "month",
+          "quote": "pular Bee Hive Everyday bedtime stories $ 15 / month Billed monthly 50 sto"
+        },
+        {
+          "amount": 29,
+          "currency": "USD",
+          "period": "month",
+          "quote": "or creators, educators & advanced users $ 29 / month Billed monthly 90 sto"
+        }
+      ],
+      "source": {
+        "url": "https://storybee.app/pricing",
+        "via": "live",
+        "step": "pricing_link",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://storybee.app/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://storybee.app/pricing",
+          "outcome": "price 7 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "kidsbook.connelly.casa": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://kidsbook.connelly.casa/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://kidsbook.connelly.casa/pricing",
+          "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://kidsbook.connelly.casa/",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "oscarstories.com": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 49,
+        "currency": "USD",
+        "period": "year",
+        "quote": "ly Yearly –18% Best value Oscar Premium $49 / year $4.08 / month — 2 mont"
+      },
+      "mentions": [
+        {
+          "amount": 49,
+          "currency": "USD",
+          "period": "year",
+          "quote": "ly Yearly –18% Best value Oscar Premium $49 / year $4.08 / month — 2 mont"
+        },
+        {
+          "amount": 4.08,
+          "currency": "USD",
+          "period": "month",
+          "quote": "18% Best value Oscar Premium $49 / year $4.08 / month — 2 months free vs mo",
+          "billedYearly": true
+        },
+        {
+          "amount": 4.99,
+          "currency": "USD",
+          "quote": "buy once, use anytime. Starter 10 coins $4.99 $0.50 / story Buy 10 coins Mo"
+        },
+        {
+          "amount": 0.5,
+          "currency": "USD",
+          "perUnit": true,
+          "quote": "ce, use anytime. Starter 10 coins $4.99 $0.50 / story Buy 10 coins Most pop"
+        },
+        {
+          "amount": 9.99,
+          "currency": "USD",
+          "quote": "y 10 coins Most popular Family 30 coins $9.99 $0.33 / story Buy 30 coins Be"
+        },
+        {
+          "amount": 0.33,
+          "currency": "USD",
+          "perUnit": true,
+          "quote": "oins Most popular Family 30 coins $9.99 $0.33 / story Buy 30 coins Bedtime"
+        }
+      ],
+      "source": {
+        "url": "https://web.archive.org/web/20260711024534id_/https://oscarstories.com/pricing/",
+        "via": "wayback",
+        "step": "pricing_path",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://oscarstories.com/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://oscarstories.com/pricing",
+          "outcome": "price 49 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "trystorytime.com": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://trystorytime.com/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://trystorytime.com/pricing",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "ai",
+          "url": "https://trystorytime.com/",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "koroworld.com": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://koroworld.com/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://koroworld.com/pricing",
+          "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://koroworld.com/",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "trydreamtime.com": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 7,
+        "currency": "GBP",
+        "period": "month",
+        "quote": "lay · Cancel any time ⭐ Founding Member £ 7 / month Locked in for life ·"
+      },
+      "mentions": [
+        {
+          "amount": 9.99,
+          "currency": "GBP",
+          "period": "month",
+          "quote": "uded. Cancel any time. Dreamtime Family £ 9 . 99 / month Billed through the Ap"
+        },
+        {
+          "amount": 7,
+          "currency": "GBP",
+          "period": "month",
+          "quote": "lay · Cancel any time ⭐ Founding Member £ 7 / month Locked in for life ·"
+        },
+        {
+          "amount": 10,
+          "currency": "GBP",
+          "quote": "Member £ 7 / month Locked in for life · £10 after founding members fill u"
+        }
+      ],
+      "source": {
+        "url": "https://trydreamtime.com/",
+        "via": "live",
+        "step": "home",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "home",
+          "url": "https://trydreamtime.com/",
+          "outcome": "price 7 GBP"
+        }
+      ],
+      "status": "found"
+    },
+    "app:1306719339": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 9.99,
+        "currency": "USD",
+        "period": "month",
+        "quote": "rt Free Trial Monthly +7 day free trial $9.99 USD / month Best value Start"
+      },
+      "mentions": [
+        {
+          "amount": 49.99,
+          "currency": "USD",
+          "period": "year",
+          "quote": "Today Why try? Annual +7 day free trial $49.99 USD / year, billed annually a"
+        },
+        {
+          "amount": 49.99,
+          "currency": "USD",
+          "quote": "l $49.99 USD / year, billed annually at $49.99USD Best value Start Free Tria"
+        },
+        {
+          "amount": 9.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "rt Free Trial Monthly +7 day free trial $9.99 USD / month Best value Start"
+        }
+      ],
+      "source": {
+        "url": "https://www.moshikids.com/",
+        "via": "live",
+        "step": "home",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/moshi-kids-sleep-relax-play/id1306719339?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://www.moshikids.com/",
+          "outcome": "price 9.99 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "app:977016099": {
+      "model": "unknown",
+      "mentions": [],
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/little-stories-bedtime-books/id977016099?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://diveomedia.com",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_path",
+          "url": "https://diveomedia.com/pricing",
+          "outcome": "http_error 404"
+        },
+        {
+          "step": "ai",
+          "url": "https://apps.apple.com/us/app/little-stories-bedtime-books/id977016099?uo=4",
+          "outcome": "no plans (0 rejected)"
+        }
+      ],
+      "status": "not_public"
+    },
+    "app:1534413894": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 8.33,
+        "currency": "USD",
+        "period": "month",
+        "quote": "free Start 7-day free trial Maybe later $8.33 /month $24.99 billed quarterl"
+      },
+      "mentions": [
+        {
+          "amount": 9.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "ck the entire library with Monthly Plan $9.99/mo Billed monthly. Cancel any"
+        },
+        {
+          "amount": 4.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "ed monthly. Cancel anytime. Annual Plan $4.99/mo $59.99 billed annually. An",
+          "billedYearly": true
+        },
+        {
+          "amount": 59.99,
+          "currency": "USD",
+          "period": "year",
+          "quote": "y. Cancel anytime. Annual Plan $4.99/mo $59.99 billed annually. Annual Famil"
+        },
+        {
+          "amount": 7.49,
+          "currency": "USD",
+          "period": "month",
+          "quote": ".99 billed annually. Annual Family Plan $7.49/mo $89.99 billed annually. Mo",
+          "billedYearly": true
+        },
+        {
+          "amount": 89.99,
+          "currency": "USD",
+          "period": "year",
+          "quote": "d annually. Annual Family Plan $7.49/mo $89.99 billed annually. Monthly Plan"
+        },
+        {
+          "amount": 9,
+          "currency": "USD",
+          "quote": "mo $89.99 billed annually. Monthly Plan $9 99 /mo Billed monthly. Cancel"
+        }
+      ],
+      "source": {
+        "url": "https://getzoog.com/pricing/",
+        "via": "live",
+        "step": "pricing_link",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "app_description",
+          "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4",
+          "outcome": "no price"
+        },
+        {
+          "step": "home",
+          "url": "https://www.getzoog.com/",
+          "outcome": "no price (live)"
+        },
+        {
+          "step": "pricing_link",
+          "url": "https://getzoog.com/pricing/",
+          "outcome": "price 8.33 USD"
+        }
+      ],
+      "status": "found"
+    },
+    "crazystory.xyz": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 14.99,
+        "currency": "USD",
+        "period": "month",
+        "quote": "ity sharing Coming Soon Popular Creator $14.99 / month Ideal for regular cre"
+      },
+      "mentions": [
+        {
+          "amount": 14.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "ity sharing Coming Soon Popular Creator $14.99 / month Ideal for regular cre"
+        },
+        {
+          "amount": 24.99,
+          "currency": "USD",
+          "period": "month",
+          "quote": "Start Creating Coming Soon Professional $24.99 per month For professional au"
+        }
+      ],
+      "source": {
+        "url": "https://web.archive.org/web/20260219101641/https://crazystory.xyz/",
+        "via": "wayback",
+        "step": "last_capture",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20260219101641/https://crazystory.xyz/",
+          "outcome": "price 14.99"
+        }
+      ],
+      "status": "found"
+    },
+    "bedtimestories.pro": {
+      "model": "freemium",
+      "entry": {
+        "amount": 9.95,
+        "currency": "USD",
+        "period": "month",
+        "quote": "rration Start Free Most Popular Premium $9.95 per month 30 stories per mont"
+      },
+      "mentions": [
+        {
+          "amount": 0,
+          "currency": "USD",
+          "quote": "art creating magical stories today Free $0 Perfect for trying out our se"
+        },
+        {
+          "amount": 9.95,
+          "currency": "USD",
+          "period": "month",
+          "quote": "rration Start Free Most Popular Premium $9.95 per month 30 stories per mont"
+        }
+      ],
+      "source": {
+        "url": "https://web.archive.org/web/20251007220330/https://bedtimestories.pro/",
+        "via": "wayback",
+        "step": "last_capture",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20251007220330/https://bedtimestories.pro/",
+          "outcome": "price 9.95"
+        }
+      ],
+      "status": "found"
+    },
+    "soozie.xyz": {
+      "model": "unknown",
+      "mentions": [],
+      "source": {
+        "url": "https://web.archive.org/web/20240716162026/https://soozie.xyz/",
+        "via": "wayback",
+        "step": "last_capture"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20240716162026/https://soozie.xyz/",
+          "outcome": "no price"
+        }
+      ],
+      "status": "not_public"
+    },
+    "kidtalesai.com": {
+      "model": "free_trial",
+      "entry": {
+        "amount": 89,
+        "currency": "USD",
+        "quote": "ed Preview Story Pricing Yearly Monthly $89 3 day free trial 40 stories p"
+      },
+      "mentions": [
+        {
+          "amount": 89,
+          "currency": "USD",
+          "quote": "ed Preview Story Pricing Yearly Monthly $89 3 day free trial 40 stories p"
+        }
+      ],
+      "source": {
+        "url": "https://web.archive.org/web/20250402201830/https://kidtalesai.com/",
+        "via": "wayback",
+        "step": "last_capture",
+        "by": "patterns"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20250402201830/https://kidtalesai.com/",
+          "outcome": "price 89"
+        }
+      ],
+      "status": "found"
+    },
+    "bravekids.app": {
+      "model": "unknown",
+      "mentions": [],
+      "source": {
+        "url": "https://web.archive.org/web/20260615090019/https://bravekids.app/",
+        "via": "wayback",
+        "step": "last_capture"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20260615090019/https://bravekids.app/",
+          "outcome": "no price"
+        }
+      ],
+      "status": "not_public"
+    },
+    "bedtime-ai.nokk.io": {
+      "model": "unknown",
+      "mentions": [],
+      "source": {
+        "url": "https://web.archive.org/web/20251110014654/https://bedtime-ai.nokk.io/",
+        "via": "wayback",
+        "step": "last_capture"
+      },
+      "tried": [
+        {
+          "step": "last_capture",
+          "url": "https://web.archive.org/web/20251110014654/https://bedtime-ai.nokk.io/",
+          "outcome": "no price"
+        }
+      ],
+      "status": "not_public"
+    }
+  },
+  "facts": {
+    "kidstelltales.com": {
+      "url": "https://kidstelltales.com/",
+      "via": "live",
+      "socialProof": [],
+      "promise": {
+        "value": "Personalized AI adventures that spark your child",
+        "quote": "Personalized AI adventures that spark your child",
+        "by": "ai"
+      }
+    },
+    "storybooks.app": {
+      "url": "https://www.storybooks.app/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Try Free for 7 Days",
+        "quote": "Try Free for 7 Days",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "testimonials",
+          "quote": "What a great tool. I have kids, it is always hard to come up with my own ideas as they like new stories all the time. Now I can make new stories fast, and your tool elevates the whole game! This is a ",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Turn your child into a remarkable reader with personalized stories.",
+        "quote": "Turn your child into a remarkable reader",
+        "by": "ai"
+      }
+    },
+    "fantasaur.com": {
+      "url": "https://www.fantasaur.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Create a story",
+        "quote": "Create a story",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Create personalized bedtime stories with original illustrations and natural narration in 36 languages.",
+        "quote": "Create AI bedtime stories with original pictures and natural audio narration in 36 languages.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "parents with children",
+        "quote": "Fantasaur is designed as a tool for parents to create amusing bedtime stories you read or listen to together with your children.",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "storybee.app": {
+      "url": "https://storybee.app/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Create",
+        "quote": "Create",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "s No ads, ever 5,000+ stories 11,000+ families Works in any phone or tablet",
+          "by": "patterns"
+        },
+        {
+          "value": "testimonials",
+          "quote": "-founder & COO @ Remote Santa Loved by all ❤️ Wall of love + Users J",
+          "by": "patterns"
+        }
+      ],
+      "promise": {
+        "value": "Create personalized, illustrated, and audio-narrated bedtime stories for children in about a minute.",
+        "quote": "Make an illustrated bedtime story starring your child in about a minute.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Kids aged 2–13 and their parents.",
+        "quote": "Create magical bedtime stories that adapt to ages 2–13.",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "kidsbook.connelly.casa": {
+      "url": "https://kidsbook.connelly.casa/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Make my story ✦",
+        "quote": "Make my story ✦",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Turn a bedtime idea into an illustrated story your child can keep.",
+        "quote": "Turn a bedtime idea into a book. Describe an adventure, choose a few details, and we’ll make an illustrated story your child can keep.",
+        "by": "ai"
+      }
+    },
+    "oscarstories.com": {
+      "url": "https://oscarstories.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Download Bedtime Stories",
+        "quote": "Download Bedtime Stories",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "testimonials",
+          "quote": "ries Home About Lora Moneyfox Testimonials FAQ English Create your own B",
+          "by": "patterns"
+        },
+        {
+          "value": "logos",
+          "quote": "–14. Free now! Try free now → As seen in AI story generator for kids Y",
+          "by": "patterns"
+        },
+        {
+          "value": "user_counts",
+          "quote": "100k +",
+          "by": "ai"
+        },
+        {
+          "value": "press",
+          "quote": "As seen in AI story generator for kids",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Create personalized bedtime stories for children using AI to teach valuable lessons.",
+        "quote": "Create your own bedtime stories for your children using AI.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "parents",
+        "quote": "Loved by parents worldwide.",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "trystorytime.com": {
+      "url": "https://trystorytime.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Sign Up",
+        "quote": "Sign Up",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Turn family photos into beautifully illustrated children's stories and cards.",
+        "quote": "Turn family photos into beautifully illustrated children's stories and cards",
+        "by": "ai"
+      }
+    },
+    "koroworld.com": {
+      "url": "https://koroworld.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Create a story New",
+        "quote": "Create a story New",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Create endless adventures featuring unique stories and heroes made from your photos",
+        "quote": "Create endless adventures featuring unique stories and heroes made from your photos!",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Siblings",
+        "quote": "Bring Siblings Closer Through Personalized Stories",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "trydreamtime.com": {
+      "url": "https://trydreamtime.com/",
+      "via": "live",
+      "primaryCta": {
+        "value": "Get the app",
+        "quote": "Get the app",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "A new, personalized, and beautifully illustrated bedtime story every single night.",
+        "quote": "A new bedtime story, every night",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Children from newborns to preschool age.",
+        "quote": "Baby Under 1 Toddler 1–2 years Preschool 3–4 years",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "app:1306719339": {
+      "url": "https://apps.apple.com/us/app/moshi-kids-sleep-relax-play/id1306719339?uo=4",
+      "via": "app_store_description",
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "icine in Aug 2020. Study used 30 children over 10 days.\n**Poll of 600 u",
+          "by": "patterns"
+        },
+        {
+          "value": "testimonials",
+          "quote": "Tech for good impact awards\n- Loved By Parents Awards: Best Family A",
+          "by": "patterns"
+        },
+        {
+          "value": "logos",
+          "quote": "e’re 100% ad-free & Kid-Safe, trusted by parents, physicians & experts",
+          "by": "patterns"
+        },
+        {
+          "value": "ratings",
+          "quote": "97% of parents surveyed agree that Moshi helps their kids fall asleep faster than usual, & 95% said using the app makes bedtime less stressful**",
+          "by": "ai"
+        },
+        {
+          "value": "press",
+          "quote": "National Parenting Product Awards Winner",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Help kids sleep faster, stay asleep longer, and reduce night wake-ups.",
+        "quote": "scientifically proven to help kids sleep faster*, stay asleep for longer and reduce night wake-ups.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "kids aged 0-12",
+        "quote": "tailored for kids aged 0-12",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "app:977016099": {
+      "url": "https://apps.apple.com/us/app/little-stories-bedtime-books/id977016099?uo=4",
+      "via": "app_store_description",
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "4500+ illustrations",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Personalised kids books where your child is the main character to help them love reading.",
+        "quote": "Little Stories is a collection of personalised kids books where your child is the main character.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Parents of kids, kindergarteners, and babies.",
+        "quote": "If you like fairy tales, bed time stories, or baby books for kids",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "app:1534413894": {
+      "url": "https://apps.apple.com/us/app/zoog-magical-storytime/id1534413894?uo=4",
+      "via": "app_store_description",
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "Rated 4.9 stars by more than 300,000 parents, grandparents, and educators,",
+          "by": "patterns"
+        },
+        {
+          "value": "ratings",
+          "quote": "ay everyone looks forward to. Rated 4.9 stars by more than 300,000 pa",
+          "by": "patterns"
+        }
+      ],
+      "promise": {
+        "value": "Star in your child's favorite bedtime story using automatic animated visual effects.",
+        "quote": "Record yourself reading - playful visual effects applied automatically turn you into the animated hero your child will ask for again and again.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Parents, grandparents, and educators.",
+        "quote": "parents, grandparents, and educators",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "crazystory.xyz": {
+      "url": "https://web.archive.org/web/20260219101641/https://crazystory.xyz/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Get Started",
+        "quote": "Get Started",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "re Explore the Magic TM AB JK 5,000+ stories created today CrazyStory Terminal Ent",
+          "by": "patterns"
+        },
+        {
+          "value": "testimonials",
+          "quote": "zyStory Features How It Works Testimonials Pricing Sign In Get Started A",
+          "by": "patterns"
+        },
+        {
+          "value": "ratings",
+          "quote": "⭐ Loved by 10,000+ users",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Transform your imagination into enchanting interactive storybooks with AI magic.",
+        "quote": "Transform your imagination into enchanting interactive storybooks with AI magic.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Children and families seeking engaging stories",
+        "quote": "Create Fun Stories for Children with AI",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "bedtimestories.pro": {
+      "url": "https://web.archive.org/web/20251007220330/https://bedtimestories.pro/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Sign Up",
+        "quote": "Sign Up",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "testimonials",
+          "quote": "Create Your Story See Samples Loved by families worldwide Create Mag",
+          "by": "patterns"
+        },
+        {
+          "value": "user_counts",
+          "quote": "Loved by families worldwide",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "AI-powered personalized bedtime stories that spark wonder and teach life lessons.",
+        "quote": "AI-powered bedtime stories that spark wonder and teach life lessons.",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Children aged 2-12 and their families.",
+        "quote": "All stories are designed specifically for children aged 2-12",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "soozie.xyz": {
+      "url": "https://web.archive.org/web/20240716162026/https://soozie.xyz/",
+      "via": "wayback",
+      "socialProof": []
+    },
+    "kidtalesai.com": {
+      "url": "https://web.archive.org/web/20250402201830/https://kidtalesai.com/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Get Started",
+        "quote": "Get Started",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "Turn ideas into instant Bed-time stories",
+        "quote": "Turn ideas into instant Bed-time stories",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "kids",
+        "quote": "Stories for kids",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "bravekids.app": {
+      "url": "https://web.archive.org/web/20260615090019/https://bravekids.app/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "See More Themes",
+        "quote": "See More Themes",
+        "by": "patterns"
+      },
+      "socialProof": [
+        {
+          "value": "user_counts",
+          "quote": "Made with for children worldwide",
+          "by": "ai"
+        }
+      ],
+      "promise": {
+        "value": "Transform your child into the hero of every story through personalized AI narratives.",
+        "quote": "Transform Your Child Into The Hero of Every Story",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "Parents and educators",
+        "quote": "For Parents & Educators",
+        "by": "ai",
+        "opinion": true
+      }
+    },
+    "bedtime-ai.nokk.io": {
+      "url": "https://web.archive.org/web/20251110014654/https://bedtime-ai.nokk.io/",
+      "via": "wayback",
+      "primaryCta": {
+        "value": "Try creating your own",
+        "quote": "Try creating your own",
+        "by": "patterns"
+      },
+      "socialProof": [],
+      "promise": {
+        "value": "AI-powered bedtime stories generated daily with images and audio.",
+        "quote": "AI-powered bedtime stories generated daily",
+        "by": "ai"
+      },
+      "audience": {
+        "value": "children of all ages",
+        "quote": "bedtime stories for children of all ages",
+        "by": "ai",
+        "opinion": true
+      }
+    }
+  },
+  "ai": {
+    "usedFor": [
+      "relevance",
+      "page_facts"
+    ],
+    "costUsd": 0.002967599940657615,
+    "neurons": 269.78181278705597,
+    "capUsd": 0.25,
+    "skipped": 0,
+    "errors": [
+      "1 AI fact rejected: quote not found on the page"
+    ],
+    "rejected": [
+      {
+        "peerId": "storybooks.app",
+        "field": "audience",
+        "quote": "FOR PARENTS Bedtime Stories School FOR TEACHERS Decodable Stories FOR WRITERS",
+        "url": "https://www.storybooks.app/"
+      }
+    ]
+  }
+}
