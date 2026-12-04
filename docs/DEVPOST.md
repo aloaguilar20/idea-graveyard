@@ -1,6 +1,6 @@
 # Devpost submission (text to paste)
 
-Fields of the Kiroween 2026 submission form, ready to paste. Placeholders: `<VIDEO_URL>`, `<BLOG_URL>`, `<SOCIAL_URL>`, `<LINKEDIN_URL>`.
+Fields of the Kiroween 2026 submission form, ready to paste. Placeholders: `<BLOG_URL>`, `<SOCIAL_URL>`, `<LINKEDIN_URL>`.
 
 ## Basics
 
@@ -10,7 +10,7 @@ Fields of the Kiroween 2026 submission form, ready to paste. Placeholders: `<VID
 - **Bonus prizes:** Best Startup Project (founder of Biblicuentos), Best Ghost of Kiroween Past (registered for Kiroween 2025), Bonus Blog Prize, Social Blitz
 - **Try it:** https://idea-graveyard.aiagencycr.workers.dev (no login)
 - **Code:** https://github.com/aloaguilar20/idea-graveyard (MIT)
-- **Video:** `<VIDEO_URL>`
+- **Video:** https://youtu.be/DyevenU0wQY
 - **Built with:** kiro, typescript, react, three.js, cloudflare-workers, workers-ai, hono, model-context-protocol, fast-check, remotion, hacker-news-api, github-api, wayback-machine, itunes-search-api
 
 ## Testing instructions (judges)

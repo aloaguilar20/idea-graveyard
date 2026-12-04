@@ -15,7 +15,7 @@ It also ships as a **Kiro Power** (our own MCP server plus two skills), so Kiro 
 ## For judges
 
 - **Try it:** https://idea-graveyard.aiagencycr.workers.dev (no login). Open the **Biblicuentos** case first: it opens instantly. Then dig one of the "Try it live" examples (3 to 7 minutes).
-- **Video (3 min):** <VIDEO_URL>
+- **Video (2:51):** https://youtu.be/DyevenU0wQY
 - **How Kiro was used:** [docs/KIRO.md](./docs/KIRO.md): specs, steering, three hooks, MCP while building and as the product, the Kiro Power, property tests, custom agents. [docs/HOOKS.md](./docs/HOOKS.md) has a command to test each hook yourself.
 - **Kiro Power:** `npm install && npm run power:build`, then in Kiro **Powers → Add Custom Power → Import power from a folder** → `idea-graveyard-power/`. Ask *"Review the paywall against the competition, using the case biblicuentos"* or *"Dig the market for a habit tracker app"*.
 - **Run it locally without keys:** `npm install && npm run build && npx wrangler dev`. The saved cases need no keys; a new dig needs a free Cloudflare account.
