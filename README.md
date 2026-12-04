@@ -6,6 +6,8 @@ Describe an idea, paste your product's URL or upload your pitch deck. Idea Grave
 
 Every status, date, price and quote links to its source. No predictions: only what can be seen.
 
+![The Biblicuentos case: 40 apps already do this, the top two hold 62% of all ratings, over a 3D field of every app placed by launch date](./docs/images/case-biblicuentos.jpg)
+
 > Kiroween Hackathon 2026 · Category: **Frankenstein** · Built with Kiro
 
 ## For judges

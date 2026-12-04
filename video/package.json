@@ -1,0 +1,24 @@
+{
+  "name": "idea-graveyard-video",
+  "private": true,
+  "type": "module",
+  "description": "Kiroween 2026 submission video for Idea Graveyard, built with Remotion",
+  "scripts": {
+    "snapshot": "node scripts/snapshot.mjs",
+    "studio": "npm run snapshot && remotion studio",
+    "render": "npm run snapshot && remotion render Submission out/idea-graveyard.mp4",
+    "still": "remotion still Submission out/still.png --frame"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "puppeteer-core": "^24.43.1",
+    "typescript": "5.6.3"
+  }
+}

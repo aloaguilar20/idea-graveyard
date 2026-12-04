@@ -1,33 +1,40 @@
 # Idea Graveyard: roadmap
 
-Version 2.1 · Nov 13, 2026 · Deadline: **Friday Dec 4, 2026, 2:00 PM PT** (submit by Thursday Dec 3 night).
+Version 2.2 · Dec 3, 2026 · Deadline: **Friday Dec 4, 2026, 2:00 PM PT** (submit by Thursday Dec 3 night).
 Sources: [REQUIREMENTS.md](./REQUIREMENTS.md), [UX_UI.md](./UX_UI.md), [UI_REVIEW.md](./UI_REVIEW.md).
 
 Status: ✅ done · ◐ partly done · ⬜ to do · ✂ cut (declared as "next" in the submission, never shown as done).
 
-## Where we are
+## Where we are (Dec 3)
 
-The engine, the case UI (v3, "the case file") and the Kiro pieces are built, and a live dig from the browser completes end to end (Nov 13: biblicuentos.com with Theo as a named competitor, about 5 minutes). What is missing is **delivery**: a public URL, a second complete case, the video and the write-up.
+The product is built and the video is assembled. What is left is **delivery, and it needs the author**: the public deploy, the voice-over, the YouTube upload, making the repo public and the Devpost form.
 
 | Phase | Status |
 |---|---|
 | F0. Foundations | ✅ |
 | F1a. Engine and sources | ✅ except the Séance diff (1.4) and the market map (1.6h) |
-| F1b. UI and deploy | ◐ UI v3 done (one story page, 3D field, six chapters on one system); **public deploy not done** |
+| F1b. UI and deploy | ◐ UI v3 done; four cases on the landing; **public deploy not done** |
 | F2. Kiro and extras | ◐ MCP and Power done; Crew and remote MCP cut |
-| Submission | ⬜ |
+| Submission | ◐ README for judges and video built; voice, upload, deploy and form pending |
 
-## Next session (start here)
+### Done on Dec 3
 
-Closed on Nov 13 with everything pushed to `main` (`d12558f2`, repo still private). 80 tests pass.
+- All pending engine work committed: AI field card and known attempts checked by the status rules, acquisitions from HN headlines, web comparison, nudges, new cases (`habit-tracker`, `read-later`; `kiro` kept unlisted). 117 tests pass, the build passes, initial JS 134 KB gzipped.
+- Repo checked for going public: no secrets in tracked files or history (`.env` and `.dev.vars` were never committed; token patterns scanned); private deck cases never committed.
+- README: a "For judges" section at the top, the case screenshot, the case table, current numbers, docs list (N.14 ✅). `<PUBLIC_URL>` and `<VIDEO_URL>` are placeholders.
+- `docs/HOOKS.md`: a short public version for judges replaces `HOOKS_EXPLAINED.md` (which was stale: a Stop hook that does not exist, a local path, mixed Spanish).
+- **Video (E.2 ◐):** Remotion project in `video/`, 2:48, 1920×1080, English captions burned in, no music. Text slides built in Remotion alternate with 2× screenshots of the app, and each slide names the judging question it answers. Every number said is checked against the saved cases by `npm run snapshot`, which also reads the real `.kiro` files and calls the real MCP server. Voice-over script: [VOICE_SCRIPT.md](./VOICE_SCRIPT.md). How to build: [VIDEO.md](./VIDEO.md) "Built".
+- N.10 ◐: `ai-bedtime-stories` (8 of 19 gone) is listed on the landing next to Biblicuentos; it is the analysis of Nov 9, not re-dug with the current engine.
 
-1. **Public deploy (N.1).** Needs the author's OK and a valid `wrangler login`. Then `npm run deploy`, one live dig on the public URL with each "Try it live" example (this also warms the KV cache, so judges' runs of the same examples are fast), Lighthouse mobile.
-2. **Second complete case with real deaths (N.10).** Re-run `ai-bedtime-stories` with the current engine, then `npm run growth -- ai-bedtime-stories`. The Biblicuentos niche is almost all alive; the graveyard moment needs this case.
-3. **Live-dig quality on varied ideas (N.11).** Run 5 different ideas (one in Spanish, one without an audience, one B2B) and fix what reads wrong. Known: the AI suggested "biblical" instead of "Bible" from biblicuentos.com, which makes store phrases nobody types.
-4. **Make Kiro visible (K.1–K.6 below).** Start with K.1: write the `case-ui` and `named-competitors` specs, then do N.11 spec first in Kiro. Then the missing hooks and `tone.md` (K.2, K.3).
-5. **Power in a real repo (N.2 = K.6)**, recorded for the video.
-6. **Video (E.2):** follow [VIDEO.md](./VIDEO.md); set up the Remotion project in `video/` early, record the screen clips only after N.1 and N.10.
-7. Credits: keep cycles large; no waiting loops; few screenshots.
+### Left, in order (author)
+
+1. **Public deploy (N.1):** `wrangler login`, `npm run deploy`, one live dig on the public URL. Then put the URL in the README and the video's end card (`--props` `publicUrl`).
+2. **Voice-over:** record `video/public/voice.wav` following [VOICE_SCRIPT.md](./VOICE_SCRIPT.md), then render (command in VIDEO.md) and upload to YouTube (under 3:00, public or unlisted). Put the link in the README.
+3. **Optional, stronger Kiro beat (N.2 = K.6):** a screen recording of Kiro with the Power in the `biblicuentos-app` repo proposing a change. Today the video shows the real MCP call and answer, not the Kiro window.
+4. **Make the repo public** on GitHub and check the license shows in About (rules: REQUIREMENTS §13).
+5. **Spanish docs (N.8):** decide delete or translate: `NEXT_SESSION`, `ASSESSMENT_2026-11-07`, `PLAN_AGENTE`, `UI_REVIEW`, `ANALISIS_BIBLICUENTOS`, `INVESTIGACION_APPKITTIE`; `REQUIREMENTS` and `UX_UI` are partly Spanish. They are no longer linked from the README.
+6. **Devpost form (E.3, E.4, E.7, E.8):** description by judging criterion, Kiro write-up (the README table and `docs/HOOKS.md` are the base), check the rules list against the official page (the agent cannot read devpost.com: the hook blocks it), submit.
+7. Check before upload: competitor app names appear in the video as data, without logos (REQUIREMENTS §12 decision 0d); Remotion's license is free for individuals.
 
 ## Next, in order
 
@@ -42,11 +49,11 @@ Closed on Nov 13 with everything pushed to `main` (`d12558f2`, repo still privat
 | N.7 | ◐ Nov 13: relevance batches run 2 at a time (a live dig took about 5 min, part of it cache) | A cold live dig with apps finishes in under 5 minutes on the public URL | S |
 | N.8 | Docs cleanup before going public: translate or remove Spanish docs (rule: all docs in English), remove internal notes | Repo public, nothing private or stale | M |
 | N.9 | Final critique with a subagent on the public URL | Findings fixed or listed | S |
-| N.10 | Second complete case with closures: `ai-bedtime-stories` re-dug with the current engine, plus growth; listed on the landing | Two complete cases on the landing, one with a real graveyard | S (author run) |
+| N.10 | ◐ Dec 3: listed on the landing, but it is the analysis of Nov 9 (not re-dug with the current engine, no growth). Second complete case with closures: `ai-bedtime-stories` re-dug with the current engine, plus growth; listed on the landing | Two complete cases on the landing, one with a real graveyard | S (author run) |
 | N.11 | Live-dig quality on 5 varied ideas: suggested idea uses the words people type ("Bible", not "biblical"); audience detected in Spanish and Portuguese; synonyms for other audiences (teens, students, parents) | Each of the 5 reads right without hand edits | M |
 | N.12 | Show apps left out by the 40-app cap (judged adjacent) with their reason and a way to add them back (Bible Bff, Brilliant Bible on Nov 13) | Nothing found is silently dropped | S |
 | N.13 | Judging week limits: raise the daily AI cap and the rate limit for Nov 30 – Dec 18, and say on the landing what happens when they are hit | Five judges digging at once do not see "paused" | S |
-| N.14 | "For judges" path: one paragraph in the README and the submission (open Biblicuentos, try one live example, see the MCP in the video) | A judge knows what to open first in 10 seconds | S |
+| N.14 | ✅ Dec 3: "For judges" path: one paragraph in the README and the submission (open Biblicuentos, try one live example, see the MCP in the video) | A judge knows what to open first in 10 seconds | S |
 | N.15 | Lighthouse and axe on the v3 UI (desktop and 390 px), including the paper bands and the drawer | Performance ≥ 85 mobile, Accessibility ≥ 95, no serious axe issues | S |
 
 Feature freeze: **Monday Nov 30**. After that, fixes only.
@@ -56,7 +63,7 @@ Feature freeze: **Monday Nov 30**. After that, fixes only.
 | # | Task | Status |
 |---|---|---|
 | E.1 | Feature freeze on Nov 30 | ⬜ |
-| E.2 | Video under 3 min on YouTube, built with **Remotion** from the saved cases: storyboard, voice-over, project layout and checklist in [VIDEO.md](./VIDEO.md). No third-party music or brands | ⬜ |
+| E.2 | Video under 3 min on YouTube, built with **Remotion** from the saved cases: storyboard, voice-over, project layout and checklist in [VIDEO.md](./VIDEO.md). No third-party music or brands | ◐ Dec 3: built (2:48, captions); voice, render and upload pending |
 | E.3 | Description with one section per judging criterion, in English | ⬜ |
 | E.4 | Kiro write-up: specs, steering, hooks, agents, MCP (dev and product), Power, PBT, each linked to a file in `.kiro/` or `power/` | ◐ README table |
 | E.5 | Blog post mentioning Kiroween 2026 | ⬜ |
@@ -73,7 +80,7 @@ Feature freeze: **Monday Nov 30**. After that, fixes only.
 | Biblicuentos public page for analysis by URL | ✂ replaced by the pitch deck flow |
 | Sample deck that can be public (N.3) | ⬜ |
 | Run long digs when asked (agents don't wait on long runs) | ongoing |
-| Record the video | ⬜ |
+| Record the voice-over for the video ([VOICE_SCRIPT.md](./VOICE_SCRIPT.md)) | ⬜ |
 
 ## Done
 
@@ -149,11 +156,13 @@ An opinion, written after a full day on the UI and a live dig. What a winning en
 
 What is already strong: the evidence engine and its rules, the case UI (verdict first, six chapters on one system, every row opens its record), named competitors in the dig, the market brief and the MCP for coding agents.
 
-## Next session
+## After the submission
 
-See [NEXT_SESSION.md](./NEXT_SESSION.md) (Nov 23): freeze the Kiro case, build a measured evaluation set before more engine changes, then separate "who tried" from "who competes".
+The engine plan of Nov 23 ([NEXT_SESSION.md](./NEXT_SESSION.md)): a measured evaluation set before more engine changes, then separate "who tried" from "who competes". For what is left before the deadline, see "Where we are (Dec 3)" at the top.
 
 ## Change log
+
+- **Dec 3:** Repo prepared for going public (secret scan, README for judges, short `docs/HOOKS.md`); pending engine work committed (117 tests); submission video built in Remotion (`video/`, 2:48) with text slides per judging criterion, screenshots, captions and a voice-over script checked against the cases.
 
 - **Nov 23:** Third Kiro dig: 12 with a known fate (first base rate), 3 closed or acquired, launches from 2013 to 2026. Fixes: a known attempt's domain is used only when it is the product's whole name (amazon.com had been checked as "Amazon CodeWhisperer"); a Where-you-stand gap becomes a move with its count and supporters ("Test a free trial", 4 of 7); a redirect to another company's page that names the product says so in the record (deepcode.ai → snyk.io), still unknown without a dated announcement. Checked on Nov 23: no HN headline exists for DeepCode → Snyk, Tabnine → Tricentis or Codeium (renamed Windsurf). Open: a stronger model for the field card only, to be measured first.
 
