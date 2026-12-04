@@ -59,4 +59,8 @@ When the product's rules are enforced while you build, they don't get broken und
 
 ## What's next for Idea Graveyard: Who Tried Your Idea Before You?
 
-Licensed data sources (downloads, revenue, ad spend), Google Play coverage, weekly App Store snapshots to date when apps die, a remote MCP so the Power needs nothing installed, and **launching Biblicuentos** with the plan it gave me.
+- **Licensed data sources:** downloads, revenue and ad spend, each fact still with its date and source.
+- **Google Play coverage**, once its terms allow it.
+- **Weekly App Store snapshots**, to date when apps die.
+- **A remote MCP**, so the Power needs nothing installed.
+- **Launching Biblicuentos** with the plan Idea Graveyard gave me.
