@@ -1,6 +1,6 @@
 # Devpost submission (text to paste)
 
-Fields of the Kiroween 2026 submission form, ready to paste. Placeholders: `<BLOG_URL>`, `<SOCIAL_URL>`, `<LINKEDIN_URL>`.
+Fields of the Kiroween 2026 submission form, ready to paste. Placeholders: `<SOCIAL_URL>`, `<LINKEDIN_URL>`.
 
 ## Basics
 
@@ -92,5 +92,5 @@ Google Play coverage once its terms allow it, weekly store snapshots to date app
 
 ## Bonus links
 
-- **Blog post:** `<BLOG_URL>` (mentions it is written as part of the Kiroween 2026 hackathon)
+- **Blog post:** https://aloaguilar20.medium.com/is-your-idea-worth-building-how-i-researched-my-market-in-minutes-with-kiro-d7fb3ff0a1a2 (mentions it is written as part of the Kiroween 2026 hackathon)
 - **Social post:** `<SOCIAL_URL>` (starts with #KiroweenHackathon26)
