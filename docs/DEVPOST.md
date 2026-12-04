@@ -7,7 +7,7 @@ Fields of the Kiroween 2026 submission form, ready to paste. No placeholders lef
 - **Project name:** Idea Graveyard
 - **Tagline:** Exhaustive market research for founders, in minutes: who tried your idea before, and what happened to them.
 - **Category:** Frankenstein
-- **Bonus prizes:** Best Startup Project (founder of Biblicuentos), Best Ghost of Kiroween Past (registered for Kiroween 2025), Bonus Blog Prize, Social Blitz
+- **Bonus prizes:** Best Startup Project (founder of Biblicuentos), Bonus Blog Prize, Social Blitz
 - **Try it:** https://idea-graveyard.aiagencycr.workers.dev (no login)
 - **Code:** https://github.com/aloaguilar20/idea-graveyard (MIT)
 - **Video:** https://youtu.be/DyevenU0wQY
