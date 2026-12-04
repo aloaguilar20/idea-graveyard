@@ -100,7 +100,7 @@ const p1 = pbt.slice(pbt.indexOf("  it('P1"), pbt.indexOf("  it('P2")).trimEnd()
 const kiro = {
   steering: list('.kiro/steering'),
   specs,
-  hooks: [hookOf('block-prohibited-sources.json'), hookOf('test-core-on-save.json')],
+  hooks: [hookOf('block-prohibited-sources.json'), hookOf('test-core-on-save.json'), hookOf('ui-tone-on-save.json')],
   agents: list('.kiro/agents').map((f) => f.replace(/\.json$/, '')),
   pbtFiles: list('tests/pbt'),
   pbtSample: p1,

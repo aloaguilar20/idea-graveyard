@@ -87,10 +87,10 @@ export const BEATS: Beat[] = [
     ],
   },
   {
-    id: 'grow', chapter: 2, kind: 'shot', shot: 'bib-grow', label: 'How they grow',
+    id: 'grow', chapter: 2, kind: 'clip', clip: 'grow-cut', label: 'Case · Biblicuentos · how they grow',
     vo: 'And it dates the market: month by month, which top apps are gaining reviews, next to the promotion and the creators around them.',
     intent: 'The app, How they grow: written reviews per month for the top apps, with dated promotion signals and YouTube creators.',
-    cams: [{ at: 0, x: 0, y: 0, w: 1920 }, { at: 1.5, x: 0, y: 0, w: 1920 }, { at: 8, x: 200, y: 120, w: 1500 }],
+    cams: [{ at: 0, x: 0, y: 0, w: 1920 }, { at: 1.5, x: 0, y: 0, w: 1920 }, { at: 7, x: 260, y: 80, w: 1400 }],
   },
   {
     id: 'decisions', chapter: 2, kind: 'slide', slide: 'decisions', min: 12,
@@ -113,7 +113,7 @@ export const BEATS: Beat[] = [
     intent: 'Slide: requirements.md → design.md → tasks.md, then the real specs with their task counts filling up.',
   },
   {
-    id: 'kiro', chapter: 4, kind: 'slide', slide: 'kiro', min: 10,
+    id: 'kiro', chapter: 4, kind: 'slide', slide: 'kiro', min: 12.8,
     vo: 'Steering holds the product rules. One hook blocks forbidden sources before any tool call; another runs property tests on every save.',
     intent: 'Slide: the real .kiro files: steering, the PreToolUse and PostFileSave hooks, one property test, custom agents, the MCP server and Power.',
   },

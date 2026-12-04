@@ -109,6 +109,15 @@ const CLIPS = {
     await glide(page, 350, 2000);
     await wait(5000);
   },
+  /** How they grow: review pace per month next to dated promotion signals. */
+  async grow(page) {
+    await page.goto(BASE + '#/case/biblicuentos/grow', { waitUntil: 'networkidle2' });
+    await wait(2500);
+    await toText(page, 'How they grow');
+    await wait(2500);
+    await glide(page, 520, 2500);
+    await wait(6000);
+  },
   /** The founder case, chapter by chapter. */
   async bib(page) {
     await page.goto(BASE + '#/case/biblicuentos', { waitUntil: 'networkidle2' });

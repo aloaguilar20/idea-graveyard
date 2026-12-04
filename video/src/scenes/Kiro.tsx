@@ -14,7 +14,7 @@ const Line: React.FC<{ children: React.ReactNode }> = ({ children }) => <div sty
 /** The rules Kiro enforces while the app is built: the real .kiro files (read by scripts/snapshot.mjs). */
 export const Kiro: React.FC = () => {
   const t = useT();
-  const [block, save] = KIRO.hooks;
+  const [block, save, tone] = KIRO.hooks;
   return (
     <Slide>
       <Kicker t={t} chapter="How Kiro built it" criterion="Implementation · Kiro" />
@@ -35,20 +35,23 @@ export const Kiro: React.FC = () => {
             <span style={{ color: C.mist }}>exit 2 on</span> devpost.com, producthunt.com, reddit.com, x.com, apps.apple.com, play.google.com
           </Line>
         </Card>
-        <Card t={t} at={5.8} path={`.kiro/hooks/${save.file}`} title={`${save.trigger}: property tests`}>
+        <Card t={t} at={5.8} path={`.kiro/hooks/${save.file} · ${tone.file}`} title={`${save.trigger}: property tests, UI tone`}>
           <Line>
             <span style={{ color: C.mist }}>on</span> {save.matcher}
           </Line>
           <Line>
             <span style={{ color: C.mist }}>runs</span> {save.command}
           </Line>
+          <Line>
+            <span style={{ color: C.mist }}>on</span> {tone.matcher} <span style={{ color: C.mist }}>· no predictive language</span>
+          </Line>
         </Card>
-        <Card t={t} at={10.5} path=".kiro/agents/" title={`${KIRO.agents.length} custom agents`} accent={C.ai}>
+        <Card t={t} at={8.6} path=".kiro/agents/" title={`${KIRO.agents.length} custom agents`} accent={C.ai}>
           {KIRO.agents.map((a) => (
             <Line key={a}>{a}</Line>
           ))}
         </Card>
-        <Card t={t} at={11.3} path="mcp/ · power/" title="Our own MCP server and Kiro Power" accent={C.ai}>
+        <Card t={t} at={9.4} path="mcp/ · power/" title="Our own MCP server, as a Kiro Power" accent={C.ai}>
           <Line>{MCP.tools.length} tools over saved cases and live sources</Line>
           <Line>skills: review-against-market, dig-a-market</Line>
         </Card>
